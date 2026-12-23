@@ -7684,14 +7684,6 @@
   "score_after": 16364
  },
  {
-  "function": "recordRaceResultsToSave",
-  "text": "Releasing now: this session made one compile on the best candidate (69f594d021bafb0e56c8, score 13190) with no improvement, and I cannot get closer in this session. Reason: the 2048-byte body has 249 differing rows (100 register, 57 reordered, 29 inserted, 35 deleted), and the previous agent already logged 46 trials. The first mismatch (row 8, `move $t2,$zero` vs `move $t0,$zero`) is loop-counter register allocation in the first 8-iteration loop over D_80061918; fixing it likely needs a restructured loop, not a one-line edit. Next step: rewrite the first loop with an explicit counter the compiler keeps in $t2, then compare the switch on arg1 (case 0 falls through into default) against get_assembly before touching the sort loop.",
-  "by": "claude-haiku-72",
-  "created_at": 1797213421.8780239,
-  "score_before": 13190,
-  "score_after": 13190
- },
- {
   "function": "solveTyreFriction",
   "text": "Stopping this claim for the session. Compiled the supplied draft under the function's own profile: score 24380 (49.9%), worse than the saved best 22105; the -ffast-math profile gave 21965 (54.9%), also not a match. Mismatch is structural: the target spills $s3/$s4 with different slot order, keeps arg3 in $f12 and copies it to $f30, uses 7 bc1fl branches and 4 sqrtf calls, while the draft emits many `c.eq.s` NaN self-compares and `bc1t` chains. The draft also has an implicit fabsf declaration warning. Not attempted further: this is a multi-block control-flow rewrite, not a single edit. Next step: restore saved_best (22105), then rewrite the `temp_fa0 == temp_fv1_5` / `!(temp_ft0 <= temp_fa0)` branch block so its bc1fl chain matches the target before touching register choice.\nfull draft under the function's own profile, one compile\nscore 24380, worse than saved best 22105; the fast-math profile gave 21965",
   "by": "claude-haiku-72",
@@ -10606,5 +10598,13 @@
   "score_before": 12033,
   "score_after": 12033,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:4049831c3a65404e73cea91e3edc5ed5720b4d547e00073f0ebda2f4badd542e:8052e7840702dc4451c377b0a27003aa7f5323a2877ceb9d0863d8f883cfb599"
+ },
+ {
+  "function": "recordRaceResultsToSave",
+  "text": "Releasing now: this session made one compile on the best candidate (69f594d021bafb0e56c8, score 13190) with no improvement, and I cannot get closer in this session. Reason: the 2048-byte body has 249 differing rows (100 register, 57 reordered, 29 inserted, 35 deleted), and the previous agent already logged 46 trials. The first mismatch (row 8, `move $t2,$zero` vs `move $t0,$zero`) is loop-counter register allocation in the first 8-iteration loop over D_80061918; fixing it likely needs a restructured loop, not a one-line edit. Next step: rewrite the first loop with an explicit counter the compiler keeps in $t2, then compare the switch on arg1 (case 0 falls through into default) against get_assembly before touching the sort loop.",
+  "by": "claude-haiku-72",
+  "created_at": 1797213421.8780239,
+  "score_before": 13190,
+  "score_after": 13190
  }
 ]
