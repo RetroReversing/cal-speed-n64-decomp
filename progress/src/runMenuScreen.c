@@ -19,67 +19,67 @@ void func_80088ABC(s32);
 void noopOverlayHook(s32);
 extern s16 gActiveMenuScreen;
 
-void runMenuScreen(s16 arg0, u8 arg1) {
-    switch (arg0) {
+/* Runs the update for one menu screen (by index) with the active flag, and records it as the active screen when it is switched on. */ void runMenuScreen(s16 screen, u8 active) {
+    switch (screen) {
     case 0:
-        menuUpdatePlayerSelect(arg1);
+        menuUpdatePlayerSelect(active);
         break;
     case 1:
-        updateModeSelectMenu(arg1);
+        updateModeSelectMenu(active);
         break;
     case 2:
-        updateMainMenu(arg1);
+        updateMainMenu(active);
         break;
     case 3:
-        updateCarSelectCarousel(arg1);
+        updateCarSelectCarousel(active);
         break;
     case 4:
-        updateOptionMenu(arg1);
+        updateOptionMenu(active);
         break;
     case 5:
-        updateP2SelectMenu(arg1);
+        updateP2SelectMenu(active);
         break;
     case 6:
-        func_80074900(arg1);
+        func_80074900(active);
         break;
     case 7:
-        noopOverlayHook(arg1);
+        noopOverlayHook(active);
         break;
     case 9:
-        func_80075444(arg1);
+        func_80075444(active);
         break;
     case 10:
-        updateMenuPageList(arg1);
+        updateMenuPageList(active);
         break;
     case 11:
-        func_80075EE8(arg1);
+        func_80075EE8(active);
         break;
     case 12:
-        func_800898DC(arg1);
+        func_800898DC(active);
         break;
     case 13:
-        func_80088ABC(arg1);
+        func_80088ABC(active);
         break;
     case 14:
-        menuSetActive(arg1);
+        menuSetActive(active);
         break;
     case 15:
-        updateCopyrightText(arg1);
+        updateCopyrightText(active);
         break;
     case 16:
-        updateMenuPageState(arg1);
+        updateMenuPageState(active);
         break;
     case 17:
-        updatePressStartScreen(arg1);
+        updatePressStartScreen(active);
         break;
     case 18:
-        setCopyrightVisible(arg1);
+        setCopyrightVisible(active);
         break;
     case 19:
-        updateRaceIntro(arg1, 1, -1);
+        updateRaceIntro(active, 1, -1);
         break;
     }
-    if (arg1 != 0) {
-        gActiveMenuScreen = arg0;
+    if (active != 0) {
+        gActiveMenuScreen = screen;
     }
 }

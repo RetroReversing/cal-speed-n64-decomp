@@ -6520,7 +6520,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:f0f366f5bcd934e0957cd6aec8c8b8b578fe430af4848e253130b438d191ebc1"
  },
  {
-  "function": "func_80097B60",
+  "function": "spawnCharacterSlotObjs",
   "text": "Best 8257 at revision 6549b31f9657cf6e8f92 (guarded do-while-for variant of my first clean rewrite, 39d44af20f0a4ff31f22 = 8317). Frame size now matches (0x78) and the callee-save set is close. Remaining diff: the target saves only ra/fp-free s0..s6 but the candidate also uses fp and s7, so it has 2 extra live callee-saved values. Also D_800E4C50 is addressed via lui/addiu each iteration in the candidate, whereas the target keeps an s5 pointer and an s4 counter. The 'base' ternary rewrite (9357) and the 1-variable counter rewrite made it worse. Next step: keep the s5 pointer and the i counter, and remove the separate p/e/j locals (e.g. walk one pointer with a counter in s1) so fp and s7 are not needed. The sp38/sp3C packed copy and the func_800C90CC/3200.0f field writes already match the asm.",
   "by": "claude-haiku-73",
   "created_at": 1797199827.2634041,
@@ -9393,7 +9393,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:c8d1082a5e46f5963f39b767e35c3e26a27440290438c9b2a401b64023e632f8"
  },
  {
-  "function": "func_80097B60",
+  "function": "spawnCharacterSlotObjs",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 12233 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -fschedule-insns -fschedule-insns2 (7 functions of this project were built with it), 13886 under its own settings (the saved C: 8257); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797743300.28954,

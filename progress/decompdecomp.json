@@ -1,7 +1,7 @@
 {
  "format": 3,
- "saved_at": 1798047164.079926,
- "revision": 3334,
+ "saved_at": 1798047308.374912,
+ "revision": 3338,
  "title": "CAL SPEED",
  "platform": "n64",
  "game": {
@@ -3853,17 +3853,15 @@
    "matched_by": "manual-cb57a2e651a14b91",
    "readable": true
   },
-  "func_8006E034": {
+  "updateIdleActorState": {
    "vram": 2147934260,
    "matched_by": "manual-0956ab07c7374601",
-   "readable": false,
-   "build": "src/code_80069E10_035A64/func_8006E034.c"
+   "readable": true
   },
-  "func_8006E0B4": {
+  "updateHighlightActorState": {
    "vram": 2147934388,
    "matched_by": "manual-d186decf4fd24667",
-   "readable": false,
-   "build": "src/code_80069E10_035A64/func_8006E0B4.c"
+   "readable": true
   },
   "func_8006E2F4": {
    "vram": 2147934964,
@@ -3912,7 +3910,7 @@
   "runMenuScreen": {
    "vram": 2147938472,
    "matched_by": "manual-cb57a2e651a14b91",
-   "readable": false
+   "readable": true
   },
   "updateMenuFlow": {
    "vram": 2147938880,
@@ -5451,8 +5449,7 @@
   "spawnSceneActors": {
    "vram": 2148104784,
    "matched_by": "manual-c827745f9a054653",
-   "readable": true,
-   "build": "src/code_80086C40_0610A0/spawnSceneActors.c"
+   "readable": true
   },
   "releaseSceneActor": {
    "vram": 2148104992,
@@ -5460,11 +5457,10 @@
    "readable": true,
    "build": "src/code_80086C40_061170/releaseSceneActor.c"
   },
-  "func_80097B60": {
+  "spawnCharacterSlotObjs": {
    "vram": 2148105056,
    "matched_by": "manual-1248f942de784c34",
-   "readable": false,
-   "build": "src/code_80086C40_0611B0/func_80097B60.c"
+   "readable": true
   },
   "updateSlotObjArc": {
    "vram": 2148105688,
@@ -12141,13 +12137,13 @@
    "status": "open"
   },
   {
-   "name": "func_8006E034",
+   "name": "updateIdleActorState",
    "vram": 2147934260,
    "size": 128,
    "status": "open"
   },
   {
-   "name": "func_8006E0B4",
+   "name": "updateHighlightActorState",
    "vram": 2147934388,
    "size": 576,
    "status": "open"
@@ -13804,7 +13800,7 @@
    "status": "open"
   },
   {
-   "name": "func_80097B60",
+   "name": "spawnCharacterSlotObjs",
    "vram": 2148105056,
    "size": 632,
    "status": "open"
@@ -20964,6 +20960,18 @@
    "kind": "func"
   },
   {
+   "name": "updateIdleActorState",
+   "address": 2147934260,
+   "size": 128,
+   "kind": "func"
+  },
+  {
+   "name": "updateHighlightActorState",
+   "address": 2147934388,
+   "size": 576,
+   "kind": "func"
+  },
+  {
    "name": "resetRaceTiming",
    "address": 2147937188,
    "size": 264,
@@ -22974,6 +22982,12 @@
    "kind": "func"
   },
   {
+   "name": "spawnCharacterSlotObjs",
+   "address": 2148105056,
+   "size": 632,
+   "kind": "func"
+  },
+  {
    "name": "updateSlotObjArc",
    "address": 2148105688,
    "size": 1060,
@@ -23092,6 +23106,36 @@
    "address": 2148114900,
    "size": 84,
    "kind": "func"
+  },
+  {
+   "name": "kSlotBaseX",
+   "address": 2148114984,
+   "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "kSlotBaseYSingle",
+   "address": 2148114988,
+   "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "kSlotBaseYMulti",
+   "address": 2148114992,
+   "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "kSlotOffsets",
+   "address": 2148114996,
+   "size": 0,
+   "kind": "data"
+  },
+  {
+   "name": "kSlotOrder",
+   "address": 2148115044,
+   "size": 0,
+   "kind": "data"
   },
   {
    "name": "resetGameSubsystems",
@@ -26946,8 +26990,26 @@
    "kind": "data"
   },
   {
+   "name": "sHighlightPulseLevel",
+   "address": 2148412280,
+   "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "sHighlightPulseStep",
+   "address": 2148412284,
+   "size": 4,
+   "kind": "data"
+  },
+  {
    "name": "sActorPulseState",
    "address": 2148412308,
+   "size": 1,
+   "kind": "data"
+  },
+  {
+   "name": "sHighlightState",
+   "address": 2148412316,
    "size": 1,
    "kind": "data"
   },
@@ -27213,6 +27275,12 @@
    "name": "womanAssetData",
    "address": 2148420684,
    "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "gSceneSlotObjs",
+   "address": 2148420688,
+   "size": 0,
    "kind": "data"
   },
   {
@@ -30313,6 +30381,31 @@
    "source": "match"
   },
   {
+   "address": 2148114984,
+   "type": "f32",
+   "source": "match"
+  },
+  {
+   "address": 2148114988,
+   "type": "f32",
+   "source": "match"
+  },
+  {
+   "address": 2148114992,
+   "type": "f32",
+   "source": "match"
+  },
+  {
+   "address": 2148114996,
+   "type": "Vec3f[]",
+   "source": "match"
+  },
+  {
+   "address": 2148115044,
+   "type": "s8[]",
+   "source": "match"
+  },
+  {
    "address": 2148132964,
    "type": "s32",
    "source": "match"
@@ -31263,8 +31356,23 @@
    "source": "match"
   },
   {
+   "address": 2148412280,
+   "type": "s32",
+   "source": "match"
+  },
+  {
+   "address": 2148412284,
+   "type": "s32",
+   "source": "match"
+  },
+  {
    "address": 2148412308,
    "type": "s8",
+   "source": "match"
+  },
+  {
+   "address": 2148412316,
+   "type": "u8",
    "source": "match"
   },
   {
@@ -31445,6 +31553,11 @@
   {
    "address": 2148420684,
    "type": "s32",
+   "source": "match"
+  },
+  {
+   "address": 2148420688,
+   "type": "SlotObjX *[]",
    "source": "match"
   },
   {

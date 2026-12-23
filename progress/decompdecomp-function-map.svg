@@ -1937,10 +1937,10 @@
 <g><title>updateActorAnimState: {&#x27;matched&#x27;: 1}</title>
 <rect x="810.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8006E034: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateIdleActorState: {&#x27;matched&#x27;: 1}</title>
 <rect x="20.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8006E0B4: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateHighlightActorState: {&#x27;matched&#x27;: 1}</title>
 <rect x="30.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8006E2F4: {&#x27;matched&#x27;: 1}</title>
@@ -2765,7 +2765,7 @@
 <g><title>releaseSceneActor: {&#x27;matched&#x27;: 1}</title>
 <rect x="370.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80097B60: {&#x27;matched&#x27;: 1}</title>
+<g><title>spawnCharacterSlotObjs: {&#x27;matched&#x27;: 1}</title>
 <rect x="380.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>updateSlotObjArc: {&#x27;matched&#x27;: 1}</title>

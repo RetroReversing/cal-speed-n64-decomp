@@ -8,12 +8,12 @@ float cosineF(float);
 float sinf(float);
 void multiplyVec3ByMat3(void *, void *, void *);
 void setSlotObjEntries(SlotObjX *obj, s32 entryCount, f32 *posTable, s16 itemId, s32 *valuePtr, u16 setFlags);
-extern f32 D_8009A228;
-extern f32 D_8009A22C;
-extern f32 D_8009A230;
-extern Vec3f D_8009A234[];
-extern s8 D_8009A264[];
-extern SlotObjX *D_800E4C50[];
+extern f32 kSlotBaseX;
+extern f32 kSlotBaseYSingle;
+extern f32 kSlotBaseYMulti;
+extern Vec3f kSlotOffsets[];
+extern s8 kSlotOrder[];
+extern SlotObjX *gSceneSlotObjs[];
 extern s16 gAnimGroupCount;
 extern u8 D_800EC928;
 extern SpeedRec D_8012C026[];
@@ -40,7 +40,7 @@ extern s32 gPlayMode;
         mode = 0;
     }
     for (group = 0; group < gAnimGroupCount; group++) {
-        slotObj = D_800E4C50[group];
+        slotObj = gSceneSlotObjs[group];
         if (slotObj == NULL) continue;
         if (mode == -999) {
             setSlotObjEntries(slotObj, 0, 0, -2, 0, 0x8000);
@@ -55,25 +55,25 @@ extern s32 gPlayMode;
         cosA = cosineF(spinAngle);
         sinA = sinf(spinAngle);
         for (entry = 0; entry < slotObj->count; entry++) {
-            mode = D_8009A264[entry];
+            mode = kSlotOrder[entry];
             if (gMirrorMode == 0) {
-                localPos[0] = (D_8009A234[mode].x * cosA - D_8009A234[mode].y * sinA) + D_8009A228;
+                localPos[0] = (kSlotOffsets[mode].x * cosA - kSlotOffsets[mode].y * sinA) + kSlotBaseX;
                 if (gAnimGroupCount >= 2) {
-                    yBase = D_8009A230;
+                    yBase = kSlotBaseYMulti;
                 } else {
-                    yBase = D_8009A22C;
+                    yBase = kSlotBaseYSingle;
                 }
-                localPos[1] = (D_8009A234[mode].x * sinA + D_8009A234[mode].y * cosA) + yBase;
-                localPos[2] = D_8009A234[mode].z;
+                localPos[1] = (kSlotOffsets[mode].x * sinA + kSlotOffsets[mode].y * cosA) + yBase;
+                localPos[2] = kSlotOffsets[mode].z;
             } else {
-                localPos[0] = (-D_8009A234[mode].x * cosA + D_8009A234[mode].y * sinA) - D_8009A228;
+                localPos[0] = (-kSlotOffsets[mode].x * cosA + kSlotOffsets[mode].y * sinA) - kSlotBaseX;
                 if (gAnimGroupCount >= 2) {
-                    yBase = D_8009A230;
+                    yBase = kSlotBaseYMulti;
                 } else {
-                    yBase = D_8009A22C;
+                    yBase = kSlotBaseYSingle;
                 }
-                localPos[1] = (-D_8009A234[mode].x * sinA - D_8009A234[mode].y * cosA) + yBase;
-                localPos[2] = D_8009A234[mode].z;
+                localPos[1] = (-kSlotOffsets[mode].x * sinA - kSlotOffsets[mode].y * cosA) + yBase;
+                localPos[2] = kSlotOffsets[mode].z;
             }
             multiplyVec3ByMat3(localPos, worldPos, &gTransformMatrix[group]);
             slotObj->e[entry].x = worldPos[0] + gTransformMatrix[group].m[2][0] * 3200.0f;
