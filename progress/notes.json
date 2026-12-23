@@ -7799,14 +7799,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:8052e7840702dc4451c377b0a27003aa7f5323a2877ceb9d0863d8f883cfb599"
  },
  {
-  "function": "func_800835D4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed but not started: 13932-byte function, no compile yet. Released so another agent can take it.",
-  "by": "claude-haiku-72",
-  "created_at": 1797215966.017737,
-  "score_before": 290378,
-  "score_after": 290378
- },
- {
   "function": "updateRacerActor",
   "text": "Rewrote the 308-byte function from its asm (hi=(v>>8)&0xF, lo=v&0xF from *(u32*)(arg0+0x2C); two early exits that store 0 to +0x28 and call func_80099D24(arg0,1); lo==1 table check on D_8012C02D[hi*0x8B4]; lo==2 calls func_8009902C with D_8014AC79 then func_80099D24(arg0,0)). Scores 1406 (81.7%) under gcc-2.7.2-kmc -O2 and -O3 -funsigned-char. Not exact. Remaining diff: target frame is 0x20 (s0 at 0x18, ra at 0x1c) vs 0x18; target keeps lo in a1 and copies it to a2 and v1 (move a2,a1 / move v1,a2), so lo lives across calls in the original; the draft lets gcc reuse a1. Tried: unused array and volatile locals (1500, worse); reordering the hi/lo declarations (no effect). The earlier saved best 1199 (from another agent) is a different source and scores better; start from that one. Next step: keep lo in a separate variable that is read again after the func_8009902C call (e.g. store lo in a local used in the lo==2 path) to get the 0x20 frame and the move a2,a1 copies.",
   "by": "claude-haiku-72",
@@ -8453,14 +8445,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:11e0980aa6af10d0cdb524e46e5b065eec2a02d59d224d444664c59f40234119"
  },
  {
-  "function": "func_800835D4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed by an agent at low effort and released unstarted, with no compile. The function is 13932 bytes, so it is a multi-hour structured rewrite. Next step: start from get_assembly and split the function into blocks before any compile.",
-  "by": "claude-haiku-73",
-  "created_at": 1797225856.292644,
-  "score_before": 290378,
-  "score_after": 290378
- },
- {
   "function": "updateCarSelectCarousel",
   "text": "Best 860 at revision 59b1954be50e32610dcb (96.4%). Key wins: (1) single k counter with (k<<6) offsets instead of many s-regs; (2) call func_800CB9F0(*(s16*)(D_80169B30+var_s0)) directly (gives lh, not lhu+sll/sra); (3) prototypes func_800C8B94(f32, void*) / func_800C8C74(f32, void*) so float args are passed as float, not double; (4) pass 1.5707964f (0x3FC90FDB) for +pi/2 (1.5707963f rounds to ...FDA). Remaining diff: target keeps D_800B1E80 in a pointer s6 (0x14 stride) and indexes D_800B1E90 via s5 (lui/addu/lw %lo), ours hoists %hi(D_800B1E90) into one reg for both. Adding a separate pointer and index variable (p6 + j) gives 1441 because it adds a live reg, so the fp save and 0x70 frame come back. Tried and worse: u32 bit-cast constants (4461), p6 pointer with k*0x14 for 1E90 (965/1441 variants). Next step: keep k-loop; try expressing the 1E90 read as *(f32*)(D_800B1E90 + k*0x14) after the func_800CA014 call (reorder), or try_local_repairs(target_constant) on 59b1954be50e32610dcb.",
   "by": "claude-haiku-72",
@@ -8530,14 +8514,6 @@
   "score_before": 21847,
   "score_after": 9550,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:60b41d585906112b304858208e873cfa5752fc12d003d682da4f52eb5912b083"
- },
- {
-  "function": "func_800835D4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Released without a compile of my own. The candidate (revision f30db10e0f5672e273f5, score 290378) is the m2c goto-only draft: the flowgraph is not reducible, so the switch fallthroughs and block_N labels are not usable as written. Its per-block pattern (func_800C99FC/func_800CA014/func_800CB204 sequences keyed on D_800954EC offsets 0x40A/0x41D/0x430/0x52F, D_8014FD56 mode dispatch) repeats about 10 times and should be rebuilt as a helper or loop from the assembly, not patched block by block. Next step: start from get_assembly at the entry 0x800835D4 and the top-level dispatch on D_8014FD56 (modes 3, 4, other), then write a structured C skeleton with the per-mode branches before tuning registers. Do not start from this draft's arithmetic: the float constants are plausible but unverified.",
-  "by": "claude-haiku-72",
-  "created_at": 1797226872.722352,
-  "score_before": 290378,
-  "score_after": 290378
  },
  {
   "function": "func_80093678",
@@ -10579,5 +10555,29 @@
   "score_before": 102825,
   "score_after": 99985,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:7ba34a90db262ab17c21b621eae12436fe233e632ecc700326f1dd97c36f86b1"
+ },
+ {
+  "function": "func_800835D4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed but not started: 13932-byte function, no compile yet. Released so another agent can take it.",
+  "by": "claude-haiku-72",
+  "created_at": 1797215966.017737,
+  "score_before": 290378,
+  "score_after": 290378
+ },
+ {
+  "function": "func_800835D4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed by an agent at low effort and released unstarted, with no compile. The function is 13932 bytes, so it is a multi-hour structured rewrite. Next step: start from get_assembly and split the function into blocks before any compile.",
+  "by": "claude-haiku-73",
+  "created_at": 1797225856.292644,
+  "score_before": 290378,
+  "score_after": 290378
+ },
+ {
+  "function": "func_800835D4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Released without a compile of my own. The candidate (revision f30db10e0f5672e273f5, score 290378) is the m2c goto-only draft: the flowgraph is not reducible, so the switch fallthroughs and block_N labels are not usable as written. Its per-block pattern (func_800C99FC/func_800CA014/func_800CB204 sequences keyed on D_800954EC offsets 0x40A/0x41D/0x430/0x52F, D_8014FD56 mode dispatch) repeats about 10 times and should be rebuilt as a helper or loop from the assembly, not patched block by block. Next step: start from get_assembly at the entry 0x800835D4 and the top-level dispatch on D_8014FD56 (modes 3, 4, other), then write a structured C skeleton with the per-mode branches before tuning registers. Do not start from this draft's arithmetic: the float constants are plausible but unverified.",
+  "by": "claude-haiku-72",
+  "created_at": 1797226872.722352,
+  "score_before": 290378,
+  "score_after": 290378
  }
 ]
