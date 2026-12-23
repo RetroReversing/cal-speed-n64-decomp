@@ -33,7 +33,7 @@ extern s16 playerCount;
 extern s16 gEngineSoundLevels[];
 void playMenuSound(s32);
 void stopPlayerSounds(s16);
-void func_8007ED84(s16);
+void updatePlayerSoundSlots(s16);
 void clearPlayerSoundSlots(s16);
 s32 setSinglePlayerSoundLevel(s16, s16);
 void setSoundSlotLevel(s16, s16, s32);
@@ -136,7 +136,7 @@ void updatePlayerEngineSounds(s16 playing, s8 skipUpdate) {
                 gLeadSoundSlot[i].c = 0;
             }
         }
-        func_8007ED84(racer->id);
+        updatePlayerSoundSlots(racer->id);
     }
     if (state == 1) {
         playMenuSound(2);

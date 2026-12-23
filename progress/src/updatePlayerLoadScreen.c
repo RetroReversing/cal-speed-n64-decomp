@@ -6,7 +6,7 @@ void loadColorRow(s32);
 s32 updateVolumeBar(s32);
 void func_8005D1C8(s32);
 void flushSaveSlots(s8);
-void func_80060BAC(s32, s16, u8 *, s32, s32, s32);
+void recordRaceResultsToSave(s32, s16, u8 *, s32, s32, s32);
 void drawTimeRecords(s32, s32, s32, s32);
 extern u16 buttonsPressed;
 extern s32 gColorLookupTable;
@@ -49,7 +49,7 @@ s32 updatePlayerLoadScreen(void) {
     if (gPlayerLoadScreenActive == 0) {
         drawTimeRecords(0, gColorIndex, 0, 0);
         if (gRandomRacerIds == 1) {
-            func_80060BAC(gColorLookupTable, gDisplayMode, D_800E482A, 0, 0, 0);
+            recordRaceResultsToSave(gColorLookupTable, gDisplayMode, D_800E482A, 0, 0, 0);
             if (playerCount >= 2) {
                 switch (gDisplayMode) {
                 case 0:

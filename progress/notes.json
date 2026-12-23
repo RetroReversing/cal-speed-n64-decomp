@@ -3557,7 +3557,7 @@
   "score_after": 4120
  },
  {
-  "function": "func_8009BF2C",
+  "function": "updateRacerTrackProgress",
   "text": "Profile probe: this saved C scores 16277 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O3 -funsigned-char (23 functions of this project were built with it), 23029 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1796501681.522869,
@@ -7684,7 +7684,7 @@
   "score_after": 16364
  },
  {
-  "function": "func_80060BAC",
+  "function": "recordRaceResultsToSave",
   "text": "Releasing now: this session made one compile on the best candidate (69f594d021bafb0e56c8, score 13190) with no improvement, and I cannot get closer in this session. Reason: the 2048-byte body has 249 differing rows (100 register, 57 reordered, 29 inserted, 35 deleted), and the previous agent already logged 46 trials. The first mismatch (row 8, `move $t2,$zero` vs `move $t0,$zero`) is loop-counter register allocation in the first 8-iteration loop over D_80061918; fixing it likely needs a restructured loop, not a one-line edit. Next step: rewrite the first loop with an explicit counter the compiler keeps in $t2, then compare the switch on arg1 (case 0 falls through into default) against get_assembly before touching the sort loop.",
   "by": "claude-haiku-72",
   "created_at": 1797213421.8780239,
@@ -7728,7 +7728,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:1af4dee9fb43312c978189238de481fe05d9a119b5fe8208b295ad669eacc3fa"
  },
  {
-  "function": "func_8007ED84",
+  "function": "updatePlayerSoundSlots",
   "text": "Stopping this function at the frame gap: 2124-byte draft, 531 vs 507 insns, and the stack layout is the first measured difference. Not a near-match. Declare fabsf before judging the next compile.\nRecompiled the saved-best draft as-is (16666, 68.6%). No edit tested beyond this.\nUnchanged at 16666. The target frame is 0x50 with ra/fp/s7 saved; the candidate is 0x48 without s7. Fixing it needs a rewrite of the loop-carried locals, which this session cannot finish at its effort budget.",
   "by": "claude-haiku-73",
   "created_at": 1797213640.654443,
@@ -7737,7 +7737,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:a3fb298659ec89002883e9342099645a41a38a477a06e58ae9eb826d49f47b34"
  },
  {
-  "function": "func_8009BF2C",
+  "function": "updateRacerTrackProgress",
   "text": "Released at low effort: the draft is a 2120-byte function with goto-heavy control flow and type errors, and the only compile this session was my stub mistake. Not a near-match. The 16277 saved best is the usable starting point.\nOne mistaken stub compile (52311), not the real candidate. Saved best 16277 is the valid baseline.\nNo valid improvement this session. The stub result must be ignored; restore saved_best before continuing.",
   "by": "claude-haiku-73",
   "created_at": 1797213665.6117141,
@@ -7746,7 +7746,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:318595b91bf67e7f6e31f92a22b3043d567a57be6c85afbcd387dfeea3e091bc"
  },
  {
-  "function": "func_8006E2F4",
+  "function": "updatePauseMenu",
   "text": "Stalled at score 10727 (saved draft, revision 1ced3ab08c1ae64199f9). Local repairs: declaration-order tie at 10727; loop-hoist regressed to 13237; others 10927-11267. Frame mismatch: target -0x28 with ra at 0x24, candidate -0x30 with extra s5 save. Next step (untested): rewrite the first loop to hoist five globals into s0 (D_801427C0), s1 (D_80134354), s2 (1), s3 (D_8016D17E), s4 (-1), then fix frame size. My one compile this claim was a truncated partial body, invalid as evidence.\ntry_local_repairs on the saved draft (6 families); best tie 10727\nNo improvement; frame mismatch remains",
   "by": "claude-haiku-72",
   "created_at": 1797213833.304369,
@@ -9735,7 +9735,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:5456625617739658eb6c05b9b293252f749c18a4831a18a279301e10258fa687"
  },
  {
-  "function": "func_8009BF2C",
+  "function": "updateRacerTrackProgress",
   "text": "Profile probe: this saved C scores 16277 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O3 -funsigned-char (24 functions of this project were built with it), 23029 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797743377.481961,
@@ -10498,7 +10498,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:85a8da248400c8861b9a62b151349ad11e6361bb49a5092fdae160affc1c0de6"
  },
  {
-  "function": "func_8009BF2C",
+  "function": "updateRacerTrackProgress",
   "text": "Profile probe: this saved C scores 14347 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O3 -funsigned-char (24 functions of this project were built with it), 22749 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1798013302.438646,

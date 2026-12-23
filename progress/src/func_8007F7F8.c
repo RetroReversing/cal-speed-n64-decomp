@@ -35,7 +35,7 @@ typedef struct {
 } TrackHeader;
 
 void updateRacerCheckpoint(void *racer);
-void func_8009BF2C(void);
+void updateRacerTrackProgress(void);
 extern u8 gPlayerTintFades;
 extern f32 D_800E3DA4;
 extern u8 D_800E3DA8;
@@ -80,7 +80,7 @@ void func_8007F7F8(void) {
     s16 place;
     u8 kind;
 
-    func_8009BF2C();
+    updateRacerTrackProgress();
     segs = gTrackSegmentTable;
     for (i = 0; i < (s16) gRacerSlotCount; i++) {
         st = &gRacerStates[i];

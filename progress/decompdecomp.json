@@ -1,7 +1,7 @@
 {
  "format": 3,
- "saved_at": 1798048469.09323,
- "revision": 3364,
+ "saved_at": 1798048619.993216,
+ "revision": 3368,
  "title": "CAL SPEED",
  "platform": "n64",
  "game": {
@@ -2972,11 +2972,10 @@
    "readable": true,
    "build": "src/code_8005C718/updateColorIndexFromLookup.c"
   },
-  "func_80060BAC": {
+  "recordRaceResultsToSave": {
    "vram": 2147879852,
    "matched_by": "manual-69aab75e15a94dce",
-   "readable": false,
-   "build": "src/code_8005C718/func_80060BAC.c"
+   "readable": true
   },
   "debugHookNoop": {
    "vram": 2147881900,
@@ -3859,7 +3858,7 @@
    "matched_by": "manual-d186decf4fd24667",
    "readable": true
   },
-  "func_8006E2F4": {
+  "updatePauseMenu": {
    "vram": 2147934964,
    "matched_by": "manual-c71d35d70968415a",
    "readable": false
@@ -3872,8 +3871,7 @@
   "runGameLoop": {
    "vram": 2147937452,
    "matched_by": "manual-541159175aa64d72",
-   "readable": true,
-   "build": "src/code_80069E10_035A64/runGameLoop.c"
+   "readable": true
   },
   "boundary_tail_8006ED40": {
    "vram": 2147937600,
@@ -4413,10 +4411,10 @@
    "readable": true,
    "build": "src/code_8007AE1C_048064/stopAllSounds.c"
   },
-  "func_8007ED84": {
+  "updatePlayerSoundSlots": {
    "vram": 2148003204,
    "matched_by": "manual-05863a9a2f4446d0",
-   "readable": false
+   "readable": true
   },
   "clearPlayerSoundSlots": {
    "vram": 2148005328,
@@ -5671,11 +5669,10 @@
    "matched_by": "manual-f72d0f1967e1405f",
    "readable": false
   },
-  "func_8009BF2C": {
+  "updateRacerTrackProgress": {
    "vram": 2148122412,
    "matched_by": "manual-822a0674c2b44991",
-   "readable": false,
-   "build": "src/code_80086C40_06557C/func_8009BF2C.c"
+   "readable": true
   },
   "updateTargetSpeed": {
    "vram": 2148124532,
@@ -5824,8 +5821,7 @@
   "updateEmptySlotBatch": {
    "vram": 2148136228,
    "matched_by": "manual-b9d50b7d734f4004",
-   "readable": true,
-   "build": "src/code_80086C40_068B74/updateEmptySlotBatch.c"
+   "readable": true
   },
   "updateRacerFrame": {
    "vram": 2148136572,
@@ -11210,7 +11206,7 @@
    "status": "open"
   },
   {
-   "name": "func_80060BAC",
+   "name": "recordRaceResultsToSave",
    "vram": 2147879852,
    "size": 2048,
    "status": "open"
@@ -12122,7 +12118,7 @@
    "status": "open"
   },
   {
-   "name": "func_8006E2F4",
+   "name": "updatePauseMenu",
    "vram": 2147934964,
    "size": 2224,
    "status": "open"
@@ -12711,7 +12707,7 @@
    "status": "open"
   },
   {
-   "name": "func_8007ED84",
+   "name": "updatePlayerSoundSlots",
    "vram": 2148003204,
    "size": 2124,
    "status": "open"
@@ -14013,7 +14009,7 @@
    "status": "open"
   },
   {
-   "name": "func_8009BF2C",
+   "name": "updateRacerTrackProgress",
    "vram": 2148122412,
    "size": 2120,
    "status": "open"
@@ -19943,6 +19939,12 @@
    "kind": "func"
   },
   {
+   "name": "recordRaceResultsToSave",
+   "address": 2147879852,
+   "size": 2048,
+   "kind": "func"
+  },
+  {
    "name": "debugHookNoop",
    "address": 2147881900,
    "size": 8,
@@ -20987,6 +20989,12 @@
    "kind": "func"
   },
   {
+   "name": "updatePauseMenu",
+   "address": 2147934964,
+   "size": 2224,
+   "kind": "func"
+  },
+  {
    "name": "resetRaceTiming",
    "address": 2147937188,
    "size": 264,
@@ -20997,6 +21005,18 @@
    "address": 2147937452,
    "size": 148,
    "kind": "func"
+  },
+  {
+   "name": "gPauseActivePlayer",
+   "address": 2147937616,
+   "size": 0,
+   "kind": "data"
+  },
+  {
+   "name": "gPauseMenuInitDone",
+   "address": 2147937620,
+   "size": 0,
+   "kind": "data"
   },
   {
    "name": "handleStartMenuInput",
@@ -21872,6 +21892,12 @@
    "name": "stopAllSounds",
    "address": 2148003176,
    "size": 28,
+   "kind": "func"
+  },
+  {
+   "name": "updatePlayerSoundSlots",
+   "address": 2148003204,
+   "size": 2124,
    "kind": "func"
   },
   {
@@ -23360,6 +23386,12 @@
    "name": "computeTrackPosition",
    "address": 2148118536,
    "size": 412,
+   "kind": "func"
+  },
+  {
+   "name": "updateRacerTrackProgress",
+   "address": 2148122412,
+   "size": 2120,
    "kind": "func"
   },
   {
@@ -26441,8 +26473,26 @@
    "kind": "data"
   },
   {
+   "name": "gSoundFlagsLow",
+   "address": 2148361456,
+   "size": 0,
+   "kind": "data"
+  },
+  {
+   "name": "gSoundFlagsHigh",
+   "address": 2148361472,
+   "size": 0,
+   "kind": "data"
+  },
+  {
    "name": "surfaceSoundIds",
    "address": 2148361488,
+   "size": 0,
+   "kind": "data"
+  },
+  {
+   "name": "gSpeedSoundCurves",
+   "address": 2148361520,
    "size": 0,
    "kind": "data"
   },
@@ -27230,6 +27280,36 @@
    "name": "sHighlightPulseStep",
    "address": 2148412284,
    "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "gPauseScanPlayer",
+   "address": 2148412288,
+   "size": 0,
+   "kind": "data"
+  },
+  {
+   "name": "gPauseMenuCursor",
+   "address": 2148412292,
+   "size": 0,
+   "kind": "data"
+  },
+  {
+   "name": "gPauseMenuExit",
+   "address": 2148412296,
+   "size": 0,
+   "kind": "data"
+  },
+  {
+   "name": "gPauseMenuActorId",
+   "address": 2148412300,
+   "size": 0,
+   "kind": "data"
+  },
+  {
+   "name": "gPauseConfirmPending",
+   "address": 2148412304,
+   "size": 0,
    "kind": "data"
   },
   {
@@ -30713,7 +30793,7 @@
   },
   {
    "address": 2148095184,
-   "type": "IndexedRow[]",
+   "type": "u8[]",
    "source": "match"
   },
   {
@@ -30728,7 +30808,7 @@
   },
   {
    "address": 2148095212,
-   "type": "SaveRow *",
+   "type": "s8 *",
    "source": "match"
   },
   {
@@ -31252,8 +31332,23 @@
    "source": "match"
   },
   {
+   "address": 2148361456,
+   "type": "const s32[]",
+   "source": "match"
+  },
+  {
+   "address": 2148361472,
+   "type": "const s32[]",
+   "source": "match"
+  },
+  {
    "address": 2148361488,
    "type": "char[]",
+   "source": "match"
+  },
+  {
+   "address": 2148361520,
+   "type": "SpeedCurve[]",
    "source": "match"
   },
   {
@@ -33098,7 +33193,7 @@
   },
   {
    "address": 2148804352,
-   "type": "u16",
+   "type": "TrackHeader",
    "source": "match"
   },
   {

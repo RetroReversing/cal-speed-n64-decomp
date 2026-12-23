@@ -43,8 +43,8 @@ typedef struct {
 
 extern PadState6 D_8001E5EC[];
 extern s8 D_80020ACA;
-extern s32 D_8006ED50;
-extern s32 D_8006ED54;
+extern s32 gPauseActivePlayer;
+extern s32 gPauseMenuInitDone;
 extern s8 D_800949B8;
 extern char D_800D2AD0[];
 extern char D_800D2B38[];
@@ -53,11 +53,11 @@ extern char D_800D2B4C[];
 extern char D_800D2B54[];
 extern char D_800D2B60[];
 extern char D_800D2B68[];
-extern s32 D_800E2B80;
-extern s32 D_800E2B84;
-extern s32 D_800E2B88;
-extern s32 D_800E2B8C;
-extern s32 D_800E2B90;
+extern s32 gPauseScanPlayer;
+extern s32 gPauseMenuCursor;
+extern s32 gPauseMenuExit;
+extern s32 gPauseMenuActorId;
+extern s32 gPauseConfirmPending;
 extern s32 p2Choice;
 extern WordPair D_80134354;
 extern u8 D_801410DC;
@@ -73,7 +73,7 @@ extern IndexedRow buttonsPressed[];
 #define MENU_STATE D_80020ACA
 #define PAD_STATE D_8001E5EC
 
-void func_8006E2F4(void) {
+void updatePauseMenu(void) {
     s32 done;
     s32 result;
     u16 buttons;
@@ -82,10 +82,10 @@ void func_8006E2F4(void) {
     if ((gPlayMode != 3) && (gPlayMode != 10)) {
         return;
     }
-    for (D_800E2B80 = 0; D_800E2B80 < playerCount; D_800E2B80++) {
-        if ((D_8006ED50 == -1)
-            && ((buttonsPressed[D_800E2B80].m0 & 0x1000)
-                || ((contSlot[D_800E2B80] != D_8006ED50) && (PAD_STATE[D_800E2B80].flags & 8)))) {
+    for (gPauseScanPlayer = 0; gPauseScanPlayer < playerCount; gPauseScanPlayer++) {
+        if ((gPauseActivePlayer == -1)
+            && ((buttonsPressed[gPauseScanPlayer].m0 & 0x1000)
+                || ((contSlot[gPauseScanPlayer] != gPauseActivePlayer) && (PAD_STATE[gPauseScanPlayer].flags & 8)))) {
             ((s32 *) &D_80134354)[0] = ((s32 *) &D_801427C0)[0];
             ((s32 *) &D_80134354)[1] = ((s32 *) &D_801427C0)[1];
             resetSlotState();
@@ -93,31 +93,31 @@ void func_8006E2F4(void) {
             clearRacerReady();
             probeControllerPaks();
             MENU_STATE = 1;
-            D_8006ED50 = D_800E2B80;
+            gPauseActivePlayer = gPauseScanPlayer;
         }
     }
-    if (D_8006ED50 == -1) {
+    if (gPauseActivePlayer == -1) {
         return;
     }
-    if (D_8006ED54 == 0) {
-        D_800E2B88 = 0;
-        D_800E2B84 = 0;
-        D_800E2B8C = spawnActorBatch(0, 0, D_800D2AD0, 1);
-        D_800E2B90 = 0;
-        D_8006ED54 = 1;
+    if (gPauseMenuInitDone == 0) {
+        gPauseMenuExit = 0;
+        gPauseMenuCursor = 0;
+        gPauseMenuActorId = spawnActorBatch(0, 0, D_800D2AD0, 1);
+        gPauseConfirmPending = 0;
+        gPauseMenuInitDone = 1;
     }
-    done = updateVolumeBar(D_800E2B88 == 0);
-    if (D_800E2B90 != 0) {
-        result = pauseConfirmUpdate(D_8006ED50);
+    done = updateVolumeBar(gPauseMenuExit == 0);
+    if (gPauseConfirmPending != 0) {
+        result = pauseConfirmUpdate(gPauseActivePlayer);
         switch (result) {
         case 0:
             return;
         case -1:
-            D_800E2B90 = 0;
+            gPauseConfirmPending = 0;
             return;
         case 1:
-            D_800E2B90 = 0;
-            D_800E2B88 = result;
+            gPauseConfirmPending = 0;
+            gPauseMenuExit = result;
             return;
         }
     }
@@ -126,31 +126,31 @@ void func_8006E2F4(void) {
         setActiveEntryIndex(2);
         loadColorRow(1);
         applyValueByMode(getCenteredTextX((s32) D_800D2B38, (s16) (volumeBarActor->x + 0x43)), volumeBarActor->y + 0x34, D_800D2B38);
-        if (D_800E2B84 == 0) {
+        if (gPauseMenuCursor == 0) {
             loadColorRow(0x13);
         } else {
             loadColorRow(1);
         }
         applyValueByMode(getCenteredTextX((s32) D_800D2B40, (s16) (volumeBarActor->x + 0x43)), volumeBarActor->y + 0x4B, D_800D2B40);
-        if (D_800E2B84 == 1) {
+        if (gPauseMenuCursor == 1) {
             loadColorRow(0x13);
         } else {
             loadColorRow(1);
         }
         applyValueByMode(getCenteredTextX((s32) D_800D2B4C, (s16) (volumeBarActor->x + 0x43)), volumeBarActor->y + 0x5A, D_800D2B4C);
-        if (D_800E2B84 == 2) {
+        if (gPauseMenuCursor == 2) {
             loadColorRow(0x13);
         } else {
             loadColorRow(1);
         }
         applyValueByMode(getCenteredTextX((s32) D_800D2B54, (s16) (volumeBarActor->x + 0x43)), volumeBarActor->y + 0x69, D_800D2B54);
-        if (D_800E2B84 == 3) {
+        if (gPauseMenuCursor == 3) {
             loadColorRow(0x13);
         } else {
             loadColorRow(1);
         }
         applyValueByMode(getCenteredTextX((s32) D_800D2B60, (s16) (volumeBarActor->x + 0x43)), volumeBarActor->y + 0x78, D_800D2B60);
-        if (D_800E2B84 == 4) {
+        if (gPauseMenuCursor == 4) {
             loadColorRow(0x13);
         } else {
             loadColorRow(1);
@@ -175,18 +175,18 @@ void func_8006E2F4(void) {
         return;
     }
     if (playerCount >= 2) {
-        if (D_8006ED50 == 0) {
+        if (gPauseActivePlayer == 0) {
             if ((p2ModeFlag == 0) && (D_801410DC != 0)) {
-                D_8006ED50 = 1;
+                gPauseActivePlayer = 1;
             }
         } else {
             if ((D_801410DC == 0) && (p2ModeFlag != 0)) {
-                D_8006ED50 = 1;
+                gPauseActivePlayer = 1;
             }
         }
     }
-    if (D_800E2B88 != 0) {
-        switch (D_800E2B84) {
+    if (gPauseMenuExit != 0) {
+        switch (gPauseMenuCursor) {
         case 3:
             D_800949B8 = 1;
         case 4:
@@ -200,60 +200,60 @@ void func_8006E2F4(void) {
             if (D_80134354.b != 0) {
                 setVoiceSoundBase(D_80134354.b - 10, 1);
             }
-            freeActor(D_800E2B8C);
+            freeActor(gPauseMenuActorId);
             setRacerReady();
             break;
         }
         MENU_STATE = 0;
-        D_8006ED50 = -1;
-        D_8006ED54 = 0;
+        gPauseActivePlayer = -1;
+        gPauseMenuInitDone = 0;
         return;
     }
-    buttons = buttonsPressed[D_8006ED50].m0;
+    buttons = buttonsPressed[gPauseActivePlayer].m0;
     if (buttons & 0x8000) {
-        switch (D_800E2B84) {
+        switch (gPauseMenuCursor) {
         case 1:
             MENU_STATE = 2;
             return;
         case 2:
-            p2Choice = D_8006ED50;
+            p2Choice = gPauseActivePlayer;
             MENU_STATE = 3;
             return;
         case 3:
             if (getTimeSinceMark() > 20.0f) {
-                D_800E2B90 = 1;
+                gPauseConfirmPending = 1;
                 return;
             }
             break;
         case 4:
-            D_800E2B90 = 1;
+            gPauseConfirmPending = 1;
             return;
         }
-        D_800E2B88 = 1;
+        gPauseMenuExit = 1;
         return;
     }
     if (buttons & 0x4000) {
         state = MENU_STATE;
         if (state == 1) {
             playMenuSound(0x56);
-            D_800E2B84 = 0;
-            D_800E2B88 = state;
+            gPauseMenuCursor = 0;
+            gPauseMenuExit = state;
         }
     }
-    if (buttonsPressed[D_8006ED50].m0 & 0x800) {
+    if (buttonsPressed[gPauseActivePlayer].m0 & 0x800) {
         playMenuSound(0x52);
-        if (--D_800E2B84 < 0) {
-            D_800E2B84 = 4;
+        if (--gPauseMenuCursor < 0) {
+            gPauseMenuCursor = 4;
         }
     }
-    if (buttonsPressed[D_8006ED50].m0 & 0x400) {
+    if (buttonsPressed[gPauseActivePlayer].m0 & 0x400) {
         playMenuSound(0x54);
-        if (++D_800E2B84 == 5) {
-            D_800E2B84 = 0;
+        if (++gPauseMenuCursor == 5) {
+            gPauseMenuCursor = 0;
         }
     }
-    if (buttonsPressed[D_8006ED50].m0 & 0x8000) {
+    if (buttonsPressed[gPauseActivePlayer].m0 & 0x8000) {
         playMenuSound(0x58);
-        D_800E2B88 = 1;
+        gPauseMenuExit = 1;
     }
 }

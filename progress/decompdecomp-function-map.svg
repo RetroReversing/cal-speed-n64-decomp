@@ -1487,7 +1487,7 @@
 <g><title>updateColorIndexFromLookup: {&#x27;matched&#x27;: 1}</title>
 <rect x="110.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80060BAC: {&#x27;matched&#x27;: 1}</title>
+<g><title>recordRaceResultsToSave: {&#x27;matched&#x27;: 1}</title>
 <rect x="120.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>debugHookNoop: {&#x27;matched&#x27;: 1}</title>
@@ -1943,7 +1943,7 @@
 <g><title>updateHighlightActorState: {&#x27;matched&#x27;: 1}</title>
 <rect x="30.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8006E2F4: {&#x27;matched&#x27;: 1}</title>
+<g><title>updatePauseMenu: {&#x27;matched&#x27;: 1}</title>
 <rect x="40.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>resetRaceTiming: {&#x27;matched&#x27;: 1}</title>
@@ -2234,7 +2234,7 @@
 <g><title>stopAllSounds: {&#x27;matched&#x27;: 1}</title>
 <rect x="200.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8007ED84: {&#x27;matched&#x27;: 1}</title>
+<g><title>updatePlayerSoundSlots: {&#x27;matched&#x27;: 1}</title>
 <rect x="210.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>clearPlayerSoundSlots: {&#x27;matched&#x27;: 1}</title>
@@ -2885,7 +2885,7 @@
 <g><title>func_8009B1A4: {&#x27;matched&#x27;: 1}</title>
 <rect x="770.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8009BF2C: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateRacerTrackProgress: {&#x27;matched&#x27;: 1}</title>
 <rect x="780.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>updateTargetSpeed: {&#x27;matched&#x27;: 1}</title>
