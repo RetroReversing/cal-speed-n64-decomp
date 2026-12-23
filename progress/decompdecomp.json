@@ -1,7 +1,7 @@
 {
  "format": 3,
- "saved_at": 1798024649.262677,
- "revision": 3234,
+ "saved_at": 1798029480.389289,
+ "revision": 3247,
  "title": "CAL SPEED",
  "platform": "n64",
  "game": {
@@ -627,32 +627,6 @@
     "-fschedule-insns",
     "-fschedule-insns2"
    ]
-  },
-  "142668:2147849980": {
-   "toolchain": "gcc-2.7.2-kmc",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-mgp32",
-    "-mfp32",
-    "-O2"
-   ],
-   "timeout": 20,
-   "function": "func_800596FC",
-   "vram": 2147849980
-  },
-  "442508:2148149820": {
-   "toolchain": "gcc-2.7.2-kmc",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-mgp32",
-    "-mfp32",
-    "-O2"
-   ],
-   "timeout": 20,
-   "function": "func_800A2A3C",
-   "vram": 2148149820
   }
  },
  "instructions": "",
@@ -699,9 +673,7 @@
   "local_source_206158431422": "common_local_source_206158431422.h",
   "local_source_206158431485": "common_local_source_206158431485.h",
   "local_source_206158431570": "common_local_source_206158431570.h",
-  "local_source_206158431587": "common_local_source_206158431587.h",
-  "code_80053710": "common_code_80053710.h",
-  "code_80086C40_06C08C": "common_code_80086C40_06C08C.h"
+  "local_source_206158431587": "common_local_source_206158431587.h"
  },
  "functions": {
   "main": {
@@ -2396,8 +2368,8 @@
   },
   "func_80056FC4": {
    "vram": 2147839940,
-   "best_score": 22034,
-   "best_by": "permuter"
+   "matched_by": "manual-7e3dca454d434896",
+   "readable": false
   },
   "audioSendFrameTask": {
    "vram": 2147841984,
@@ -3581,8 +3553,8 @@
   },
   "func_8006DDA8": {
    "vram": 2147933608,
-   "best_score": 2520,
-   "best_by": "autopilot"
+   "matched_by": "manual-cb57a2e651a14b91",
+   "readable": false
   },
   "func_8006E034": {
    "vram": 2147934260,
@@ -3636,8 +3608,13 @@
   },
   "func_8006F0A8": {
    "vram": 2147938472,
-   "best_score": 20715,
-   "best_by": ""
+   "matched_by": "manual-cb57a2e651a14b91",
+   "readable": false
+  },
+  "func_8006F240": {
+   "vram": 2147938880,
+   "matched_by": "manual-76252aad0ae8472a",
+   "readable": false
   },
   "updatePressStartScreen": {
    "vram": 2147939564,
@@ -3771,8 +3748,8 @@
   },
   "func_80071E8C": {
    "vram": 2147950220,
-   "best_score": 23730,
-   "best_by": "claude-haiku-72"
+   "matched_by": "manual-6e70795350c5457b",
+   "readable": false
   },
   "func_800724D8": {
    "vram": 2147951832,
@@ -4031,8 +4008,8 @@
   },
   "func_8007D638": {
    "vram": 2147997240,
-   "best_score": 23333,
-   "best_by": ""
+   "matched_by": "manual-8876a7b858ac4931",
+   "readable": false
   },
   "func_8007DCF4": {
    "vram": 2147998964,
@@ -5166,8 +5143,8 @@
   },
   "func_8009BF2C": {
    "vram": 2148122412,
-   "best_score": 22749,
-   "best_by": "autopilot"
+   "matched_by": "manual-822a0674c2b44991",
+   "readable": false
   },
   "updateTargetSpeed": {
    "vram": 2148124532,
@@ -5191,8 +5168,8 @@
   },
   "func_8009CF00": {
    "vram": 2148126464,
-   "best_score": 23563,
-   "best_by": ""
+   "best_score": 60,
+   "best_by": "manual-5f3ee11b58e2430b"
   },
   "setRacerTargetFromPoint": {
    "vram": 2148129448,
@@ -5661,8 +5638,8 @@
   },
   "func_800A8790": {
    "vram": 2148173712,
-   "best_score": 21279,
-   "best_by": ""
+   "matched_by": "manual-0324b02f31a04e52",
+   "readable": false
   },
   "updatePlayerHudTints": {
    "vram": 2148176300,
@@ -5671,8 +5648,8 @@
   },
   "func_800A9488": {
    "vram": 2148177032,
-   "best_score": 20722,
-   "best_by": ""
+   "matched_by": "manual-4239adf77c9d4074",
+   "readable": false
   },
   "func_800A9B54": {
    "vram": 2148178772,
@@ -6196,8 +6173,8 @@
   },
   "solveTyreFriction": {
    "vram": 2148241256,
-   "best_score": 2345,
-   "best_by": "manual-6dafa926c0bc4728"
+   "matched_by": "manual-6dafa926c0bc4728",
+   "readable": false
   },
   "safeDivideF32": {
    "vram": 2148243204,
@@ -11288,7 +11265,13 @@
   {
    "name": "func_8006F0A8",
    "vram": 2147938472,
-   "size": 1092,
+   "size": 408,
+   "status": "open"
+  },
+  {
+   "name": "func_8006F240",
+   "vram": 2147938880,
+   "size": 684,
    "status": "open"
   },
   {
@@ -28013,7 +27996,7 @@
   },
   {
    "address": 2147613904,
-   "type": "char[]",
+   "type": "u8[]",
    "source": "match"
   },
   {
@@ -28638,12 +28621,12 @@
   },
   {
    "address": 2147996689,
-   "type": "u8[][21]",
+   "type": "s8[][21]",
    "source": "match"
   },
   {
    "address": 2147996753,
-   "type": "u8[][21]",
+   "type": "s8[][21]",
    "source": "match"
   },
   {
@@ -28748,7 +28731,7 @@
   },
   {
    "address": 2148095184,
-   "type": "PlayerPad[]",
+   "type": "LeadSlot[]",
    "source": "match"
   },
   {
@@ -28758,7 +28741,7 @@
   },
   {
    "address": 2148095208,
-   "type": "Flag954[]",
+   "type": "ColorFlags[]",
    "source": "match"
   },
   {
@@ -28878,7 +28861,7 @@
   },
   {
    "address": 2148182768,
-   "type": "s32",
+   "type": "s32[]",
    "source": "match"
   },
   {
@@ -30103,7 +30086,7 @@
   },
   {
    "address": 2148451616,
-   "type": "u16[]",
+   "type": "volatile u16[]",
    "source": "match"
   },
   {
@@ -30393,7 +30376,7 @@
   },
   {
    "address": 2148710296,
-   "type": "s32",
+   "type": "SoundSlot[]",
    "source": "match"
   },
   {
@@ -30608,7 +30591,7 @@
   },
   {
    "address": 2148798696,
-   "type": "u16",
+   "type": "volatile u16",
    "source": "match"
   },
   {
@@ -30713,7 +30696,7 @@
   },
   {
    "address": 2148802048,
-   "type": "s32",
+   "type": "u32",
    "source": "match"
   },
   {
@@ -30743,7 +30726,7 @@
   },
   {
    "address": 2148804352,
-   "type": "u16",
+   "type": "TrackHeader",
    "source": "match"
   },
   {
@@ -30898,7 +30881,7 @@
   },
   {
    "address": 2148841288,
-   "type": "s32[]",
+   "type": "volatile u32[]",
    "source": "match"
   },
   {
@@ -31013,7 +30996,7 @@
   },
   {
    "address": 2148862648,
-   "type": "u16",
+   "type": "volatile u16",
    "source": "match"
   },
   {
@@ -31053,7 +31036,7 @@
   },
   {
    "address": 2148866816,
-   "type": "RacerRec[]",
+   "type": "RacerRecord[]",
    "source": "match"
   },
   {
@@ -31123,7 +31106,7 @@
   },
   {
    "address": 2148872792,
-   "type": "TrackPath[]",
+   "type": "TrackPath[4]",
    "source": "match"
   },
   {
@@ -31238,7 +31221,7 @@
   },
   {
    "address": 2148966716,
-   "type": "s16",
+   "type": "TrackSegments",
    "source": "match"
   },
   {

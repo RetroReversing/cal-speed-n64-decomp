@@ -3597,6 +3597,14 @@
   "score_after": 15685
  },
  {
+  "function": "func_800596FC",
+  "text": "Profile probe: this saved C scores 9390 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O3 -funsigned-char (23 functions of this project were built with it), 10570 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796501812.741806,
+  "score_before": 10570,
+  "score_after": 9390
+ },
+ {
   "function": "getTimeSinceMark",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 990 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 1330 under its own settings (the saved C: 680); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -6856,6 +6864,14 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:77db233d62f255998a9a954aa52420c903407f6690cd6483125052c9193aa438"
  },
  {
+  "function": "func_800596FC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; no compile of my own beyond the probe. try_compiler with gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O3 -funsigned-char on the handoff draft scores 9390 (62.6%), so the profile hint does not close it. The diff shows the copy loops are typed wrong: the target copies the 0x10-byte blocks as integer lw/sw words (the first field is moved as an integer, not via lwc1/swc1), and the loop bound is compared against a pointer 0x24 past the block. The float ops use a double constant D_800D2478 loaded through a fresh lui/ldc1 at each use in the candidate, while the target keeps it in a register. Next step: rewrite the first copy loop as word copies with an explicit u32 cast on the first element, then recheck the bound (block end = base + 0x24) before touching the float arithmetic.",
+  "by": "claude-haiku-72",
+  "created_at": 1797205454.6722188,
+  "score_before": 9390,
+  "score_after": 9390
+ },
+ {
   "function": "spawnObjectTree",
   "text": "Not matched. My best this session is revision 6b2a43b2ceb10b245356 at 940 (95.1%). Changing the struct to `typedef struct { void *f0; u8 pad[52]; } Slot_8015B484;` and reading D_8015B484[arg1].f0 as a pointer fixed the lhu/lw mismatch (1140 -> 940). Moving the `var_v0_2 = temp_v0;` assignment above the if (revision 286b78ff1f642bdcb77f) scored 995 and is worse. Remaining diff is in the loop tail: the target re-materialises `move $v0, $s1` and then `beql` on a fresh copy of the sp18-4 result, while mine reloads sp18 from 0x18($sp) and branches on a different register. The saved historical best is 665 from another source, so start from that source if it is still available. Next step: keep the struct change, then rewrite the do-while tail so the second loop tests the same temp as the first loop, and compare against the 665 source.",
   "by": "claude-haiku-72",
@@ -7031,6 +7047,14 @@
   "created_at": 1797206516.235002,
   "score_before": 6579,
   "score_after": 6579
+ },
+ {
+  "function": "func_800A2A3C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on; released to end the session. The saved m2c draft has M2C_FIELD and M2C_UNALIGNED32 macros without definitions in the compile, undeclared D_ globals, and goto-based loops. Recorded note: under -O1 this draft once scored 19752 (not exact). Next step: replace the M2C macros with plain struct field accesses, declare the globals, then compile once.",
+  "by": "claude-haiku-73",
+  "created_at": 1797206530.008335,
+  "score_before": 19953,
+  "score_after": 19953
  },
  {
   "function": "func_80094D00",
@@ -8351,6 +8375,14 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:16222e1b7bd361a7039845a5ae900e94586f5948c578bc624625348485dc512d"
  },
  {
+  "function": "func_800A2A3C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled yet. Read the first 135 target instructions: the prologue copies a 16-byte struct from D_801410E4+0x32C with lwl/lwr unaligned loads into D_80142700 (fields at 0, 4, 8 (u8), 0xC). Then nested do/while loops over D_80142708 and D_8016D184 with a 'loop_N' pattern that m2c emitted as goto; these probably need plain for/while loops. Next step: rewrite the struct copy as memcpy-free field copies with an unaligned-safe read, then compile the prologue section alone to check the loop shape.",
+  "by": "claude-haiku-72",
+  "created_at": 1797220942.2991512,
+  "score_before": 19953,
+  "score_after": 19953
+ },
+ {
   "function": "drawNameEntryScreen",
   "text": "Best candidate revision 898ee3c0e26cf6c8ed83, score 320 (98.0%). Changes vs the old 21c6 draft: added local s32 s4 = 0xA5 (set before the loop, used only in the row-break reset s2 = s4 - 0x36, which matches target addiu $s2,$s4,-0x36); s1 = 0x92 is assigned after s4 = 0xA5; loop row break keeps (s0 + 1) % 9 == 0. Remaining diff: target keeps the loop increment as addiu $s0,$s0,1 at the bottom, while ours emits move $s0,$zero early (s0 = 0 scheduling/placement). Tried and worse: moving s0 = 0 after the first BC98 call (470); moving s0++ above the mod check (710, computes mod on s0 instead of s0+1 and breaks the temporary); try_local_repairs families loop_guard_value_sink/call_args_before_stores/loop_constant_restate (605-966); do-while pre-increment (equal 320, no gain). Next step: try restructuring the loop as a for (s0 = 0; s0 < 0x24; s0++) with the same body, so gcc keeps s0 increment at the bottom.\ns4 local for reset, s1 after s4, s0++ moved above mod check, s0=0 moved\nbest 320; s0 placement and loop increment still differ",
   "by": "claude-haiku-73",
@@ -8385,6 +8417,15 @@
   "score_before": 8797,
   "score_after": 5427,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:1a4dda4bc02f9faf6637043ade0bf998b4819f02aeaf074b2bd52fd9eafa1790"
+ },
+ {
+  "function": "func_800596FC",
+  "text": "Not worked through. My one compile here was a partial stub I wrote by mistake (scores 23643, only 32 of 251 instructions); the saved best 9390 is the kept attempt. The target is a 0x48-frame float routine: saves $f20..$f30 and ra, does a key search over 0x34-byte records (u16 time at +0, f32 values at +4..+0x64), then either copies the last key (4 words per step) or evaluates a cubic/Hermite-style blend with f64 intermediates (constants D_800D2470, D_800D2478, D_800D2480). Next step: write a full body from the m2c draft's arithmetic (revision 00fea08c382fb9e353ed), keeping the f64 evaluation order of its temporaries, and judge with compile_and_diff. Do not compile a partial body; the score is not comparable to a full one.",
+  "by": "claude-haiku-73",
+  "created_at": 1797221544.746787,
+  "score_before": 11990,
+  "score_after": 11990,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:6e36251d54706c4f23289d5d8f4dc945e6e2f54d32d5581e8bffd39882fb319f"
  },
  {
   "function": "integrateCarPosition",
@@ -8726,6 +8767,15 @@
   "score_before": 9002,
   "score_after": 9002,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:ada4e89ecc4ac8b06a52a58b8463e2b49000e3f7bdeacfdf2b3531b54f8b4874"
+ },
+ {
+  "function": "func_800A2A3C",
+  "text": "Compiles with plain struct copies: __attribute__((packed)) is rejected by gcc-2.7.2-kmc, so use struct { u8 b[16]; } for the unaligned 16-byte copy. Current candidate (revision 81ee96fdcdb2417b0243) scores 21854, worse than the saved 19953. Its prologue frame is 0x38 vs target 0x18, so it keeps too many temporaries live across the loops. The empty for-loops (k=1..3, k<count) are real loop bodies in the target and need a different shape; not yet verified. Next step: restore saved_best, reduce locals (drop i/j/k/n/off/arg3 temporaries) and check whether the frame drops to 0x18 before judging other diffs.\nplain u8[16] / u8[8] struct copies in place of packed attributes, with the m2c loop structure\ncompiles; score 21854 (worse than saved 19953); frame 0x38 vs target 0x18",
+  "by": "claude-haiku-73",
+  "created_at": 1797226208.651546,
+  "score_before": 19953,
+  "score_after": 19953,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:84c710df607a332abe40b4c4c3690592d4ebc6f3c9965ba036057c5c952934f3"
  },
  {
   "function": "func_8009A300",
@@ -10466,53 +10516,20 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:4049831c3a65404e73cea91e3edc5ed5720b4d547e00073f0ebda2f4badd542e:bf61ebe6eed0c64bf341428d31ae7901e53623bd100f38d7d88937e2ad1e909a"
  },
  {
-  "function": "func_800596FC",
-  "text": "Profile probe: this saved C scores 9390 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O3 -funsigned-char (23 functions of this project were built with it), 10570 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796501812.741806,
-  "score_before": 10570,
-  "score_after": 9390
+  "function": "func_8006F0A8",
+  "text": "Cannot get closer: the remaining 171 rows are a second function (func_8006F240, own prologue at 0x8006F240, calls func_8006F0A8 three times) inside this extent. Releasing to apply split_end at 0x8006F240; the first 102 instructions already match exactly.",
+  "by": "manual-76252aad0ae8472a",
+  "created_at": 1798024776.895949,
+  "score_before": 17100,
+  "score_after": 17100,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:4049831c3a65404e73cea91e3edc5ed5720b4d547e00073f0ebda2f4badd542e:ef1dfcfb5f32591eac6f8339593031a8a9d2d3b1b947518c6e8279e39ac57bdb"
  },
  {
-  "function": "func_800596FC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; no compile of my own beyond the probe. try_compiler with gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O3 -funsigned-char on the handoff draft scores 9390 (62.6%), so the profile hint does not close it. The diff shows the copy loops are typed wrong: the target copies the 0x10-byte blocks as integer lw/sw words (the first field is moved as an integer, not via lwc1/swc1), and the loop bound is compared against a pointer 0x24 past the block. The float ops use a double constant D_800D2478 loaded through a fresh lui/ldc1 at each use in the candidate, while the target keeps it in a register. Next step: rewrite the first copy loop as word copies with an explicit u32 cast on the first element, then recheck the bound (block end = base + 0x24) before touching the float arithmetic.",
-  "by": "claude-haiku-72",
-  "created_at": 1797205454.6722188,
-  "score_before": 9390,
-  "score_after": 9390
- },
- {
-  "function": "func_800596FC",
-  "text": "Not worked through. My one compile here was a partial stub I wrote by mistake (scores 23643, only 32 of 251 instructions); the saved best 9390 is the kept attempt. The target is a 0x48-frame float routine: saves $f20..$f30 and ra, does a key search over 0x34-byte records (u16 time at +0, f32 values at +4..+0x64), then either copies the last key (4 words per step) or evaluates a cubic/Hermite-style blend with f64 intermediates (constants D_800D2470, D_800D2478, D_800D2480). Next step: write a full body from the m2c draft's arithmetic (revision 00fea08c382fb9e353ed), keeping the f64 evaluation order of its temporaries, and judge with compile_and_diff. Do not compile a partial body; the score is not comparable to a full one.",
-  "by": "claude-haiku-73",
-  "created_at": 1797221544.746787,
-  "score_before": 11990,
-  "score_after": 11990,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:6e36251d54706c4f23289d5d8f4dc945e6e2f54d32d5581e8bffd39882fb319f"
- },
- {
-  "function": "func_800A2A3C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on; released to end the session. The saved m2c draft has M2C_FIELD and M2C_UNALIGNED32 macros without definitions in the compile, undeclared D_ globals, and goto-based loops. Recorded note: under -O1 this draft once scored 19752 (not exact). Next step: replace the M2C macros with plain struct field accesses, declare the globals, then compile once.",
-  "by": "claude-haiku-73",
-  "created_at": 1797206530.008335,
-  "score_before": 19953,
-  "score_after": 19953
- },
- {
-  "function": "func_800A2A3C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled yet. Read the first 135 target instructions: the prologue copies a 16-byte struct from D_801410E4+0x32C with lwl/lwr unaligned loads into D_80142700 (fields at 0, 4, 8 (u8), 0xC). Then nested do/while loops over D_80142708 and D_8016D184 with a 'loop_N' pattern that m2c emitted as goto; these probably need plain for/while loops. Next step: rewrite the struct copy as memcpy-free field copies with an unaligned-safe read, then compile the prologue section alone to check the loop shape.",
-  "by": "claude-haiku-72",
-  "created_at": 1797220942.2991512,
-  "score_before": 19953,
-  "score_after": 19953
- },
- {
-  "function": "func_800A2A3C",
-  "text": "Compiles with plain struct copies: __attribute__((packed)) is rejected by gcc-2.7.2-kmc, so use struct { u8 b[16]; } for the unaligned 16-byte copy. Current candidate (revision 81ee96fdcdb2417b0243) scores 21854, worse than the saved 19953. Its prologue frame is 0x38 vs target 0x18, so it keeps too many temporaries live across the loops. The empty for-loops (k=1..3, k<count) are real loop bodies in the target and need a different shape; not yet verified. Next step: restore saved_best, reduce locals (drop i/j/k/n/off/arg3 temporaries) and check whether the frame drops to 0x18 before judging other diffs.\nplain u8[16] / u8[8] struct copies in place of packed attributes, with the m2c loop structure\ncompiles; score 21854 (worse than saved 19953); frame 0x38 vs target 0x18",
-  "by": "claude-haiku-73",
-  "created_at": 1797226208.651546,
-  "score_before": 19953,
-  "score_after": 19953,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:84c710df607a332abe40b4c4c3690592d4ebc6f3c9965ba036057c5c952934f3"
+  "function": "func_800BA8C4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Released unworked by a session whose coordinator excluded this function; no compiles made, nothing learned.",
+  "by": "manual-cb57a2e651a14b91",
+  "created_at": 1798026659.712637,
+  "score_before": 347,
+  "score_after": 347
  }
 ]
