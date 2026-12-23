@@ -17,58 +17,58 @@ typedef struct MenuSlot {
 void rotateMatrixY(f32 angle, void *mtx);
 void rotateVectorPair(f32 angle, void *obj);
 void setObjectPosAndGetMatrix(s16 index, void *pos, void *outMatrix);
-extern s32 D_800B71A4;
-extern const f32 D_800DBD54;
-extern MenuSlot D_80141140[];
+extern s32 sMenuSlotCount;
+extern const f32 kMenuSwingAngle;
+extern MenuSlot sMenuSlots[];
 
-s32 tickMenuAnimations(void) {
-    s32 i;
+/* Advances each busy menu slot's swing animation (states 3-5), updates its matrices, and returns whether any slot is still animating. */ s32 tickMenuAnimations(void) {
+    s32 slot;
     s32 busy = 0;
     f32 angle;
 
-    for (i = 0; i < D_800B71A4; i++) {
-        if (D_80141140[i].state == 3 || D_80141140[i].state == 4 || D_80141140[i].state == 5) {
+    for (slot = 0; slot < sMenuSlotCount; slot++) {
+        if (sMenuSlots[slot].state == 3 || sMenuSlots[slot].state == 4 || sMenuSlots[slot].state == 5) {
             busy = 1;
-            if (D_80141140[i].delay != 0) {
-                D_80141140[i].delay--;
+            if (sMenuSlots[slot].delay != 0) {
+                sMenuSlots[slot].delay--;
                 continue;
             }
-            switch (D_80141140[i].state) {
+            switch (sMenuSlots[slot].state) {
             case 3:
-                if (D_80141140[i].flag != 0) {
-                    angle = D_800DBD54;
+                if (sMenuSlots[slot].flag != 0) {
+                    angle = kMenuSwingAngle;
                 } else {
-                    angle = -D_800DBD54;
+                    angle = -kMenuSwingAngle;
                 }
-                rotateMatrixY(angle, D_80141140[i].mtxA);
-                rotateMatrixY(-D_800DBD54, D_80141140[i].mtxB);
-                setObjectPosAndGetMatrix(D_80141140[i].objB, 0, D_80141140[i].mtxB);
-                setObjectPosAndGetMatrix(D_80141140[i].objA, 0, D_80141140[i].mtxA);
+                rotateMatrixY(angle, sMenuSlots[slot].mtxA);
+                rotateMatrixY(-kMenuSwingAngle, sMenuSlots[slot].mtxB);
+                setObjectPosAndGetMatrix(sMenuSlots[slot].objB, 0, sMenuSlots[slot].mtxB);
+                setObjectPosAndGetMatrix(sMenuSlots[slot].objA, 0, sMenuSlots[slot].mtxA);
                 break;
             case 4:
-                rotateMatrixY(D_80141140[i].flag ? -D_800DBD54 : D_800DBD54, D_80141140[i].mtxA);
-                rotateMatrixY(D_800DBD54, D_80141140[i].mtxB);
-                setObjectPosAndGetMatrix(D_80141140[i].objB, 0, D_80141140[i].mtxB);
-                setObjectPosAndGetMatrix(D_80141140[i].objA, 0, D_80141140[i].mtxA);
+                rotateMatrixY(sMenuSlots[slot].flag ? -kMenuSwingAngle : kMenuSwingAngle, sMenuSlots[slot].mtxA);
+                rotateMatrixY(kMenuSwingAngle, sMenuSlots[slot].mtxB);
+                setObjectPosAndGetMatrix(sMenuSlots[slot].objB, 0, sMenuSlots[slot].mtxB);
+                setObjectPosAndGetMatrix(sMenuSlots[slot].objA, 0, sMenuSlots[slot].mtxA);
                 break;
             case 5:
-                rotateVectorPair(-D_800DBD54, D_80141140[i].mtxA);
-                setObjectPosAndGetMatrix(D_80141140[i].objA, 0, D_80141140[i].mtxA);
+                rotateVectorPair(-kMenuSwingAngle, sMenuSlots[slot].mtxA);
+                setObjectPosAndGetMatrix(sMenuSlots[slot].objA, 0, sMenuSlots[slot].mtxA);
                 break;
             }
-            if (--D_80141140[i].timer == 0) {
-                switch (D_80141140[i].state) {
+            if (--sMenuSlots[slot].timer == 0) {
+                switch (sMenuSlots[slot].state) {
                 case 4:
-                    D_80141140[i].state = 1;
+                    sMenuSlots[slot].state = 1;
                     break;
                 case 5:
-                    if (D_80141140[i].flag) {
-                        D_80141140[i].flag = 0;
+                    if (sMenuSlots[slot].flag) {
+                        sMenuSlots[slot].flag = 0;
                     } else {
-                        D_80141140[i].flag = 1;
+                        sMenuSlots[slot].flag = 1;
                     }
                 case 3:
-                    D_80141140[i].state = 2;
+                    sMenuSlots[slot].state = 2;
                     break;
                 }
             }

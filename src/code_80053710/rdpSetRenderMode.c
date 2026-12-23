@@ -6,8 +6,8 @@ extern Gfx *gfxDLPtr;
 extern s32 gfxModeFlags;
 extern s32 gfxRenderMode;
 
-void rdpSetRenderMode(s32 mode) {
-    switch (mode) {
+/* Emits the RDP command packets that switch the render mode (0-4), skipping state that already matches the current mode. */ void rdpSetRenderMode(s32 renderMode) {
+    switch (renderMode) {
     case 0:
         if (gfxRenderMode != 0) {
             PKT(0xE3000A01, 0x200000);
@@ -73,6 +73,6 @@ void rdpSetRenderMode(s32 mode) {
         PKT(0xFB000000, 0x55);
         break;
     }
-    gfxRenderMode = mode;
+    gfxRenderMode = renderMode;
 }
 

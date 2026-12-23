@@ -47,7 +47,7 @@ s32 osMotorInit(void *, void *, int);
 s32 initSaveSlotDefaults();
 s8 readOrCreatePakSaveSlot();
 s32 updateSaveErrorDialog();
-s32 func_8006B180();
+s32 loadColorRow();
 s32 resetRaceTiming();
 s32 dialogSetMode();
 
@@ -77,7 +77,7 @@ extern s32 pakFileNo;
 extern u8 D_800F8044[];
 extern u8 gSaveNoData;
 extern u8 D_800F9780[];
-extern u8 D_8012FD81[];
+extern u8 gPlayer1HasRumblePak[];
 extern s8 saveSlotStatus[];
 extern u8 menuItemActive[];
 extern u8 D_801410DC[];
@@ -90,22 +90,23 @@ extern s32 gPlayMode;
 
 #define CONT_STATUS ((OSContStatus *) (gMainThread + 0x208))
 
-s32 func_8005D1C8(u8 init) {
+/* Polls the four controller paks, re-reads save data when a pak is inserted or removed, and runs the save error dialog. Returns a bitmask of slots that changed. */
+s32 func_8005D1C8(u8 isInit) {
     OSPfs pfs;
-    u8 choice;
-    s32 i;
+    u8 dialogChoice;
+    s32 slot;
     s32 j;
     s32 ret;
-    s32 changed;
+    s32 changedMask;
     s32 coneChanged;
     ConeRecord *cone0;
     ConeRecord *cone1;
     u8 menuFlag;
 
-    changed = 0;
+    changedMask = 0;
     coneChanged = 0;
-    for (i = 0; i < 4; i++) {
-        if (menuItemChosen[i] != 0) {
+    for (slot = 0; slot < 4; slot++) {
+        if (menuItemChosen[slot] != 0) {
             goto poll;
         }
     }
@@ -122,79 +123,79 @@ s32 func_8005D1C8(u8 init) {
     }
 poll:
     pakMutexLock();
-    for (i = 0; i < 4; i++) {
-        if (((volatile u8 *) gMainThread + 0x20B)[i << 2] & 8) {
-            if ((D_80061936 >> i) & 1) {
-                D_80061936 &= ~(1 << i);
-                D_801410DC[i] = 0;
+    for (slot = 0; slot < 4; slot++) {
+        if (((volatile u8 *) gMainThread + 0x20B)[slot << 2] & 8) {
+            if ((D_80061936 >> slot) & 1) {
+                D_80061936 &= ~(1 << slot);
+                D_801410DC[slot] = 0;
                 if (D_801410DC[0] == 0 && D_801410DC[1] == 0 && D_801410DC[2] == 0 && D_801410DC[3] == 0) {
                     gSaveNoData = 1;
                 }
-                changed |= 1 << i;
-                resetSaveSlot(i);
+                changedMask |= 1 << slot;
+                resetSaveSlot(slot);
             }
-        } else if (!((D_80061936 >> i) & 1)) {
-            changed |= 1 << i;
-            D_80061936 |= 1 << i;
-            D_801410DC[i] = 1;
+        } else if (!((D_80061936 >> slot) & 1)) {
+            changedMask |= 1 << slot;
+            D_80061936 |= 1 << slot;
+            D_801410DC[slot] = 1;
             gSaveNoData = 0;
         }
-        if ((((volatile u8 *) gMainThread + 0x20B)[i << 2] & 8) || !(((volatile u8 *) gMainThread + 0x20A)[i << 2] & 1) || (((volatile u8 *) gMainThread + 0x20A)[i << 2] & 2)) {
-            if ((D_80061935 >> i) & 1) {
-                D_80061935 &= ~(1 << i);
-                D_800F9780[i] = 0;
-                if (D_8012FD81[i] != 0) {
-                    D_8012FD81[i] = 0;
-                    gRumbleTimers[i] = 0;
-                    gRumbleActiveMask &= ~(1 << i);
-                    gRumbleLevel[i] = 0;
-                    gRacerPriorities[i] = 0;
-                    gRumbleStarted[i] = 0;
-                    changed |= 1 << i;
+        if ((((volatile u8 *) gMainThread + 0x20B)[slot << 2] & 8) || !(((volatile u8 *) gMainThread + 0x20A)[slot << 2] & 1) || (((volatile u8 *) gMainThread + 0x20A)[slot << 2] & 2)) {
+            if ((D_80061935 >> slot) & 1) {
+                D_80061935 &= ~(1 << slot);
+                D_800F9780[slot] = 0;
+                if (gPlayer1HasRumblePak[slot] != 0) {
+                    gPlayer1HasRumblePak[slot] = 0;
+                    gRumbleTimers[slot] = 0;
+                    gRumbleActiveMask &= ~(1 << slot);
+                    gRumbleLevel[slot] = 0;
+                    gRacerPriorities[slot] = 0;
+                    gRumbleStarted[slot] = 0;
+                    changedMask |= 1 << slot;
                 } else {
                     if (0) {
                     cancel:
-                        changed &= ~(1 << i);
+                        changedMask &= ~(1 << slot);
                         pakMutexLock();
-                        menuItemActive[i] = 1;
+                        menuItemActive[slot] = 1;
                     } else {
-                        menuItemActive[i] = 0;
+                        menuItemActive[slot] = 0;
                     }
-                    menuItemChosen[i] = 0;
+                    menuItemChosen[slot] = 0;
                     if (gPlayMode == 0 && nextMenuState != 12) {
-                        resetSaveSlot(i);
-                        changed |= 1 << i;
+                        resetSaveSlot(slot);
+                        changedMask |= 1 << slot;
                     }
                 }
             }
-        } else if (menuItemChosen[i] != 0 || !((D_80061935 >> i) & 1)) {
-            D_800F9780[i] = 1;
-            changed |= 1 << i;
-            menuItemChosen[i] = 0;
-            D_80061935 |= 1 << i;
-            pfs = pakFileStates[i];
+        } else if (menuItemChosen[slot] != 0 || !((D_80061935 >> slot) & 1)) {
+            D_800F9780[slot] = 1;
+            changedMask |= 1 << slot;
+            menuItemChosen[slot] = 0;
+            D_80061935 |= 1 << slot;
+            pfs = pakFileStates[slot];
             D_800F5F34 = 1;
-            menuItemActive[i] = 0;
+            menuItemActive[slot] = 0;
         retry:
             pfs.queue = 0;
-            ret = func_8000C220(siMesgQueue, &pfs, i);
+            ret = func_8000C220(siMesgQueue, &pfs, slot);
             if (pfs.queue == 0) {
                 ret = 1;
             }
-            saveSlotStatus[i] = ret;
+            saveSlotStatus[slot] = ret;
             if (ret == 10 || ret == 11) {
-                if (osMotorInit(siMesgQueue, &pfs, i) == 0) {
-                    D_800F9780[i] = 0;
-                    gPakDataBlocks[i] = pfs;
-                    if (D_8012FD81[i] == 0) {
-                        D_8012FD81[i] = 1;
-                        gRumbleActiveMask |= 1 << i;
-                        saveSlotStatus[i] = 0;
+                if (osMotorInit(siMesgQueue, &pfs, slot) == 0) {
+                    D_800F9780[slot] = 0;
+                    gPakDataBlocks[slot] = pfs;
+                    if (gPlayer1HasRumblePak[slot] == 0) {
+                        gPlayer1HasRumblePak[slot] = 1;
+                        gRumbleActiveMask |= 1 << slot;
+                        saveSlotStatus[slot] = 0;
                         if (gPlayMode == 0 && nextMenuState != 12) {
-                            resetSaveSlot(i);
+                            resetSaveSlot(slot);
                         }
                     } else {
-                        changed &= ~(1 << i);
+                        changedMask &= ~(1 << slot);
                     }
                     continue;
                 }
@@ -213,9 +214,9 @@ poll:
                             resetRaceTiming();
                             updateMenuFrame();
                             gSaveErrorDialogOpen = 0;
-                        } while (!(updateSaveErrorDialog(i, &choice) & 0xFF));
+                        } while (!(updateSaveErrorDialog(slot, &dialogChoice) & 0xFF));
                         gSaveErrorDialogOpen = 1;
-                        if (choice != 0) {
+                        if (dialogChoice != 0) {
                             if (D_800F5F34 == 0) {
                                 pakMutexLock();
                                 ret = func_8000C3F0(&pfs);
@@ -224,7 +225,7 @@ poll:
                                     if (ret == 10) {
                                         ret = 4;
                                     }
-                                    saveSlotStatus[i] = ret;
+                                    saveSlotStatus[slot] = ret;
                                     continue;
                                 }
                                     j = 0;
@@ -236,7 +237,7 @@ poll:
                                         }
                                         j += 1;
                                         setActiveEntryIndex(menuFlag);
-                                        func_8006B180(1);
+                                        loadColorRow(1);
                                         applyValueByMode(getCenteredTextX((s32) &kPakRepairedText, 0xA0), 0x78, (s32) &kPakRepairedText);
                                     } while (j < 90);
                             }
@@ -251,59 +252,59 @@ poll:
                 }
             }
             gSaveErrorDialogOpen = 1;
-            D_8012FD81[i] = 0;
-            gRumbleActiveMask &= ~(1 << i);
-            gRumbleTimers[i] = 0;
-            gRumbleLevel[i] = 0;
-            gRacerPriorities[i] = 0;
-            gRumbleStarted[i] = 0;
+            gPlayer1HasRumblePak[slot] = 0;
+            gRumbleActiveMask &= ~(1 << slot);
+            gRumbleTimers[slot] = 0;
+            gRumbleLevel[slot] = 0;
+            gRacerPriorities[slot] = 0;
+            gRumbleStarted[slot] = 0;
             if (ret == 2) {
-                saveSlotStatus[i] = 0;
+                saveSlotStatus[slot] = 0;
             } else if (ret != 0) {
                 contResetRequest = 1;
                 raceTickBlocked = 1;
                 continue;
             }
-            if (init == 0) {
-                if (D_800F8044[i] != 0) {
-                    changed &= ~(1 << i);
+            if (isInit == 0) {
+                if (D_800F8044[slot] != 0) {
+                    changedMask &= ~(1 << slot);
                     continue;
                 }
-            } else if (D_800F8044[i] != 0) {
-                if (compareBytes(pakFileStates[i].id, pfs.id, 0x20) == 0) {
-                    changed &= ~(1 << i);
-                    D_800F9780[i] = 1;
+            } else if (D_800F8044[slot] != 0) {
+                if (compareBytes(pakFileStates[slot].id, pfs.id, 0x20) == 0) {
+                    changedMask &= ~(1 << slot);
+                    D_800F9780[slot] = 1;
                     continue;
                 }
                 goto copy;
             }
-            D_800F8044[i] = 1;
-            D_800F9780[i] = 1;
-            gSaveSlotMask |= 1 << i;
+            D_800F8044[slot] = 1;
+            D_800F9780[slot] = 1;
+            gSaveSlotMask |= 1 << slot;
         copy:
-            pakFileStates[i] = pfs;
+            pakFileStates[slot] = pfs;
             for (j = 0; j < 4; j++) {
-                if (i != j && D_800F8044[j] != 0 && compareBytes(pfs.id, pakFileStates[j].id, 0x20) == 0) {
+                if (slot != j && D_800F8044[j] != 0 && compareBytes(pfs.id, pakFileStates[j].id, 0x20) == 0) {
                     initSaveSlotDefaults(j);
                     D_800F8044[j] = 0;
-                    D_800F9780[i] = 0;
-                    changed |= 1 << j;
+                    D_800F9780[slot] = 0;
+                    changedMask |= 1 << j;
                     gSaveSlotMask &= ~(1 << j);
                     saveSlotFileNo[j] = -1;
                 }
             }
-            saveSlotLoaded[i] = 0;
-            saveSlotFileNo[i] = -1;
-            initSaveSlotDefaults(i);
-            ret = func_8000BF80(&pakFileStates[i], 0x3544, 0x4E434C45, D_80061920, D_80061930, &pakFileNo);
-            saveSlotStatus[i] = ret;
+            saveSlotLoaded[slot] = 0;
+            saveSlotFileNo[slot] = -1;
+            initSaveSlotDefaults(slot);
+            ret = func_8000BF80(&pakFileStates[slot], 0x3544, 0x4E434C45, D_80061920, D_80061930, &pakFileNo);
+            saveSlotStatus[slot] = ret;
             if (ret != 0) {
                 if (ret == 5) {
-                    saveSlotStatus[i] = 0;
+                    saveSlotStatus[slot] = 0;
                 }
             } else {
-                saveSlotFileNo[i] = pakFileNo;
-                saveSlotStatus[i] = readOrCreatePakSaveSlot(i, pakFileNo);
+                saveSlotFileNo[slot] = pakFileNo;
+                saveSlotStatus[slot] = readOrCreatePakSaveSlot(slot, pakFileNo);
             }
         }
     }
@@ -317,6 +318,5 @@ poll:
         }
         dialogSetMode(gAnimGroupCount);
     }
-    return changed;
+    return changedMask;
 }
-

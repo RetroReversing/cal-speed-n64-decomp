@@ -15,53 +15,53 @@ extern char D_80141150[];
 extern u8 *gLanguageAsset;
 extern Blk800 gPlate3Block;
 
-void func_800B6158(s32 arg0, u8 *arg1, s32 arg2, s32 arg3) {
+/* Restores the background blocks of the two plate textures for a slot, then draws the text into them as 13-pixel-wide glyphs, centred across the plates. */ /* Clears the two plate texture blocks for a slot and draws the text into them as 13-pixel-wide glyphs, centred on the plate. */ void func_800B6158(s32 slot, u8 *text, s32 length, s32 altPlates) {
     s32 assetIndex;
-    u8 *dst3;
-    u8 *dst4;
-    s32 x;
-    s32 i;
-    s32 idx;
-    s32 row;
-    s32 col;
-    u8 c;
-    u8 v;
+    u8 *plate3Dst;
+    u8 *plate4Dst;
+    s32 textX;
+    s32 charIndex;
+    s32 glyphOffset;
+    s32 glyphRow;
+    s32 glyphCol;
+    u8 ch;
+    u8 pixel;
 
-    if (arg0 >= 0) {
-        if ((arg3 != 0 && *(s32 *)(D_80141150 + arg0 * 0x74) == 0) || (arg3 == 0 && *(s32 *)(D_80141150 + arg0 * 0x74) != 0)) {
-            dst3 = *(u8 **)((char *)findAssetByName(&gAssetNamePlate3, &assetIndex, D_80141147[arg0].b, D_80141147[arg0].b, 1) + 0x18);
-            dst4 = *(u8 **)((char *)findAssetByName(&gAssetNamePlate4, &assetIndex, D_80141147[arg0].b, D_80141147[arg0].b, 1) + 0x18);
+    if (slot >= 0) {
+        if ((altPlates != 0 && *(s32 *)(D_80141150 + slot * 0x74) == 0) || (altPlates == 0 && *(s32 *)(D_80141150 + slot * 0x74) != 0)) {
+            plate3Dst = *(u8 **)((char *)findAssetByName(&gAssetNamePlate3, &assetIndex, D_80141147[slot].b, D_80141147[slot].b, 1) + 0x18);
+            plate4Dst = *(u8 **)((char *)findAssetByName(&gAssetNamePlate4, &assetIndex, D_80141147[slot].b, D_80141147[slot].b, 1) + 0x18);
         } else {
-            dst3 = *(u8 **)((char *)findAssetByName(D_800DBDB0, &assetIndex, D_80141147[arg0].b, D_80141147[arg0].b, 1) + 0x18);
-            dst4 = *(u8 **)((char *)findAssetByName(D_800DBDB8, &assetIndex, D_80141147[arg0].b, D_80141147[arg0].b, 1) + 0x18);
+            plate3Dst = *(u8 **)((char *)findAssetByName(D_800DBDB0, &assetIndex, D_80141147[slot].b, D_80141147[slot].b, 1) + 0x18);
+            plate4Dst = *(u8 **)((char *)findAssetByName(D_800DBDB8, &assetIndex, D_80141147[slot].b, D_80141147[slot].b, 1) + 0x18);
         }
     } else {
-        dst3 = *(u8 **)((char *)findAssetByName(&gAssetNamePlate3, &assetIndex, D_801343B3, D_801343B3, 1) + 0x18);
-        dst4 = *(u8 **)((char *)findAssetByName(&gAssetNamePlate4, &assetIndex, D_801343B3, D_801343B3, 1) + 0x18);
+        plate3Dst = *(u8 **)((char *)findAssetByName(&gAssetNamePlate3, &assetIndex, D_801343B3, D_801343B3, 1) + 0x18);
+        plate4Dst = *(u8 **)((char *)findAssetByName(&gAssetNamePlate4, &assetIndex, D_801343B3, D_801343B3, 1) + 0x18);
     }
-    *(Blk800 *)dst3 = gPlate3Block;
-    *(Blk800 *)dst4 = gPlate4Block;
-    x = 0x40 - (arg2 * 13) / 2;
-    if (x >= 0) {
-        for (i = 0; i < arg2; i++, x += 13) {
-            c = arg1[i];
-            if (c != ' ') {
-                if (c < ':') {
-                    idx = (c - '0') * 13 + 0x152;
+    *(Blk800 *)plate3Dst = gPlate3Block;
+    *(Blk800 *)plate4Dst = gPlate4Block;
+    textX = 0x40 - (length * 13) / 2;
+    if (textX >= 0) {
+        for (charIndex = 0; charIndex < length; charIndex++, textX += 13) {
+            ch = text[charIndex];
+            if (ch != ' ') {
+                if (ch < ':') {
+                    glyphOffset = (ch - '0') * 13 + 0x152;
                 } else {
-                    if (c >= 'a') {
-                        arg1[i] = c - 0x20;
+                    if (ch >= 'a') {
+                        text[charIndex] = ch - 0x20;
                     }
-                    idx = (arg1[i] - 'A') * 13;
+                    glyphOffset = (text[charIndex] - 'A') * 13;
                 }
-                for (row = 0; row < 22; row++) {
-                    for (col = 0; col < 13; col++) {
-                        v = gLanguageAsset[idx + row * 480 + col];
-                        if (v != 0) {
-                            if (x + col < 0x40) {
-                                dst3[row * 64 + col + x + 0x280] = v;
+                for (glyphRow = 0; glyphRow < 22; glyphRow++) {
+                    for (glyphCol = 0; glyphCol < 13; glyphCol++) {
+                        pixel = gLanguageAsset[glyphOffset + glyphRow * 480 + glyphCol];
+                        if (pixel != 0) {
+                            if (textX + glyphCol < 0x40) {
+                                plate3Dst[glyphRow * 64 + glyphCol + textX + 0x280] = pixel;
                             } else {
-                                dst4[row * 64 + col + x + 0x240] = v;
+                                plate4Dst[glyphRow * 64 + glyphCol + textX + 0x240] = pixel;
                             }
                         }
                     }

@@ -27,19 +27,19 @@ extern volatile u8 gPadStickY[][2];
 extern volatile u8 gPadStickRangeX[][2];
 extern volatile u8 gPadStickRangeY[][2];
 extern volatile u16 gPadButtons[];
-extern u16 D_800E3DB0[];
+extern u16 gPadPressedEdges[];
 extern s16 playerCount;
 extern signed char D_80020ACA;
 extern u8 gRacerStates[];
-extern PlayerPad leadPlayerSlot[];
+extern PlayerPad gPlayerTintFades[];
 void updateSteerAxes(void *axes, void *input);
 void updateSteeringAngle(void *racer, void *ctrl);
 
-void func_800821E4(void) {
+/* Reads the four controller slots into gPadButtons and stick values, turns stick deflection into digital direction bits, then copies each player's pad data and steers their car. */ void func_800821E4(void) {
     u16 i;
     u16 buttons;
-    s32 lim;
-    u16 changed;
+    s32 stickLimit;
+    u16 changedButtons;
     PlayerPad *player;
     u8 *racer;
 
@@ -64,26 +64,26 @@ void func_800821E4(void) {
                     gPadStickRangeY[i][0] = gPadStickRangeY[i][0] + 1;
                 }
             }
-            lim = (s8) gPadStickRangeX[i][0] * 0.8f;
-            if ((s8) gPadStickX[i][0] < -lim) {
+            stickLimit = (s8) gPadStickRangeX[i][0] * 0.8f;
+            if ((s8) gPadStickX[i][0] < -stickLimit) {
                 buttons |= 0x200;
             }
-            if ((s8) gPadStickX[i][0] > lim) {
+            if ((s8) gPadStickX[i][0] > stickLimit) {
                 buttons |= 0x100;
             }
-            lim = (s8) gPadStickRangeY[i][0] * 0.8f;
-            if ((s8) gPadStickY[i][0] < -lim) {
+            stickLimit = (s8) gPadStickRangeY[i][0] * 0.8f;
+            if ((s8) gPadStickY[i][0] < -stickLimit) {
                 buttons |= 0x400;
             }
-            if ((s8) gPadStickY[i][0] > lim) {
+            if ((s8) gPadStickY[i][0] > stickLimit) {
                 buttons |= 0x800;
             }
         }
-        changed = buttons ^ gPadButtons[i];
-        D_800E3DB0[i] |= changed & buttons;
+        changedButtons = buttons ^ gPadButtons[i];
+        gPadPressedEdges[i] |= changedButtons & buttons;
         gPadButtons[i] = buttons;
     }
-    player = leadPlayerSlot;
+    player = gPlayerTintFades;
     for (i = 0; i < playerCount; i++, player++) {
         racer = gRacerStates + player->racer * 0x8B4;
         if (player->controller == 5) {

@@ -27,7 +27,7 @@ s32 memset();
 s32 requestLoadById();
 s32 waitAndFreeLoadRecord();
 s32 setAnimFrameAsset();
-s32 func_800BAFE8();
+s32 setupRacerPalette();
 s32 updateRacerPartTransforms();
 s32 setupRacerSlots();
 s32 setRacerSlotState();
@@ -39,86 +39,87 @@ extern f32 gRacerFrontScales[];
 extern f32 gRacerRearScales[];
 extern s8 gPlayerColorIds[][21];
 extern SlotRoot gRacerSlotRoots[];
-extern RacerState D_800EAE00[];
+extern RacerState gRacerDisplayStates[];
 extern s16 gLastRacerSlot;
-extern s16 D_800EB7DE;
+extern s16 gLastRacerModel;
 extern s32 gSlotEntryValues[];
 extern s16 gLoadValues[];
 extern s8 gSquashScaleIndex;
 extern s16 playerCount;
 
+/* Shows or hides one racer's display. Active: hides a shown racer, or, when only one player is racing, shows a neighbouring model; hides and frees a loaded racer otherwise. Inactive: requests and loads the racer's assets, then applies its palette, scale and part transforms. */
 void func_800BB9F0(s16 racer, s16 mode, u8 tintA, u8 tintB, s32 pos, void *basis, u8 active) {
     f32 mtx[3][3];
-    s16 model;
+    s16 modelIndex;
     s16 i;
-    s16 slot;
-    RacerState *p;
+    s16 neighbourRacer;
+    RacerState *racerState;
 
-    model = racer % 21;
+    modelIndex = racer % 21;
     if (active) {
-        if (D_800EAE00[racer].shown == 0) {
-            D_800EAE00[racer].shown = 1;
+        if (gRacerDisplayStates[racer].shown == 0) {
+            gRacerDisplayStates[racer].shown = 1;
             setSlotTreeFlags(gRacerSlotRoots[racer].value, 0, 1);
-            if (playerCount == 1 && (gLastRacerSlot == racer || (D_800EAE00[0].loaded == 0 && D_800EB7DE == model))) {
+            if (playerCount == 1 && (gLastRacerSlot == racer || (gRacerDisplayStates[0].loaded == 0 && gLastRacerModel == modelIndex))) {
                 for (i = 1; i < 10; i++) {
-                    slot = (model + i) % 21 + 21;
-                    if (D_800EAE00[slot].shown == 0) {
-                        setRacerSlotState(slot, tintA, tintB);
+                    neighbourRacer = (modelIndex + i) % 21 + 21;
+                    if (gRacerDisplayStates[neighbourRacer].shown == 0) {
+                        setRacerSlotState(neighbourRacer, tintA, tintB);
                         return;
                     }
-                    slot = (model - i + 21) % 21 + 21;
-                    if (D_800EAE00[slot].shown == 0) {
-                        setRacerSlotState(slot, tintA, tintB);
+                    neighbourRacer = (modelIndex - i + 21) % 21 + 21;
+                    if (gRacerDisplayStates[neighbourRacer].shown == 0) {
+                        setRacerSlotState(neighbourRacer, tintA, tintB);
                         return;
                     }
                 }
             }
-        } else if (D_800EAE00[racer].ready != 0 && D_800EAE00[racer].loaded != 0) {
+        } else if (gRacerDisplayStates[racer].ready != 0 && gRacerDisplayStates[racer].loaded != 0) {
             waitAndFreeLoadRecord(racer);
-            D_800EAE00[racer].loaded = 0;
-            D_800EAE00[racer].animSet = 0;
-            D_800EAE00[racer].ready = 0;
-            D_800EAE00[racer].requested = 0;
-            D_800EAE00[racer].slot->used = 0;
-            D_800EAE00[racer].slot = NULL;
-            memset(D_800EAE00[racer].addr, 0, 0x20);
-            D_800EAE00[racer].tintA = -1;
-            D_800EAE00[racer].tintB = -1;
-            D_800EAE00[racer].color = -1;
-            p = &D_800EAE00[racer];
-            p->rear = -1.0f;
-            D_800EAE00[racer].front = -1.0f;
+            gRacerDisplayStates[racer].loaded = 0;
+            gRacerDisplayStates[racer].animSet = 0;
+            gRacerDisplayStates[racer].ready = 0;
+            gRacerDisplayStates[racer].requested = 0;
+            gRacerDisplayStates[racer].slot->used = 0;
+            gRacerDisplayStates[racer].slot = NULL;
+            memset(gRacerDisplayStates[racer].addr, 0, 0x20);
+            gRacerDisplayStates[racer].tintA = -1;
+            gRacerDisplayStates[racer].tintB = -1;
+            gRacerDisplayStates[racer].color = -1;
+            racerState = &gRacerDisplayStates[racer];
+            racerState->rear = -1.0f;
+            gRacerDisplayStates[racer].front = -1.0f;
             releaseRecord((s16) gRacerSlotRoots[racer].value, 1);
         }
     } else {
-        if (D_800EAE00[racer].requested == 0) {
-            D_800EAE00[racer].requested = requestLoadById(racer, model, &D_800EAE00[racer].ready);
+        if (gRacerDisplayStates[racer].requested == 0) {
+            gRacerDisplayStates[racer].requested = requestLoadById(racer, modelIndex, &gRacerDisplayStates[racer].ready);
             return;
         }
-        if (D_800EAE00[racer].ready != 0) {
-            if (D_800EAE00[racer].animSet == 0) {
-                D_800EAE00[racer].animSet = 1;
-                setAnimFrameAsset(racer, model, gLoadValues[racer]);
+        if (gRacerDisplayStates[racer].ready != 0) {
+            if (gRacerDisplayStates[racer].animSet == 0) {
+                gRacerDisplayStates[racer].animSet = 1;
+                setAnimFrameAsset(racer, modelIndex, gLoadValues[racer]);
             }
-            if (D_800EAE00[racer].loaded == 0) {
-                D_800EAE00[racer].loaded = 1;
-                D_800EAE00[racer].shown = 0;
+            if (gRacerDisplayStates[racer].loaded == 0) {
+                gRacerDisplayStates[racer].loaded = 1;
+                gRacerDisplayStates[racer].shown = 0;
                 setupRacerSlots(racer, mode, 1);
             }
-            if (D_800EAE00[racer].shown != 0) {
+            if (gRacerDisplayStates[racer].shown != 0) {
                 clearSlotTreeFlags(gRacerSlotRoots[racer].value, 0, 1);
-                D_800EAE00[racer].shown = 0;
+                gRacerDisplayStates[racer].shown = 0;
             }
-            func_800BAFE8(racer, tintA, tintB);
-            D_800EAE00[racer].tintA = tintA;
-            D_800EAE00[racer].tintB = tintB;
+            setupRacerPalette(racer, tintA, tintB);
+            gRacerDisplayStates[racer].tintA = tintA;
+            gRacerDisplayStates[racer].tintB = tintB;
             copyMatrix3x3(basis, mtx);
             if (gSquashScaleIndex != 0) {
                 mtx[0][1] *= gSquashScaleTable[gSquashScaleIndex];
                 mtx[1][1] *= gSquashScaleTable[gSquashScaleIndex];
                 mtx[2][1] *= gSquashScaleTable[gSquashScaleIndex];
             }
-            switch ((s16) (model - 3)) {
+            switch ((s16) (modelIndex - 3)) {
             case 0:
                 scaleMatrix3x3(mtx[0], mtx[0], 0.92f);
                 break;
@@ -132,13 +133,13 @@ void func_800BB9F0(s16 racer, s16 mode, u8 tintA, u8 tintB, s32 pos, void *basis
                 break;
             }
             setObjectPosAndGetMatrix((s16) gRacerSlotRoots[racer].value, pos, mtx);
-            if (D_800EAE00[racer].color != gPlayerColorIds[mode][model]) {
-                D_800EAE00[racer].color = gPlayerColorIds[mode][model];
-                setSlotEntryValue((s16) gRacerSlotRoots[racer].parts[0], gSlotEntryValues[gPlayerColorIds[mode][model]], -1);
+            if (gRacerDisplayStates[racer].color != gPlayerColorIds[mode][modelIndex]) {
+                gRacerDisplayStates[racer].color = gPlayerColorIds[mode][modelIndex];
+                setSlotEntryValue((s16) gRacerSlotRoots[racer].parts[0], gSlotEntryValues[gPlayerColorIds[mode][modelIndex]], -1);
             }
-            if (D_800EAE00[racer].front != gRacerFrontScales[model] || D_800EAE00[racer].rear != gRacerRearScales[model]) {
-                D_800EAE00[racer].front = gRacerFrontScales[model];
-                D_800EAE00[racer].rear = gRacerRearScales[model];
+            if (gRacerDisplayStates[racer].front != gRacerFrontScales[modelIndex] || gRacerDisplayStates[racer].rear != gRacerRearScales[modelIndex]) {
+                gRacerDisplayStates[racer].front = gRacerFrontScales[modelIndex];
+                gRacerDisplayStates[racer].rear = gRacerRearScales[modelIndex];
                 updateRacerPartTransforms(racer, mode);
             }
         }

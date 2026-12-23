@@ -88,7 +88,7 @@ s16 getNextTrackSegment(s32);
 void resetSlotEntries(void *);
 
 extern u8 D_8007D284[];
-extern Extent D_800D60E0[];
+extern Extent gRacerExtents[];
 extern void *gRacerModelTables[];
 extern s16 gSlotBatchSet;
 extern u8 D_800F93D3;
@@ -110,29 +110,32 @@ extern volatile s16 gRacerSlotCount;
 extern s16 gSlotBatchStep;
 extern s8 gSceneSlotCount;
 extern u8 D_8016D924;
-extern LeadRow leadPlayerSlot[];
+extern LeadRow gPlayerTintFades[];
 
+/* Resets every racer state and record for the new race, then marks the active
+ * slots and copies their model, lead and track data into them. Slots past the
+ * racer count are cleared to inactive. */
 void func_8009EB44(void) {
     s32 i;
     RacerState *state;
     RacerRec *rec;
-    u8 *p;
+    u8 *bytePtr;
     s32 voice;
-    Extent *e;
-    f32 r;
+    Extent *extent;
+    f32 radius;
 
     gSceneSlotCount = 0;
     for (i = 0; i < gRacerSlotCount; i++) {
         state = &gRacerStates[i];
         rec = &gRacerRecords[i];
-        p = (u8 *) state;
+        bytePtr = (u8 *) state;
         do {
-            *p++ = 0;
-        } while (p < (u8 *) (state + 1));
-        p = (u8 *) rec;
+            *bytePtr++ = 0;
+        } while (bytePtr < (u8 *) (state + 1));
+        bytePtr = (u8 *) rec;
         do {
-            *p++ = 0;
-        } while (p < (u8 *) (rec + 1));
+            *bytePtr++ = 0;
+        } while (bytePtr < (u8 *) (rec + 1));
         state->model = gRacerModelTables[0];
         state->empty = gSlotKindTable[i][0] == 0;
         rec->b2B9 = -1;
@@ -152,7 +155,7 @@ void func_8009EB44(void) {
             rec->b101 = D_8014FD7C[i][0];
             state->kind = gSlotKindTable[i][0] < 8 ? 1 : 2;
             if (state->kind == 2) {
-                rec->lead = &leadPlayerSlot[i];
+                rec->lead = &gPlayerTintFades[i];
             }
             if (state->empty) {
                 state->b842 = D_8014FD79[i][0];
@@ -167,7 +170,7 @@ void func_8009EB44(void) {
                 state->b842 = rec->lead->info->w14 & 0x1F;
                 state->b843 = D_8014FD7A[i][0];
                 state->b844 = D_8014FD7B[i][0];
-                voice = rec->b2B8 != (s16) leadPlayerSlot[0].b0;
+                voice = rec->b2B8 != (s16) gPlayerTintFades[0].b0;
                 gVoiceStates[voice] = (s8) D_8007D284[state->b842];
                 if (gSplitTimingOff == 0 || D_800F93D3 != 0) {
                     restartVoice(voice);
@@ -182,15 +185,15 @@ void func_8009EB44(void) {
             state->h850 = getNextTrackSegment(0);
             resetRacerRecord(state, rec);
             if (rec->lead == NULL && state->empty == 0) {
-                e = &D_800D60E0[state->b842];
-                state->fE8 = state->f100 = e->z;
-                state->fF4 = state->f10C = -e->z;
-                state->fEC = state->fF8 = e->w;
-                state->f104 = state->f110 = e->w;
-                state->fF0 = state->fFC = e->x;
-                state->f108 = state->f114 = -e->y;
-                r = (e->x > e->y) ? e->x : e->y;
-                state->f6B0 = sqrtf(r * r + e->z * e->z + e->w * e->w);
+                extent = &gRacerExtents[state->b842];
+                state->fE8 = state->f100 = extent->z;
+                state->fF4 = state->f10C = -extent->z;
+                state->fEC = state->fF8 = extent->w;
+                state->f104 = state->f110 = extent->w;
+                state->fF0 = state->fFC = extent->x;
+                state->f108 = state->f114 = -extent->y;
+                radius = (extent->x > extent->y) ? extent->x : extent->y;
+                state->f6B0 = sqrtf(radius * radius + extent->z * extent->z + extent->w * extent->w);
             }
         }
     }

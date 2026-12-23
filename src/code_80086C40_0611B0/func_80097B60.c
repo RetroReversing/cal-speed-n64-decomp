@@ -8,57 +8,57 @@ typedef struct { s16 count; u16 flags; s16 id; s16 pad6; SlotEnt e[1]; } SlotObj
 
 void multiplyVec3ByMat3(void *, void *, void *);
 SlotObjX *allocSlotObj(s32 entryCount, f32 *posTable, s16 itemId, s32 *valuePtr, u16 flags);
-extern f32 D_8009A228;
-extern f32 D_8009A22C;
-extern f32 D_8009A230;
-extern Vec3f D_8009A234[];
-extern s8 D_8009A264[];
+extern f32 kSlotBaseX;
+extern f32 kSlotBaseYSingle;
+extern f32 kSlotBaseYMulti;
+extern Vec3f kSlotOffsets[];
+extern s8 kSlotOrder[];
 extern char D_800D84A8[];
-extern SlotObjX *D_800E4C50[];
+extern SlotObjX *gSceneSlotObjs[];
 extern s16 gAnimGroupCount;
 extern s8 gMirrorMode;
 extern Mtx43 gTransformMatrix[];
 
-void func_80097B60(void) {
-    s32 i;
-    s32 j;
-    s32 sp38;
-    s32 sp3C;
-    s32 kk;
-    f32 a[3];
-    f32 b[3];
-    f32 base;
-    SlotObjX *p;
+/* Allocates one character slot object per animation group and fills each entry with its offset position, transformed by the group's matrix and lifted along its up axis. */ void func_80097B60(void) {
+    s32 group;
+    s32 entry;
+    s32 valueWord;
+    s32 valueId;
+    s32 offsetIdx;
+    f32 localPos[3];
+    f32 worldPos[3];
+    f32 baseY;
+    SlotObjX *slotObj;
 
-    *(U32U *)&sp38 = *(U32U *)D_800D84A8;
-    sp3C = sp38;
-    for (i = 0; i < gAnimGroupCount; i++) {
-        p = D_800E4C50[i] = allocSlotObj(4, 0, -1, &sp3C, 0x8000);
-        for (j = 0; j < p->count; j++) {
-            kk = D_8009A264[j];
+    *(U32U *)&valueWord = *(U32U *)D_800D84A8;
+    valueId = valueWord;
+    for (group = 0; group < gAnimGroupCount; group++) {
+        slotObj = gSceneSlotObjs[group] = allocSlotObj(4, 0, -1, &valueId, 0x8000);
+        for (entry = 0; entry < slotObj->count; entry++) {
+            offsetIdx = kSlotOrder[entry];
             if (gMirrorMode == 0) {
-                a[0] = D_8009A234[kk].x + D_8009A228;
+                localPos[0] = kSlotOffsets[offsetIdx].x + kSlotBaseX;
                 if (gAnimGroupCount >= 2) {
-                    base = D_8009A230;
+                    baseY = kSlotBaseYMulti;
                 } else {
-                    base = D_8009A22C;
+                    baseY = kSlotBaseYSingle;
                 }
-                a[1] = D_8009A234[kk].y + base;
-                a[2] = D_8009A234[kk].z;
+                localPos[1] = kSlotOffsets[offsetIdx].y + baseY;
+                localPos[2] = kSlotOffsets[offsetIdx].z;
             } else {
-                a[0] = -D_8009A234[kk].x + D_8009A228;
+                localPos[0] = -kSlotOffsets[offsetIdx].x + kSlotBaseX;
                 if (gAnimGroupCount >= 2) {
-                    base = D_8009A230;
+                    baseY = kSlotBaseYMulti;
                 } else {
-                    base = D_8009A22C;
+                    baseY = kSlotBaseYSingle;
                 }
-                a[1] = -D_8009A234[kk].y + base;
-                a[2] = D_8009A234[kk].z;
+                localPos[1] = -kSlotOffsets[offsetIdx].y + baseY;
+                localPos[2] = kSlotOffsets[offsetIdx].z;
             }
-            multiplyVec3ByMat3(a, b, &gTransformMatrix[i]);
-            p->e[j].x = b[0] + gTransformMatrix[i].m[2][0] * 3200.0f;
-            p->e[j].y = b[1] + gTransformMatrix[i].m[2][1] * 3200.0f;
-            p->e[j].z = b[2] + gTransformMatrix[i].m[2][2] * 3200.0f;
+            multiplyVec3ByMat3(localPos, worldPos, &gTransformMatrix[group]);
+            slotObj->e[entry].x = worldPos[0] + gTransformMatrix[group].m[2][0] * 3200.0f;
+            slotObj->e[entry].y = worldPos[1] + gTransformMatrix[group].m[2][1] * 3200.0f;
+            slotObj->e[entry].z = worldPos[2] + gTransformMatrix[group].m[2][2] * 3200.0f;
         }
     }
 }

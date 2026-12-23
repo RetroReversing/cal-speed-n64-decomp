@@ -98,7 +98,7 @@ void func_800BC094(s16, u8, s32);
 void func_80092D60(void);
 void func_8007F758(void);
 void func_80090EE0(void);
-void func_80078AE8(void);
+void initRacerColorZones(void);
 void func_800C4D60(void);
 void func_8009F194(s32, s16);
 void func_80097A50(void);
@@ -115,9 +115,9 @@ void func_8008D73C(void);
 void func_800C032C(s32, PlayerView *);
 void func_80055E84(void);
 void func_80056268(s32);
-void func_8009EB44(void);
+void initRacerStates(void);
 void func_800C98E0(void);
-void func_800BC450(void);
+void setupActiveRacers(void);
 void func_8007B880(void);
 void func_8007D4B4(s16);
 void func_80081E78(void);
@@ -185,7 +185,7 @@ u8 func_80093678(u8 arg0, u8 arg1) {
             func_80092D60();
             func_8007F758();
             func_80090EE0();
-            func_80078AE8();
+            initRacerColorZones();
             func_800C4D60();
             gSpeedLockActive = 0;
             D_800F802C = 32.2f;
@@ -254,7 +254,7 @@ u8 func_80093678(u8 arg0, u8 arg1) {
         func_80056268(0x804D);
     }
     func_8007F758();
-    func_8009EB44();
+    initRacerStates();
     i = 7;
     while (i >= 0) {
         D_80134460[i--] = 0;
@@ -269,7 +269,7 @@ u8 func_80093678(u8 arg0, u8 arg1) {
             func_8009F194(0, gRacerStates[i].slot);
         }
     }
-    func_800BC450();
+    setupActiveRacers();
     func_8007B880();
     for (i = 0; i < 8; i++) {
         func_8007D4B4(i);

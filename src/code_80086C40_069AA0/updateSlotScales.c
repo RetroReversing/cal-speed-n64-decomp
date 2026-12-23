@@ -27,40 +27,43 @@ extern s16 playerCount;
 extern RacerRec D_80151C44[];
 extern s8 gRaceDifficulty;
 
+/* Eases each active racer's slot scale toward a value based on how far it trails
+ * the race leader, so trailing racers get a larger scale. Resets all scales when
+ * the mode doesn't use them. */
 void updateSlotScales(void) {
-    s16 i;
-    s16 best;
-    f32 lead;
-    f32 diff;
-    f32 scale;
-    f32 boost;
+    s16 racerIdx;
+    s16 leadIdx;
+    f32 leadDist;
+    f32 gap;
+    f32 targetScale;
+    f32 catchUpGain;
 
     if ((playerCount == 1 && gRaceDifficulty < 3) || D_8013482D == 0) {
         resetSlotScales();
         return;
     }
-    best = -1;
-    boost = 0.32f;
-    for (i = 0; i < 8; i++) {
-        if (gActorSlots[i].m0 != 0 && (gRacerModes[i].mode == 2 || gRaceDifficulty >= 3)) {
-            if (best == -1 || D_80151C44[i].dist > D_80151C44[best].dist) {
-                best = i;
+    leadIdx = -1;
+    catchUpGain = 0.32f;
+    for (racerIdx = 0; racerIdx < 8; racerIdx++) {
+        if (gActorSlots[racerIdx].m0 != 0 && (gRacerModes[racerIdx].mode == 2 || gRaceDifficulty >= 3)) {
+            if (leadIdx == -1 || D_80151C44[racerIdx].dist > D_80151C44[leadIdx].dist) {
+                leadIdx = racerIdx;
             }
         }
     }
-    lead = D_80151C44[best].dist;
-    for (i = 0; i < 8; i++) {
-        if (gActorSlots[i].m0 != 0 && (gRacerModes[i].mode == 2 || gRaceDifficulty >= 3)) {
-            diff = lead - D_80151C44[i].dist;
-            if (diff > 500.0f) {
-                scale = boost + 1.0f;
+    leadDist = D_80151C44[leadIdx].dist;
+    for (racerIdx = 0; racerIdx < 8; racerIdx++) {
+        if (gActorSlots[racerIdx].m0 != 0 && (gRacerModes[racerIdx].mode == 2 || gRaceDifficulty >= 3)) {
+            gap = leadDist - D_80151C44[racerIdx].dist;
+            if (gap > 500.0f) {
+                targetScale = catchUpGain + 1.0f;
             } else {
-                scale = diff * boost / 500.0f + 1.0f;
+                targetScale = gap * catchUpGain / 500.0f + 1.0f;
             }
             if (D_8013482D == 1) {
-                scale = (1.0f - scale) * 0.5f + 1.0f;
+                targetScale = (1.0f - targetScale) * 0.5f + 1.0f;
             }
-            gSlotData[i].scale = gSlotData[i].scale * 0.97f + scale * 0.03f;
+            gSlotData[racerIdx].scale = gSlotData[racerIdx].scale * 0.97f + targetScale * 0.03f;
         }
     }
 }

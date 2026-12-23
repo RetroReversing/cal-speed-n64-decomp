@@ -25,91 +25,93 @@ typedef struct {
     KeyInfo *info;
 } KeyAnim;
 
-void func_800596FC(KeyAnim *anim, f32 t, Key *keys, KeyVals *out) {
-    s32 last = anim->info->count - 1;
-    s32 i = 0;
-    Key *k0;
-    Key *k1;
+/* Samples a keyed animation channel at time. Linear keys lerp; otherwise a
+ * Kochanek-Bartels Hermite spline using each key's tension, continuity and bias. */
+void func_800596FC(KeyAnim *anim, f32 time, Key *keys, KeyVals *out) {
+    s32 lastKey = anim->info->count - 1;
+    s32 seg = 0;
+    Key *key0;
+    Key *key1;
     Key *prev;
     Key *next;
-    s32 t0, t1, dt;
-    f64 s;
-    f32 s2, s3, h2f;
-    f64 h1, h2, h3, h4;
+    s32 time0, time1, span;
+    f64 u;
+    f32 u2, u3, h01f;
+    f64 h00, h01, h10, h11;
     f64 inA, inB, outA, outB;
     f64 inScale, outScale;
-    f64 d, tin, tout;
-    s32 j;
+    f64 chDelta, tanIn, tanOut;
+    s32 ch;
 
-    if (last < 0) {
+    if (lastKey < 0) {
         memset(out, 0, sizeof(KeyVals));
         return;
     }
-    for (i = 0; i <= last; i++) {
-        if (t < keys[i].time) {
+    for (seg = 0; seg <= lastKey; seg++) {
+        if (time < keys[seg].time) {
             break;
         }
     }
-    if (i > 0) {
-        i--;
+    if (seg > 0) {
+        seg--;
     }
-    if (i >= last) {
-        *out = keys[last].vals;
+    if (seg >= lastKey) {
+        *out = keys[lastKey].vals;
         return;
     }
-    k0 = &keys[i];
-    k1 = k0 + 1;
-    t0 = k0->time;
-    t1 = k1->time;
-    dt = t1 - t0;
-    t -= t0;
-    s = t / (f32) dt;
-    if (k1->linear != 0) {
-        for (i = 0; i < 9; i++) {
-            f64 delta = s * (k1->vals.v[i] - k0->vals.v[i]);
+    key0 = &keys[seg];
+    key1 = key0 + 1;
+    time0 = key0->time;
+    time1 = key1->time;
+    span = time1 - time0;
+    time -= time0;
+    u = time / (f32) span;
+    if (key1->linear != 0) {
+        for (seg = 0; seg < 9; seg++) {
+            f64 delta = u * (key1->vals.v[seg] - key0->vals.v[seg]);
 
-            out->v[i] = k0->vals.v[i] + delta;
+            out->v[seg] = key0->vals.v[seg] + delta;
         }
         return;
     }
     prev = NULL;
     next = NULL;
-    if (i != 0) {
-        prev = &k0[-1];
+    if (seg != 0) {
+        prev = &key0[-1];
     }
-    if (i < last - 1) {
-        next = &k0[2];
+    if (seg < lastKey - 1) {
+        next = &key0[2];
     }
-    s2 = s * s;
-    s3 = s * s2;
-    h2f = s2 * 3.0 - s3 - s3;
-    h1 = 1.0 - h2f;
-    h2 = h2f;
-    h3 = s3 - s2 - s2 + s;
-    h4 = s3 - s2;
-    inA = (1.0 - k0->tension) * (k0->continuity + 1.0) * (k0->bias + 1.0);
-    inB = (1.0 - k0->tension) * (1.0 - k0->continuity) * (1.0 - k0->bias);
-    outA = (1.0 - k1->tension) * (1.0 - k1->continuity) * (k1->bias + 1.0);
-    outB = (1.0 - k1->tension) * (k1->continuity + 1.0) * (1.0 - k1->bias);
+    u2 = u * u;
+    u3 = u * u2;
+    h01f = u2 * 3.0 - u3 - u3;
+    h00 = 1.0 - h01f;
+    h01 = h01f;
+    h10 = u3 - u2 - u2 + u;
+    h11 = u3 - u2;
+    inA = (1.0 - key0->tension) * (key0->continuity + 1.0) * (key0->bias + 1.0);
+    inB = (1.0 - key0->tension) * (1.0 - key0->continuity) * (1.0 - key0->bias);
+    outA = (1.0 - key1->tension) * (1.0 - key1->continuity) * (key1->bias + 1.0);
+    outB = (1.0 - key1->tension) * (key1->continuity + 1.0) * (1.0 - key1->bias);
     if (prev != NULL) {
-        inScale = (f64) dt / (f64) (t1 - prev->time);
+        inScale = (f64) span / (f64) (time1 - prev->time);
     }
     if (next != NULL) {
-        outScale = (f64) dt / (f64) (next->time - t0);
+        outScale = (f64) span / (f64) (next->time - time0);
     }
-    for (j = 0; j < 9; j++) {
-        d = k1->vals.v[j] - k0->vals.v[j];
+    for (ch = 0; ch < 9; ch++) {
+        chDelta = key1->vals.v[ch] - key0->vals.v[ch];
         if (prev != NULL) {
-            tin = inScale * (inA * (k0->vals.v[j] - prev->vals.v[j]) + inB * d);
+            tanIn = inScale * (inA * (key0->vals.v[ch] - prev->vals.v[ch]) + inB * chDelta);
         } else {
-            tin = (inA + inB) * 0.5 * d;
+            tanIn = (inA + inB) * 0.5 * chDelta;
         }
         if (next != NULL) {
-            tout = outScale * (outA * d + outB * (next->vals.v[j] - k1->vals.v[j]));
+            tanOut = outScale * (outA * chDelta + outB * (next->vals.v[ch] - key1->vals.v[ch]));
         } else {
-            tout = (outA + outB) * 0.5 * d;
+            tanOut = (outA + outB) * 0.5 * chDelta;
         }
-        out->v[j] = k0->vals.v[j] * h1 + k1->vals.v[j] * h2 + tin * h3 + tout * h4;
+        out->v[ch] = key0->vals.v[ch] * h00 + key1->vals.v[ch] * h01 + tanIn * h10 + tanOut * h11;
     }
 }
 

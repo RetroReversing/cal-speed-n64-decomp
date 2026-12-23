@@ -21,67 +21,68 @@ f32 sqrtf(f32);
 int getNextTrackSegment(s32 segment);
 s16 getNextSegmentIndex(s16 segment, s16 path);
 
+/* Measures the travel time along each track path between the start and marker
+ * segments, stores the per-segment times, and adds the marker-to-start lap total. */
 void func_800A2504(void) {
-    f32 v[3];
-    u8 done;
-    s32 path;
-    s32 j;
-    s32 seg;
-    s32 next;
-    s32 i;
-    s32 end;
-    TS *ts;
+    f32 delta[3];
+    u8 wrapped;
+    s32 pathIndex;
+    s32 timeSlot;
+    s32 segment;
+    s32 nextSegment;
+    s32 pointIndex;
+    s32 endPoint;
+    TS *track;
     s16 *startRow;
-    s16 p16;
-    s32 rowOffset;
-    f32 t;
+    s16 pathS16;
+    s32 offset;
+    f32 travelTime;
 
-    ts = (TS *) &gTrackData.slotIndex;
-    startRow = ts->start[0];
-    for (path = 0; path < 4; path++) {
-        for (j = 0; j < 2; j++) {
-            done = (gTrackData.slotIndex == 0) | (j != 0);
-            seg = (j == 0) ? gTrackData.slotIndex : gTrackData.markerSegment;
-            p16 = path;
+    track = (TS *) &gTrackData.slotIndex;
+    startRow = track->start[0];
+    for (pathIndex = 0; pathIndex < 4; pathIndex++) {
+        for (timeSlot = 0; timeSlot < 2; timeSlot++) {
+            wrapped = (gTrackData.slotIndex == 0) | (timeSlot != 0);
+            segment = (timeSlot == 0) ? gTrackData.slotIndex : gTrackData.markerSegment;
+            pathS16 = pathIndex;
             for (;;) {
-                next = getNextTrackSegment(seg);
-                if (next < seg) {
-                    end = gTrackPathHeaders[path].count - 1;
+                nextSegment = getNextTrackSegment(segment);
+                if (nextSegment < segment) {
+                    endPoint = gTrackPathHeaders[pathIndex].count - 1;
                 } else {
-                    rowOffset = next * 80;
-                    end = *(s16 *) ((u8 *) (startRow + path) + rowOffset) - 1;
+                    offset = nextSegment * 80;
+                    endPoint = *(s16 *) ((u8 *) (startRow + pathIndex) + offset) - 1;
                 }
-                rowOffset = seg * 80;
-                t = 0.0f;
-                for (i = *(s16 *) ((u8 *) (startRow + path) + rowOffset); i < end; i++) {
-                    v[0] = gTrackPathHeaders[path].points[i + 1].x - gTrackPathHeaders[path].points[i].x;
-                    v[1] = gTrackPathHeaders[path].points[i + 1].y - gTrackPathHeaders[path].points[i].y;
-                    v[2] = gTrackPathHeaders[path].points[i + 1].z - gTrackPathHeaders[path].points[i].z;
-                    t += sqrtf(v[0] * v[0] + v[1] * v[1] + v[2] * v[2]) / (gTrackPathHeaders[path].points[i].speed * 1.4666667f);
+                offset = segment * 80;
+                travelTime = 0.0f;
+                for (pointIndex = *(s16 *) ((u8 *) (startRow + pathIndex) + offset); pointIndex < endPoint; pointIndex++) {
+                    delta[0] = gTrackPathHeaders[pathIndex].points[pointIndex + 1].x - gTrackPathHeaders[pathIndex].points[pointIndex].x;
+                    delta[1] = gTrackPathHeaders[pathIndex].points[pointIndex + 1].y - gTrackPathHeaders[pathIndex].points[pointIndex].y;
+                    delta[2] = gTrackPathHeaders[pathIndex].points[pointIndex + 1].z - gTrackPathHeaders[pathIndex].points[pointIndex].z;
+                    travelTime += sqrtf(delta[0] * delta[0] + delta[1] * delta[1] + delta[2] * delta[2]) / (gTrackPathHeaders[pathIndex].points[pointIndex].speed * 1.4666667f);
                 }
-                v[0] = gTrackPathHeaders[path].points[getNextSegmentIndex(i, p16)].x - gTrackPathHeaders[path].points[i].x;
-                v[1] = gTrackPathHeaders[path].points[getNextSegmentIndex(i, p16)].y - gTrackPathHeaders[path].points[i].y;
-                v[2] = gTrackPathHeaders[path].points[getNextSegmentIndex(i, p16)].z - gTrackPathHeaders[path].points[i].z;
-                t += sqrtf(v[0] * v[0] + v[1] * v[1] + v[2] * v[2]) / (gTrackPathHeaders[path].points[i].speed * 1.4666667f);
-                if (path == 0 || t < gTrackData.slots[seg].time[j]) {
-                    gTrackData.slots[seg].time[j] = t;
+                delta[0] = gTrackPathHeaders[pathIndex].points[getNextSegmentIndex(pointIndex, pathS16)].x - gTrackPathHeaders[pathIndex].points[pointIndex].x;
+                delta[1] = gTrackPathHeaders[pathIndex].points[getNextSegmentIndex(pointIndex, pathS16)].y - gTrackPathHeaders[pathIndex].points[pointIndex].y;
+                delta[2] = gTrackPathHeaders[pathIndex].points[getNextSegmentIndex(pointIndex, pathS16)].z - gTrackPathHeaders[pathIndex].points[pointIndex].z;
+                travelTime += sqrtf(delta[0] * delta[0] + delta[1] * delta[1] + delta[2] * delta[2]) / (gTrackPathHeaders[pathIndex].points[pointIndex].speed * 1.4666667f);
+                if (pathIndex == 0 || travelTime < gTrackData.slots[segment].time[timeSlot]) {
+                    gTrackData.slots[segment].time[timeSlot] = travelTime;
                 }
-                seg = next;
-                if (seg == gTrackData.markerSegment) {
-                    if (done) {
+                segment = nextSegment;
+                if (segment == gTrackData.markerSegment) {
+                    if (wrapped) {
                         break;
                     }
-                    done = 1;
+                    wrapped = 1;
                 }
             }
         }
     }
-    t = 0.0f;
+    travelTime = 0.0f;
     gTrackData.unk0 = gTrackData.slots[0].time[0] + 10;
     do {
-        t += gTrackData.slots[seg].time[1];
-        seg = getNextTrackSegment(seg);
-    } while (seg != gTrackData.markerSegment);
-    gTrackData.slots[gTrackData.markerSegment].time[1] += t / 30.0f;
+        travelTime += gTrackData.slots[segment].time[1];
+        segment = getNextTrackSegment(segment);
+    } while (segment != gTrackData.markerSegment);
+    gTrackData.slots[gTrackData.markerSegment].time[1] += travelTime / 30.0f;
 }
-

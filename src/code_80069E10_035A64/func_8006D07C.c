@@ -1,13 +1,13 @@
 #include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
 #line 1 "func.c"
-f32 func_8006D07C(f32 *m) {
-    return m[0] * (m[5] * m[10] * m[15] + m[6] * m[11] * m[13] + m[7] * m[9] * m[14]
-                 - m[7] * m[10] * m[13] - m[5] * m[11] * m[14] - m[6] * m[9] * m[15])
-         - m[4] * (m[1] * m[10] * m[15] + m[2] * m[11] * m[13] + m[3] * m[9] * m[14]
-                 - m[3] * m[10] * m[13] - m[1] * m[11] * m[14] - m[2] * m[9] * m[15])
-         + m[8] * (m[1] * m[6] * m[15] + m[2] * m[7] * m[13] + m[3] * m[5] * m[14]
-                 - m[3] * m[6] * m[13] - m[1] * m[7] * m[14] - m[2] * m[5] * m[15])
-         - m[12] * (m[1] * m[6] * m[11] + m[2] * m[7] * m[9] + m[3] * m[5] * m[10]
-                 - m[3] * m[6] * m[9] - m[1] * m[7] * m[10] - m[2] * m[5] * m[11]);
+/* Returns the determinant of a 4x4 matrix stored as 16 floats in row-major order, expanded along the first row. */ f32 func_8006D07C(f32 *mtx) {
+    return mtx[0] * (mtx[5] * mtx[10] * mtx[15] + mtx[6] * mtx[11] * mtx[13] + mtx[7] * mtx[9] * mtx[14]
+                 - mtx[7] * mtx[10] * mtx[13] - mtx[5] * mtx[11] * mtx[14] - mtx[6] * mtx[9] * mtx[15])
+         - mtx[4] * (mtx[1] * mtx[10] * mtx[15] + mtx[2] * mtx[11] * mtx[13] + mtx[3] * mtx[9] * mtx[14]
+                 - mtx[3] * mtx[10] * mtx[13] - mtx[1] * mtx[11] * mtx[14] - mtx[2] * mtx[9] * mtx[15])
+         + mtx[8] * (mtx[1] * mtx[6] * mtx[15] + mtx[2] * mtx[7] * mtx[13] + mtx[3] * mtx[5] * mtx[14]
+                 - mtx[3] * mtx[6] * mtx[13] - mtx[1] * mtx[7] * mtx[14] - mtx[2] * mtx[5] * mtx[15])
+         - mtx[12] * (mtx[1] * mtx[6] * mtx[11] + mtx[2] * mtx[7] * mtx[9] + mtx[3] * mtx[5] * mtx[10]
+                 - mtx[3] * mtx[6] * mtx[9] - mtx[1] * mtx[7] * mtx[10] - mtx[2] * mtx[5] * mtx[11]);
 }
 

@@ -37,101 +37,104 @@ extern s32 gObjectPool;
 extern SlotEntry gSlotTable[];
 extern ObjEntry gObjectEntries[];
 
-void func_800BFF90(s32 arg0, f32 *pos, s32 arg2) {
-    s32 idx;
-    f32 dist;
+/* Finds the object nearest pos in the object pool, picks the colour-specific
+ * mask table for it, then sets or clears the 0xC00 flags of each object in
+ * that object's group. Objects whose mask bit is set (or forceVisible) are cleared. */
+void func_800BFF90(s32 arg0, f32 *pos, s32 forceVisible) {
+    s32 objIdx;
+    f32 objDist;
     s32 sp20;
     s32 sp24;
-    u64 *tbl;
-    u64 *other;
-    u64 mask;
-    s32 blk;
+    u64 *colorTbl;
+    u64 *prevTbl;
+    u64 bitMask;
+    s32 maskBlock;
     s32 i;
-    s32 n;
+    s32 count;
 
     sp24 = 0;
     sp20 = 0;
-    idx = -1;
+    objIdx = -1;
     if (gObjectPool != 0) {
-        findNearestObjectInBox(gObjectPool, pos, &idx, &dist, &sp20, &sp24);
-        other = NULL;
-        if (idx < 0) {
-            tbl = D_800C4C90;
+        findNearestObjectInBox(gObjectPool, pos, &objIdx, &objDist, &sp20, &sp24);
+        prevTbl = NULL;
+        if (objIdx < 0) {
+            colorTbl = D_800C4C90;
         } else {
             switch (gColorIndex) {
             case 0:
-                tbl = D_800C0680[idx];
+                colorTbl = D_800C0680[objIdx];
                 break;
             case 1:
-                tbl = D_800C0B50[idx];
+                colorTbl = D_800C0B50[objIdx];
                 break;
             case 2:
-                tbl = D_800C0F50[idx];
+                colorTbl = D_800C0F50[objIdx];
                 break;
             case 3:
-                tbl = D_800C12E0[idx];
+                colorTbl = D_800C12E0[objIdx];
                 break;
             case 4:
-                tbl = D_800C1960[idx];
+                colorTbl = D_800C1960[objIdx];
                 break;
             case 5:
-                tbl = D_800C1E70[idx];
+                colorTbl = D_800C1E70[objIdx];
                 break;
             case 6:
-                tbl = D_800C25C0[idx];
+                colorTbl = D_800C25C0[objIdx];
                 break;
             case 7:
-                tbl = D_800C2A60[idx];
+                colorTbl = D_800C2A60[objIdx];
                 break;
             case 8:
-                tbl = D_800C2AE0[idx];
+                colorTbl = D_800C2AE0[objIdx];
                 break;
             case 9:
-                tbl = D_800C3180[idx];
+                colorTbl = D_800C3180[objIdx];
                 break;
             case 10:
-                tbl = D_800C3600[idx];
+                colorTbl = D_800C3600[objIdx];
                 break;
             case 11:
-                tbl = D_800C3B90[idx];
+                colorTbl = D_800C3B90[objIdx];
                 break;
             case 12:
-                tbl = D_800C4140[idx];
+                colorTbl = D_800C4140[objIdx];
                 break;
             case 13:
-                tbl = D_800C4300[idx];
+                colorTbl = D_800C4300[objIdx];
                 break;
             case 14:
-                tbl = D_800C45C0[idx];
+                colorTbl = D_800C45C0[objIdx];
                 break;
             case 15:
-                tbl = D_800C4AE0[idx];
+                colorTbl = D_800C4AE0[objIdx];
                 break;
             }
         }
-        blk = 0;
-        n = D_800C4C80[gColorIndex];
-        mask = 1;
-        for (i = 0; i < n;) {
+        maskBlock = 0;
+        count = D_800C4C80[gColorIndex];
+        bitMask = 1;
+        for (i = 0; i < count;) {
             if (i == 64) {
-                blk = 1;
-                mask = 1;
+                maskBlock = 1;
+                bitMask = 1;
             } else if (i == 128) {
-                blk = 2;
-                mask = 1;
+                maskBlock = 2;
+                bitMask = 1;
             }
-            if (D_80020AC0[0xA] == 0 && other != NULL) {
-                if (mask & other[blk]) {
+            if (D_80020AC0[0xA] == 0 && prevTbl != NULL) {
+                if (bitMask & prevTbl[maskBlock]) {
                     rotateVertsAboutY(0.017453292f, gObjectEntries[gFirstObjectHit + i].w0);
                 }
             }
-            if ((mask & tbl[blk]) || arg2) {
+            if ((bitMask & colorTbl[maskBlock]) || forceVisible) {
                 gSlotTable[gFirstObjectHit + i].flags &= ~0xC00;
             } else {
                 gSlotTable[gFirstObjectHit + i].flags |= 0xC00;
             }
             i++;
-            mask <<= 1;
+            bitMask <<= 1;
         }
     }
 }

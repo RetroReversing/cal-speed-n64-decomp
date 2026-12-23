@@ -10,76 +10,80 @@ extern char D_80151BF8[];
 extern s32 gPlayMode;
 extern u8 func_800954D0[];
 
-s32 func_800997A8(void *arg0) {
-    s32 var_a1;
-    s16 a2;
-    s32 s0;
-    s32 s2;
-    s32 s3;
-    s32 s4;
-    s32 v0;
-    s16 a1_2;
-    u32 v1;
+/* Updates one digit actor of the speed readout. The actor's packed field gives
+ * its slot, digit position and previous digit. The racer's speed (converted to
+ * mph when D_800F6100 is set) is split into digits and the digit is redrawn
+ * when it changes. Returns 1 when the digit was handled. */
+s32 func_800997A8(void *actor) {
+    s32 hide;
+    s16 digit;
+    s32 slotIdx;
+    s32 digitPos;
+    s32 leadBlank;
+    s32 prevDigit;
+    s32 speedRaw;
+    s16 speed;
+    u32 packed;
 
-    v1 = *(u32 *)((char *)arg0 + 0x2C);
-    s0 = (v1 >> 8) & 0xF;
-    s3 = ((v1 >> 12) & 0xF) == 0;
-    s2 = v1 & 0xF;
-    s4 = (v1 >> 4) & 0xF;
-    if (s0 >= gAnimGroupCount) {
-        *(s32 *)((char *)arg0 + 0x28) = 0;
-        return setActorFlagAndRefresh(arg0, 1) & 0xFF;
+    packed = *(u32 *)((char *)actor + 0x2C);
+    slotIdx = (packed >> 8) & 0xF;
+    leadBlank = ((packed >> 12) & 0xF) == 0;
+    digitPos = packed & 0xF;
+    prevDigit = (packed >> 4) & 0xF;
+    if (slotIdx >= gAnimGroupCount) {
+        *(s32 *)((char *)actor + 0x28) = 0;
+        return setActorFlagAndRefresh(actor, 1) & 0xFF;
     }
-    var_a1 = 0;
+    hide = 0;
     if ((((u32)(gPlayMode - 9) >= 2U) && ((gPlayMode != 3) & (gPlayMode != 0))) || (D_800F8020 == 0)) {
-        var_a1 = 1;
+        hide = 1;
     }
-    if (setActorFlagAndRefresh(arg0, var_a1) & 0xFF) {
+    if (setActorFlagAndRefresh(actor, hide) & 0xFF) {
         return 1;
     }
-    s0 = func_800954D0[s0 * 0x30];
-    v0 = (s32)(*(u16 *)(D_80151BF8 + (s0 * 0x2C8)) << 0x10) >> 0x12;
-    a1_2 = v0;
+    slotIdx = func_800954D0[slotIdx * 0x30];
+    speedRaw = (s32)(*(u16 *)(D_80151BF8 + (slotIdx * 0x2C8)) << 0x10) >> 0x12;
+    speed = speedRaw;
     if (D_800F6100 != 0) {
-        a1_2 = (s16)((f32)v0 * 1.61f);
+        speed = (s16)((f32)speedRaw * 1.61f);
     }
-    if (a1_2 < 0) {
-        a1_2 = -a1_2;
+    if (speed < 0) {
+        speed = -speed;
     }
-    switch (s2) {
+    switch (digitPos) {
     case 0:
-        a2 = (s16)(a1_2 / 100) % 10;
-        if ((gAnimGroupCount != 1) & (s0 == 0)) {
-            *(s16 *)((char *)arg0 + 0x10) = 0x64;
+        digit = (s16)(speed / 100) % 10;
+        if ((gAnimGroupCount != 1) & (slotIdx == 0)) {
+            *(s16 *)((char *)actor + 0x10) = 0x64;
         }
         break;
     case 1:
-        a2 = (s16)(a1_2 / 10) % 10;
-        if ((gAnimGroupCount != 1) & (s0 == 0)) {
-            *(s16 *)((char *)arg0 + 0x10) = 0x64;
+        digit = (s16)(speed / 10) % 10;
+        if ((gAnimGroupCount != 1) & (slotIdx == 0)) {
+            *(s16 *)((char *)actor + 0x10) = 0x64;
         }
         break;
     case 2:
-        a2 = a1_2 % 10;
-        if ((gAnimGroupCount != 1) & (s0 == 0)) {
-            *(s16 *)((char *)arg0 + 0x10) = 0x64;
+        digit = speed % 10;
+        if ((gAnimGroupCount != 1) & (slotIdx == 0)) {
+            *(s16 *)((char *)actor + 0x10) = 0x64;
         }
         break;
     case 3:
-        if ((gAnimGroupCount != 1) & (s0 == 0)) {
-            *(s16 *)((char *)arg0 + 0x10) = 0x6B;
+        if ((gAnimGroupCount != 1) & (slotIdx == 0)) {
+            *(s16 *)((char *)actor + 0x10) = 0x6B;
         }
         if (D_800F6100 == 0) {
-            setActorFlagAndRefresh(arg0, 1);
+            setActorFlagAndRefresh(actor, 1);
         }
-        refreshActorDisplay(arg0);
+        refreshActorDisplay(actor);
         return 1;
     default:
         return 1;
     }
-    if ((s4 != a2) | (s3 != 0)) {
-        *(u32 *)((char *)arg0 + 0x2C) = (*(u32 *)((char *)arg0 + 0x2C) & 0xFFFF0F0F) | ((a2 & 0xF) * 0x10) | 0x1000;
-        setActorFrameRect(arg0, a2, 0xA, 0xF);
+    if ((prevDigit != digit) | (leadBlank != 0)) {
+        *(u32 *)((char *)actor + 0x2C) = (*(u32 *)((char *)actor + 0x2C) & 0xFFFF0F0F) | ((digit & 0xF) * 0x10) | 0x1000;
+        setActorFrameRect(actor, digit, 0xA, 0xF);
     }
     return 1;
 }

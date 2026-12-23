@@ -1,6 +1,6 @@
 #include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
 #line 1 "func.c"
-void freePoolSlot(s16 *slot);
+void releaseWheelSprayEffect(s16 *slot);
 extern volatile f32 gFrameDeltaSec;
 extern u8 gWheelSprayPool;
 extern s32 gWheelSprayFreeCount;
@@ -52,69 +52,68 @@ typedef union {
 } SprayRGBA;
 
 void func_800C59A0(void) {
-    f32 step[3];
-    f32 dir[3];
-    SprayParticle *p;
-    s32 i;
-    s32 off;
-    f32 t;
-    f32 life;
-    f32 width;
-    SprayRGBA from;
-    SprayRGBA to;
-    SprayColor c;
+    f32 stepVec[3];
+    f32 dirUnit[3];
+    SprayParticle *particle;
+    s32 index;
+    s32 offset;
+    f32 fade;
+    f32 remaining;
+    f32 halfWidth;
+    SprayRGBA fromColor;
+    SprayRGBA toColor;
+    SprayColor color;
 
     if (gWheelSprayActive != 0) {
         if (gWheelSprayFreeCount != 0x32) {
-            i = 0;
+            index = 0;
             do {
-                off = i * 0x28;
-                if ((&gWheelSprayPool)[off] != 0) {
-                    p = (SprayParticle *) (&gWheelSprayPool + off);
-                    life = p->lifetime - gFrameDeltaSec;
-                    p->lifetime = life;
-                    if (life <= 0.0f) {
-                        p->active = 0;
-                        freePoolSlot((s16 *) p->effect);
+                offset = index * 0x28;
+                if ((&gWheelSprayPool)[offset] != 0) {
+                    particle = (SprayParticle *) (&gWheelSprayPool + offset);
+                    remaining = particle->lifetime - gFrameDeltaSec;
+                    particle->lifetime = remaining;
+                    if (remaining <= 0.0f) {
+                        particle->active = 0;
+                        releaseWheelSprayEffect((s16 *) particle->effect);
                         gWheelSprayFreeCount += 1;
                     } else {
-                        step[0] = p->velX;
-                        step[1] = p->velY;
-                        step[2] = p->velZ;
-                        step[0] *= gFrameDeltaSec;
-                        step[1] *= gFrameDeltaSec;
-                        step[2] *= gFrameDeltaSec;
-                        p->posX += step[0];
-                        p->posY += step[1];
-                        p->posZ += step[2];
-                        t = life / 0.3f;
-                        width = t * 0.5f + 0.5f;
-                        to.word = 0xF0F020E0;
-                        from.word = 0xF0803080;
-                        c.r = (u32) (from.c.r + (f32) (to.c.r - from.c.r) * t);
-                        c.g = (u32) (from.c.g + (f32) (to.c.g - from.c.g) * t);
-                        c.b = (u32) (from.c.b + (f32) (to.c.b - from.c.b) * t);
-                        c.a = (u32) (from.c.a + (f32) (to.c.a - from.c.a) * t);
-                        dir[0] = p->velX * (1.0f / p->speed);
-                        dir[1] = p->velY * (1.0f / p->speed);
-                        dir[2] = p->velZ * (1.0f / p->speed);
-                        p->effect->v[0].x = p->posX * 16.0f;
-                        p->effect->v[0].y = p->posY * 16.0f;
-                        p->effect->v[0].z = p->posZ * 16.0f;
-                        p->effect->v[0].color = c;
-                        p->effect->v[1].x = (p->posX - (dir[0] * width + -dir[2] * 0.1f)) * 16.0f;
-                        p->effect->v[1].y = (p->posY - (dir[1] * width + dir[1] * 0.1f)) * 16.0f;
-                        p->effect->v[1].z = (p->posZ - (dir[2] * width + dir[0] * 0.1f)) * 16.0f;
-                        p->effect->v[1].color = c;
-                        p->effect->v[2].x = (p->posX - (dir[0] * width - -dir[2] * 0.1f)) * 16.0f;
-                        p->effect->v[2].y = (p->posY - (dir[1] * width - dir[1] * 0.1f)) * 16.0f;
-                        p->effect->v[2].z = (p->posZ - (dir[2] * width - dir[0] * 0.1f)) * 16.0f;
-                        p->effect->v[2].color = c;
+                        stepVec[0] = particle->velX;
+                        stepVec[1] = particle->velY;
+                        stepVec[2] = particle->velZ;
+                        stepVec[0] *= gFrameDeltaSec;
+                        stepVec[1] *= gFrameDeltaSec;
+                        stepVec[2] *= gFrameDeltaSec;
+                        particle->posX += stepVec[0];
+                        particle->posY += stepVec[1];
+                        particle->posZ += stepVec[2];
+                        fade = remaining / 0.3f;
+                        halfWidth = fade * 0.5f + 0.5f;
+                        toColor.word = 0xF0F020E0;
+                        fromColor.word = 0xF0803080;
+                        color.r = (u32) (fromColor.c.r + (f32) (toColor.c.r - fromColor.c.r) * fade);
+                        color.g = (u32) (fromColor.c.g + (f32) (toColor.c.g - fromColor.c.g) * fade);
+                        color.b = (u32) (fromColor.c.b + (f32) (toColor.c.b - fromColor.c.b) * fade);
+                        color.a = (u32) (fromColor.c.a + (f32) (toColor.c.a - fromColor.c.a) * fade);
+                        dirUnit[0] = particle->velX * (1.0f / particle->speed);
+                        dirUnit[1] = particle->velY * (1.0f / particle->speed);
+                        dirUnit[2] = particle->velZ * (1.0f / particle->speed);
+                        particle->effect->v[0].x = particle->posX * 16.0f;
+                        particle->effect->v[0].y = particle->posY * 16.0f;
+                        particle->effect->v[0].z = particle->posZ * 16.0f;
+                        particle->effect->v[0].color = color;
+                        particle->effect->v[1].x = (particle->posX - (dirUnit[0] * halfWidth + -dirUnit[2] * 0.1f)) * 16.0f;
+                        particle->effect->v[1].y = (particle->posY - (dirUnit[1] * halfWidth + dirUnit[1] * 0.1f)) * 16.0f;
+                        particle->effect->v[1].z = (particle->posZ - (dirUnit[2] * halfWidth + dirUnit[0] * 0.1f)) * 16.0f;
+                        particle->effect->v[1].color = color;
+                        particle->effect->v[2].x = (particle->posX - (dirUnit[0] * halfWidth - -dirUnit[2] * 0.1f)) * 16.0f;
+                        particle->effect->v[2].y = (particle->posY - (dirUnit[1] * halfWidth - dirUnit[1] * 0.1f)) * 16.0f;
+                        particle->effect->v[2].z = (particle->posZ - (dirUnit[2] * halfWidth - dirUnit[0] * 0.1f)) * 16.0f;
+                        particle->effect->v[2].color = color;
                     }
                 }
-                i += 1;
-            } while (i < 0x32);
+                index += 1;
+            } while (index < 0x32);
         }
     }
 }
-

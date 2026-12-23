@@ -29,102 +29,103 @@ typedef struct {
     u8 active;
 } ZoneSlot;
 
-extern const SoundRate D_800D8570[];
-extern SoundZone D_800D85B8[1];
+extern const SoundRate sSoundRates[];
+extern SoundZone sSoundZones[1];
 extern s8 gColorIndex;
-extern ZoneSlot D_800F95A0[];
-extern s16 D_8012FD9C;
-extern u16 D_80134830;
-extern u16 D_80141138;
-extern u32 D_8014B78C;
-extern SoundTick D_80153210[];
-extern u16 D_8016D170;
+extern ZoneSlot sZoneSlots[];
+extern s16 sZoneSlotCount;
+extern u16 sTickPhase;
+extern u16 sRateScale;
+extern u32 sMixLevel;
+extern SoundTick sSoundTicks[];
+extern u16 sRampFrames;
 
-void func_800A0DF4(s16 arg0) {
+/* Ambient mix driver. event 0 resets the mix and zone slots for the current color,
+ * event 1 ramps the mix level and rate scale up or down, event 2 advances the sound ticks. */
+void func_800A0DF4(s16 event) {
     s16 i;
     u32 n;
     u8 id;
 
-    switch (arg0) {
+    switch (event) {
     case 0:
-        D_8014B78C = 0;
-        D_8016D170 = 0;
-        D_80134830 = 0;
-        D_8012FD9C = 0;
-        for (i = 0; i < sizeof(D_800D85B8) / sizeof(SoundZone); i++) {
-            if (D_800D85B8[i].color == gColorIndex) {
-                D_800F95A0[D_8012FD9C].zone = i;
-                D_800F95A0[D_8012FD9C++].active = 0;
+        sMixLevel = 0;
+        sRampFrames = 0;
+        sTickPhase = 0;
+        sZoneSlotCount = 0;
+        for (i = 0; i < sizeof(sSoundZones) / sizeof(SoundZone); i++) {
+            if (sSoundZones[i].color == gColorIndex) {
+                sZoneSlots[sZoneSlotCount].zone = i;
+                sZoneSlots[sZoneSlotCount++].active = 0;
             }
         }
         for (i = 0; i < 6; i++) {
-            id = D_800D8570[i].id;
-            D_80153210[id].on = 0;
-            D_80141138 = 0x40;
-            n = D_800D8570[i].percent * D_80141138 / 100;
+            id = sSoundRates[i].id;
+            sSoundTicks[id].on = 0;
+            sRateScale = 0x40;
+            n = sSoundRates[i].percent * sRateScale / 100;
             if (n == 0) {
                 n = 1;
             }
             n = 0x10000 / n;
-            D_80153210[id].step = n;
-            D_80153210[id].time = n;
+            sSoundTicks[id].step = n;
+            sSoundTicks[id].time = n;
         }
         break;
     case 1:
-        if (D_8016D170 >= 0x10) {
-            D_8014B78C -= D_8014B78C >> 4;
+        if (sRampFrames >= 0x10) {
+            sMixLevel -= sMixLevel >> 4;
         } else {
-            D_8016D170++;
+            sRampFrames++;
         }
-        if (D_8016D170 >= 0x10) {
-            if (D_8014B78C > 0x30000) {
-                D_80141138 -= D_80141138 >> 4;
-                if (D_80141138 < 8) {
-                    D_80141138 = 8;
+        if (sRampFrames >= 0x10) {
+            if (sMixLevel > 0x30000) {
+                sRateScale -= sRateScale >> 4;
+                if (sRateScale < 8) {
+                    sRateScale = 8;
                 }
                 for (i = 0; i < 6; i++) {
-                    id = D_800D8570[i].id;
-                    n = D_800D8570[i].percent * D_80141138 / 100;
+                    id = sSoundRates[i].id;
+                    n = sSoundRates[i].percent * sRateScale / 100;
                     if (n == 0) {
                         n = 1;
                     }
-                    D_80153210[id].step = 0x10000 / n;
+                    sSoundTicks[id].step = 0x10000 / n;
                 }
-            } else if (D_8014B78C < 0x10000) {
-                D_80141138++;
-                if (D_80141138 > 0x800) {
-                    D_80141138 = 0x800;
+            } else if (sMixLevel < 0x10000) {
+                sRateScale++;
+                if (sRateScale > 0x800) {
+                    sRateScale = 0x800;
                 }
                 for (i = 0; i < 6; i++) {
-                    id = D_800D8570[i].id;
-                    n = D_800D8570[i].percent * D_80141138 / 100;
+                    id = sSoundRates[i].id;
+                    n = sSoundRates[i].percent * sRateScale / 100;
                     if (n > 0x100) {
                         n = 0x100;
                     }
                     if (n < 2) {
                         n = 2;
                     }
-                    D_80153210[id].step = 0x10000 / n;
+                    sSoundTicks[id].step = 0x10000 / n;
                 }
             }
         }
         break;
     case 2:
-        D_80134830 += 0x100;
-        if (D_80134830 == 0) {
+        sTickPhase += 0x100;
+        if (sTickPhase == 0) {
             for (i = 0; i < 6; i++) {
-                D_80153210[i].time = D_80153210[i].step;
+                sSoundTicks[i].time = sSoundTicks[i].step;
             }
         }
         for (i = 0; i < 6; i++) {
-            if (D_80153210[i].time < D_80134830) {
-                D_80153210[i].on = 1;
-                D_80153210[i].time += D_80153210[i].step;
+            if (sSoundTicks[i].time < sTickPhase) {
+                sSoundTicks[i].on = 1;
+                sSoundTicks[i].time += sSoundTicks[i].step;
             } else {
-                D_80153210[i].on = 0;
+                sSoundTicks[i].on = 0;
             }
         }
         break;
     }
 }
-

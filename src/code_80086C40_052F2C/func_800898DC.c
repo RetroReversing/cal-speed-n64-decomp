@@ -11,7 +11,7 @@ s32 updateVolumeBar(s32);
 void setMenuItemHighlight(s32, s32);
 void releaseHeldActorAndSlot(void);
 u8 setActiveEntryIndex(u8);
-void func_8006B180(s32);
+void loadColorRow(s32);
 void applyValueByMode(s16, s16, char *);
 void sprintfFormat(char *, char *, ...);
 void playMenuSound(s32);
@@ -98,16 +98,16 @@ void func_800898DC(s32 arg0) {
         switch (D_800E4568) {
         case 0:
             setActiveEntryIndex(2);
-            func_8006B180(8);
+            loadColorRow(8);
             applyValueByMode(D_800E456E, D_800E4572, D_800D7124);
-            func_8006B180(1);
+            loadColorRow(1);
             applyValueByMode(D_800E456C + 0x2D, D_800E4572, D_800D712C);
             D_800E4570 += 0x19;
-            func_8006B180(8);
+            loadColorRow(8);
             applyValueByMode(D_800E456E, D_800E4572, D_800D7130);
             D_800E4570 += 0xA;
             applyValueByMode(D_800E456E, D_800E4570, D_800D7138);
-            func_8006B180(1);
+            loadColorRow(1);
             D_800E4570 += 0xF;
             if (gColorLookupTable[0x3FF] + 1 >= 4) {
                 sprintfFormat(buf, D_800D7148);
@@ -123,16 +123,16 @@ void func_800898DC(s32 arg0) {
             break;
         case 1:
             setActiveEntryIndex(2);
-            func_8006B180(8);
+            loadColorRow(8);
             applyValueByMode(D_800E456E, D_800E4572, D_800D7124);
-            func_8006B180(1);
+            loadColorRow(1);
             applyValueByMode(D_800E456C + 0x2D, D_800E4572, D_800D712C);
             D_800E4570 += 0x19;
-            func_8006B180(8);
+            loadColorRow(8);
             applyValueByMode(D_800E456E, D_800E4572, D_800D7130);
             D_800E4570 += 0xA;
             applyValueByMode(D_800E456E, D_800E4570, D_800D7138);
-            func_8006B180(1);
+            loadColorRow(1);
             D_800E4570 += 0xF;
             if (gColorLookupTable[0x412] + 1 >= 4) {
                 sprintfFormat(buf, D_800D7148);
@@ -148,16 +148,16 @@ void func_800898DC(s32 arg0) {
             break;
         case 2:
             setActiveEntryIndex(2);
-            func_8006B180(8);
+            loadColorRow(8);
             applyValueByMode(D_800E456E, D_800E4572, D_800D7124);
-            func_8006B180(1);
+            loadColorRow(1);
             applyValueByMode(D_800E456C + 0x2D, D_800E4572, D_800D712C);
             D_800E4570 += 0x19;
-            func_8006B180(8);
+            loadColorRow(8);
             applyValueByMode(D_800E456E, D_800E4572, D_800D7130);
             D_800E4570 += 0xA;
             applyValueByMode(D_800E456E, D_800E4570, D_800D7138);
-            func_8006B180(1);
+            loadColorRow(1);
             D_800E4570 += 0xF;
             if (gColorLookupTable[0x425] + 1 >= 4) {
                 sprintfFormat(buf, D_800D7148);
@@ -173,9 +173,9 @@ void func_800898DC(s32 arg0) {
             break;
         case 3:
             setActiveEntryIndex(2);
-            func_8006B180(8);
+            loadColorRow(8);
             applyValueByMode(D_800E456E, D_800E4572, D_800D7170);
-            func_8006B180(1);
+            loadColorRow(1);
             D_800E4570 += 0x19;
             applyValueByMode(D_800E456C - 4, D_800E4570, D_800D7180);
             D_800E4570 += 0xA;
@@ -188,16 +188,16 @@ void func_800898DC(s32 arg0) {
             break;
         case 4:
             setActiveEntryIndex(2);
-            func_8006B180(8);
+            loadColorRow(8);
             applyValueByMode(D_800E456E, D_800E4572, D_800D7124);
-            func_8006B180(1);
+            loadColorRow(1);
             applyValueByMode(D_800E456C + 0x2D, D_800E4572, D_800D71C8);
             D_800E4570 += 0x19;
-            func_8006B180(8);
+            loadColorRow(8);
             applyValueByMode(D_800E456E, D_800E4572, D_800D7130);
             D_800E4570 += 0xA;
             applyValueByMode(D_800E456E, D_800E4570, D_800D7138);
-            func_8006B180(1);
+            loadColorRow(1);
             D_800E4570 += 0xF;
             if (gColorLookupTable[0x524] + 1 >= 7) {
                 sprintfFormat(buf, D_800D7148);

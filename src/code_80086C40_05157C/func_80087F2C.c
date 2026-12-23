@@ -22,7 +22,7 @@ void freeActor(s32);
 void playMenuSound(s32);
 void sprintfFormat(char *, char *, ...);
 u8 setActiveEntryIndex(u8);
-void func_8006B180(s32);
+void loadColorRow(s32);
 s16 getCenteredTextX(char *, s32);
 void applyValueByMode(s16, s16, char *);
 
@@ -207,7 +207,7 @@ s32 func_80087F2C(s32 arg0) {
         break;
     }
     setActiveEntryIndex(2);
-    func_8006B180(0x13);
+    loadColorRow(0x13);
     applyValueByMode(getCenteredTextX(text, 0xA0), 0xD2, text);
     if (D_800E4440 >= 10 && D_800E4440 < 60) {
         calcObjectWorldPos(pos, D_800E4458);

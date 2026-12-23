@@ -14,78 +14,82 @@ extern s32 gfxRenderMode;
 extern s32 gfxViewportMinX;
 extern s32 gfxViewportMaxY;
 
-void func_8005C718(s32 x0, s32 y0, s32 x1, s32 y1, s32 s, s32 t) {
+/* Clips the rectangle (left, top)-(right, bottom) to the viewport, shifting the
+ * texture coordinates with it, then appends a texture rectangle command to the
+ * display list. gfxModeFlags 2/4/8 flip, mirror X and mirror Y; gfxRenderMode 0
+ * is the normal path and anything else uses the doubled-resolution path. */
+void func_8005C718(s32 left, s32 top, s32 right, s32 bottom, s32 texS, s32 texT) {
     s32 step;
 
-    if (x0 < gfxViewportMinX) {
+    if (left < gfxViewportMinX) {
         if (!(gfxModeFlags & 4)) {
-            s += gfxViewportMinX - x0;
+            texS += gfxViewportMinX - left;
         }
-        x0 = gfxViewportMinX;
+        left = gfxViewportMinX;
     }
-    if (y0 < gfxViewportMinY) {
+    if (top < gfxViewportMinY) {
         if (!(gfxModeFlags & 8)) {
-            t += gfxViewportMinY - y0;
+            texT += gfxViewportMinY - top;
         }
-        y0 = gfxViewportMinY;
+        top = gfxViewportMinY;
     }
-    if (gfxViewportMaxX < x1) {
+    if (gfxViewportMaxX < right) {
         if (gfxModeFlags & 4) {
-            s -= gfxViewportMaxX - x1;
+            texS -= gfxViewportMaxX - right;
         }
-        x1 = gfxViewportMaxX;
+        right = gfxViewportMaxX;
     }
-    if (gfxViewportMaxY < y1) {
+    if (gfxViewportMaxY < bottom) {
         if (gfxModeFlags & 8) {
-            t -= gfxViewportMaxY - y1;
+            texT -= gfxViewportMaxY - bottom;
         }
-        y1 = gfxViewportMaxY;
+        bottom = gfxViewportMaxY;
     }
-    if (((x1 < x0) | (y1 < y0)) == 0) {
-        x0 += *(s16 *) ((s8 *) &D_8001FF68 + 0xF4);
-        y0 += *(s16 *) ((s8 *) &D_8001FF68 + 0xF2);
-        x1 += *(s16 *) ((s8 *) &D_8001FF68 + 0xF4);
-        y1 += *(s16 *) ((s8 *) &D_8001FF68 + 0xF2);
+    if (((right < left) | (bottom < top)) == 0) {
+        left += *(s16 *) ((s8 *) &D_8001FF68 + 0xF4);
+        top += *(s16 *) ((s8 *) &D_8001FF68 + 0xF2);
+        right += *(s16 *) ((s8 *) &D_8001FF68 + 0xF4);
+        bottom += *(s16 *) ((s8 *) &D_8001FF68 + 0xF2);
         if (gfxRenderMode == 0) {
             if (gfxModeFlags & 2) {
-                gSPTextureRectangleFlip(gfxDLPtr++, x0 << 2, y0 << 2, x1 << 2, y1 << 2, 0, s << 5, t << 5, 0x1000, 0x400);
+                gSPTextureRectangleFlip(gfxDLPtr++, left << 2, top << 2, right << 2, bottom << 2, 0, texS << 5, texT << 5, 0x1000, 0x400);
             } else if ((gfxModeFlags & 4) && (gfxModeFlags & 8)) {
-                s += x1 - x0;
-                t += y1 - y0;
-                gSPTextureRectangle(gfxDLPtr++, x0 << 2, y0 << 2, x1 << 2, y1 << 2, 0, s << 5, t << 5, 0xF000, 0xFC00);
+                texS += right - left;
+                texT += bottom - top;
+                gSPTextureRectangle(gfxDLPtr++, left << 2, top << 2, right << 2, bottom << 2, 0, texS << 5, texT << 5, 0xF000, 0xFC00);
             } else if (gfxModeFlags & 4) {
-                s += x1 - x0;
-                gSPTextureRectangle(gfxDLPtr++, x0 << 2, y0 << 2, x1 << 2, y1 << 2, 0, s << 5, t << 5, 0xF000, 0x400);
+                texS += right - left;
+                gSPTextureRectangle(gfxDLPtr++, left << 2, top << 2, right << 2, bottom << 2, 0, texS << 5, texT << 5, 0xF000, 0x400);
             } else if (gfxModeFlags & 8) {
-                t += y1 - y0;
-                gSPTextureRectangle(gfxDLPtr++, x0 << 2, y0 << 2, x1 << 2, y1 << 2, 0, s << 5, t << 5, 0x1000, 0xFC00);
+                texT += bottom - top;
+                gSPTextureRectangle(gfxDLPtr++, left << 2, top << 2, right << 2, bottom << 2, 0, texS << 5, texT << 5, 0x1000, 0xFC00);
             } else {
-                gSPTextureRectangle(gfxDLPtr++, x0 << 2, y0 << 2, x1 << 2, y1 << 2, 0, s << 5, t << 5, 0x1000, 0x400);
+                gSPTextureRectangle(gfxDLPtr++, left << 2, top << 2, right << 2, bottom << 2, 0, texS << 5, texT << 5, 0x1000, 0x400);
             }
         } else {
             step = 0x200;
             if (gfxModeFlags & 0x8000) {
-                x0 *= 2;
-                y0 *= 2;
-                x1 *= 2;
-                y1 *= 2;
+                left *= 2;
+                top *= 2;
+                right *= 2;
+                bottom *= 2;
             } else {
                 step = 0x400;
             }
             if (gfxModeFlags & 2) {
-                gSPTextureRectangleFlip(gfxDLPtr++, x0 << 2, y0 << 2, (x1 + 1) << 2, (y1 + 1) << 2, 0, s << 5, t << 5, step, step);
+                gSPTextureRectangleFlip(gfxDLPtr++, left << 2, top << 2, (right + 1) << 2, (bottom + 1) << 2, 0, texS << 5, texT << 5, step, step);
             } else if ((gfxModeFlags & 4) && (gfxModeFlags & 8)) {
-                s += x1 - x0;
-                t += y1 - y0;
-                gSPTextureRectangle(gfxDLPtr++, x0 << 2, y0 << 2, (x1 + 1) << 2, (y1 + 1) << 2, 0, s << 5, t << 5, -step, -step);
+                texS += right - left;
+                texT += bottom - top;
+                gSPTextureRectangle(gfxDLPtr++, left << 2, top << 2, (right + 1) << 2, (bottom + 1) << 2, 0, texS << 5, texT << 5, -step, -step);
             } else if (gfxModeFlags & 4) {
-                s += x1 - x0;
-                gSPTextureRectangle(gfxDLPtr++, x0 << 2, y0 << 2, (x1 + 1) << 2, (y1 + 1) << 2, 0, s << 5, t << 5, -step, step);
+                texS += right - left;
+                gSPTextureRectangle(gfxDLPtr++, left << 2, top << 2, (right + 1) << 2, (bottom + 1) << 2, 0, texS << 5, texT << 5, -step, step);
             } else if (gfxModeFlags & 8) {
-                t += y1 - y0;
-                gSPTextureRectangle(gfxDLPtr++, x0 << 2, y0 << 2, (x1 + 1) << 2, (y1 + 1) << 2, 0, s << 5, t << 5, step, -step);
+                texT += bottom - top;
+                gSPTextureRectangle(gfxDLPtr++, left << 2, top << 2, (right + 1) << 2, (bottom + 1) << 2, 0, texS << 5, texT << 5, step, -step);
             } else {
-                gSPTextureRectangle(gfxDLPtr++, x0 << 2, y0 << 2, (x1 + 1) << 2, (y1 + 1) << 2, 0, s << 5, t << 5, step, step);
+                gSPTextureRectangle(gfxDLPtr++, left << 2, top << 2, (right + 1) << 2, (bottom + 1) << 2, 0, texS << 5, texT << 5, step, step);
             }
         }
     }

@@ -104,98 +104,99 @@ extern s8 D_8007D2AC[];
 extern u8 D_8007D2C4[];
 extern u8 D_8007D3BC[][21];
 extern s32 D_800D5000;
-extern f32 D_800D60E0[][4];
+extern f32 gRacerExtents[][4];
 extern f32 D_800F802C;
 
-void func_8009A300(Racer *p) {
+/* Sets up one racer's model, per-class tuning values, collision extents and
+ * wheel/suspension state at the start of a race. */
+void func_8009A300(Racer *racer) {
     RacerModel *model;
-    RacerWheel *w;
-    f32 *box;
-    f32 len;
+    RacerWheel *wheel;
+    f32 *extents;
+    f32 maxHalfExtent;
     s32 stage;
-    s32 i;
-    s32 j;
+    s32 wheelIndex;
+    s32 row;
 
     stage = 0;
-    if (p->unk840 == 2) {
-        stage = p->unk838 + 1;
+    if (racer->unk840 == 2) {
+        stage = racer->unk838 + 1;
     }
-    model = gRacerModelTables[gRacerModelIds[p->unk842]];
-    p->model = model;
-    p->unk614 = getSetupTableValue(stage, p->unk842);
-    p->unk618 = D_8007D0DC[p->unk842] + (D_8007D188[p->unk842] - D_8007D188[p->unk842]) * 1000.0f;
-    p->unk610 = p->unk614 * D_800F802C;
-    p->unk600 = D_8007D2C4[p->unk842] & 1;
-    p->unk601 = D_8007D2C4[p->unk842] & 1;
-    p->unk460 = D_8007D29C[D_8007D2AC[p->unk842]];
-    p->unk464 = &D_800D5000;
-    p->unk602 = D_8007D3BC[stage][p->unk842];
-    p->unk60C = getCarClassFactor(stage, p->unk842);
-    p->unk608 = getCarSetupValue(stage, p->unk842);
-    p->unk604 = getCarClassValue(stage, p->unk842);
-    p->unk61C = model->v[0][0] - model->v[2][0];
-    box = D_800D60E0[p->unk842];
-    p->arr2E4[0][2] = p->arr2E4[1][2] = p->arr2E4[2][2] = p->arr2E4[3][2] = p->arr2E4[0][0] = p->arr2E4[2][0] = p->arr2E4[1][0] = p->arr2E4[3][0] = 0.0f;
-    p->basis[0][0] = p->basis[2][0] = box[2];
-    p->basis[1][0] = p->basis[3][0] = -box[2];
-    p->basis[0][1] = p->basis[1][1] = box[3];
-    p->basis[2][1] = p->basis[3][1] = box[3];
-    p->basis[0][2] = p->basis[1][2] = box[0];
-    p->basis[2][2] = p->basis[3][2] = -box[1];
-    len = (box[0] > box[1]) ? box[0] : box[1];
-    p->unk6B0 = sqrtf(len * len + box[2] * box[2] + box[3] * box[3]);
-    for (i = 0; i < 4; i++) {
-        copyVec3Pair(model->parts[i], w = &p->wheels[i]);
-        if (i < 2) {
-            computeMotionCoeffs(p, w, -model->v[i + 2][0]);
+    model = gRacerModelTables[gRacerModelIds[racer->unk842]];
+    racer->model = model;
+    racer->unk614 = getSetupTableValue(stage, racer->unk842);
+    racer->unk618 = D_8007D0DC[racer->unk842] + (D_8007D188[racer->unk842] - D_8007D188[racer->unk842]) * 1000.0f;
+    racer->unk610 = racer->unk614 * D_800F802C;
+    racer->unk600 = D_8007D2C4[racer->unk842] & 1;
+    racer->unk601 = D_8007D2C4[racer->unk842] & 1;
+    racer->unk460 = D_8007D29C[D_8007D2AC[racer->unk842]];
+    racer->unk464 = &D_800D5000;
+    racer->unk602 = D_8007D3BC[stage][racer->unk842];
+    racer->unk60C = getCarClassFactor(stage, racer->unk842);
+    racer->unk608 = getCarSetupValue(stage, racer->unk842);
+    racer->unk604 = getCarClassValue(stage, racer->unk842);
+    racer->unk61C = model->v[0][0] - model->v[2][0];
+    extents = gRacerExtents[racer->unk842];
+    racer->arr2E4[0][2] = racer->arr2E4[1][2] = racer->arr2E4[2][2] = racer->arr2E4[3][2] = racer->arr2E4[0][0] = racer->arr2E4[2][0] = racer->arr2E4[1][0] = racer->arr2E4[3][0] = 0.0f;
+    racer->basis[0][0] = racer->basis[2][0] = extents[2];
+    racer->basis[1][0] = racer->basis[3][0] = -extents[2];
+    racer->basis[0][1] = racer->basis[1][1] = extents[3];
+    racer->basis[2][1] = racer->basis[3][1] = extents[3];
+    racer->basis[0][2] = racer->basis[1][2] = extents[0];
+    racer->basis[2][2] = racer->basis[3][2] = -extents[1];
+    maxHalfExtent = (extents[0] > extents[1]) ? extents[0] : extents[1];
+    racer->unk6B0 = sqrtf(maxHalfExtent * maxHalfExtent + extents[2] * extents[2] + extents[3] * extents[3]);
+    for (wheelIndex = 0; wheelIndex < 4; wheelIndex++) {
+        copyVec3Pair(model->parts[wheelIndex], wheel = &racer->wheels[wheelIndex]);
+        if (wheelIndex < 2) {
+            computeMotionCoeffs(racer, wheel, -model->v[wheelIndex + 2][0]);
         } else {
-            computeMotionCoeffs(p, w, model->v[i - 2][0]);
+            computeMotionCoeffs(racer, wheel, model->v[wheelIndex - 2][0]);
         }
-        p->wheels[i].f48 = p->f3C / p->wheels[i].f0;
-        p->arr200[i][0] = 0;
-        p->arr200[i][1] = 0;
-        p->arr200[i][2] = 0;
-        p->arr2E4[i][1] = -(p->unk610 * 0.25);
-        p->arr314[i] = 0.25f;
-        p->arr620[i] = 0;
-        p->arr88[i][0] = 0;
-        p->arr88[i][1] = 0;
-        p->arr88[i][2] = 0;
+        racer->wheels[wheelIndex].f48 = racer->f3C / racer->wheels[wheelIndex].f0;
+        racer->arr200[wheelIndex][0] = 0;
+        racer->arr200[wheelIndex][1] = 0;
+        racer->arr200[wheelIndex][2] = 0;
+        racer->arr2E4[wheelIndex][1] = -(racer->unk610 * 0.25);
+        racer->arr314[wheelIndex] = 0.25f;
+        racer->arr620[wheelIndex] = 0;
+        racer->arr88[wheelIndex][0] = 0;
+        racer->arr88[wheelIndex][1] = 0;
+        racer->arr88[wheelIndex][2] = 0;
     }
-    p->arr424[0] = p->unk610 * p->wheels[0].f10 * D_8007D034[p->unk842];
-    p->arr424[1] = p->unk610 * p->wheels[1].f10 * D_8007D034[p->unk842];
-    p->arr424[2] = p->unk610 * p->wheels[2].f10 * D_8007D034[p->unk842];
-    p->arr424[3] = p->unk610 * p->wheels[3].f10 * D_8007D034[p->unk842];
-    p->unk46C = p->wheels[2].f14 / 2.0f;
-    updateTurnRate(p);
-    p->unk720 = 0;
-    p->unk698 = 0;
-    p->unk700 = 0;
-    p->arr4C[0] = 0;
-    p->arr4C[1] = 0;
-    p->arr4C[2] = 0;
-    p->arr134[0] = 0;
-    p->arr134[1] = 0;
-    p->arr134[2] = 0;
-    p->unk444 = p->unk720;
-    for (j = 0; j < 4; j++) {
-        p->arr58[j][0] = 0;
-        p->arr58[j][1] = 0;
-        p->arr58[j][2] = 0;
+    racer->arr424[0] = racer->unk610 * racer->wheels[0].f10 * D_8007D034[racer->unk842];
+    racer->arr424[1] = racer->unk610 * racer->wheels[1].f10 * D_8007D034[racer->unk842];
+    racer->arr424[2] = racer->unk610 * racer->wheels[2].f10 * D_8007D034[racer->unk842];
+    racer->arr424[3] = racer->unk610 * racer->wheels[3].f10 * D_8007D034[racer->unk842];
+    racer->unk46C = racer->wheels[2].f14 / 2.0f;
+    updateTurnRate(racer);
+    racer->unk720 = 0;
+    racer->unk698 = 0;
+    racer->unk700 = 0;
+    racer->arr4C[0] = 0;
+    racer->arr4C[1] = 0;
+    racer->arr4C[2] = 0;
+    racer->arr134[0] = 0;
+    racer->arr134[1] = 0;
+    racer->arr134[2] = 0;
+    racer->unk444 = racer->unk720;
+    for (row = 0; row < 4; row++) {
+        racer->arr58[row][0] = 0;
+        racer->arr58[row][1] = 0;
+        racer->arr58[row][2] = 0;
     }
-    p->unk41C = 0;
-    p->unk458 = 0;
-    p->arr478[0] = 0;
-    p->arr478[1] = 0;
-    p->arr478[2] = 0;
-    p->arr478[3] = 0;
-    p->unk468 = 0;
-    p->unk470 = 0;
-    p->unk474 = 0;
-    p->unk43E = 0;
-    p->unk440 = 0;
-    p->arr448[0] = 0;
-    p->arr448[1] = 0;
-    p->arr448[2] = 0;
+    racer->unk41C = 0;
+    racer->unk458 = 0;
+    racer->arr478[0] = 0;
+    racer->arr478[1] = 0;
+    racer->arr478[2] = 0;
+    racer->arr478[3] = 0;
+    racer->unk468 = 0;
+    racer->unk470 = 0;
+    racer->unk474 = 0;
+    racer->unk43E = 0;
+    racer->unk440 = 0;
+    racer->arr448[0] = 0;
+    racer->arr448[1] = 0;
+    racer->arr448[2] = 0;
 }
-

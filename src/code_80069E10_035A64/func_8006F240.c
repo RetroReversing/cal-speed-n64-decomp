@@ -7,9 +7,9 @@ void sendSceneMessage(s32, s32);
 void setupMenuView(s32);
 void startCountdown(f32);
 void updateRacerInputState(void);
-extern s8 D_8007013C;
-extern s32 D_80070144;
-extern s16 D_800E2BB8;
+extern s8 gMenuFrameHold;
+extern s32 gSaveInitPending;
+extern s16 gActiveMenuScreen;
 extern s8 D_800E2BBA;
 extern u16 D_80134834;
 extern s8 D_80141B5C;
@@ -19,21 +19,21 @@ extern s32 gPlayMode;
 extern u8 gSavePadStartMask;
 extern u8 gSplitTimingOff;
 extern u32 nextMenuState;
-void func_8006F0A8(s16 arg0, u8 arg1);
+void runMenuScreen(s16 arg0, u8 arg1);
 
-void func_8006F240(void) {
-    u8 reset;
+/* Advances the start-menu flow (nextMenuState) one frame: handles the save-init request, the countdown start, and the transitions between menu screens. */ void func_8006F240(void) {
+    u8 resetRequested;
 
-    D_8007013C = 0;
-    reset = gSplitTimingOff == 2;
-    if (D_80070144 != 0) {
+    gMenuFrameHold = 0;
+    resetRequested = gSplitTimingOff == 2;
+    if (gSaveInitPending != 0) {
         initSaveSystem();
         if (gSavePadStartMask != 0) {
             nextMenuState = 0xE;
         }
-        D_80070144 = 0;
+        gSaveInitPending = 0;
     }
-    if (nextMenuState >= 0xF && nextMenuState == D_800E2BB8) {
+    if (nextMenuState >= 0xF && nextMenuState == gActiveMenuScreen) {
         if (isCountdownNearEnd() || handleStartMenuInput()) {
             switch (nextMenuState) {
             case 0xF:
@@ -58,29 +58,29 @@ void func_8006F240(void) {
     if (nextMenuState == 0x13 && (D_80134834 & 0xD000)) {
         nextMenuState = 0x11;
     }
-    if (reset) {
+    if (resetRequested) {
         D_80141B5C = 1;
-        func_8006F0A8(D_800E2BB8, 0);
-        D_800E2BB8 = -1;
+        runMenuScreen(gActiveMenuScreen, 0);
+        gActiveMenuScreen = -1;
         gSplitTimingOff = 0;
         D_800E2BBA = 0;
         gLastResetTime = 0;
         D_8014B184 = 0;
         gPlayMode = 1;
-    } else if (D_800E2BB8 != nextMenuState) {
-        func_8006F0A8(D_800E2BB8, 0);
-        if (D_800E2BB8 == 0x11) {
+    } else if (gActiveMenuScreen != nextMenuState) {
+        runMenuScreen(gActiveMenuScreen, 0);
+        if (gActiveMenuScreen == 0x11) {
             setupMenuView(1);
         }
         if (nextMenuState == 0x11) {
             startCountdown(10.0f);
         }
-        D_800E2BB8 = -1;
+        gActiveMenuScreen = -1;
         updateRacerInputState();
-        func_8006F0A8(nextMenuState, 1);
-        D_8007013C = nextMenuState == 0x13;
+        runMenuScreen(nextMenuState, 1);
+        gMenuFrameHold = nextMenuState == 0x13;
     } else {
-        func_8006F0A8(D_800E2BB8, 1);
+        runMenuScreen(gActiveMenuScreen, 1);
     }
 }
 

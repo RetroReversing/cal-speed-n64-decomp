@@ -53,7 +53,7 @@ extern PathRec gPathRecords[];
 extern TrackPath gTrackPaths[];
 extern f32 D_800E4CF0[][3];
 extern f32 D_800E4D50[][3];
-extern u8 D_80153278;
+extern u8 gColorZonesActive;
 extern s8 gSceneSlotCount;
 
 void func_8009CF00(s16 idx) {
@@ -161,7 +161,7 @@ void func_8009CF00(s16 idx) {
             scale = f;
         }
     }
-    if (D_80153278 != 0) {
+    if (gColorZonesActive != 0) {
         updateProximityScale(&gRacerStates[idx], &scale);
     }
     if (fabsf(vel[0]) * 4.0f < fabsf(vel[2])) {

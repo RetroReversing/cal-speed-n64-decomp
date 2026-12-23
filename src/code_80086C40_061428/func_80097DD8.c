@@ -10,12 +10,12 @@ float cosineF(float);
 float sinf(float);
 void multiplyVec3ByMat3(void *, void *, void *);
 void setSlotObjEntries(SlotObjX *obj, s32 entryCount, f32 *posTable, s16 itemId, s32 *valuePtr, u16 setFlags);
-extern f32 D_8009A228;
-extern f32 D_8009A22C;
-extern f32 D_8009A230;
-extern Vec3f D_8009A234[];
-extern s8 D_8009A264[];
-extern SlotObjX *D_800E4C50[];
+extern f32 kSlotBaseX;
+extern f32 kSlotBaseYSingle;
+extern f32 kSlotBaseYMulti;
+extern Vec3f kSlotOffsets[];
+extern s8 kSlotOrder[];
+extern SlotObjX *gSceneSlotObjs[];
 extern s16 gAnimGroupCount;
 extern u8 D_800EC928;
 extern SpeedRec D_8012C026[];
@@ -23,64 +23,64 @@ extern s8 gMirrorMode;
 extern Mtx43 gTransformMatrix[];
 extern s32 gPlayMode;
 
-void func_80097DD8(void) {
+/* Places each slot object's entries on an arc that spins with the group's speed, mirrored when the view is flipped; hides the objects when the play mode is not a race-style mode. */ void func_80097DD8(void) {
     s32 mode;
-    s32 i;
-    s32 j;
-    f32 a[3];
-    f32 b[3];
-    f32 speed;
-    f32 angle;
-    f32 c;
-    f32 s;
-    f32 base;
-    SlotObjX *p;
+    s32 group;
+    s32 entry;
+    f32 localPos[3];
+    f32 worldPos[3];
+    f32 spinSpeed;
+    f32 spinAngle;
+    f32 cosA;
+    f32 sinA;
+    f32 yBase;
+    SlotObjX *slotObj;
 
     if ((gPlayMode != 9 && gPlayMode != 10 && gPlayMode != 3 && gPlayMode != 0) || D_800EC928 == 0) {
         mode = -999;
     } else {
         mode = 0;
     }
-    for (i = 0; i < gAnimGroupCount; i++) {
-        p = D_800E4C50[i];
-        if (p == NULL) continue;
+    for (group = 0; group < gAnimGroupCount; group++) {
+        slotObj = gSceneSlotObjs[group];
+        if (slotObj == NULL) continue;
         if (mode == -999) {
-            setSlotObjEntries(p, 0, 0, -2, 0, 0x8000);
+            setSlotObjEntries(slotObj, 0, 0, -2, 0, 0x8000);
             continue;
         }
-        if (p->flags & 0x8000) setSlotObjEntries(p, 0, 0, -2, 0, (1 << i) | 0x40);
-        speed = D_8012C026[i].v * 1.15f * 0.001f;
-        if (speed < 0.0f) speed = -speed;
-        if (speed > 10.0f) speed = 10.0f;
-        angle = (0.0f - speed * 9.0f) * 0.017453292f;
-        if (gMirrorMode == 0) angle = -angle;
-        c = cosineF(angle);
-        s = sinf(angle);
-        for (j = 0; j < p->count; j++) {
-            mode = D_8009A264[j];
+        if (slotObj->flags & 0x8000) setSlotObjEntries(slotObj, 0, 0, -2, 0, (1 << group) | 0x40);
+        spinSpeed = D_8012C026[group].v * 1.15f * 0.001f;
+        if (spinSpeed < 0.0f) spinSpeed = -spinSpeed;
+        if (spinSpeed > 10.0f) spinSpeed = 10.0f;
+        spinAngle = (0.0f - spinSpeed * 9.0f) * 0.017453292f;
+        if (gMirrorMode == 0) spinAngle = -spinAngle;
+        cosA = cosineF(spinAngle);
+        sinA = sinf(spinAngle);
+        for (entry = 0; entry < slotObj->count; entry++) {
+            mode = kSlotOrder[entry];
             if (gMirrorMode == 0) {
-                a[0] = (D_8009A234[mode].x * c - D_8009A234[mode].y * s) + D_8009A228;
+                localPos[0] = (kSlotOffsets[mode].x * cosA - kSlotOffsets[mode].y * sinA) + kSlotBaseX;
                 if (gAnimGroupCount >= 2) {
-                    base = D_8009A230;
+                    yBase = kSlotBaseYMulti;
                 } else {
-                    base = D_8009A22C;
+                    yBase = kSlotBaseYSingle;
                 }
-                a[1] = (D_8009A234[mode].x * s + D_8009A234[mode].y * c) + base;
-                a[2] = D_8009A234[mode].z;
+                localPos[1] = (kSlotOffsets[mode].x * sinA + kSlotOffsets[mode].y * cosA) + yBase;
+                localPos[2] = kSlotOffsets[mode].z;
             } else {
-                a[0] = (-D_8009A234[mode].x * c + D_8009A234[mode].y * s) - D_8009A228;
+                localPos[0] = (-kSlotOffsets[mode].x * cosA + kSlotOffsets[mode].y * sinA) - kSlotBaseX;
                 if (gAnimGroupCount >= 2) {
-                    base = D_8009A230;
+                    yBase = kSlotBaseYMulti;
                 } else {
-                    base = D_8009A22C;
+                    yBase = kSlotBaseYSingle;
                 }
-                a[1] = (-D_8009A234[mode].x * s - D_8009A234[mode].y * c) + base;
-                a[2] = D_8009A234[mode].z;
+                localPos[1] = (-kSlotOffsets[mode].x * sinA - kSlotOffsets[mode].y * cosA) + yBase;
+                localPos[2] = kSlotOffsets[mode].z;
             }
-            multiplyVec3ByMat3(a, b, &gTransformMatrix[i]);
-            p->e[j].x = b[0] + gTransformMatrix[i].m[2][0] * 3200.0f;
-            p->e[j].y = b[1] + gTransformMatrix[i].m[2][1] * 3200.0f;
-            p->e[j].z = b[2] + gTransformMatrix[i].m[2][2] * 3200.0f;
+            multiplyVec3ByMat3(localPos, worldPos, &gTransformMatrix[group]);
+            slotObj->e[entry].x = worldPos[0] + gTransformMatrix[group].m[2][0] * 3200.0f;
+            slotObj->e[entry].y = worldPos[1] + gTransformMatrix[group].m[2][1] * 3200.0f;
+            slotObj->e[entry].z = worldPos[2] + gTransformMatrix[group].m[2][2] * 3200.0f;
         }
     }
 }

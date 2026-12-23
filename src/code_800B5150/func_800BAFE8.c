@@ -53,27 +53,30 @@ extern s32 gTintPalette[];
 extern s16 gDisplayMode;
 extern s32 gPlayMode;
 
+/* Builds the palette for one racer from its two tint levels (or from the colour
+ * lookup table for the current display mode), stores it in the racer's load
+ * block and loads the racer's numbered assets when in play mode 2. */
 void func_800BAFE8(s16 racer, u8 tintA, u8 tintB) {
     s8 nameBuf[0x18];
-    Blk200 table;
-    s8 type[8];
+    Blk200 palette;
+    s8 assetType[8];
     s32 i;
     Asset *asset;
 
-    table = gSoundBankBlock;
+    palette = gSoundBankBlock;
     if (gRandomRacerIds != 1 || gPlayMode == 2 || (racer == 0 || (racer == gRandomRacerIds && playerCount >= 2))) {
-        buildChannelCurveTable((s16 *) &table, gTintPalette[tintA], gTintPalette[tintB]);
+        buildChannelCurveTable((s16 *) &palette, gTintPalette[tintA], gTintPalette[tintB]);
     } else {
-        buildChannelCurveTable((s16 *) &table, gColorLookupTable->b[gDisplayMode].e[racer].colorA,
+        buildChannelCurveTable((s16 *) &palette, gColorLookupTable->b[gDisplayMode].e[racer].colorA,
                                gColorLookupTable->b[gDisplayMode].e[racer].colorB);
     }
     for (i = 0; i < 8; i++) {
-        asset = findNumberedAsset(racer, i, nameBuf, type);
+        asset = findNumberedAsset(racer, i, nameBuf, assetType);
         if (asset != NULL && gPlayMode == 2) {
             func_8000E0FC(asset->data, D_800EAE0C[racer].slot[i], asset->width * asset->height);
         }
     }
-    *gLoadBlocks[racer].palette = table;
+    *gLoadBlocks[racer].palette = palette;
     setSlotRecordWord(gSlotRecords[racer].f0, (s32) &gLoadBlocks[racer]);
 }
 

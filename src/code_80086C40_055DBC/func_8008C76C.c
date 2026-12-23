@@ -25,9 +25,9 @@ void assignLoadBlock(s32 id, s32 kind, s32 presetBlock);
 void initSlotFlags(s32, s32);
 s32 stepSlotRing(s32, s32, s32, s32);
 
-extern s32 D_80017658[];
-extern s32 D_8001C11C;
-extern s16 D_8008E1C0;
+extern s32 gRacerModelBytes[];
+extern s32 gDefaultRacerBytes;
+extern s16 gForcedRacerModel;
 extern SaveRow *gColorLookupTable;
 extern LoadSlot gLoadSlots[];
 extern LoadEntry gLoadEntries[];
@@ -41,13 +41,16 @@ extern u8 gSplitTimingOff;
 extern s16 gDisplayMode;
 extern Rec7 gRacerSlotEntries[];
 
+/* Chooses each racer's model and load bank for the race. With arg0 set, it sets up the eight
+ * load entries from pooled blocks (or forces one model for every racer when gForcedRacerModel is
+ * set); otherwise it picks the racer models, reusing a model when the pool is short, and loads them. */
 void func_8008C76C(s32 arg0) {
     s32 i;
     s32 j;
-    s32 count;
-    u8 v;
-    u8 w;
-    LoadSlot *slot;
+    s32 loadCount;
+    u8 model;
+    u8 altModel;
+    LoadSlot *loadSlot;
 
     if (gRandomRacerIds == 1) {
         initSlotFlags(0, gDisplayMode);
@@ -57,13 +60,13 @@ void func_8008C76C(s32 arg0) {
         initSlotFlags(1, -1);
     }
     if (arg0 & 0xFF) {
-        if (D_8008E1C0 != -1) {
+        if (gForcedRacerModel != -1) {
             for (i = 0; i < 21; i++) {
-                gRacerSlotEntries[i].b1 = D_8008E1C0;
+                gRacerSlotEntries[i].b1 = gForcedRacerModel;
                 gLoadValues[i] = gBankCount;
             }
-            acquireSlot(D_8008E1C0 + 0x29, 1);
-            assignLoadBlock(0, D_8008E1C0, 0);
+            acquireSlot(gForcedRacerModel + 0x29, 1);
+            assignLoadBlock(0, gForcedRacerModel, 0);
             return;
         }
         for (i = 20; i >= 0; i--) {
@@ -72,11 +75,11 @@ void func_8008C76C(s32 arg0) {
         for (i = 0; i < 8; i++) {
             if (i < 4 || playerCount >= 2) {
                 gLoadEntries[i].slot = findFreeLoadSlot();
-                slot = &gLoadSlots[gLoadEntries[i].slot];
-                slot->b1 = gBankCount++;
-                slot->size = ((u32) (D_8001C11C + 0xF) >> 4) * 0x10 + 0x400;
-                slot->addr = allocPoolBlock(slot->size, 0);
-                gLoadEntries[i].arg = slot->addr + ((u32) (D_8001C11C + 0xF) >> 4) * 0x10;
+                loadSlot = &gLoadSlots[gLoadEntries[i].slot];
+                loadSlot->b1 = gBankCount++;
+                loadSlot->size = ((u32) (gDefaultRacerBytes + 0xF) >> 4) * 0x10 + 0x400;
+                loadSlot->addr = allocPoolBlock(loadSlot->size, 0);
+                gLoadEntries[i].arg = loadSlot->addr + ((u32) (gDefaultRacerBytes + 0xF) >> 4) * 0x10;
             } else {
                 gLoadEntries[i].slot = 0xFF;
                 gLoadEntries[i].arg = 0;
@@ -86,7 +89,7 @@ void func_8008C76C(s32 arg0) {
         }
         return;
     }
-    count = 0;
+    loadCount = 0;
     for (i = 0; i < 21; i++) {
         if (i < 8) {
             if (gSplitTimingOff != 0 || gRacerModes[i].kind == 1) {
@@ -103,29 +106,29 @@ void func_8008C76C(s32 arg0) {
                         }
                     }
                 }
-                v = gRacerSlotEntries[i].b1;
-                w = v + 21;
+                model = gRacerSlotEntries[i].b1;
+                altModel = model + 21;
                 if (gRacerPaletteDisabled == 0) {
-                    gRacerSlotEntries[i].b2 = v;
-                    gRacerSlotEntries[i].b3 = w;
+                    gRacerSlotEntries[i].b2 = model;
+                    gRacerSlotEntries[i].b3 = altModel;
                 }
-                if (getPoolFreeBytes() < (u32) (D_80017658[gRacerSlotEntries[i].b1] + 0x200)) {
+                if (getPoolFreeBytes() < (u32) (gRacerModelBytes[gRacerSlotEntries[i].b1] + 0x200)) {
                     for (j = 0; j < 21; j++) {
                         if (findSlotById(gRacerSlotEntries[i].b1 + 0x29) < 0 &&
-                            getPoolFreeBytes() >= (u32) (D_80017658[gRacerSlotEntries[i].b1] + 0x200)) {
+                            getPoolFreeBytes() >= (u32) (gRacerModelBytes[gRacerSlotEntries[i].b1] + 0x200)) {
                             goto load;
                         }
                         gRacerSlotEntries[i].b1 = (gRacerSlotEntries[i].b1 + 1) % 21;
                     }
                     for (j = 0; j < 21; j++) {
-                        if (getPoolFreeBytes() >= (u32) (D_80017658[gRacerSlotEntries[i].b1] + 0x200)) {
+                        if (getPoolFreeBytes() >= (u32) (gRacerModelBytes[gRacerSlotEntries[i].b1] + 0x200)) {
                             goto load;
                         }
                         gRacerSlotEntries[i].b1 = (gRacerSlotEntries[i].b1 + 1) % 21;
                     }
                     do {
-                        j = randomFloat(count);
-                    } while (playerCount < count && gRacerSlotEntries[j].b1 >= 21);
+                        j = randomFloat(loadCount);
+                    } while (playerCount < loadCount && gRacerSlotEntries[j].b1 >= 21);
                     gRacerSlotEntries[i].b1 = gRacerSlotEntries[j].b1;
                     gLoadValues[i] = gLoadValues[j];
                     goto assign;
@@ -133,9 +136,9 @@ void func_8008C76C(s32 arg0) {
                 goto load;
             }
             if (gRacerModes[i].kind == 2) {
-                if (getPoolFreeBytes() < (u32) (D_80017658[gRacerSlotEntries[i].b1] + 0x200)) {
+                if (getPoolFreeBytes() < (u32) (gRacerModelBytes[gRacerSlotEntries[i].b1] + 0x200)) {
                     for (gRacerSlotEntries[i].b1 = 0; gRacerSlotEntries[i].b1 < 21; gRacerSlotEntries[i].b1++) {
-                        if (getPoolFreeBytes() >= (u32) (D_80017658[gRacerSlotEntries[i].b1] + 0x200)) {
+                        if (getPoolFreeBytes() >= (u32) (gRacerModelBytes[gRacerSlotEntries[i].b1] + 0x200)) {
                             goto load;
                         }
                     }
@@ -146,7 +149,7 @@ void func_8008C76C(s32 arg0) {
             load:
                 gLoadValues[i] = gBankCount;
                 acquireSlot(gRacerSlotEntries[i].b1 + 0x29, 1);
-                count++;
+                loadCount++;
             assign:
                 assignLoadBlock(i, gRacerSlotEntries[i].b1, 0);
                 continue;
