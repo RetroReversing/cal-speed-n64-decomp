@@ -106,7 +106,7 @@ extern u8 D_8012FDA4[4];
 extern u8 gBankCount;
 extern u8 gSoundBankBlock[];
 
-void func_80086DB8(CarObj *obj, s32 kind) {
+void initCarObject(CarObj *obj, s32 kind) {
     u16 id;
     s32 i;
 

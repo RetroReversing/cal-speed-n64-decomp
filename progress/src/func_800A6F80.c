@@ -50,15 +50,15 @@ void playMenuSound(s32);
 s32 stepSlotRing(s32, s32, s32, s32);
 void tintArrowPalette(s32, s32);
 
-extern s32 D_800AAC60[];
+extern s32 gCarouselSpinState[];
 extern s32 gPlayerTintModes[];
 extern s32 D_800AAC70[];
-extern s32 D_800AAC78[];
+extern s32 gCarouselSpinFrames[];
 extern s32 D_800AAC88;
-extern s32 D_800AAE4C[];
+extern s32 gCarouselInputDir[];
 extern const s32 D_800D87BC;
 extern ClampObj gPlayerClampObjs[][4];
-extern s32 D_800E5328[];
+extern s32 gCarouselHomeDir[];
 extern s32 D_801426FC;
 extern PlayerRec gPlayerTintFades[];
 extern s32 gPlayer1Character[];
@@ -85,11 +85,11 @@ void func_800A6F80(void) {
         D_800AAC70[player] = gPlayerTintModes[player];
         if (gPlayerTintFades[player].pressed & 0x4000) {
             playMenuSound(0x56);
-            if (D_800AAE4C[player] != -1) {
-                D_800AAE4C[player] = -1;
+            if (gCarouselInputDir[player] != -1) {
+                gCarouselInputDir[player] = -1;
                 gPlayerClampObjs[player][gPlayer1Character[player]].timer += D_800D87BC * 8;
                 gPlayerClampObjs[player][gPlayer1Character[player]].timer %= D_800D87BC * 8;
-            } else if (D_800AAC60[0] == 0 && D_800AAC60[1] == 0) {
+            } else if (gCarouselSpinState[0] == 0 && gCarouselSpinState[1] == 0) {
                 D_801426FC = 1;
                 D_800AAC88 = 1;
             }
@@ -98,9 +98,9 @@ void func_800A6F80(void) {
             gPlayerTintFades[player].obj->e[TINT_ID].id = gPlayerColorIds[player][TINT_ID];
             gPlayerTintFades[player].obj->e[TINT_ID].colorA = gTintPalette[gPlayerSlotIdsA[player][TINT_ID]];
             gPlayerTintFades[player].obj->e[TINT_ID].colorB = gTintPalette[gPlayerSlotIdsB[player][TINT_ID]];
-            D_800AAE4C[player] = TINT_ID;
+            gCarouselInputDir[player] = TINT_ID;
         }
-        if (D_800AAE4C[player] == -1) {
+        if (gCarouselInputDir[player] == -1) {
             if (gPlayerTintFades[player].pressed & 0x800) {
                 playMenuSound(0x52);
                 if (--gPlayerTintModes[player] < 0) {
@@ -153,10 +153,10 @@ void func_800A6F80(void) {
                 dir = (gPlayerTintFades[player].held & 0x200) ? -1 : 1;
                 switch (gPlayerTintModes[player]) {
                 case 0:
-                    if ((dir == -1 && D_800AAC60[player] != -1) || (dir == 1 && D_800AAC60[player] != 1)) {
-                        if (D_800AAC60[player] == 0) {
-                            D_800AAC78[player] = D_800D87BC;
-                            D_800E5328[player] = dir;
+                    if ((dir == -1 && gCarouselSpinState[player] != -1) || (dir == 1 && gCarouselSpinState[player] != 1)) {
+                        if (gCarouselSpinState[player] == 0) {
+                            gCarouselSpinFrames[player] = D_800D87BC;
+                            gCarouselHomeDir[player] = dir;
                             pos = gPlayer1Character[player] - 2;
                             if (pos < 0) {
                                 pos = gPlayer1Character[player] + 2;
@@ -167,10 +167,10 @@ void func_800A6F80(void) {
                             gPlayerClampObjs[player][pos].tint = slot;
                             gSlotRing[slot].pos = pos;
                             gSlotRing[slot].used = 0;
-                        } else if (D_800AAC60[player] != dir) {
-                            D_800AAC78[player] = D_800D87BC - D_800AAC78[player];
+                        } else if (gCarouselSpinState[player] != dir) {
+                            gCarouselSpinFrames[player] = D_800D87BC - gCarouselSpinFrames[player];
                         }
-                        D_800AAC60[player] = dir;
+                        gCarouselSpinState[player] = dir;
                         if (player == 0) {
                             gPlayer1Character[player] += dir;
                         } else {

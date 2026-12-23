@@ -47,7 +47,10 @@ extern s32 D_800DBDB8;
 extern u8 gBankCount;
 extern Entry sMenuSlots[];
 
-s32 func_800B54EC(f32 *pos) {
+/* Adds one menu slot (up to 10) at the given position. It copies the identity-based rotation
+ * into the slot's matrices, spawns the front and back plate objects, and copies the shared
+ * plate textures into the slot's banks. Returns the new slot index, or -1 if the table is full. */
+s32 addMenuSlot(f32 *pos) {
     f32 mat[9];
     s32 assetIndex;
     Color32 color;

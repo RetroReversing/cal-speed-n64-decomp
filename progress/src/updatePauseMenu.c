@@ -43,8 +43,8 @@ typedef struct {
 
 extern PadState6 D_8001E5EC[];
 extern s8 D_80020ACA;
-extern s32 gPauseActivePlayer;
 extern s32 gPauseMenuInitDone;
+extern s32 gPauseActivePlayer;
 extern s8 D_800949B8;
 extern char D_800D2AD0[];
 extern char D_800D2B38[];
@@ -73,11 +73,14 @@ extern IndexedRow buttonsPressed[];
 #define MENU_STATE D_80020ACA
 #define PAD_STATE D_8001E5EC
 
+/* Runs the pause menu while the game is in pause mode (3 or 10). The first player to press
+ * start owns the menu; it moves the cursor, opens the audio and preset screens, and on
+ * exit or continue it restores the saved choices and clears the menu state. */
 void updatePauseMenu(void) {
     s32 done;
     s32 result;
     u16 buttons;
-    s8 state;
+    s8 menuState;
 
     if ((gPlayMode != 3) && (gPlayMode != 10)) {
         return;
@@ -233,11 +236,11 @@ void updatePauseMenu(void) {
         return;
     }
     if (buttons & 0x4000) {
-        state = MENU_STATE;
-        if (state == 1) {
+        menuState = MENU_STATE;
+        if (menuState == 1) {
             playMenuSound(0x56);
             gPauseMenuCursor = 0;
-            gPauseMenuExit = state;
+            gPauseMenuExit = menuState;
         }
     }
     if (buttonsPressed[gPauseActivePlayer].m0 & 0x800) {

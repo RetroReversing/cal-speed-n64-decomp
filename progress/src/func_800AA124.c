@@ -71,15 +71,15 @@ void updateAnimGroups(void);
 void updatePlayerHudTints(void);
 void updatePlayerPresets(s32);
 void func_800A6F80(void);
-void func_800A7ED8(void);
+void updateCharSelectCarousel(void);
 void drawPlayerSetupInfo(void);
 
 extern s32 gPlayerTintModes[];
 extern s32 D_800AAC88;
 extern s32 D_800AAC8C;
-extern f32 D_800AADF8[];
-extern s32 D_800AAE4C[];
-extern s32 D_800AAE54;
+extern f32 gCarouselSlotYOffsets[];
+extern s32 gCarouselInputDir[];
+extern s32 gCarouselFinished;
 extern s32 D_800AAF24;
 extern const s32 D_800D8750;
 extern s32 D_800D8754;
@@ -126,8 +126,8 @@ void func_800AA124(void) {
         gHudTintObj[4].x = 0xC6;
         gHudTintObj[5].x = 0xD5;
     }
-    if ((D_800AAE54 != 0) || (drawPlayerSetupInfo(), D_800AAE54 != 0)) {
-        if (((playerCount == 1) && (D_800AAE4C[0] != -1)) || ((playerCount == 2) && (D_800AAE4C[0] != -1) && (D_800AAE4C[1] != -1))) {
+    if ((gCarouselFinished != 0) || (drawPlayerSetupInfo(), gCarouselFinished != 0)) {
+        if (((playerCount == 1) && (gCarouselInputDir[0] != -1)) || ((playerCount == 2) && (gCarouselInputDir[0] != -1) && (gCarouselInputDir[1] != -1))) {
             switch (updatePlayerSetupScreen()) {
             case 0:
                 break;
@@ -148,13 +148,13 @@ void func_800AA124(void) {
                                 k = gSlotRing[j].pos;
                             }
                             pos[0] = gPlayerClampObjs[side][k].pos.x;
-                            pos[1] = gPlayerClampObjs[side][k].pos.y - D_800AADF8[j % 21];
+                            pos[1] = gPlayerClampObjs[side][k].pos.y - gCarouselSlotYOffsets[j % 21];
                             pos[2] = gPlayerClampObjs[side][k].pos.z;
                             updateRacerDisplay(j, side, gPlayerSlotIdsA[side][j % 21], gPlayerSlotIdsB[side][j % 21], pos,
                                           gPlayerClampObjs[side][k].basis, 0);
                         }
                     }
-                    D_800AAE4C[i] = -1;
+                    gCarouselInputDir[i] = -1;
                     gPlayerClampObjs[i][gPlayer1Character[i]].timer += D_800D87BC * 8;
                     gPlayerClampObjs[i][gPlayer1Character[i]].timer %= D_800D87BC * 8;
                 }
@@ -181,25 +181,25 @@ void func_800AA124(void) {
                 if (playerCount >= 2) {
                     setDisplayEntryBit4(gHudTintObj[1].entry, 1);
                 }
-                D_800AAE54 = 0;
+                gCarouselFinished = 0;
                 break;
             case 1:
                 for (i = 0; i < playerCount; i++) {
                     gRacerSlotEntries[gPlayerTintFades[i].slot].state = 0xA0;
-                    gRacerSlotEntries[gPlayerTintFades[i].slot].player = D_800AAE4C[i];
-                    gRacerSlotEntries[gPlayerTintFades[i].slot].idA = gPlayerSlotIdsA[i][D_800AAE4C[i]];
-                    gRacerSlotEntries[gPlayerTintFades[i].slot].idB = gPlayerSlotIdsB[i][D_800AAE4C[i]];
-                    gPlayerTintFades[i].obj->flags = (gPlayerTintFades[i].obj->flags & ~0x1F) | D_800AAE4C[i];
+                    gRacerSlotEntries[gPlayerTintFades[i].slot].player = gCarouselInputDir[i];
+                    gRacerSlotEntries[gPlayerTintFades[i].slot].idA = gPlayerSlotIdsA[i][gCarouselInputDir[i]];
+                    gRacerSlotEntries[gPlayerTintFades[i].slot].idB = gPlayerSlotIdsB[i][gCarouselInputDir[i]];
+                    gPlayerTintFades[i].obj->flags = (gPlayerTintFades[i].obj->flags & ~0x1F) | gCarouselInputDir[i];
                     markSaveRange(&gPlayerTintFades[i].obj->flags, 4);
                 }
                 gPlayMode = 7;
                 setupPlayerSelectObjects(0);
                 updatePlayerPresets(0);
-                D_800AAE4C[0] = -1;
-                D_800AAE4C[1] = -1;
+                gCarouselInputDir[0] = -1;
+                gCarouselInputDir[1] = -1;
                 gPlayerTintModes[0] = 0;
                 gPlayerTintModes[1] = 0;
-                D_800AAE54 = 0;
+                gCarouselFinished = 0;
                 D_800AAF24 = 0;
                 break;
             }
@@ -211,8 +211,8 @@ void func_800AA124(void) {
             resetSceneState(1);
             acquireSlot(4, 0);
             setupMenuView(1);
-            D_800AAE4C[0] = -1;
-            D_800AAE4C[1] = -1;
+            gCarouselInputDir[0] = -1;
+            gCarouselInputDir[1] = -1;
             gPlayerTintModes[0] = 0;
             gPlayerTintModes[1] = 0;
             if (gRandomRacerIds == 1) {
@@ -222,12 +222,12 @@ void func_800AA124(void) {
             } else {
                 gPlayMode = 1;
             }
-            D_800AAE54 = 0;
+            gCarouselFinished = 0;
             D_800AAF24 = 0;
         }
     } else {
         updatePlayerHudTints();
-        func_800A7ED8();
+        updateCharSelectCarousel();
         if (D_801426FC != 0) {
             if (D_800AAC88 != 0) {
                 racerBodies.z -= D_800D8750;
@@ -244,7 +244,7 @@ void func_800AA124(void) {
                     D_800AAC8C = 0;
                     D_801426FC = 0;
                     D_800AAC88 = 0;
-                    D_800AAE54 = 1;
+                    gCarouselFinished = 1;
                     func_800A6F80();
                 }
             } else {

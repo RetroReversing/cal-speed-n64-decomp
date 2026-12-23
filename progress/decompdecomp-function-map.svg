@@ -2207,7 +2207,7 @@
 <g><title>updatePlayerEngineSounds: {&#x27;matched&#x27;: 1}</title>
 <rect x="110.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8007DCF4: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateRacerSensorSounds: {&#x27;matched&#x27;: 1}</title>
 <rect x="120.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>updateRacerImpactSensors: {&#x27;matched&#x27;: 1}</title>
@@ -2351,7 +2351,7 @@
 <g><title>waitForPromptConfirm: {&#x27;matched&#x27;: 1}</title>
 <rect x="590.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80086DB8: {&#x27;matched&#x27;: 1}</title>
+<g><title>initCarObject: {&#x27;matched&#x27;: 1}</title>
 <rect x="600.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>updateTrackPreviewScreen: {&#x27;matched&#x27;: 1}</title>
@@ -3179,7 +3179,7 @@
 <g><title>func_800A6F80: {&#x27;matched&#x27;: 1}</title>
 <rect x="150.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800A7ED8: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateCharSelectCarousel: {&#x27;matched&#x27;: 1}</title>
 <rect x="160.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_800A8790: {&#x27;matched&#x27;: 1}</title>
@@ -3377,7 +3377,7 @@
 <g><title>releaseEntryTable: {&#x27;matched&#x27;: 1}</title>
 <rect x="810.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800B54EC: {&#x27;matched&#x27;: 1}</title>
+<g><title>addMenuSlot: {&#x27;matched&#x27;: 1}</title>
 <rect x="20.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>setMenuSlotEntry: {&#x27;matched&#x27;: 1}</title>

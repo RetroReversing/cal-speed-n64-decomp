@@ -2901,7 +2901,7 @@
   "score_after": 10397
  },
  {
-  "function": "func_800A7ED8",
+  "function": "updateCharSelectCarousel",
   "text": "Profile probe: this saved C scores 28236 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -fschedule-insns -fschedule-insns2 (5 functions of this project were built with it), 34511 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1796255504.490779,
@@ -7684,6 +7684,14 @@
   "score_after": 16364
  },
  {
+  "function": "recordRaceResultsToSave",
+  "text": "Releasing now: this session made one compile on the best candidate (69f594d021bafb0e56c8, score 13190) with no improvement, and I cannot get closer in this session. Reason: the 2048-byte body has 249 differing rows (100 register, 57 reordered, 29 inserted, 35 deleted), and the previous agent already logged 46 trials. The first mismatch (row 8, `move $t2,$zero` vs `move $t0,$zero`) is loop-counter register allocation in the first 8-iteration loop over D_80061918; fixing it likely needs a restructured loop, not a one-line edit. Next step: rewrite the first loop with an explicit counter the compiler keeps in $t2, then compare the switch on arg1 (case 0 falls through into default) against get_assembly before touching the sort loop.",
+  "by": "claude-haiku-72",
+  "created_at": 1797213421.8780239,
+  "score_before": 13190,
+  "score_after": 13190
+ },
+ {
   "function": "solveTyreFriction",
   "text": "Stopping this claim for the session. Compiled the supplied draft under the function's own profile: score 24380 (49.9%), worse than the saved best 22105; the -ffast-math profile gave 21965 (54.9%), also not a match. Mismatch is structural: the target spills $s3/$s4 with different slot order, keeps arg3 in $f12 and copies it to $f30, uses 7 bc1fl branches and 4 sqrtf calls, while the draft emits many `c.eq.s` NaN self-compares and `bc1t` chains. The draft also has an implicit fabsf declaration warning. Not attempted further: this is a multi-block control-flow rewrite, not a single edit. Next step: restore saved_best (22105), then rewrite the `temp_fa0 == temp_fv1_5` / `!(temp_ft0 <= temp_fa0)` branch block so its bc1fl chain matches the target before touching register choice.\nfull draft under the function's own profile, one compile\nscore 24380, worse than saved best 22105; the fast-math profile gave 21965",
   "by": "claude-haiku-72",
@@ -7746,7 +7754,7 @@
   "score_after": 10727
  },
  {
-  "function": "func_800A7ED8",
+  "function": "updateCharSelectCarousel",
   "text": "Compiled saved candidate 3ac6032edb5992237b35 (+ void func_800C8AB4 prototype fix, revision 1c31478f65f92a582018): score 32501, unchanged. Local repairs (loop counter rename, call init, declaration order, signedness) all stayed at 32501 or worse (u32 sp20 gave 33101). Frame is the first mismatch: target addiu $sp,-0x108 vs candidate -0xd0, so the local/spill layout is wrong and the loop body is mis-structured (raw address diffs show D_800E5328/D_800AAC80 swapped in the loop). Draft needs a restructure, not repairs. Next step: rebuild the locals from the target frame offsets (ra at 0xDC, s7 at 0xD4, sp30 buffer for func_800C88EC) and re-derive the loop body from the assembly before touching registers.",
   "by": "claude-haiku-73",
   "created_at": 1797213850.599277,
@@ -7755,7 +7763,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:80811c070756a7cd306d1fbca8dcef0583c31b4e1bf2a3afe3768e4e8acc4e67"
  },
  {
-  "function": "func_8007DCF4",
+  "function": "updateRacerSensorSounds",
   "text": "Cannot get closer with local repairs: best measured score is 16164 (revision 3bd3162c63c95ccfa8f6, short temp_fv1), still 298 differing rows. The frame (-0x58 target vs -0x60) and the outer-loop register allocation (target keeps the arg0 copy in $s7, candidate in $s2) are wrong, and the m2c draft is goto-heavy with a switch translated through a shared block. Releasing so a rewrite can start from the assembly: write the outer loop as a plain for over the 2 slots, keep arg0 in a local that lands in $s7, and rebuild the switch from the target jump table. Next step: rewrite the outer loop from get_assembly, then compile.",
   "by": "claude-haiku-73",
   "created_at": 1797213945.2661629,
@@ -7764,7 +7772,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:f9ef44604be349f9f3d31452a5f388304fd239cb2448e33a4d2d9af73f4bd12d"
  },
  {
-  "function": "func_80086DB8",
+  "function": "initCarObject",
   "text": "Cannot get closer with local repairs in this session: best measured 34455 (revision ca8763dac4c6c74320ce, variant 1), about 400 mismatch rows remain. Repairs are exhausted at the operand level; the switch structure of the draft (three switches on arg1 with fall-through blocks and undeclared tables D_800D6DF4, D_800F8050, D_80141BC8, D_800954EC) is the real problem. Next step: map the target's switch and jump tables from get_assembly, then rewrite the function body from the assembly, starting with the first 0x40 bytes of prologue and the arg1 switch.",
   "by": "claude-haiku-73",
   "created_at": 1797214010.484971,
@@ -7773,7 +7781,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:ea139d93e963338f21e34924808e1f50dbe5541269ebbf5dfea988eecef21670"
  },
  {
-  "function": "func_800B54EC",
+  "function": "addMenuSlot",
   "text": "Stalled. Saved best 36499 (draft e376700fede631bbd963) is an m2c draft with an uninitialized sp46 and an undefined M2C_UNALIGNED32; I did not tune it. Rewrote the whole function from assembly: frame, table-entry stores at D_80141150..D_801411B0 indexed by D_800B71A4*0x74, the two func_800C99FC table entries, and six 0x200-byte copies using func_800CA3F8 results +0x14. Two compiles: first failed because gcc-2.7.2-kmc rejects __attribute__((packed)). Without packed the rewrite scored 49921 with a 0x90 frame, so it is worse than saved best. Main blocker: the unaligned copy branch in the target is 8 lwl/lwr pairs per 16 bytes for both src and dst, selected by ((src|dst)&3). Plain u32 copies do not reproduce it.\nFull C rewrite with plain u32 copy loops and an 8-byte sp40 buffer (candidate 4bf4f7fb10cda388fd0b, score 49921, frame 0x90 vs target 0x60).\nWorse than saved best 36499; frame and copy shape wrong, lwl/lwr absent.",
   "by": "claude-haiku-72",
   "created_at": 1797214037.1530821,
@@ -9691,7 +9699,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:9e0ee7f75738b9a3297d5239b2fa80ca93a30ab75bcbfe2c70cd16ec177d0d1d"
  },
  {
-  "function": "func_800B54EC",
+  "function": "addMenuSlot",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 33704 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -fschedule-insns -fschedule-insns2 (7 functions of this project were built with it), 39079 under its own settings (the saved C: 36499); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797743368.1543639,
@@ -9700,7 +9708,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:cdf813438fc1cc01f3f2e0c5815fc82ae59cada8f6894222c3d17f88b2fa04a1"
  },
  {
-  "function": "func_800A7ED8",
+  "function": "updateCharSelectCarousel",
   "text": "Profile probe: this saved C scores 25976 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -fschedule-insns -fschedule-insns2 (7 functions of this project were built with it), 32501 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797743372.8382459,
@@ -10419,7 +10427,7 @@
   "score_after": 347
  },
  {
-  "function": "func_8007DCF4",
+  "function": "updateRacerSensorSounds",
   "text": "Matched (0). Scaffolding the match relies on: (1) an empty `do { } while (0);` after the sndB line; its loop-end note breaks CSE1's block, which keeps the target's copy of r before `% 4`; (2) dead float product keep-alives: `thr = max*0.01f; if (thr < 0.0f) { j = 1; }`, `j = (u32)thr;` and the `max*0.001f` block in the vec section. Removing any of them costs 105-1925. The Sensor record is updateImpactSensor's, with x/y/z as vec[3]. The final switch needs separate case 1 and case 2/3 bodies, and the s6A2 switch needs separate case 2 and 3 bodies.",
   "by": "manual-98505c479f6249eb",
   "created_at": 1797999414.716434,
@@ -10445,7 +10453,7 @@
   "score_after": 347
  },
  {
-  "function": "func_800B54EC",
+  "function": "addMenuSlot",
   "text": "Profile probe: this saved C scores 26508 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -fschedule-insns -fschedule-insns2 (8 functions of this project were built with it), 36499 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1798013288.590024,
@@ -10598,13 +10606,5 @@
   "score_before": 12033,
   "score_after": 12033,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:4049831c3a65404e73cea91e3edc5ed5720b4d547e00073f0ebda2f4badd542e:8052e7840702dc4451c377b0a27003aa7f5323a2877ceb9d0863d8f883cfb599"
- },
- {
-  "function": "recordRaceResultsToSave",
-  "text": "Releasing now: this session made one compile on the best candidate (69f594d021bafb0e56c8, score 13190) with no improvement, and I cannot get closer in this session. Reason: the 2048-byte body has 249 differing rows (100 register, 57 reordered, 29 inserted, 35 deleted), and the previous agent already logged 46 trials. The first mismatch (row 8, `move $t2,$zero` vs `move $t0,$zero`) is loop-counter register allocation in the first 8-iteration loop over D_80061918; fixing it likely needs a restructured loop, not a one-line edit. Next step: rewrite the first loop with an explicit counter the compiler keeps in $t2, then compare the switch on arg1 (case 0 falls through into default) against get_assembly before touching the sort loop.",
-  "by": "claude-haiku-72",
-  "created_at": 1797213421.8780239,
-  "score_before": 13190,
-  "score_after": 13190
  }
 ]
