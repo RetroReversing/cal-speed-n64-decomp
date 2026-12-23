@@ -1,7 +1,7 @@
 {
  "format": 3,
- "saved_at": 1798047895.917732,
- "revision": 3352,
+ "saved_at": 1798048064.154837,
+ "revision": 3355,
  "title": "CAL SPEED",
  "platform": "n64",
  "game": {
@@ -4223,11 +4223,10 @@
    "readable": true,
    "build": "src/code_80078860/loadVehicleFrames.c"
   },
-  "func_80078AE8": {
+  "initRacerColorZones": {
    "vram": 2147977960,
    "matched_by": "manual-6887d4fe012e4858",
-   "readable": false,
-   "build": "src/code_80078860/func_80078AE8.c"
+   "readable": true
   },
   "isColorKeyInRange": {
    "vram": 2147979764,
@@ -4238,8 +4237,7 @@
   "lookupRacerColorValue": {
    "vram": 2147979896,
    "matched_by": "manual-06929a2f62474ce9",
-   "readable": true,
-   "build": "src/code_80078860/lookupRacerColorValue.c"
+   "readable": true
   },
   "func_80079368": {
    "vram": 2147980136,
@@ -4249,8 +4247,7 @@
   "updateProximityScale": {
    "vram": 2147986972,
    "matched_by": "manual-795401656dce488e",
-   "readable": true,
-   "build": "src/code_8007AE1C/updateProximityScale.c"
+   "readable": true
   },
   "isPointInTriggerBox": {
    "vram": 2147987388,
@@ -5310,8 +5307,7 @@
   "updatePakCheckState": {
    "vram": 2148091572,
    "matched_by": "autopilot",
-   "readable": true,
-   "build": "src/code_80086C40_05DD04/updatePakCheckState.c"
+   "readable": true
   },
   "resetBeforeSceneLoad": {
    "vram": 2148091708,
@@ -5714,8 +5710,7 @@
   "func_8009CF00": {
    "vram": 2148126464,
    "matched_by": "manual-5f3ee11b58e2430b",
-   "readable": false,
-   "build": "src/code_80086C40_066550/func_8009CF00.c"
+   "readable": false
   },
   "setRacerTargetFromPoint": {
    "vram": 2148129448,
@@ -5824,8 +5819,7 @@
   "updateRaceFrame": {
    "vram": 2148135860,
    "matched_by": "autopilot",
-   "readable": true,
-   "build": "src/code_80086C40_068A04/updateRaceFrame.c"
+   "readable": true
   },
   "updateAllRacerFrames": {
    "vram": 2148136100,
@@ -6902,11 +6896,10 @@
    "readable": true,
    "build": "src/code_800B5150/resolveTrackAssets.c"
   },
-  "func_800B989C": {
+  "updateColorAnimations": {
    "vram": 2148243612,
    "matched_by": "manual-40d288c577cc43bc",
-   "readable": false,
-   "build": "src/code_800B5150/func_800B989C.c"
+   "readable": true
   },
   "buildNameIdTables": {
    "vram": 2148245452,
@@ -12522,7 +12515,7 @@
    "status": "open"
   },
   {
-   "name": "func_80078AE8",
+   "name": "initRacerColorZones",
    "vram": 2147977960,
    "size": 1804,
    "status": "open"
@@ -15288,7 +15281,7 @@
    "status": "open"
   },
   {
-   "name": "func_800B989C",
+   "name": "updateColorAnimations",
    "vram": 2148243612,
    "size": 1840,
    "status": "open"
@@ -21578,6 +21571,12 @@
    "kind": "func"
   },
   {
+   "name": "initRacerColorZones",
+   "address": 2147977960,
+   "size": 1804,
+   "kind": "func"
+  },
+  {
    "name": "isColorKeyInRange",
    "address": 2147979764,
    "size": 132,
@@ -24800,6 +24799,12 @@
    "kind": "func"
   },
   {
+   "name": "updateColorAnimations",
+   "address": 2148243612,
+   "size": 1840,
+   "kind": "func"
+  },
+  {
    "name": "buildNameIdTables",
    "address": 2148245452,
    "size": 232,
@@ -25193,6 +25198,18 @@
    "name": "gActiveNodeList",
    "address": 2148267052,
    "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "gPaletteFrameB",
+   "address": 2148267056,
+   "size": 0,
+   "kind": "data"
+  },
+  {
+   "name": "gPaletteFrameA",
+   "address": 2148267088,
+   "size": 0,
    "kind": "data"
   },
   {
@@ -27320,9 +27337,21 @@
    "kind": "data"
   },
   {
+   "name": "gNextColorZoneTime",
+   "address": 2148416832,
+   "size": 4,
+   "kind": "data"
+  },
+  {
    "name": "gColorKeyCount",
    "address": 2148416836,
    "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "gRacerColorValues",
+   "address": 2148416856,
+   "size": 0,
    "kind": "data"
   },
   {
@@ -29258,6 +29287,12 @@
    "kind": "data"
   },
   {
+   "name": "gColorZonesActive",
+   "address": 2148872824,
+   "size": 1,
+   "kind": "data"
+  },
+  {
    "name": "gObjectRecords",
    "address": 2148873040,
    "size": 0,
@@ -29474,7 +29509,7 @@
    "kind": "data"
   },
   {
-   "name": "gRacerColorFlags",
+   "name": "gRacerColorZones",
    "address": 2148979088,
    "size": 0,
    "kind": "data"
@@ -30965,13 +31000,23 @@
    "source": "match"
   },
   {
+   "address": 2148267056,
+   "type": "u16[]",
+   "source": "match"
+  },
+  {
+   "address": 2148267088,
+   "type": "u16[]",
+   "source": "match"
+  },
+  {
    "address": 2148268140,
-   "type": "ColorAnim *[]",
+   "type": "PaletteAnim *[]",
    "source": "match"
   },
   {
    "address": 2148268204,
-   "type": "ColorAnim *",
+   "type": "PaletteAnim *",
    "source": "match"
   },
   {
@@ -31016,7 +31061,7 @@
   },
   {
    "address": 2148308352,
-   "type": "char[]",
+   "type": "f32[]",
    "source": "match"
   },
   {
@@ -31835,8 +31880,18 @@
    "source": "match"
   },
   {
+   "address": 2148416832,
+   "type": "f32",
+   "source": "match"
+  },
+  {
    "address": 2148416836,
    "type": "s32",
+   "source": "match"
+  },
+  {
+   "address": 2148416856,
+   "type": "s32[]",
    "source": "match"
   },
   {
@@ -32411,7 +32466,7 @@
   },
   {
    "address": 2148499536,
-   "type": "PoolTable[]",
+   "type": "Slot_800F8050[]",
    "source": "match"
   },
   {
@@ -33392,6 +33447,11 @@
   {
    "address": 2148872796,
    "type": "PathTable[]",
+   "source": "match"
+  },
+  {
+   "address": 2148872824,
+   "type": "s8",
    "source": "match"
   },
   {

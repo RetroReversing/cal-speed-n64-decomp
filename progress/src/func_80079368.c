@@ -78,7 +78,7 @@ void sampleKeyTrack(f32 *pos, f32 *mat, void *track, f32 t);
 void rotateObjectByAngles(f32 *angles, f32 *mat);
 void *memcpy(void *, const void *, u32);
 
-extern f32 D_800E3D40;
+extern f32 gNextColorZoneTime;
 extern s32 D_800E3D48;
 extern s32 D_800E3D4C;
 extern f32 gGameTime;
@@ -94,7 +94,7 @@ extern s32 gTintPalette[2][21];
 extern SkinRecord D_8014B6E8[];
 extern Racer gRacerRecords[];
 extern s8 D_8016D186;
-extern Zone gRacerColorFlags[];
+extern Zone gRacerColorZones[];
 
 #define CROSS(d, a, b) \
     (d)[0] = (a)[1] * (b)[2] - (a)[2] * (b)[1]; \
@@ -132,13 +132,13 @@ void func_80079368(f32 arg0) {
     other = &gRacerRecords[second];
     count = 0;
     for (i = 0; i < 4; i++) {
-        count += gRacerColorFlags[i].flags & 1;
+        count += gRacerColorZones[i].flags & 1;
     }
-    if (count < D_8016D186 && !(gGameTime < D_800E3D40) && (other->zone == -1 || racer->zone == -1)
+    if (count < D_8016D186 && !(gGameTime < gNextColorZoneTime) && (other->zone == -1 || racer->zone == -1)
         && (D_800E3D48 < D_800EC908[0].count || D_800E3D4C > 0)) {
         slot = randomFloat(4.0f);
 again:
-        if (gRacerColorFlags[slot].flags & 1) {
+        if (gRacerColorZones[slot].flags & 1) {
             if (slot == 3) {
                 slot = 0;
             } else {
@@ -146,10 +146,10 @@ again:
             }
             goto again;
         }
-        gRacerColorFlags[slot].nearFirst = 0;
-        gRacerColorFlags[slot].nearSecond = 0;
-        gRacerColorFlags[slot].kind = randomFloat(2.0f);
-        if (gRacerColorFlags[slot].kind == 0) {
+        gRacerColorZones[slot].nearFirst = 0;
+        gRacerColorZones[slot].nearSecond = 0;
+        gRacerColorZones[slot].kind = randomFloat(2.0f);
+        if (gRacerColorZones[slot].kind == 0) {
             D_8013440C = D_800E3D48;
             for (;;) {
                 f32 dist;
@@ -176,7 +176,7 @@ again:
                 goto update;
             }
             D_800E3D48 = D_8013440C;
-            gRacerColorFlags[slot].key = D_8013440C;
+            gRacerColorZones[slot].key = D_8013440C;
         } else {
             D_8013440C = D_800E3D4C;
             for (;;) {
@@ -204,87 +204,87 @@ again:
                 goto update;
             }
             D_800E3D4C = D_8013440C;
-            gRacerColorFlags[slot].key = D_8013440C;
+            gRacerColorZones[slot].key = D_8013440C;
         }
-        gRacerColorFlags[slot].flags |= 1;
+        gRacerColorZones[slot].flags |= 1;
         memcpy(D_8014B6E8[slot].palette, gSoundBankBlock, 0x200);
         buildChannelCurveTable(D_8014B6E8[slot].palette, gTintPalette[0][(s32) randomFloat(21.0f)],
                                gTintPalette[1][(s32) randomFloat(21.0f)]);
-        setSlotRecordWord(gRacerColorFlags[slot].slot, &D_8014B6E8[slot]);
-        gRacerColorFlags[slot].from[0] = D_800EC908[gRacerColorFlags[slot].kind].points[gRacerColorFlags[slot].key].pos[0];
-        gRacerColorFlags[slot].from[1] = D_800EC908[gRacerColorFlags[slot].kind].points[gRacerColorFlags[slot].key].pos[1];
-        gRacerColorFlags[slot].from[2] = D_800EC908[gRacerColorFlags[slot].kind].points[gRacerColorFlags[slot].key].pos[2];
-        if (snapToTrackSurface(gRacerColorFlags[slot].from, target, basis[0])) {
-            gRacerColorFlags[slot].from[0] = target[0];
-            gRacerColorFlags[slot].from[1] = target[1];
-            gRacerColorFlags[slot].from[2] = target[2];
-            gRacerColorFlags[slot].from[1] += 1.0f;
-            gRacerColorFlags[slot].mat[1][0] = basis[1][0];
-            gRacerColorFlags[slot].mat[1][1] = basis[1][1];
-            gRacerColorFlags[slot].mat[1][2] = basis[1][2];
+        setSlotRecordWord(gRacerColorZones[slot].slot, &D_8014B6E8[slot]);
+        gRacerColorZones[slot].from[0] = D_800EC908[gRacerColorZones[slot].kind].points[gRacerColorZones[slot].key].pos[0];
+        gRacerColorZones[slot].from[1] = D_800EC908[gRacerColorZones[slot].kind].points[gRacerColorZones[slot].key].pos[1];
+        gRacerColorZones[slot].from[2] = D_800EC908[gRacerColorZones[slot].kind].points[gRacerColorZones[slot].key].pos[2];
+        if (snapToTrackSurface(gRacerColorZones[slot].from, target, basis[0])) {
+            gRacerColorZones[slot].from[0] = target[0];
+            gRacerColorZones[slot].from[1] = target[1];
+            gRacerColorZones[slot].from[2] = target[2];
+            gRacerColorZones[slot].from[1] += 1.0f;
+            gRacerColorZones[slot].mat[1][0] = basis[1][0];
+            gRacerColorZones[slot].mat[1][1] = basis[1][1];
+            gRacerColorZones[slot].mat[1][2] = basis[1][2];
         } else {
-            gRacerColorFlags[slot].mat[1][0] = 0.0f;
-            gRacerColorFlags[slot].mat[1][2] = 0.0f;
-            gRacerColorFlags[slot].mat[1][1] = 1.0f;
+            gRacerColorZones[slot].mat[1][0] = 0.0f;
+            gRacerColorZones[slot].mat[1][2] = 0.0f;
+            gRacerColorZones[slot].mat[1][1] = 1.0f;
         }
-        delta[0] = D_800EC908[gRacerColorFlags[slot].kind].points[gRacerColorFlags[slot].key + 1].pos[0] - gRacerColorFlags[slot].from[0];
-        delta[1] = D_800EC908[gRacerColorFlags[slot].kind].points[gRacerColorFlags[slot].key + 1].pos[1] - gRacerColorFlags[slot].from[1];
-        delta[2] = D_800EC908[gRacerColorFlags[slot].kind].points[gRacerColorFlags[slot].key + 1].pos[2] - gRacerColorFlags[slot].from[2];
+        delta[0] = D_800EC908[gRacerColorZones[slot].kind].points[gRacerColorZones[slot].key + 1].pos[0] - gRacerColorZones[slot].from[0];
+        delta[1] = D_800EC908[gRacerColorZones[slot].kind].points[gRacerColorZones[slot].key + 1].pos[1] - gRacerColorZones[slot].from[1];
+        delta[2] = D_800EC908[gRacerColorZones[slot].kind].points[gRacerColorZones[slot].key + 1].pos[2] - gRacerColorZones[slot].from[2];
         normalizeVec3(delta);
-        gRacerColorFlags[slot].mat[2][0] = delta[0];
-        gRacerColorFlags[slot].mat[2][1] = delta[1];
-        gRacerColorFlags[slot].mat[2][2] = delta[2];
-        CROSS(gRacerColorFlags[slot].mat[0], gRacerColorFlags[slot].mat[1], gRacerColorFlags[slot].mat[2])
-        CROSS(gRacerColorFlags[slot].mat[2], gRacerColorFlags[slot].mat[0], gRacerColorFlags[slot].mat[1])
-        setSlotFlags(gRacerColorFlags[slot].slot, getSlotFlags(gRacerColorFlags[slot].slot) & ~0xF00);
-        delta[0] = gRacerColorFlags[slot].from[0] - racer->pos[0];
-        delta[1] = gRacerColorFlags[slot].from[1] - racer->pos[1];
-        delta[2] = gRacerColorFlags[slot].from[2] - racer->pos[2];
-        gRacerColorFlags[slot].distFirst = delta[0] * delta[0] + delta[1] * delta[1] + delta[2] * delta[2];
-        delta[0] = gRacerColorFlags[slot].from[0] - other->pos[0];
-        delta[1] = gRacerColorFlags[slot].from[1] - other->pos[1];
-        delta[2] = gRacerColorFlags[slot].from[2] - other->pos[2];
-        gRacerColorFlags[slot].distSecond = delta[0] * delta[0] + delta[1] * delta[1] + delta[2] * delta[2];
-        gRacerColorFlags[slot].speed = 88.0f;
-        D_800E3D40 = gGameTime + 3.0f;
+        gRacerColorZones[slot].mat[2][0] = delta[0];
+        gRacerColorZones[slot].mat[2][1] = delta[1];
+        gRacerColorZones[slot].mat[2][2] = delta[2];
+        CROSS(gRacerColorZones[slot].mat[0], gRacerColorZones[slot].mat[1], gRacerColorZones[slot].mat[2])
+        CROSS(gRacerColorZones[slot].mat[2], gRacerColorZones[slot].mat[0], gRacerColorZones[slot].mat[1])
+        setSlotFlags(gRacerColorZones[slot].slot, getSlotFlags(gRacerColorZones[slot].slot) & ~0xF00);
+        delta[0] = gRacerColorZones[slot].from[0] - racer->pos[0];
+        delta[1] = gRacerColorZones[slot].from[1] - racer->pos[1];
+        delta[2] = gRacerColorZones[slot].from[2] - racer->pos[2];
+        gRacerColorZones[slot].distFirst = delta[0] * delta[0] + delta[1] * delta[1] + delta[2] * delta[2];
+        delta[0] = gRacerColorZones[slot].from[0] - other->pos[0];
+        delta[1] = gRacerColorZones[slot].from[1] - other->pos[1];
+        delta[2] = gRacerColorZones[slot].from[2] - other->pos[2];
+        gRacerColorZones[slot].distSecond = delta[0] * delta[0] + delta[1] * delta[1] + delta[2] * delta[2];
+        gRacerColorZones[slot].speed = 88.0f;
+        gNextColorZoneTime = gGameTime + 3.0f;
     }
 update:
     for (i = 0; i < 4; i++) {
-        if (gRacerColorFlags[i].flags & 1) {
-            delta[0] = gRacerColorFlags[i].from[0] - racer->pos[0];
-            delta[1] = gRacerColorFlags[i].from[1] - racer->pos[1];
-            delta[2] = gRacerColorFlags[i].from[2] - racer->pos[2];
+        if (gRacerColorZones[i].flags & 1) {
+            delta[0] = gRacerColorZones[i].from[0] - racer->pos[0];
+            delta[1] = gRacerColorZones[i].from[1] - racer->pos[1];
+            delta[2] = gRacerColorZones[i].from[2] - racer->pos[2];
             step = delta[0] * delta[0] + delta[1] * delta[1] + delta[2] * delta[2];
-            gRacerColorFlags[i].distFirst = step;
-            delta[0] = gRacerColorFlags[i].from[0] - other->pos[0];
-            delta[1] = gRacerColorFlags[i].from[1] - other->pos[1];
-            delta[2] = gRacerColorFlags[i].from[2] - other->pos[2];
+            gRacerColorZones[i].distFirst = step;
+            delta[0] = gRacerColorZones[i].from[0] - other->pos[0];
+            delta[1] = gRacerColorZones[i].from[1] - other->pos[1];
+            delta[2] = gRacerColorZones[i].from[2] - other->pos[2];
             distSecond = delta[0] * delta[0] + delta[1] * delta[1] + delta[2] * delta[2];
-            gRacerColorFlags[i].distSecond = step;
+            gRacerColorZones[i].distSecond = step;
             animated = 0;
             if (step < 120000.0f) {
-                gRacerColorFlags[i].nearFirst = 1;
+                gRacerColorZones[i].nearFirst = 1;
             }
             if (distSecond < 120000.0f) {
-                gRacerColorFlags[i].nearSecond = 1;
+                gRacerColorZones[i].nearSecond = 1;
             }
-            if ((step > 150000.0f && gRacerColorFlags[i].nearSecond)
-                || (step > 950000.0f && step > gRacerColorFlags[i].distFirst)
-                || (gRacerColorFlags[i].nearFirst && distSecond > 950000.0f && step > 950000.0f)) {
+            if ((step > 150000.0f && gRacerColorZones[i].nearSecond)
+                || (step > 950000.0f && step > gRacerColorZones[i].distFirst)
+                || (gRacerColorZones[i].nearFirst && distSecond > 950000.0f && step > 950000.0f)) {
                 if (step > 100000.0f && distSecond > 100000.0f) {
-                    setSlotFlags(gRacerColorFlags[i].slot, getSlotFlags(gRacerColorFlags[i].slot) | 0x400);
-                    gRacerColorFlags[i].nearFirst = 0;
-                    gRacerColorFlags[i].nearSecond = 0;
-                    gRacerColorFlags[i].flags = 0;
+                    setSlotFlags(gRacerColorZones[i].slot, getSlotFlags(gRacerColorZones[i].slot) | 0x400);
+                    gRacerColorZones[i].nearFirst = 0;
+                    gRacerColorZones[i].nearSecond = 0;
+                    gRacerColorZones[i].flags = 0;
                     continue;
                 }
             }
-            if (gRacerColorFlags[i].hit == 0 || gRacerColorFlags[i].state == 2
-                || (gRacerColorFlags[i].state == 0 && gRacerColorFlags[i].speed > 0.0f)) {
-                step = arg0 * gRacerColorFlags[i].speed;
+            if (gRacerColorZones[i].hit == 0 || gRacerColorZones[i].state == 2
+                || (gRacerColorZones[i].state == 0 && gRacerColorZones[i].speed > 0.0f)) {
+                step = arg0 * gRacerColorZones[i].speed;
                 crossed = lookupRacerColorValue(i, &next);
                 if (crossed) {
-                    if (gRacerColorFlags[i].kind != 0) {
+                    if (gRacerColorZones[i].kind != 0) {
                         target[0] = D_800EC908[0].points[next].pos[0];
                         target[1] = D_800EC908[0].points[next].pos[1];
                         target[2] = D_800EC908[0].points[next].pos[2];
@@ -294,25 +294,25 @@ update:
                         target[2] = D_800EC908[1].points[next].pos[2];
                     }
                 } else {
-                    target[0] = D_800EC908[gRacerColorFlags[i].kind].points[next].pos[0];
-                    target[1] = D_800EC908[gRacerColorFlags[i].kind].points[next].pos[1];
-                    target[2] = D_800EC908[gRacerColorFlags[i].kind].points[next].pos[2];
+                    target[0] = D_800EC908[gRacerColorZones[i].kind].points[next].pos[0];
+                    target[1] = D_800EC908[gRacerColorZones[i].kind].points[next].pos[1];
+                    target[2] = D_800EC908[gRacerColorZones[i].kind].points[next].pos[2];
                 }
-                dir[0] = target[0] - gRacerColorFlags[i].from[0];
-                dir[1] = target[1] - gRacerColorFlags[i].from[1];
-                dir[2] = target[2] - gRacerColorFlags[i].from[2];
+                dir[0] = target[0] - gRacerColorZones[i].from[0];
+                dir[1] = target[1] - gRacerColorZones[i].from[1];
+                dir[2] = target[2] - gRacerColorZones[i].from[2];
                 dir[1] = 0.0f;
                 if (sqrtf(dir[0] * dir[0] + dir[1] * dir[1] + dir[2] * dir[2]) < step) {
                     if (crossed) {
-                        if (gRacerColorFlags[i].kind != 0) {
-                            gRacerColorFlags[i].kind = 0;
+                        if (gRacerColorZones[i].kind != 0) {
+                            gRacerColorZones[i].kind = 0;
                         } else {
-                            gRacerColorFlags[i].kind = 1;
+                            gRacerColorZones[i].kind = 1;
                         }
                     }
-                    gRacerColorFlags[i].key = next;
+                    gRacerColorZones[i].key = next;
                     if (lookupRacerColorValue(i, &next)) {
-                        if (gRacerColorFlags[i].kind != 0) {
+                        if (gRacerColorZones[i].kind != 0) {
                             target[0] = D_800EC908[0].points[next].pos[0];
                             target[1] = D_800EC908[0].points[next].pos[1];
                             target[2] = D_800EC908[0].points[next].pos[2];
@@ -322,114 +322,114 @@ update:
                             target[2] = D_800EC908[1].points[next].pos[2];
                         }
                     } else {
-                        target[0] = D_800EC908[gRacerColorFlags[i].kind].points[next].pos[0];
-                        target[1] = D_800EC908[gRacerColorFlags[i].kind].points[next].pos[1];
-                        target[2] = D_800EC908[gRacerColorFlags[i].kind].points[next].pos[2];
+                        target[0] = D_800EC908[gRacerColorZones[i].kind].points[next].pos[0];
+                        target[1] = D_800EC908[gRacerColorZones[i].kind].points[next].pos[1];
+                        target[2] = D_800EC908[gRacerColorZones[i].kind].points[next].pos[2];
                     }
-                    dir[0] = target[0] - gRacerColorFlags[i].from[0];
-                    dir[1] = target[1] - gRacerColorFlags[i].from[1];
-                    dir[2] = target[2] - gRacerColorFlags[i].from[2];
+                    dir[0] = target[0] - gRacerColorZones[i].from[0];
+                    dir[1] = target[1] - gRacerColorZones[i].from[1];
+                    dir[2] = target[2] - gRacerColorZones[i].from[2];
                     normalizeVec3(dir);
-                    gRacerColorFlags[i].mat[2][0] = dir[0];
-                    gRacerColorFlags[i].mat[2][1] = dir[1];
-                    gRacerColorFlags[i].mat[2][2] = dir[2];
+                    gRacerColorZones[i].mat[2][0] = dir[0];
+                    gRacerColorZones[i].mat[2][1] = dir[1];
+                    gRacerColorZones[i].mat[2][2] = dir[2];
                 } else {
                     if (crossed) {
-                        if (gRacerColorFlags[i].kind != 0) {
-                            target[0] = D_800EC908[0].points[next].pos[0] - gRacerColorFlags[i].from[0];
-                            target[1] = D_800EC908[0].points[next].pos[1] - gRacerColorFlags[i].from[1];
-                            target[2] = D_800EC908[0].points[next].pos[2] - gRacerColorFlags[i].from[2];
+                        if (gRacerColorZones[i].kind != 0) {
+                            target[0] = D_800EC908[0].points[next].pos[0] - gRacerColorZones[i].from[0];
+                            target[1] = D_800EC908[0].points[next].pos[1] - gRacerColorZones[i].from[1];
+                            target[2] = D_800EC908[0].points[next].pos[2] - gRacerColorZones[i].from[2];
                         } else {
-                            target[0] = D_800EC908[1].points[next].pos[0] - gRacerColorFlags[i].from[0];
-                            target[1] = D_800EC908[1].points[next].pos[1] - gRacerColorFlags[i].from[1];
-                            target[2] = D_800EC908[1].points[next].pos[2] - gRacerColorFlags[i].from[2];
+                            target[0] = D_800EC908[1].points[next].pos[0] - gRacerColorZones[i].from[0];
+                            target[1] = D_800EC908[1].points[next].pos[1] - gRacerColorZones[i].from[1];
+                            target[2] = D_800EC908[1].points[next].pos[2] - gRacerColorZones[i].from[2];
                         }
                         normalizeVec3(target);
-                        gRacerColorFlags[i].mat[2][0] = target[0];
-                        gRacerColorFlags[i].mat[2][1] = target[1];
-                        gRacerColorFlags[i].mat[2][2] = target[2];
+                        gRacerColorZones[i].mat[2][0] = target[0];
+                        gRacerColorZones[i].mat[2][1] = target[1];
+                        gRacerColorZones[i].mat[2][2] = target[2];
                     } else {
-                        target[0] = D_800EC908[gRacerColorFlags[i].kind].points[next].pos[0] - gRacerColorFlags[i].from[0];
-                        target[1] = D_800EC908[gRacerColorFlags[i].kind].points[next].pos[1] - gRacerColorFlags[i].from[1];
-                        target[2] = D_800EC908[gRacerColorFlags[i].kind].points[next].pos[2] - gRacerColorFlags[i].from[2];
+                        target[0] = D_800EC908[gRacerColorZones[i].kind].points[next].pos[0] - gRacerColorZones[i].from[0];
+                        target[1] = D_800EC908[gRacerColorZones[i].kind].points[next].pos[1] - gRacerColorZones[i].from[1];
+                        target[2] = D_800EC908[gRacerColorZones[i].kind].points[next].pos[2] - gRacerColorZones[i].from[2];
                         normalizeVec3(target);
-                        gRacerColorFlags[i].mat[2][0] = target[0];
-                        gRacerColorFlags[i].mat[2][1] = target[1];
-                        gRacerColorFlags[i].mat[2][2] = target[2];
+                        gRacerColorZones[i].mat[2][0] = target[0];
+                        gRacerColorZones[i].mat[2][1] = target[1];
+                        gRacerColorZones[i].mat[2][2] = target[2];
                     }
                 }
-                gRacerColorFlags[i].from[0] += step * gRacerColorFlags[i].mat[2][0];
-                gRacerColorFlags[i].from[1] += step * gRacerColorFlags[i].mat[2][1];
-                gRacerColorFlags[i].from[2] += step * gRacerColorFlags[i].mat[2][2];
-                if (snapToTrackSurface(gRacerColorFlags[i].from, target, basis[0])) {
-                    gRacerColorFlags[i].from[1] = target[1] + 1.0f;
-                    gRacerColorFlags[i].mat[1][0] = basis[1][0];
-                    gRacerColorFlags[i].mat[1][1] = basis[1][1];
-                    gRacerColorFlags[i].mat[1][2] = basis[1][2];
+                gRacerColorZones[i].from[0] += step * gRacerColorZones[i].mat[2][0];
+                gRacerColorZones[i].from[1] += step * gRacerColorZones[i].mat[2][1];
+                gRacerColorZones[i].from[2] += step * gRacerColorZones[i].mat[2][2];
+                if (snapToTrackSurface(gRacerColorZones[i].from, target, basis[0])) {
+                    gRacerColorZones[i].from[1] = target[1] + 1.0f;
+                    gRacerColorZones[i].mat[1][0] = basis[1][0];
+                    gRacerColorZones[i].mat[1][1] = basis[1][1];
+                    gRacerColorZones[i].mat[1][2] = basis[1][2];
                 } else {
-                    gRacerColorFlags[i].mat[1][0] = 0.0f;
-                    gRacerColorFlags[i].mat[1][2] = 0.0f;
-                    gRacerColorFlags[i].mat[1][1] = 1.0f;
+                    gRacerColorZones[i].mat[1][0] = 0.0f;
+                    gRacerColorZones[i].mat[1][2] = 0.0f;
+                    gRacerColorZones[i].mat[1][1] = 1.0f;
                 }
-                CROSS(gRacerColorFlags[i].mat[0], gRacerColorFlags[i].mat[1], gRacerColorFlags[i].mat[2])
-                CROSS(gRacerColorFlags[i].mat[2], gRacerColorFlags[i].mat[0], gRacerColorFlags[i].mat[1])
-                normalizeVec3(gRacerColorFlags[i].mat[0]);
-                normalizeVec3(gRacerColorFlags[i].mat[2]);
-                integrateObjectState(&gRacerColorFlags[i], step);
+                CROSS(gRacerColorZones[i].mat[0], gRacerColorZones[i].mat[1], gRacerColorZones[i].mat[2])
+                CROSS(gRacerColorZones[i].mat[2], gRacerColorZones[i].mat[0], gRacerColorZones[i].mat[1])
+                normalizeVec3(gRacerColorZones[i].mat[0]);
+                normalizeVec3(gRacerColorZones[i].mat[2]);
+                integrateObjectState(&gRacerColorZones[i], step);
             }
-            if (gRacerColorFlags[i].hit != 0) {
-                if (gRacerColorFlags[i].timer <= 0) {
-                    gRacerColorFlags[i].hit = 0;
-                    gRacerColorFlags[i].speed = 88.0f;
+            if (gRacerColorZones[i].hit != 0) {
+                if (gRacerColorZones[i].timer <= 0) {
+                    gRacerColorZones[i].hit = 0;
+                    gRacerColorZones[i].speed = 88.0f;
                     continue;
                 }
-                switch (gRacerColorFlags[i].state) {
+                switch (gRacerColorZones[i].state) {
                 case 0: {
                     f32 angles[3];
 
                     angles[1] = 0.0f;
                     angles[2] = 0.0f;
-                    if (gRacerColorFlags[i].timer > 60) {
+                    if (gRacerColorZones[i].timer > 60) {
                         angles[0] = -0.0034906585f;
-                        gRacerColorFlags[i].speed -= 4.0f;
-                        if (gRacerColorFlags[i].speed < 0.0f) {
-                            gRacerColorFlags[i].speed = 0.0f;
+                        gRacerColorZones[i].speed -= 4.0f;
+                        if (gRacerColorZones[i].speed < 0.0f) {
+                            gRacerColorZones[i].speed = 0.0f;
                         }
-                        rotateObjectByAngles(angles, gRacerColorFlags[i].mat[0]);
-                    } else if (gRacerColorFlags[i].timer > 50) {
+                        rotateObjectByAngles(angles, gRacerColorZones[i].mat[0]);
+                    } else if (gRacerColorZones[i].timer > 50) {
                         angles[0] = 0.0034906585f;
-                        rotateObjectByAngles(angles, gRacerColorFlags[i].mat[0]);
+                        rotateObjectByAngles(angles, gRacerColorZones[i].mat[0]);
                     }
                     break;
                 }
                 case 2:
                     animated = 1;
-                    sampleKeyTrack(offset, basis[0], D_80134368, (0x88 - gRacerColorFlags[i].timer) / 40.0f);
-                    multiplyVec3ByMat3(offset, gRacerColorFlags[i].pts[3], gRacerColorFlags[i].mat[0]);
+                    sampleKeyTrack(offset, basis[0], D_80134368, (0x88 - gRacerColorZones[i].timer) / 40.0f);
+                    multiplyVec3ByMat3(offset, gRacerColorZones[i].pts[3], gRacerColorZones[i].mat[0]);
                     break;
                 case 1:
                     animated = 1;
-                    sampleKeyTrack(offset, basis[0], D_80142718, (100 - gRacerColorFlags[i].timer) / 30.0f);
-                    multiplyVec3ByMat3(offset, gRacerColorFlags[i].pts[3], gRacerColorFlags[i].mat[0]);
+                    sampleKeyTrack(offset, basis[0], D_80142718, (100 - gRacerColorZones[i].timer) / 30.0f);
+                    multiplyVec3ByMat3(offset, gRacerColorZones[i].pts[3], gRacerColorZones[i].mat[0]);
                     break;
                 }
-                gRacerColorFlags[i].timer--;
+                gRacerColorZones[i].timer--;
             }
             if (animated) {
                 for (j = 0; j < 3; j++) {
                     for (k = 0; k < 3; k++) {
-                        gRacerColorFlags[i].pts[j][k] = basis[j][0] * gRacerColorFlags[i].mat[0][k]
-                            + basis[j][1] * gRacerColorFlags[i].mat[1][k] + basis[j][2] * gRacerColorFlags[i].mat[2][k];
+                        gRacerColorZones[i].pts[j][k] = basis[j][0] * gRacerColorZones[i].mat[0][k]
+                            + basis[j][1] * gRacerColorZones[i].mat[1][k] + basis[j][2] * gRacerColorZones[i].mat[2][k];
                     }
                 }
-                gRacerColorFlags[i].pts[3][0] = gRacerColorFlags[i].from[0] + gRacerColorFlags[i].pts[3][0];
-                gRacerColorFlags[i].pts[3][1] = gRacerColorFlags[i].from[1] + gRacerColorFlags[i].pts[3][1];
-                gRacerColorFlags[i].pts[3][2] = gRacerColorFlags[i].from[2] + gRacerColorFlags[i].pts[3][2];
+                gRacerColorZones[i].pts[3][0] = gRacerColorZones[i].from[0] + gRacerColorZones[i].pts[3][0];
+                gRacerColorZones[i].pts[3][1] = gRacerColorZones[i].from[1] + gRacerColorZones[i].pts[3][1];
+                gRacerColorZones[i].pts[3][2] = gRacerColorZones[i].from[2] + gRacerColorZones[i].pts[3][2];
             } else {
-                copyMatrix3x3(gRacerColorFlags[i].mat[0], gRacerColorFlags[i].pts[0]);
-                gRacerColorFlags[i].pts[3][0] = gRacerColorFlags[i].from[0];
-                gRacerColorFlags[i].pts[3][1] = gRacerColorFlags[i].from[1];
-                gRacerColorFlags[i].pts[3][2] = gRacerColorFlags[i].from[2];
+                copyMatrix3x3(gRacerColorZones[i].mat[0], gRacerColorZones[i].pts[0]);
+                gRacerColorZones[i].pts[3][0] = gRacerColorZones[i].from[0];
+                gRacerColorZones[i].pts[3][1] = gRacerColorZones[i].from[1];
+                gRacerColorZones[i].pts[3][2] = gRacerColorZones[i].from[2];
             }
         }
     }

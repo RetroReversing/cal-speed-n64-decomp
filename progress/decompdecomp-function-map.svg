@@ -2132,7 +2132,7 @@
 <g><title>loadVehicleFrames: {&#x27;matched&#x27;: 1}</title>
 <rect x="660.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80078AE8: {&#x27;matched&#x27;: 1}</title>
+<g><title>initRacerColorZones: {&#x27;matched&#x27;: 1}</title>
 <rect x="670.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>isColorKeyInRange: {&#x27;matched&#x27;: 1}</title>
@@ -3515,7 +3515,7 @@
 <g><title>resolveTrackAssets: {&#x27;matched&#x27;: 1}</title>
 <rect x="470.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800B989C: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateColorAnimations: {&#x27;matched&#x27;: 1}</title>
 <rect x="480.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>buildNameIdTables: {&#x27;matched&#x27;: 1}</title>

@@ -43,7 +43,7 @@ void updateMenuHighlightPalette(void);
 void updateOptionsRowValues(s32);
 s32 stepColorIndex(s32);
 void resolveTrackAssets(s32);
-void func_800B989C(s32);
+void updateColorAnimations(s32);
 void freeActor(void *);
 void *spawnActorBatch(s32, s32, void *, s32);
 void rotateVectorPair(f32, void *);
@@ -163,7 +163,7 @@ void func_800ABBC0(void) {
         D_800ADAF0 = 1;
     }
     setVertexAnimPlaying(1);
-    func_800B989C(0);
+    updateColorAnimations(0);
     for (i = 0; i < 17; i++) {
         if (D_800E5330[i].state != 5) {
             switch (D_800E5330[i].state) {

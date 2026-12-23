@@ -19,7 +19,7 @@ void repelCarFromZone(void *);
 void resolveCarCollision(void *, void *, void *, f32 *, f32 *, f32);
 extern Car D_8012FD80[];
 extern s32 gRandomRacerIds;
-extern u8 D_80153278;
+extern u8 gColorZonesActive;
 
 /* Repels a car from zones, then for each active car after it whose bounding spheres overlap, tests each corner of one car against the other's box and resolves any hit. */ void checkCarCollisions(Car *car) {
     f32 delta[3];
@@ -32,7 +32,7 @@ extern u8 D_80153278;
 
     if (gRandomRacerIds != 3) {
         repelCarFromZone(car);
-        if (D_80153278 != 0) {
+        if (gColorZonesActive != 0) {
             checkCarColorFlags(car);
         }
         for (otherCar = car + 1; otherCar < D_8012FD80; otherCar++) {

@@ -45,7 +45,7 @@ s32 updateRaceCountdown();
 f32 getTimeSinceMark();
 s32 startCountdown(f32);
 s32 isCountdownNearEnd();
-s32 func_800B989C();
+s32 updateColorAnimations();
 s32 stopActiveSoundRecords();
 s32 updateZoneBlend();
 s32 updatePlayerTint();
@@ -127,7 +127,7 @@ extern u32 gPlayMode;
             func_8005D1C8(0);
             activateEnabledRows();
             resetSlotFlags();
-            func_800B989C(1);
+            updateColorAnimations(1);
             if (D_80141580 != 0) {
                 gMenuCursorPending = -1;
                 startCountdown(2.5f);

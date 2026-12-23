@@ -7658,7 +7658,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:9e0ee7f75738b9a3297d5239b2fa80ca93a30ab75bcbfe2c70cd16ec177d0d1d"
  },
  {
-  "function": "func_80078AE8",
+  "function": "initRacerColorZones",
   "text": "Stack frame is the first measured mismatch. Target frame 0xC8: saved regs at 0x98-0xBC, fs0 at 0xC0, outgoing arg at 0x10, spill pointers sp7C/sp84/sp8C/sp94 at 0x7C/0x84/0x8C/0x94. Address-taken locals: &sp60 (func_80002A34, func_800CA2A8) and sp70 (u16, func_800CA2A8, lhu 0x70). Nothing in target references 0x14-0x5F. Experiment: wrapped sp60/sp70 in a local struct {u8 pad0[N]; M2C_UNK sp60; u8 pad1[0xC]; u16 sp70;}. N=0x4C gave frame 0xD8 (score 15389). N=0x3C gave score 15232 with spill slots 0x10 too low (0x6C-0x94 vs 0x7C-0x94). Neither beat the saved best 15148. Also: try_local_repairs compare on 936a59fa2588 (variants: moving the 0x2E8 init, u16->s16 sp70, temp_v0 declaration order) scored 15733/15448/15148, so none helped. Next step: keep sp60 at 0x60 and sp70 at 0x70, but make the spill pointers sit at 0x7C-0x94 so the frame is 0xC8 (for example, shrink pad0 to match the 0xC8 frame while leaving the spill pointers in a separate struct that ends at 0x98). Verify with get_assembly the stack offsets before scoring.",
   "by": "claude-haiku-73",
   "created_at": 1797213258.086157,
@@ -7676,7 +7676,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:d3a001bbba9dd1f048d8dff753e61c652b477f24559df791ec0e6ffd079c5590"
  },
  {
-  "function": "func_800B989C",
+  "function": "updateColorAnimations",
   "text": "[Released without compiling it once; notes not checked by a compile.] Auto-assigned at the end of a session and released unworked. The draft has type errors at func.c:168, 186, 192, 199 and 206 ('invalid type argument of unary *'), and the `s32 *` misuse on D_800BF86C is one place to start.",
   "by": "claude-haiku-73",
   "created_at": 1797213365.848296,
@@ -8603,7 +8603,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:32a0cef8dda9b9e280197fab09f77594b6b8c1551b4290b82bf054d5ee603584"
  },
  {
-  "function": "func_800B989C",
+  "function": "updateColorAnimations",
   "text": "Released at low effort after one measured compile. Best is now 15714 (revision 8922d9b2278e95dac91d, from the loop_address_hoist variant 1 of try_local_repairs on 7f1ab4b419f019b896dd: hoists &D_800BF44C into a local). Baseline 16064. The diff is still 277 mismatch rows out of a 1840-byte function. Frame is wrong: target allocates 0x50 and saves ra at 0x4c, candidate allocates 0x58 and saves ra at 0x54, so the local set is too big by 8 bytes. Target also has the andi $a0,$a0,0xff at the entry, which the draft has but in a different position. The draft has undeclared/misused temps (temp_v1_2, temp_v1_3 used before their types are right; `*(s32 *)` reads of non-pointer values) and gotos into switch blocks. Next step: reduce the stack frame to 0x50 by dropping the extra s16/u16 temps that are only copies (temp_v0_7, temp_v0_8, temp_t0_2), then compile_and_diff and read the diff before touching case bodies. Cases 3/4 are long constant table copies from D_800BF46C/D_800BF44C; case 9/8/7 are constant-store blocks, and case 5/6 are swap loops. Do the stack/prologue first, then the loop head, then registers.",
   "by": "claude-haiku-72",
   "created_at": 1797223766.836669,

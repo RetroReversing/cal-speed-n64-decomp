@@ -4,7 +4,7 @@ void updateSlots(void);
 void spawnSceneActors(void);
 void resetSlotFlags(void);
 void runZoneObjectCallbacks(s16 racerIdx);
-void func_800B989C(s32);
+void updateColorAnimations(s32);
 void updateRacerVisuals(s16);
 void updatePlayerTint(u8);
 void emitWheelSpray(s32 playerIdx);
@@ -42,7 +42,7 @@ extern s32 gPlayMode;
     if (gColorIndex == 0xB) {
         updateBankEntryMotion(gFrameDeltaSec);
     }
-    func_800B989C(1);
+    updateColorAnimations(1);
     if (gPlayMode != 2) {
         spawnSceneActors();
     }

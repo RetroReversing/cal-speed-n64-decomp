@@ -96,7 +96,7 @@ void func_800BC094(s16, u8, s32);
 void func_80092D60(void);
 void func_8007F758(void);
 void func_80090EE0(void);
-void func_80078AE8(void);
+void initRacerColorZones(void);
 void func_800C4D60(void);
 void func_8009F194(s32, s16);
 void func_80097A50(void);
@@ -183,7 +183,7 @@ u8 func_80093678(u8 arg0, u8 arg1) {
             func_80092D60();
             func_8007F758();
             func_80090EE0();
-            func_80078AE8();
+            initRacerColorZones();
             func_800C4D60();
             gSpeedLockActive = 0;
             D_800F802C = 32.2f;

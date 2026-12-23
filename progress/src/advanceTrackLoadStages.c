@@ -1,5 +1,5 @@
 typedef struct { u8 rom; u8 b1; s8 active; u8 b3; s32 addr; s32 size; } LoadSlot;
-void func_80078AE8(void);
+void initRacerColorZones(void);
 void clearSlotStateAndReset(void);
 void registerSlotTables(s32 block, s32 slot);
 s32 acquireSlot(s32 id, s32 flags);
@@ -225,7 +225,7 @@ extern s32 gPlayMode;
     resetSlipLagState();
     latchSlotId();
     if (gPlayMode != 2) {
-        func_80078AE8();
+        initRacerColorZones();
         if ((reinit & 0xFF) == 0) {
             setupRacerLoadBanks(0);
         }

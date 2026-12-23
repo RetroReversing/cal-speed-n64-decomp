@@ -47,7 +47,7 @@ s32 isPointInTriggerBox(s32 index, void *pos);
 void applyPushOffset(void *obj, f32 scale, void *from, void *dir);
 void mulMat3Vec3(void *vec, void *out, void *mat);
 void multiplyVec3ByMat3(void *vec, void *out, void *mat);
-extern Zone gRacerColorFlags[];
+extern Zone gRacerColorZones[];
 
 /* Checks a car against the four racer color flag zones. Touching a live zone sets its
  * state and timer, plays the matching sound for player 2, and pushes the car away. */
@@ -64,10 +64,10 @@ void checkCarColorFlags(Car *car) {
     f32 scale;
 
     for (flagIndex = 0; flagIndex < 4; flagIndex++) {
-        if (gRacerColorFlags[flagIndex].flags & 1) {
-            delta[0] = car->pos[0] - gRacerColorFlags[flagIndex].center[0];
-            delta[1] = car->pos[1] - gRacerColorFlags[flagIndex].center[1];
-            delta[2] = car->pos[2] - gRacerColorFlags[flagIndex].center[2];
+        if (gRacerColorZones[flagIndex].flags & 1) {
+            delta[0] = car->pos[0] - gRacerColorZones[flagIndex].center[0];
+            delta[1] = car->pos[1] - gRacerColorZones[flagIndex].center[1];
+            delta[2] = car->pos[2] - gRacerColorZones[flagIndex].center[2];
             distSq = 0.0f;
             for (corner = 0; corner < 3; corner++) {
                 distSq += delta[corner] * delta[corner];
@@ -79,19 +79,19 @@ void checkCarColorFlags(Car *car) {
                     offset[0] += car->pos[0];
                     offset[1] += car->pos[1];
                     offset[2] += car->pos[2];
-                    offset[0] -= gRacerColorFlags[flagIndex].pts[3][0];
-                    offset[1] -= gRacerColorFlags[flagIndex].pts[3][1];
-                    offset[2] -= gRacerColorFlags[flagIndex].pts[3][2];
-                    mulMat3Vec3(offset, localPoint, gRacerColorFlags[flagIndex].mat);
+                    offset[0] -= gRacerColorZones[flagIndex].pts[3][0];
+                    offset[1] -= gRacerColorZones[flagIndex].pts[3][1];
+                    offset[2] -= gRacerColorZones[flagIndex].pts[3][2];
+                    mulMat3Vec3(offset, localPoint, gRacerColorZones[flagIndex].mat);
                     if ((u8) isPointInTriggerBox(flagIndex, localPoint)) {
-                        offset[0] = gRacerColorFlags[flagIndex].center[0] - car->pos[0];
-                        offset[1] = gRacerColorFlags[flagIndex].center[1] - car->pos[1];
-                        offset[2] = gRacerColorFlags[flagIndex].center[2] - car->pos[2];
-                        dot = gRacerColorFlags[flagIndex].mat[2][2] * offset[2] + gRacerColorFlags[flagIndex].mat[2][0] * offset[0];
-                        if (gRacerColorFlags[flagIndex].kind == 1) {
-                            if (gRacerColorFlags[flagIndex].hit == 0) {
-                                gRacerColorFlags[flagIndex].state = 1;
-                                gRacerColorFlags[flagIndex].timer = 100;
+                        offset[0] = gRacerColorZones[flagIndex].center[0] - car->pos[0];
+                        offset[1] = gRacerColorZones[flagIndex].center[1] - car->pos[1];
+                        offset[2] = gRacerColorZones[flagIndex].center[2] - car->pos[2];
+                        dot = gRacerColorZones[flagIndex].mat[2][2] * offset[2] + gRacerColorZones[flagIndex].mat[2][0] * offset[0];
+                        if (gRacerColorZones[flagIndex].kind == 1) {
+                            if (gRacerColorZones[flagIndex].hit == 0) {
+                                gRacerColorZones[flagIndex].state = 1;
+                                gRacerColorZones[flagIndex].timer = 100;
                                 if (car->player == 2) {
                                     playMenuSound(0xD);
                                 }
@@ -100,31 +100,31 @@ void checkCarColorFlags(Car *car) {
                             if (car->player == 2) {
                                 scale = 20000.0f;
                             }
-                            applyPushOffset(car, scale, gRacerColorFlags[flagIndex].pts[3], gRacerColorFlags[flagIndex].mat[2]);
-                        } else if (dot < gRacerColorFlags[flagIndex].box->back * 0.75f) {
-                            if (gRacerColorFlags[flagIndex].hit == 0) {
-                                gRacerColorFlags[flagIndex].state = 0;
-                                gRacerColorFlags[flagIndex].timer = 70;
+                            applyPushOffset(car, scale, gRacerColorZones[flagIndex].pts[3], gRacerColorZones[flagIndex].mat[2]);
+                        } else if (dot < gRacerColorZones[flagIndex].box->back * 0.75f) {
+                            if (gRacerColorZones[flagIndex].hit == 0) {
+                                gRacerColorZones[flagIndex].state = 0;
+                                gRacerColorZones[flagIndex].timer = 70;
                                 if (car->player == 2) {
                                     playMenuSound(7);
-                                    gRacerColorFlags[flagIndex].speed = car->speed * 0.5f;
+                                    gRacerColorZones[flagIndex].speed = car->speed * 0.5f;
                                 }
                             }
                         } else {
-                            if (gRacerColorFlags[flagIndex].hit == 0) {
-                                gRacerColorFlags[flagIndex].state = 2;
-                                gRacerColorFlags[flagIndex].timer = 0x88;
-                                gRacerColorFlags[flagIndex].speed = car->speed * 0.87f;
+                            if (gRacerColorZones[flagIndex].hit == 0) {
+                                gRacerColorZones[flagIndex].state = 2;
+                                gRacerColorZones[flagIndex].timer = 0x88;
+                                gRacerColorZones[flagIndex].speed = car->speed * 0.87f;
                                 if (car->player == 2) {
                                     playMenuSound(4);
                                 }
                             }
-                            dir[0] = -gRacerColorFlags[flagIndex].mat[2][0];
-                            dir[1] = -gRacerColorFlags[flagIndex].mat[2][1];
-                            dir[2] = -gRacerColorFlags[flagIndex].mat[2][2];
-                            applyPushOffset(car, 6000.0f, gRacerColorFlags[flagIndex].from, dir);
+                            dir[0] = -gRacerColorZones[flagIndex].mat[2][0];
+                            dir[1] = -gRacerColorZones[flagIndex].mat[2][1];
+                            dir[2] = -gRacerColorZones[flagIndex].mat[2][2];
+                            applyPushOffset(car, 6000.0f, gRacerColorZones[flagIndex].from, dir);
                         }
-                        gRacerColorFlags[flagIndex].hit = 1;
+                        gRacerColorZones[flagIndex].hit = 1;
                         return;
                     }
                 }
