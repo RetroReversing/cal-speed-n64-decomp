@@ -7747,15 +7747,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:f9ef44604be349f9f3d31452a5f388304fd239cb2448e33a4d2d9af73f4bd12d"
  },
  {
-  "function": "func_80086DB8",
-  "text": "Cannot get closer with local repairs in this session: best measured 34455 (revision ca8763dac4c6c74320ce, variant 1), about 400 mismatch rows remain. Repairs are exhausted at the operand level; the switch structure of the draft (three switches on arg1 with fall-through blocks and undeclared tables D_800D6DF4, D_800F8050, D_80141BC8, D_800954EC) is the real problem. Next step: map the target's switch and jump tables from get_assembly, then rewrite the function body from the assembly, starting with the first 0x40 bytes of prologue and the arg1 switch.",
-  "by": "claude-haiku-73",
-  "created_at": 1797214010.484971,
-  "score_before": 35290,
-  "score_after": 34455,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:ea139d93e963338f21e34924808e1f50dbe5541269ebbf5dfea988eecef21670"
- },
- {
   "function": "func_800B54EC",
   "text": "Stalled. Saved best 36499 (draft e376700fede631bbd963) is an m2c draft with an uninitialized sp46 and an undefined M2C_UNALIGNED32; I did not tune it. Rewrote the whole function from assembly: frame, table-entry stores at D_80141150..D_801411B0 indexed by D_800B71A4*0x74, the two func_800C99FC table entries, and six 0x200-byte copies using func_800CA3F8 results +0x14. Two compiles: first failed because gcc-2.7.2-kmc rejects __attribute__((packed)). Without packed the rewrite scored 49921 with a 0x90 frame, so it is worse than saved best. Main blocker: the unaligned copy branch in the target is 8 lwl/lwr pairs per 16 bytes for both src and dst, selected by ((src|dst)&3). Plain u32 copies do not reproduce it.\nFull C rewrite with plain u32 copy loops and an 8-byte sp40 buffer (candidate 4bf4f7fb10cda388fd0b, score 49921, frame 0x90 vs target 0x60).\nWorse than saved best 36499; frame and copy shape wrong, lwl/lwr absent.",
   "by": "claude-haiku-72",
@@ -10531,5 +10522,14 @@
   "score_before": 38956,
   "score_after": 33866,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:03ed858fe9c9cadacf64e875f615df9df64d427a2247c0b753ab50454b384053"
+ },
+ {
+  "function": "func_80086DB8",
+  "text": "Cannot get closer with local repairs in this session: best measured 34455 (revision ca8763dac4c6c74320ce, variant 1), about 400 mismatch rows remain. Repairs are exhausted at the operand level; the switch structure of the draft (three switches on arg1 with fall-through blocks and undeclared tables D_800D6DF4, D_800F8050, D_80141BC8, D_800954EC) is the real problem. Next step: map the target's switch and jump tables from get_assembly, then rewrite the function body from the assembly, starting with the first 0x40 bytes of prologue and the arg1 switch.",
+  "by": "claude-haiku-73",
+  "created_at": 1797214010.484971,
+  "score_before": 35290,
+  "score_after": 34455,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:ea139d93e963338f21e34924808e1f50dbe5541269ebbf5dfea988eecef21670"
  }
 ]
