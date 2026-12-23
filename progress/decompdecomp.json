@@ -627,6 +627,19 @@
     "-fschedule-insns",
     "-fschedule-insns2"
    ]
+  },
+  "621676:2148328988": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "function": "emitSlotDisplayList",
+   "vram": 2148328988
   }
  },
  "instructions": "",
@@ -673,7 +686,8 @@
   "local_source_206158431422": "common_local_source_206158431422.h",
   "local_source_206158431485": "common_local_source_206158431485.h",
   "local_source_206158431570": "common_local_source_206158431570.h",
-  "local_source_206158431587": "common_local_source_206158431587.h"
+  "local_source_206158431587": "common_local_source_206158431587.h",
+  "code_800CD8E4": "common_code_800CD8E4.h"
  },
  "functions": {
   "main": {
