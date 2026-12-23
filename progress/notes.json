@@ -7823,14 +7823,6 @@
   "score_after": 19980
  },
  {
-  "function": "setMenuSlotsForState",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Released unmeasured: ending this session with the claim unworked. The m2c draft has many goto/block labels and undeclared D_ globals that were not checked. Next step: compile the draft once to measure, then restructure the repeated \"if (D_X != 1) { if (D_X != 2) {} else {...} } else {...}\" blocks into one helper pattern.",
-  "by": "claude-haiku-72",
-  "created_at": 1797215407.675671,
-  "score_before": 42400,
-  "score_after": 42400
- },
- {
   "function": "func_800898DC",
   "text": "Best candidate 9211 (88.3%), revision b3b50d746ea46d0110c8. Remaining diff: candidate keeps a value in $s0 (saves s0 at 0x28, $ra at 0x2c); target saves only $ra at 0x28 and reloads D_800E4564 and D_800E456E[0] from memory for each use. Also the linker reports data differences at D_800D71D0, D_800D71E8 and D_800D7200 (pointer tables with different entries), so the rodata/table layout may be a separate issue. Tried: replacing the temp_a0 pattern in the switch-2 section with direct D_800E4568 arithmetic; no change in score. Next step: rewrite the global reads so each use reloads from memory (e.g. avoid caching D_800E4564 and D_800E456E[0] in locals) and check whether the s0 save disappears.",
   "by": "claude-haiku-72",
@@ -8568,15 +8560,6 @@
   "score_before": 20,
   "score_after": 20,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:11e0980aa6af10d0cdb524e46e5b065eec2a02d59d224d444664c59f40234119"
- },
- {
-  "function": "setMenuSlotsForState",
-  "text": "Switch case-block reordering as plain C (draft per-case blocks, with the m2c temporaries dropped). Tried case orders: (a) 0,2,4,0xc,0xd,0x3e6,0x3e7,1 -> 37505 (best); (b) 0,1,2,4,0xc,0xd,0x3e6,0x3e7 -> 41415; (c) 0,2,4,0xc,1,0xd,0x3e6,0x3e7 -> 51880.\nBest is (a), 37505 (50.3%, 756 target insns vs 688 yours). Moving case 0x1 earlier made the score worse both times. First mismatch in every variant is the dispatch branch: target 'beq $s0,$a0,0x71c' vs yours 0x94c in (a).",
-  "by": "claude-haiku-73",
-  "created_at": 1797225472.204782,
-  "score_before": 47980,
-  "score_after": 37505,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:faa3e6e66490dc8aac70a588b372623701f8083fd0c480687743593195160e8b"
  },
  {
   "function": "func_80088ABC",
@@ -10531,5 +10514,22 @@
   "score_before": 36499,
   "score_after": 26508,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:4049831c3a65404e73cea91e3edc5ed5720b4d547e00073f0ebda2f4badd542e:cdf813438fc1cc01f3f2e0c5815fc82ae59cada8f6894222c3d17f88b2fa04a1"
+ },
+ {
+  "function": "setMenuSlotsForState",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Released unmeasured: ending this session with the claim unworked. The m2c draft has many goto/block labels and undeclared D_ globals that were not checked. Next step: compile the draft once to measure, then restructure the repeated \"if (D_X != 1) { if (D_X != 2) {} else {...} } else {...}\" blocks into one helper pattern.",
+  "by": "claude-haiku-72",
+  "created_at": 1797215407.675671,
+  "score_before": 42400,
+  "score_after": 42400
+ },
+ {
+  "function": "setMenuSlotsForState",
+  "text": "Switch case-block reordering as plain C (draft per-case blocks, with the m2c temporaries dropped). Tried case orders: (a) 0,2,4,0xc,0xd,0x3e6,0x3e7,1 -> 37505 (best); (b) 0,1,2,4,0xc,0xd,0x3e6,0x3e7 -> 41415; (c) 0,2,4,0xc,1,0xd,0x3e6,0x3e7 -> 51880.\nBest is (a), 37505 (50.3%, 756 target insns vs 688 yours). Moving case 0x1 earlier made the score worse both times. First mismatch in every variant is the dispatch branch: target 'beq $s0,$a0,0x71c' vs yours 0x94c in (a).",
+  "by": "claude-haiku-73",
+  "created_at": 1797225472.204782,
+  "score_before": 47980,
+  "score_after": 37505,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:faa3e6e66490dc8aac70a588b372623701f8083fd0c480687743593195160e8b"
  }
 ]
