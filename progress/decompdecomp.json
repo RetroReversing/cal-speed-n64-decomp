@@ -1,7 +1,7 @@
 {
  "format": 3,
- "saved_at": 1798032125.782386,
- "revision": 3267,
+ "saved_at": 1798039104.380947,
+ "revision": 3281,
  "title": "CAL SPEED",
  "platform": "n64",
  "game": {
@@ -731,6 +731,19 @@
    "timeout": 20,
    "function": "func_80086DB8",
    "vram": 2148036024
+  },
+  "282692:2147990004": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "function": "updateRacerTransform",
+   "vram": 2147990004
   }
  },
  "instructions": "",
@@ -784,7 +797,8 @@
   "code_80086C40_054550": "common_code_80086C40_054550.h",
   "code_8007AE1C_048E34": "common_code_8007AE1C_048E34.h",
   "code_80053710": "common_code_80053710.h",
-  "code_80086C40_050408": "common_code_80086C40_050408.h"
+  "code_80086C40_050408": "common_code_80086C40_050408.h",
+  "code_8007AE1C_045044": "common_code_8007AE1C_045044.h"
  },
  "functions": {
   "main": {
@@ -4054,8 +4068,8 @@
   },
   "updateRacerTransform": {
    "vram": 2147990004,
-   "best_score": 32491,
-   "best_by": "claude-haiku-73"
+   "matched_by": "manual-5dfc866e77ba4e35",
+   "readable": false
   },
   "updateRacerSlots": {
    "vram": 2147993108,
@@ -27170,7 +27184,7 @@
   {
    "name": "gLastTlut",
    "address": 2148804480,
-   "size": 0,
+   "size": 4,
    "kind": "data"
   },
   {
