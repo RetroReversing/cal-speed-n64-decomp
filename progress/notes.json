@@ -7739,14 +7739,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:74b6b7d6d2f64d8714e526c39afc4cc6aa83742d59019958b83f72cde731e400"
  },
  {
-  "function": "func_800CF0B4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Inherited candidate e880ae6e9d83f29e1e4d scores 35888 under the function's profile (35128 under -G8, recorded only). try_local_repairs(compare=true) gave no improvement: loop_address_hoist made it worse (36730); signedness and declaration-order variants tie at 35888. Mismatch is structural, not register-level: target frame is addiu $sp,-0x70 with sw $s1 at 0x5c, candidate frame is -0x68 with $s2 at 0x58, and about 519 rows differ. The draft is an m2c output with many do{}while(0) artifacts and a repaired loop, so the C needs a clean rewrite from the target assembly, starting with the prologue and the local frame (sp28 u16, sp30, sp3C[6]). Next step: rewrite the function from get_assembly, fixing the frame size first, then the four guLookAtF call sites, before touching any repairs.",
-  "by": "claude-haiku-73",
-  "created_at": 1797214269.016302,
-  "score_before": 35888,
-  "score_after": 35888
- },
- {
   "function": "func_8005D1C8",
   "text": "[Released without compiling it once; notes not checked by a compile.] Stalled, not matched. Under the function's own profile the best is 16902. try_compiler with -O1 -fschedule-insns -fschedule-insns2 gives 14499 (78.5%), still not a match. The largest structural gap is the frame: target `addiu $sp,-0x120` with spills at 0xf4-0x11c, versus candidate -0xb8. The target's locals are laid out in a larger region, so the local array/struct declarations (sp18, spAC/sp78, spB4 region) are likely too small or in the wrong order. Register allocation (move $s4/$s2 vs $v1) follows from that. Also: the loop over four controller slots (`slti ... 4` / `bnez` back-edge) is the loop shape to match first.",
   "by": "claude-haiku-72",
@@ -8449,15 +8441,6 @@
   "created_at": 1797223853.8586528,
   "score_before": 14123,
   "score_after": 14123
- },
- {
-  "function": "func_800CF0B4",
-  "text": "Measured once this session: candidate scores 35888 (47.9%); target 689 insns vs draft 700. First mismatch is the prologue: target frame 0x70 with sw $s1 at 0x5c, sw $s3 at 0x64, move $s1,$a0 / move $s3,$a1; candidate has frame 0x68 with $s2/$s4 instead. Next step: keep arg0 and arg1 in named locals live across the body, make the frame 0x70, then re-judge before touching the display-list writes.\nno-op comment patch for a measured baseline\nbaseline 35888 unchanged; prologue frame 0x68 vs 0x70, arg0/arg1 in s2/s4 instead of s1/s3",
-  "by": "claude-haiku-72",
-  "created_at": 1797224084.3220081,
-  "score_before": 39184,
-  "score_after": 35888,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:96052b738b8d85e1793126c498dac7be42fbb87f1ced3e8e07b8ad60dcaeada5"
  },
  {
   "function": "func_8005D1C8",
@@ -10531,5 +10514,22 @@
   "created_at": 1797215631.565425,
   "score_before": 25343,
   "score_after": 25343
+ },
+ {
+  "function": "func_800CF0B4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Inherited candidate e880ae6e9d83f29e1e4d scores 35888 under the function's profile (35128 under -G8, recorded only). try_local_repairs(compare=true) gave no improvement: loop_address_hoist made it worse (36730); signedness and declaration-order variants tie at 35888. Mismatch is structural, not register-level: target frame is addiu $sp,-0x70 with sw $s1 at 0x5c, candidate frame is -0x68 with $s2 at 0x58, and about 519 rows differ. The draft is an m2c output with many do{}while(0) artifacts and a repaired loop, so the C needs a clean rewrite from the target assembly, starting with the prologue and the local frame (sp28 u16, sp30, sp3C[6]). Next step: rewrite the function from get_assembly, fixing the frame size first, then the four guLookAtF call sites, before touching any repairs.",
+  "by": "claude-haiku-73",
+  "created_at": 1797214269.016302,
+  "score_before": 35888,
+  "score_after": 35888
+ },
+ {
+  "function": "func_800CF0B4",
+  "text": "Measured once this session: candidate scores 35888 (47.9%); target 689 insns vs draft 700. First mismatch is the prologue: target frame 0x70 with sw $s1 at 0x5c, sw $s3 at 0x64, move $s1,$a0 / move $s3,$a1; candidate has frame 0x68 with $s2/$s4 instead. Next step: keep arg0 and arg1 in named locals live across the body, make the frame 0x70, then re-judge before touching the display-list writes.\nno-op comment patch for a measured baseline\nbaseline 35888 unchanged; prologue frame 0x68 vs 0x70, arg0/arg1 in s2/s4 instead of s1/s3",
+  "by": "claude-haiku-72",
+  "created_at": 1797224084.3220081,
+  "score_before": 39184,
+  "score_after": 35888,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:96052b738b8d85e1793126c498dac7be42fbb87f1ced3e8e07b8ad60dcaeada5"
  }
 ]
