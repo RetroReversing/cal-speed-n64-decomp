@@ -21,7 +21,7 @@ void playMenuSound(s32);
 s32 absInt(s32);
 void func_80071E8C(s32, s32, s32);
 void enterTwoPlayerMode(void);
-void func_8008AF00(s32, s32, s32);
+void copyPlatePalettes(s32, s32, s32);
 s32 getSlotGroup(s32);
 s32 acquireSlot(s32, s32);
 void freeTopPoolBlock(s32);
@@ -66,7 +66,7 @@ s32 func_800724D8(s32 arg0, s32 arg1, s32 arg2, s32 *arg3) {
             return 0;
         }
         checkTimeLimit();
-        func_8008AF00(D_80141140[0].group, D_80141140[0].flip, 1);
+        copyPlatePalettes(D_80141140[0].group, D_80141140[0].flip, 1);
         D_800786C0 = 0;
     }
     if (arg1 != 0) {
@@ -187,7 +187,7 @@ s32 func_800724D8(s32 arg0, s32 arg1, s32 arg2, s32 *arg3) {
                             return 0;
                         }
                         D_80076C28 = 0;
-                        func_8008AF00(D_80141140[0].group, D_80141140[0].flip, 1);
+                        copyPlatePalettes(D_80141140[0].group, D_80141140[0].flip, 1);
                     }
                 } else if (D_80141140[i].delay != 0) {
                     D_80141140[i].delay--;
@@ -220,34 +220,34 @@ s32 func_800724D8(s32 arg0, s32 arg1, s32 arg2, s32 *arg3) {
         return -1;
     }
     if (D_80141070 & 0x800) {
-        func_8008AF00(D_80141140[D_80076C28].group, D_80141140[D_80076C28].flip, 0);
+        copyPlatePalettes(D_80141140[D_80076C28].group, D_80141140[D_80076C28].flip, 0);
         D_80076C28--;
         if (D_80076C28 < 0) {
             D_80076C28 = arg2 - 1;
         }
-        func_8008AF00(D_80141140[D_80076C28].group, D_80141140[D_80076C28].flip, 1);
+        copyPlatePalettes(D_80141140[D_80076C28].group, D_80141140[D_80076C28].flip, 1);
         return 6;
     }
     if (D_80141070 & 0x400) {
-        func_8008AF00(D_80141140[D_80076C28].group, D_80141140[D_80076C28].flip, 0);
+        copyPlatePalettes(D_80141140[D_80076C28].group, D_80141140[D_80076C28].flip, 0);
         D_80076C28++;
         if (D_80076C28 == arg2) {
             D_80076C28 = 0;
         }
-        func_8008AF00(D_80141140[D_80076C28].group, D_80141140[D_80076C28].flip, 1);
+        copyPlatePalettes(D_80141140[D_80076C28].group, D_80141140[D_80076C28].flip, 1);
         return 7;
     }
     if (D_80141070 & 0x1000) {
-        func_8008AF00(D_80141140[D_80076C28].group, D_80141140[D_80076C28].flip, 0);
+        copyPlatePalettes(D_80141140[D_80076C28].group, D_80141140[D_80076C28].flip, 0);
         return 1;
     }
     if (D_80141070 & 0x8000) {
-        func_8008AF00(D_80141140[D_80076C28].group, D_80141140[D_80076C28].flip, 0);
+        copyPlatePalettes(D_80141140[D_80076C28].group, D_80141140[D_80076C28].flip, 0);
         return 2;
     }
     if (D_80141070 & 0x4000) {
         playMenuSound(0x56);
-        func_8008AF00(D_80141140[D_80076C28].group, D_80141140[D_80076C28].flip, 0);
+        copyPlatePalettes(D_80141140[D_80076C28].group, D_80141140[D_80076C28].flip, 0);
         return 3;
     }
     if (D_80141070 & 0x200) {

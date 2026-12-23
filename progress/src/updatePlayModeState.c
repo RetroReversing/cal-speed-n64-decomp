@@ -38,7 +38,7 @@ s32 clearPlayerFlagBytes();
 s32 func_80097DD8();
 s32 resetSlotFlags();
 s32 racersAreSlow();
-s32 func_800A0DF4();
+s32 updateAmbientMix();
 s32 func_800AA124();
 s32 func_800ABBC0();
 s32 updateRaceCountdown();
@@ -119,7 +119,7 @@ extern u32 gPlayMode;
     case 8:
         if (func_80093678(1, 0) & 0xFF) {
             D_80141580 = 1;
-            func_800A0DF4(0);
+            updateAmbientMix(0);
             gPlayMode = 0xA;
             gMenuTimerStart = gGameTime;
             updateRacerInputState();

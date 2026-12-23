@@ -2381,7 +2381,7 @@
 <g><title>relocateDisplayList: {&#x27;matched&#x27;: 1}</title>
 <rect x="690.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8008AF00: {&#x27;matched&#x27;: 1}</title>
+<g><title>copyPlatePalettes: {&#x27;matched&#x27;: 1}</title>
 <rect x="700.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>getSlotGroup: {&#x27;matched&#x27;: 1}</title>
@@ -2834,7 +2834,7 @@
 <g><title>resetGameSubsystems: {&#x27;matched&#x27;: 1}</title>
 <rect x="600.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8009A300: {&#x27;matched&#x27;: 1}</title>
+<g><title>initRacerPhysics: {&#x27;matched&#x27;: 1}</title>
 <rect x="610.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>getCarClassFactor: {&#x27;matched&#x27;: 1}</title>
@@ -3014,7 +3014,7 @@
 <g><title>updateAmbientSounds: {&#x27;matched&#x27;: 1}</title>
 <rect x="400.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800A0DF4: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateAmbientMix: {&#x27;matched&#x27;: 1}</title>
 <rect x="410.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>nextSerialId: {&#x27;matched&#x27;: 1}</title>
@@ -3056,7 +3056,7 @@
 <g><title>buildSegmentLinks: {&#x27;matched&#x27;: 1}</title>
 <rect x="540.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800A2504: {&#x27;matched&#x27;: 1}</title>
+<g><title>computeTrackSegmentTimes: {&#x27;matched&#x27;: 1}</title>
 <rect x="550.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>getNextTrackSegment: {&#x27;matched&#x27;: 1}</title>

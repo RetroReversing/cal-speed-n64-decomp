@@ -7267,7 +7267,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:ad749b4a60e4b12f608df352a6bd32ce1b39e4d653799b602252221d07c8af47"
  },
  {
-  "function": "func_800A2504",
+  "function": "computeTrackSegmentTimes",
   "text": "Hand-rewritten from asm; score 19175 -> 14880 (52.3%). Structure is right: fp loop with base=&D_8016A13E+0x2A advanced by 2, s6 loop, chain walk via func_800A29E4 until D_8016A13C, closure via three func_800A3360 calls (one per coordinate), store when fp==0 or fs0 < cur, final sum/30 loop. Still differs: frame is 0x90 vs target 0x78 (extra spills); target reloads the D_8015325C table pointer each use while mine hoists it into a register; target keeps 1.4666667f in fs1 for the whole function, but hoisting it into a local (k) changed nothing. Tried and no effect: local constant k.\nRestructured from asm: sp3C base advanced by 2 per fp, s4=fp*8, explicit chain loop with continue/break, three func_800A3360 calls for closure.\nScore 14880; frame 0x90 vs target 0x78; table pointer D_8015325C hoisted to a register instead of reloaded per use.",
   "by": "claude-haiku-73",
   "created_at": 1797209101.1440141,
@@ -7294,7 +7294,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:eaeb599c4fe35d888f266c0e9f3385df1ad6dab91a3011e02f76faf648cf7e06"
  },
  {
-  "function": "func_8009A300",
+  "function": "initRacerPhysics",
   "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of the session without any work done. Not started: the m2c draft has undeclared-type and sqrtf warnings and needs a real rewrite from the assembly.",
   "by": "claude-haiku-73",
   "created_at": 1797209531.2281091,
@@ -7406,7 +7406,7 @@
   "score_after": 4025
  },
  {
-  "function": "func_800A0DF4",
+  "function": "updateAmbientMix",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not started by this agent; no compile run. The draft has parse errors (temp_v1_4/temp_v1_6 used in the mixed-type block) and several duplicate __base assignments; rewrite it as a clean structured function over the three tables (D_800D8570/D_800D8578 stride 0xC, D_80153210/14/18 output rows) before comparing. Next step: write the arg0==0 init and the arg0==1 scaling loop as separate helpers and check the first diff.",
   "by": "claude-haiku-72",
   "created_at": 1797210503.1836958,
@@ -7422,7 +7422,7 @@
   "score_after": 7085
  },
  {
-  "function": "func_8008AF00",
+  "function": "copyPlatePalettes",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not started by this agent; no compile run. The draft is a repeated copy loop (16-byte unrolled, aligned vs unaligned variants) over 8 table pointers returned by func_800CA3F8. Next step: write one copy helper for the aligned/unaligned loop and call it per table, then compare the frame and loop shape.",
   "by": "claude-haiku-72",
   "created_at": 1797210548.2369752,
@@ -7524,6 +7524,15 @@
   "created_at": 1797211901.842056,
   "score_before": 23333,
   "score_after": 23333
+ },
+ {
+  "function": "updatePlayerTint",
+  "text": "Stalled at 10345 (revision fcad20db3bdedb1752eb). Why it can't get closer with local edits: the target is ~415 instructions, and the m2c draft has 224 mismatched rows. Six try_local_repairs variants (signedness, declaration order, operand temporaries, integer lifetimes, address sums, reassociation) tied or worsened the score. The draft's frame layout (4-byte constant spilled via lwl/lwr + swl/swr at sp+0x10, sp+0x24 pointer) and its stride reads on D_800F9440 (0x54) and D_80151B00 (0x2C8) are wrong, and it references undeclared externs. Closing the gap needs a clean rewrite from the full assembly, not more patches to this draft. Next step: rewrite from the assembly, starting with the prologue and the calls to func_800D17D4 / func_800D17F8, then the loop over D_800C573C.",
+  "by": "claude-haiku-72",
+  "created_at": 1797212051.55952,
+  "score_before": 10345,
+  "score_after": 10345,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:a30e48018815da15296c8a4c971b6cbc032437119e582cadd291b526ba2f4660"
  },
  {
   "function": "func_80075444",
@@ -8463,7 +8472,7 @@
   "score_after": 3730
  },
  {
-  "function": "func_8009A300",
+  "function": "initRacerPhysics",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on by this agent; released to end the session. The m2c draft does not compile as is (undeclared/incompatible types at its line 151 and the sqrtf/implicit declaration). Next step (untested): rewrite from the assembly with a proper sqrtf prototype and typed locals, then try_compiler with gcc-2.7.2-kmc -O1 -fschedule-insns -fschedule-insns2 (saved C scores 12934 there vs 15154 under the function's own profile).",
   "by": "claude-haiku-72",
   "created_at": 1797223040.473539,
@@ -8540,7 +8549,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:f67360f5a1ae669e42a2c8a7ae4bf9e6b6711b0a1bc9c3ba06b67958f049cb9d"
  },
  {
-  "function": "func_800A0DF4",
+  "function": "updateAmbientMix",
   "text": "Clean rewrite (014 revision 013619d6b138434f35a4) scored 22880, worse than saved best 15930. Its first table loop is a 256-iteration scan over D_800D85BC stride 0x18 that the target does not match; the target starts with `slti $v0,$a0,2` / `beqz $a0` dispatch (arg0 0/1/2) with sign-extended s16 counters (sll/sra 0x10), and the 6-entry loops use stride 0xC with `addu` indexing. Next step: keep saved best 15930 (the O3 -funsigned-char profile at 15595 was not verified); first rewrite the arg0 dispatch as target order (arg0==1 branch first) and make the loop counters s16 with `<<16 >>16` to get the sra/sll shape before touching bodies.",
   "by": "claude-haiku-73",
   "created_at": 1797223360.9967418,
@@ -8567,7 +8576,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:e3d60b91e4676958dce6c2e9de88906e65b14838d4adf4af42f7b135d4fa5d91"
  },
  {
-  "function": "func_8008AF00",
+  "function": "copyPlatePalettes",
   "text": "Rewrote as 8 explicit calls to func_800CA3F8 via GET_DST macro plus an aligned-only COPY_BLOCK loop. Tried a packed-struct unaligned branch (43a9db14fe3a76b4e957, 58443, worse: no lwl/lwr emitted). Tried func_800CA3F8 prototype with s32 args instead of s8 (99f22cf51feb3d1a0c80, 26058, unchanged).\nSaved best 26058 at db422b1a93ea68ce02b0. Target frame is 0x30 with s1/s2 saved; candidate uses 0x38 with s2/s3/s4 saved. Target has an unaligned lwl/lwr copy branch that the candidate lacks.",
   "by": "claude-haiku-73",
   "created_at": 1797223468.7883542,
@@ -8769,7 +8778,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:84c710df607a332abe40b4c4c3690592d4ebc6f3c9965ba036057c5c952934f3"
  },
  {
-  "function": "func_8009A300",
+  "function": "initRacerPhysics",
   "text": "Only a stub was tried: the draft's three compile errors (lines 78, 130, 151) were avoided by rewriting the first ~10 statements by hand. Score 30264 (4.5%), 32 of 317 target instructions emitted. The function needs its full control flow rebuilt: frame is 0x60 with 0x38..0x5C saves (s0,s1,s2,s7,fp,ra), a do/while over 4 entries with float math (sqrtf, D_800F802C, D_8007D034 table), and two 0x5C-stride loops. Next step: rewrite the whole body from the assembly (start at the 0x60 prologue) rather than patching the stub, then diff.",
   "by": "claude-haiku-73",
   "created_at": 1797226307.2079759,
@@ -9618,7 +9627,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:8205c97ba25fa534c6b917bd936dec34839eb1275a732c0e55233e6dc25ffc39"
  },
  {
-  "function": "func_8008AF00",
+  "function": "copyPlatePalettes",
   "text": "Profile probe: this saved C scores 22157 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -fschedule-insns -fschedule-insns2 (7 functions of this project were built with it), 26058 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797743345.496684,
@@ -9627,7 +9636,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:86de09ae6dc7252cace904cf1fa9c4836c94b62aa13775be9a22dcfacb4d025a"
  },
  {
-  "function": "func_800A2504",
+  "function": "computeTrackSegmentTimes",
   "text": "Profile probe: this saved C scores 9376 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -fschedule-insns -fschedule-insns2 (7 functions of this project were built with it), 14880 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797743346.929214,
@@ -9636,7 +9645,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:e8817864769e93baa4b756b5e9ffb5fa458be51909dbb8d697f13b9d86ffeeef"
  },
  {
-  "function": "func_8009A300",
+  "function": "initRacerPhysics",
   "text": "Profile probe: this saved C scores 13544 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -fschedule-insns -fschedule-insns2 (7 functions of this project were built with it), 15154 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797743349.251905,
@@ -10453,7 +10462,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:4049831c3a65404e73cea91e3edc5ed5720b4d547e00073f0ebda2f4badd542e:cdf813438fc1cc01f3f2e0c5815fc82ae59cada8f6894222c3d17f88b2fa04a1"
  },
  {
-  "function": "func_8008AF00",
+  "function": "copyPlatePalettes",
   "text": "Profile probe: this saved C scores 21483 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -fschedule-insns -fschedule-insns2 (8 functions of this project were built with it), 26058 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1798013288.6311831,
@@ -10597,14 +10606,5 @@
   "score_before": 12033,
   "score_after": 12033,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:4049831c3a65404e73cea91e3edc5ed5720b4d547e00073f0ebda2f4badd542e:8052e7840702dc4451c377b0a27003aa7f5323a2877ceb9d0863d8f883cfb599"
- },
- {
-  "function": "updatePlayerTint",
-  "text": "Stalled at 10345 (revision fcad20db3bdedb1752eb). Why it can't get closer with local edits: the target is ~415 instructions, and the m2c draft has 224 mismatched rows. Six try_local_repairs variants (signedness, declaration order, operand temporaries, integer lifetimes, address sums, reassociation) tied or worsened the score. The draft's frame layout (4-byte constant spilled via lwl/lwr + swl/swr at sp+0x10, sp+0x24 pointer) and its stride reads on D_800F9440 (0x54) and D_80151B00 (0x2C8) are wrong, and it references undeclared externs. Closing the gap needs a clean rewrite from the full assembly, not more patches to this draft. Next step: rewrite from the assembly, starting with the prologue and the calls to func_800D17D4 / func_800D17F8, then the loop over D_800C573C.",
-  "by": "claude-haiku-72",
-  "created_at": 1797212051.55952,
-  "score_before": 10345,
-  "score_after": 10345,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:a30e48018815da15296c8a4c971b6cbc032437119e582cadd291b526ba2f4660"
  }
 ]

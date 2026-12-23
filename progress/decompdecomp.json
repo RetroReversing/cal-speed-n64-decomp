@@ -1,7 +1,7 @@
 {
  "format": 3,
- "saved_at": 1798045467.836207,
- "revision": 3310,
+ "saved_at": 1798045688.848291,
+ "revision": 3314,
  "title": "CAL SPEED",
  "platform": "n64",
  "game": {
@@ -627,19 +627,6 @@
     "-fschedule-insns",
     "-fschedule-insns2"
    ]
-  },
-  "583044:2148290356": {
-   "toolchain": "gcc-2.7.2-kmc",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-mgp32",
-    "-mfp32",
-    "-O2"
-   ],
-   "timeout": 20,
-   "function": "updatePlayerTint",
-   "vram": 2148290356
   }
  },
  "instructions": "",
@@ -686,8 +673,7 @@
   "local_source_206158431422": "common_local_source_206158431422.h",
   "local_source_206158431485": "common_local_source_206158431485.h",
   "local_source_206158431570": "common_local_source_206158431570.h",
-  "local_source_206158431587": "common_local_source_206158431587.h",
-  "code_800C4D68_08E584": "common_code_800C4D68_08E584.h"
+  "local_source_206158431587": "common_local_source_206158431587.h"
  },
  "functions": {
   "main": {
@@ -3956,8 +3942,7 @@
   "updateRaceIntro": {
    "vram": 2147940360,
    "matched_by": "manual-2cfa00ff51944da2",
-   "readable": true,
-   "build": "src/code_80069E10_038E58/updateRaceIntro.c"
+   "readable": true
   },
   "updateChoiceBoxes": {
    "vram": 2147941436,
@@ -4731,10 +4716,10 @@
    "readable": true,
    "build": "src/code_80086C40_054278/relocateDisplayList.c"
   },
-  "func_8008AF00": {
+  "copyPlatePalettes": {
    "vram": 2148052736,
    "matched_by": "manual-0d6e2e18568c4a2a",
-   "readable": false
+   "readable": true
   },
   "getSlotGroup": {
    "vram": 2148054028,
@@ -5626,10 +5611,10 @@
    "readable": true,
    "build": "src/code_80086C40_0638C0/resetGameSubsystems.c"
   },
-  "func_8009A300": {
+  "initRacerPhysics": {
    "vram": 2148115200,
    "matched_by": "manual-8667d44a405c41d8",
-   "readable": false
+   "readable": true
   },
   "getCarClassFactor": {
    "vram": 2148116468,
@@ -5658,8 +5643,7 @@
   "initRacerState": {
    "vram": 2148116776,
    "matched_by": "",
-   "readable": true,
-   "build": "src/code_80086C40_063F78/initRacerState.c"
+   "readable": true
   },
   "updateTurnRate": {
    "vram": 2148117156,
@@ -5960,8 +5944,7 @@
   "updatePlayerRacers": {
    "vram": 2148140940,
    "matched_by": "",
-   "readable": true,
-   "build": "src/code_80086C40_069DDC/updatePlayerRacers.c"
+   "readable": true
   },
   "getSlotReleaseFlag": {
    "vram": 2148141252,
@@ -5978,14 +5961,12 @@
   "updateAmbientSounds": {
    "vram": 2148141504,
    "matched_by": "manual-83bd0fc5f77e4c4d",
-   "readable": true,
-   "build": "src/code_80086C40_069F14/updateAmbientSounds.c"
+   "readable": true
   },
-  "func_800A0DF4": {
+  "updateAmbientMix": {
    "vram": 2148142580,
    "matched_by": "manual-9d4c42f3d61644b7",
-   "readable": false,
-   "build": "src/code_80086C40_06A444/func_800A0DF4.c"
+   "readable": true
   },
   "nextSerialId": {
    "vram": 2148143864,
@@ -6065,11 +6046,10 @@
    "readable": true,
    "build": "src/code_80086C40_06B918/buildSegmentLinks.c"
   },
-  "func_800A2504": {
+  "computeTrackSegmentTimes": {
    "vram": 2148148484,
    "matched_by": "manual-eb68d0aa137541eb",
-   "readable": false,
-   "build": "src/code_80086C40_06BB54/func_800A2504.c"
+   "readable": true
   },
   "getNextTrackSegment": {
    "vram": 2148149732,
@@ -6086,8 +6066,7 @@
   "func_800A2A3C": {
    "vram": 2148149820,
    "matched_by": "manual-33a033606c474bfe",
-   "readable": false,
-   "build": "src/code_80086C40_06C08C/func_800A2A3C.c"
+   "readable": false
   },
   "updateTrackDistances": {
    "vram": 2148150840,
@@ -13088,7 +13067,7 @@
    "status": "open"
   },
   {
-   "name": "func_8008AF00",
+   "name": "copyPlatePalettes",
    "vram": 2148052736,
    "size": 1292,
    "status": "open"
@@ -13994,7 +13973,7 @@
    "status": "open"
   },
   {
-   "name": "func_8009A300",
+   "name": "initRacerPhysics",
    "vram": 2148115200,
    "size": 1268,
    "status": "open"
@@ -14354,7 +14333,7 @@
    "status": "open"
   },
   {
-   "name": "func_800A0DF4",
+   "name": "updateAmbientMix",
    "vram": 2148142580,
    "size": 1284,
    "status": "open"
@@ -14438,7 +14417,7 @@
    "status": "open"
   },
   {
-   "name": "func_800A2504",
+   "name": "computeTrackSegmentTimes",
    "vram": 2148148484,
    "size": 1248,
    "status": "open"
@@ -22096,6 +22075,12 @@
    "kind": "func"
   },
   {
+   "name": "copyPlatePalettes",
+   "address": 2148052736,
+   "size": 1292,
+   "kind": "func"
+  },
+  {
    "name": "getSlotGroup",
    "address": 2148054028,
    "size": 28,
@@ -23080,6 +23065,12 @@
    "kind": "func"
   },
   {
+   "name": "initRacerPhysics",
+   "address": 2148115200,
+   "size": 1268,
+   "kind": "func"
+  },
+  {
    "name": "getCarClassFactor",
    "address": 2148116468,
    "size": 68,
@@ -23434,6 +23425,12 @@
    "kind": "func"
   },
   {
+   "name": "updateAmbientMix",
+   "address": 2148142580,
+   "size": 1284,
+   "kind": "func"
+  },
+  {
    "name": "nextSerialId",
    "address": 2148143864,
    "size": 24,
@@ -23551,6 +23548,12 @@
    "name": "buildSegmentLinks",
    "address": 2148147912,
    "size": 572,
+   "kind": "func"
+  },
+  {
+   "name": "computeTrackSegmentTimes",
+   "address": 2148148484,
+   "size": 1248,
    "kind": "func"
   },
   {
@@ -26194,6 +26197,18 @@
    "kind": "data"
   },
   {
+   "name": "sSoundRates",
+   "address": 2148369776,
+   "size": 0,
+   "kind": "data"
+  },
+  {
+   "name": "sSoundZones",
+   "address": 2148369848,
+   "size": 0,
+   "kind": "data"
+  },
+  {
    "name": "gMoobLimitFormat",
    "address": 2148369872,
    "size": 4,
@@ -27754,6 +27769,12 @@
    "kind": "data"
   },
   {
+   "name": "sZoneSlots",
+   "address": 2148504992,
+   "size": 0,
+   "kind": "data"
+  },
+  {
    "name": "gSaveThread",
    "address": 2148505032,
    "size": 0,
@@ -27877,6 +27898,12 @@
    "name": "gPoolLastTopBlock",
    "address": 2148728216,
    "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "sZoneSlotCount",
+   "address": 2148728220,
+   "size": 2,
    "kind": "data"
   },
   {
@@ -28024,6 +28051,12 @@
    "kind": "data"
   },
   {
+   "name": "sTickPhase",
+   "address": 2148747312,
+   "size": 2,
+   "kind": "data"
+  },
+  {
    "name": "gAnimEnabled",
    "address": 2148747314,
    "size": 1,
@@ -28068,6 +28101,12 @@
   {
    "name": "gKind1SlotCount",
    "address": 2148798738,
+   "size": 2,
+   "kind": "data"
+  },
+  {
+   "name": "sRateScale",
+   "address": 2148798776,
    "size": 2,
    "kind": "data"
   },
@@ -28438,6 +28477,12 @@
    "kind": "data"
   },
   {
+   "name": "sMixLevel",
+   "address": 2148841356,
+   "size": 4,
+   "kind": "data"
+  },
+  {
    "name": "gDmaCacheInited",
    "address": 2148841360,
    "size": 1,
@@ -28702,6 +28747,12 @@
    "kind": "data"
   },
   {
+   "name": "sSoundTicks",
+   "address": 2148872720,
+   "size": 0,
+   "kind": "data"
+  },
+  {
    "name": "gSlotReleaseFlag",
    "address": 2148872732,
    "size": 1,
@@ -28891,6 +28942,12 @@
    "name": "gActorPoolEnd",
    "address": 2148978992,
    "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "sRampFrames",
+   "address": 2148979056,
+   "size": 2,
    "kind": "data"
   },
   {
@@ -30452,7 +30509,7 @@
   },
   {
    "address": 2148360416,
-   "type": "Extent[]",
+   "type": "f32[][4]",
    "source": "match"
   },
   {
@@ -30498,6 +30555,16 @@
   {
    "address": 2148369680,
    "type": "s8[]",
+   "source": "match"
+  },
+  {
+   "address": 2148369776,
+   "type": "const SoundRate[]",
+   "source": "match"
+  },
+  {
+   "address": 2148369848,
+   "type": "SoundZone[1]",
    "source": "match"
   },
   {
@@ -31736,6 +31803,11 @@
    "source": "match"
   },
   {
+   "address": 2148504992,
+   "type": "ZoneSlot[]",
+   "source": "match"
+  },
+  {
    "address": 2148505032,
    "type": "u8[]",
    "source": "match"
@@ -31836,6 +31908,11 @@
    "source": "match"
   },
   {
+   "address": 2148728220,
+   "type": "s16",
+   "source": "match"
+  },
+  {
    "address": 2148729416,
    "type": "s8",
    "source": "match"
@@ -31902,7 +31979,7 @@
   },
   {
    "address": 2148747162,
-   "type": "volatile u8",
+   "type": "u8",
    "source": "match"
   },
   {
@@ -31951,6 +32028,11 @@
    "source": "match"
   },
   {
+   "address": 2148747312,
+   "type": "u16",
+   "source": "match"
+  },
+  {
    "address": 2148747314,
    "type": "u8",
    "source": "match"
@@ -31983,6 +32065,11 @@
   {
    "address": 2148798738,
    "type": "volatile s16",
+   "source": "match"
+  },
+  {
+   "address": 2148798776,
+   "type": "u16",
    "source": "match"
   },
   {
@@ -32276,6 +32363,11 @@
    "source": "match"
   },
   {
+   "address": 2148841356,
+   "type": "u32",
+   "source": "match"
+  },
+  {
    "address": 2148841360,
    "type": "u8",
    "source": "match"
@@ -32496,13 +32588,18 @@
    "source": "match"
   },
   {
+   "address": 2148872720,
+   "type": "SoundTick[]",
+   "source": "match"
+  },
+  {
    "address": 2148872732,
    "type": "u8",
    "source": "match"
   },
   {
    "address": 2148872792,
-   "type": "TrackPath[4]",
+   "type": "TrackPath[]",
    "source": "match"
   },
   {
@@ -32653,6 +32750,11 @@
   {
    "address": 2148978992,
    "type": "s32",
+   "source": "match"
+  },
+  {
+   "address": 2148979056,
+   "type": "u16",
    "source": "match"
   },
   {
