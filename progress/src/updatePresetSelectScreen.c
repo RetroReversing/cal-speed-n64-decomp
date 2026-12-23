@@ -23,7 +23,7 @@ extern s32 gPlayMode;
 extern s32 gPresetScreenClosing;
 extern s32 gPresetScreenOpen;
 extern s32 gPresetScreenActor;
-extern s8 D_80076C2F;
+extern s8 gColorPageActive;
 extern s8 listShown;
 extern u8 gPresetDupFlags[][6];
 extern s16 playerCount;
@@ -63,7 +63,7 @@ extern s16 gPresetCursor[];
     }
     if (gPresetScreenOpen == 0) {
         gPresetScreenActor = spawnActorBatch(0, 0, &actorSpecs, 0xE);
-        D_80076C2F = 1;
+        gColorPageActive = 1;
         listShown = 1;
         gPresetScreenOpen = 1;
     }
@@ -158,7 +158,7 @@ retry:
     }
     if ((gPlayerTintFades[p2Choice].m2 & 0x5000) && !hasDuplicate) {
         freeActor(gPresetScreenActor);
-        D_80076C2F = 0;
+        gColorPageActive = 0;
         listShown = 0;
         if (gPlayMode == 0) {
             gPresetScreenClosing = 1;

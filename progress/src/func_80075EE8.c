@@ -8,7 +8,7 @@ void noopPlayModeHook();
 void noopDialogHook(void);
 void drawBorderedRect();
 void releaseRectSlots();
-void func_800713F0(void);
+void drawActiveMenuPage(void);
 void playToggleSound(void);
 void enterTwoPlayerMode(void);
 void replaceLoadSlot(s32 oldId, s32 newId);
@@ -24,8 +24,8 @@ extern u16 listCursor;
 extern u16 gMenuListIndex[];
 extern s32 nextMenuState;
 extern s16 D_80076C2A;
-extern s16 D_80076C2C;
-extern u8 D_80076C30;
+extern s16 gSettingsTab;
+extern u8 gSettingsPageActive;
 extern u8 listShown;
 extern u8 D_80078840;
 extern s32 D_80078844;
@@ -84,7 +84,7 @@ void func_80075EE8(s32 arg0) {
             }
         }
         listShown = 0;
-        D_80076C30 = 0;
+        gSettingsPageActive = 0;
         releaseRectSlots(0);
         if (gPlayMode == 0) {
             releaseHeldActorAndSlot();
@@ -97,9 +97,9 @@ void func_80075EE8(s32 arg0) {
         rect = D_800D469C;
         spawn = D_800D46D4;
         listShown = 1;
-        D_80076C30 = 1;
+        gSettingsPageActive = 1;
         D_80076C2A = 0;
-        D_80076C2C = 0;
+        gSettingsTab = 0;
         D_800E3CF0[0][0] = 1;
         D_800E3CF0[0][3] = D_800E3CF0[0][2] = D_800E3CF0[0][1] = (gPlayMode == 0);
         D_800E3CF0[0][4] = (gPlayMode == 0 || gRandomRacerIds != 1);
@@ -118,7 +118,7 @@ void func_80075EE8(s32 arg0) {
         D_800E3CF0[1][8] = 1;
         D_800E3CF0[1][9] = 1;
         D_800E3D04 = 1;
-        func_800713F0();
+        drawActiveMenuPage();
         D_800E3D04 = 0;
         if (gPlayMode == 0) {
             setupMenuView(1);
@@ -144,29 +144,29 @@ void func_80075EE8(s32 arg0) {
         do {
             D_80076C2A--;
             if (D_80076C2A < 0) {
-                D_80076C2A = (D_80076C2C != 0) ? 9 : 8;
+                D_80076C2A = (gSettingsTab != 0) ? 9 : 8;
             }
-        } while (D_800E3CF0[D_80076C2C][D_80076C2A] == 0);
+        } while (D_800E3CF0[gSettingsTab][D_80076C2A] == 0);
     } else if (D_80141070 & 0x400) {
         playMenuSound(0x54);
         do {
             D_80076C2A++;
-            if (D_80076C2A >= (D_80076C2C == 0 ? 9 : 10)) {
+            if (D_80076C2A >= (gSettingsTab == 0 ? 9 : 10)) {
                 D_80076C2A = 0;
             }
-        } while (D_800E3CF0[D_80076C2C][D_80076C2A] == 0);
+        } while (D_800E3CF0[gSettingsTab][D_80076C2A] == 0);
     }
     if (D_80141070 & 0x300) {
         dir = (D_80141070 & 0x200) ? -1 : 1;
         playMenuSound(0x5A);
         if (D_80076C2A == 0) {
-            D_80076C2C += dir;
-            if (D_80076C2C >= 2) {
-                D_80076C2C = 0;
-            } else if (D_80076C2C < 0) {
-                D_80076C2C = 1;
+            gSettingsTab += dir;
+            if (gSettingsTab >= 2) {
+                gSettingsTab = 0;
+            } else if (gSettingsTab < 0) {
+                gSettingsTab = 1;
             }
-        } else if (D_80076C2C == 0) {
+        } else if (gSettingsTab == 0) {
             switch (D_80076C2A) {
                 case 1:
                     p = &D_80150B20;
@@ -254,7 +254,7 @@ void func_80075EE8(s32 arg0) {
                     }
                 }
             }
-        } else if (D_80076C2C == 1) {
+        } else if (gSettingsTab == 1) {
             switch (D_80076C2A) {
                 case 1:
                     p = &D_80150B22;
@@ -309,7 +309,7 @@ void func_80075EE8(s32 arg0) {
     }
     if (D_80141070 & 0xF00) {
         D_800E3D04 = 1;
-        func_800713F0();
+        drawActiveMenuPage();
         D_800E3D04 = 0;
     }
 }

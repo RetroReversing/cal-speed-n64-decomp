@@ -4,7 +4,7 @@ void applyValueByMode(s16, s16, s32);
 u8 setActiveEntryIndex(u8);
 void loadColorRow(s32);
 s32 updateVolumeBar(s32);
-void func_8005D1C8(s32);
+void updatePakSaveSlots(s32);
 void flushSaveSlots(s8);
 void recordRaceResultsToSave(s32, s16, u8 *, s32, s32, s32);
 void drawTimeRecords(s32, s32, s32, s32);
@@ -84,7 +84,7 @@ s32 updatePlayerLoadScreen(void) {
         gPlayerLoadConfirmSel = 0;
         return 1;
     }
-    func_8005D1C8(0);
+    updatePakSaveSlots(0);
     setActiveEntryIndex(1);
     loadColorRow(1);
     locked = 0;

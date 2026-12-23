@@ -20,7 +20,7 @@ void sendSceneIndexMessage();
 void clearRaceStartFlags();
 void updatePakCheckState();
 void updateMenuFrame();
-s32 func_8005D1C8();
+s32 updatePakSaveSlots();
 s32 updateMenuFlow();
 s32 updateChoiceBoxes();
 s32 updateAnimGroups();
@@ -124,7 +124,7 @@ extern u32 gPlayMode;
             gMenuTimerStart = gGameTime;
             updateRacerInputState();
         case 10:
-            func_8005D1C8(0);
+            updatePakSaveSlots(0);
             activateEnabledRows();
             resetSlotFlags();
             updateColorAnimations(1);

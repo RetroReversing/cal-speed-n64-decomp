@@ -3,7 +3,7 @@ s16 getRightAlignedTextX();
 s32 loadColorRow();
 s32 applyValueByMode();
 extern s16 D_80076C2A;
-extern s16 D_80076C2C;
+extern s16 gSettingsTab;
 extern u8 D_800E3CF0[][10];
 extern u8 D_800E3D04;
 extern u16 D_800E3D08[];
@@ -15,7 +15,7 @@ extern u16 D_800E3D08[];
         D_800E3D08[index] = measureTextWidth(value);
         return;
     }
-    if (D_800E3CF0[D_80076C2C][index] != 0) {
+    if (D_800E3CF0[gSettingsTab][index] != 0) {
         style = (-(D_80076C2A == index) & 0x13) | 1;
     } else {
         style = 0x11;

@@ -7824,7 +7824,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:a3fe46321d2a31027dd125dd9b104af4acfb6025650bf0a4760469d734387069"
  },
  {
-  "function": "func_8005D1C8",
+  "function": "updatePakSaveSlots",
   "text": "[Released without compiling it once; notes not checked by a compile.] Stalled, not matched. Under the function's own profile the best is 16902. try_compiler with -O1 -fschedule-insns -fschedule-insns2 gives 14499 (78.5%), still not a match. The largest structural gap is the frame: target `addiu $sp,-0x120` with spills at 0xf4-0x11c, versus candidate -0xb8. The target's locals are laid out in a larger region, so the local array/struct declarations (sp18, spAC/sp78, spB4 region) are likely too small or in the wrong order. Register allocation (move $s4/$s2 vs $v1) follows from that. Also: the loop over four controller slots (`slti ... 4` / `bnez` back-edge) is the loop shape to match first.",
   "by": "claude-haiku-72",
   "created_at": 1797214388.8657238,
@@ -7856,7 +7856,7 @@
   "score_after": 21279
  },
  {
-  "function": "func_800713F0",
+  "function": "drawActiveMenuPage",
   "text": "Re-release with reason: the clean rewrite (rev 0e8c105cad3295e026f9) is structurally off in frame and saved-register set (target 0x60 frame with ra,s5..s0 saved; rewrite 0x58 with s6 extra). Local repair families are exhausted for this revision (no applicable proposals). Getting closer needs a new analysis of which values are live across the 8-call sequences, which is a larger job than the remaining compile budget justifies in this session. Saved best a4635f18b67cba8552a9 (16306) stays the reference. Next step as in the handoff.\nclean if/else rewrite compiled once; try_local_repairs spill_normalization/stack_padding (none applicable)\nrewrite 16689 (worse than saved best 16306); frame 0x58 vs target 0x60",
   "by": "claude-haiku-73",
   "created_at": 1797214671.662824,
@@ -8638,7 +8638,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:96052b738b8d85e1793126c498dac7be42fbb87f1ced3e8e07b8ad60dcaeada5"
  },
  {
-  "function": "func_8005D1C8",
+  "function": "updatePakSaveSlots",
   "text": "Release reason: the saved draft is about 78% off and the layout trials do not converge. Tried sp18 as char[N] with N=0x60/0x68/0x70 (scores 17267/17160/17258; the frame moves to -0x110/-0x118/-0x118, never -0x120). Also sp80 as s32 on the 0x68 version: 17457. None beat the saved 16902 (s32 sp18[2], frame -0xb8). Why it cannot get closer now: the register and spill order (s0..s7, fp, ra stored at 0xf0..0x11c) and the 0x68-byte copy structs at sp18/spB4/spBC do not line up with the draft's control flow, so local-size tweaks shift the score without fixing the allocation. Next step: rewrite the function from the assembly as a clean C skeleton (loop over 4 slots, explicit 0x68-byte record struct, single exit), then fix the frame size with one struct local, rather than patching the machine draft.",
   "by": "claude-haiku-73",
   "created_at": 1797224394.981676,

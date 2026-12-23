@@ -1,7 +1,7 @@
 {
  "format": 3,
- "saved_at": 1798049230.55385,
- "revision": 3378,
+ "saved_at": 1798049374.12647,
+ "revision": 3381,
  "title": "CAL SPEED",
  "platform": "n64",
  "game": {
@@ -2777,10 +2777,10 @@
    "readable": true,
    "build": "src/code_8005C718/resetSaveSlot.c"
   },
-  "func_8005D1C8": {
+  "updatePakSaveSlots": {
    "vram": 2147865032,
    "matched_by": "manual-ab24eaed2c2b4275",
-   "readable": false
+   "readable": true
   },
   "sumSaveBytes": {
    "vram": 2147867732,
@@ -3117,8 +3117,7 @@
   "menuHandleInput": {
    "vram": 2147891248,
    "matched_by": "claude-haiku-72",
-   "readable": true,
-   "build": "src/code_8005C718/menuHandleInput.c"
+   "readable": true
   },
   "menuHandleToggleInput": {
    "vram": 2147891984,
@@ -3225,8 +3224,7 @@
   "pollSaveSlotChanges": {
    "vram": 2147895120,
    "matched_by": "manual-86eb9224f162430b",
-   "readable": true,
-   "build": "src/code_8005C718/pollSaveSlotChanges.c"
+   "readable": true
   },
   "dispatchMenuInput": {
    "vram": 2147895432,
@@ -3255,8 +3253,7 @@
   "updateSaveErrorDialog": {
    "vram": 2147896784,
    "matched_by": "manual-3beba82779d14d09",
-   "readable": true,
-   "build": "src/code_8005C718/updateSaveErrorDialog.c"
+   "readable": true
   },
   "drawSaveSlotMenu": {
    "vram": 2147897176,
@@ -4041,18 +4038,17 @@
   "updateListMenu": {
    "vram": 2147946384,
    "matched_by": "manual-85e65cb7aada4dc8",
-   "readable": true,
-   "build": "src/code_80069E10_03978C/updateListMenu.c"
+   "readable": true
   },
   "drawSettingRow": {
    "vram": 2147947204,
    "matched_by": "manual-2a50adae3db3416c",
    "readable": true
   },
-  "func_800713F0": {
+  "drawActiveMenuPage": {
    "vram": 2147947504,
    "matched_by": "manual-ae41f7ced1b74957",
-   "readable": false
+   "readable": true
   },
   "absInt": {
    "vram": 2147950200,
@@ -5562,8 +5558,7 @@
   "updateMenuFrame": {
    "vram": 2148114900,
    "matched_by": "autopilot",
-   "readable": true,
-   "build": "src/code_80086C40_063824/updateMenuFrame.c"
+   "readable": true
   },
   "resetGameSubsystems": {
    "vram": 2148115056,
@@ -11004,7 +10999,7 @@
    "status": "open"
   },
   {
-   "name": "func_8005D1C8",
+   "name": "updatePakSaveSlots",
    "vram": 2147865032,
    "size": 2700,
    "status": "open"
@@ -12319,7 +12314,7 @@
    "status": "open"
   },
   {
-   "name": "func_800713F0",
+   "name": "drawActiveMenuPage",
    "vram": 2147947504,
    "size": 2696,
    "status": "open"
@@ -19743,6 +19738,12 @@
    "kind": "func"
   },
   {
+   "name": "updatePakSaveSlots",
+   "address": 2147865032,
+   "size": 2700,
+   "kind": "func"
+  },
+  {
    "name": "sumSaveBytes",
    "address": 2147867732,
    "size": 36,
@@ -21231,6 +21232,12 @@
    "kind": "func"
   },
   {
+   "name": "drawActiveMenuPage",
+   "address": 2147947504,
+   "size": 2696,
+   "kind": "func"
+  },
+  {
    "name": "absInt",
    "address": 2147950200,
    "size": 20,
@@ -21373,6 +21380,30 @@
    "address": 2147970036,
    "size": 52,
    "kind": "func"
+  },
+  {
+   "name": "gSettingsTab",
+   "address": 2147970092,
+   "size": 2,
+   "kind": "data"
+  },
+  {
+   "name": "gMenuBlinkOn",
+   "address": 2147970094,
+   "size": 1,
+   "kind": "data"
+  },
+  {
+   "name": "gColorPageActive",
+   "address": 2147970095,
+   "size": 1,
+   "kind": "data"
+  },
+  {
+   "name": "gSettingsPageActive",
+   "address": 2147970096,
+   "size": 1,
+   "kind": "data"
   },
   {
    "name": "sMenuLabelGlyphs",
@@ -30598,6 +30629,26 @@
    "source": "match"
   },
   {
+   "address": 2147970092,
+   "type": "s16",
+   "source": "match"
+  },
+  {
+   "address": 2147970094,
+   "type": "u8",
+   "source": "match"
+  },
+  {
+   "address": 2147970095,
+   "type": "u8",
+   "source": "match"
+  },
+  {
+   "address": 2147970096,
+   "type": "u8",
+   "source": "match"
+  },
+  {
    "address": 2147970104,
    "type": "s32[][18][15]",
    "source": "match"
@@ -30649,7 +30700,7 @@
   },
   {
    "address": 2147976884,
-   "type": "s8",
+   "type": "u8",
    "source": "match"
   },
   {
@@ -33094,7 +33145,7 @@
   },
   {
    "address": 2148728193,
-   "type": "u8",
+   "type": "u8[]",
    "source": "match"
   },
   {
@@ -33314,7 +33365,7 @@
   },
   {
    "address": 2148799824,
-   "type": "char[]",
+   "type": "u8[]",
    "source": "match"
   },
   {
@@ -33419,7 +33470,7 @@
   },
   {
    "address": 2148802048,
-   "type": "u32",
+   "type": "s32",
    "source": "match"
   },
   {

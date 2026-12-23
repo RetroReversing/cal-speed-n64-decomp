@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 u8 setActiveEntryIndex(u8); /* matched callee */
 s16 getCenteredTextX(s32, s32); /* matched callee */
 void applyValueByMode(s16, s16, s32); /* matched callee */
-void func_8005D1C8(s32);
+void updatePakSaveSlots(s32);
 M2C_UNK loadColorRow(M2C_UNK);                     /* extern */
 s32 func_800724D8(M2C_UNK, M2C_UNK, M2C_UNK, s32 *); /* extern */
 extern s16 D_80076C28;
@@ -55,7 +55,7 @@ extern s8 gMenuResetPending;
         gMenuInitDone = 1;
         return;
     }
-    func_8005D1C8(1);
+    updatePakSaveSlots(1);
     setActiveEntryIndex(2U);
     loadColorRow(1);
     applyValueByMode(getCenteredTextX(gMenuPageLabels[gMenuPage], 0xEE), 0x64, gMenuPageLabels[gMenuPage]);

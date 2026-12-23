@@ -1388,7 +1388,7 @@
 <g><title>resetSaveSlot: {&#x27;matched&#x27;: 1}</title>
 <rect x="580.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8005D1C8: {&#x27;matched&#x27;: 1}</title>
+<g><title>updatePakSaveSlots: {&#x27;matched&#x27;: 1}</title>
 <rect x="590.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sumSaveBytes: {&#x27;matched&#x27;: 1}</title>
@@ -2042,7 +2042,7 @@
 <g><title>drawSettingRow: {&#x27;matched&#x27;: 1}</title>
 <rect x="360.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800713F0: {&#x27;matched&#x27;: 1}</title>
+<g><title>drawActiveMenuPage: {&#x27;matched&#x27;: 1}</title>
 <rect x="370.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>absInt: {&#x27;matched&#x27;: 1}</title>

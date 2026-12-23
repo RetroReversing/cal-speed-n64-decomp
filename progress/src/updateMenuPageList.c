@@ -11,7 +11,7 @@ extern u16 listCursor;
 extern u16 gMenuListIndex[];
 extern u8 D_800954D1[];
 extern u8 buttonsPressed[];
-extern s8 D_80076C2F;
+extern s8 gColorPageActive;
 extern s8 listShown;
 extern u8 gMenuOpen;
 extern s32 gMenuActor;
@@ -54,7 +54,7 @@ void dialogInit();
                 gMenuActor = 0;
             }
         }
-        D_80076C2F = 0;
+        gColorPageActive = 0;
         listShown = 0;
         if (gPlayMode == 0) {
             releaseHeldActorAndSlot();

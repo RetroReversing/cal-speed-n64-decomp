@@ -19,7 +19,7 @@ s16 getCenteredTextX(char *, s16);
 s16 getActiveEntryAdvance(void);
 void refreshActorDisplay(void *);
 void copyMatrix3x3(void *, void *);
-void func_8005D1C8(s32);
+void updatePakSaveSlots(s32);
 void loadColorRow(s32);
 void applyValueByMode(s16, s16, void *);
 void drawBorderedRect(s32, s32, s32, s32, s32, s32, s32, s32);
@@ -138,7 +138,7 @@ s32 updatePlayerSetupScreen(void) {
             applyValueByMode(getCenteredTextX(sNoRumblePakLabel, i), 0xC0, sNoRumblePakLabel);
         }
     }
-    func_8005D1C8(0);
+    updatePakSaveSlots(0);
     if ((buttonsPressed & 0x4000) || ((playerCount >= 2) && (gButtonsPressed2 & 0x4000))) {
         gSetupScreenResult = -1;
         gSetupScreenRunning = 0;

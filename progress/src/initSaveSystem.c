@@ -12,7 +12,7 @@ extern u16 gPadButtons;
 extern u8 gSaveThread[];
 void osStartThread(void *);
 void resetSaveSlot(s32);
-void func_8005D1C8(s32);
+void updatePakSaveSlots(s32);
 s32 loadSaveSlotIntoBuffers(s32);
 s32 findNthSaveSlot(s32);
 
@@ -39,7 +39,7 @@ void initSaveSystem(void) {
         }
     }
     gSaveErrorDialogOpen = 1;
-    func_8005D1C8(1);
+    updatePakSaveSlots(1);
     loadSaveSlotIntoBuffers(findNthSaveSlot(1));
     slot = 0;
     gSaveNoData = 1;
