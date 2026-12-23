@@ -1941,7 +1941,11 @@
    "seg": "code_80001410",
    "vram": 2147491876,
    "rom": 11300,
-   "asm": "asm/nonmatchings/code_80001410/func_80002024.s"
+   "asm": "asm/nonmatchings/code_80001410/func_80002024.s",
+   "c": "src/code_80001410/func_80002024.c",
+   "own": {
+    ".rodata": 2147596864
+   }
   },
   {
    "name": "func_800027FC",
@@ -5848,7 +5852,11 @@
    "seg": "code_80053710",
    "vram": 2147849980,
    "rom": 142668,
-   "asm": "asm/nonmatchings/code_80053710/func_800596FC.s"
+   "asm": "asm/nonmatchings/code_80053710/func_800596FC.s",
+   "c": "src/code_80053710/func_800596FC.c",
+   "own": {
+    ".rodata": 2148344944
+   }
   },
   {
    "name": "updateAnimObject",
@@ -6001,7 +6009,9 @@
    "seg": "code_8005C718",
    "vram": 2147862296,
    "rom": 154984,
-   "asm": "asm/nonmatchings/code_8005C718/func_8005C718.s"
+   "asm": "asm/nonmatchings/code_8005C718/func_8005C718.s",
+   "c": "src/code_8005C718/func_8005C718.c",
+   "own": {}
   },
   {
    "name": "fillClippedRect",
@@ -6051,7 +6061,9 @@
    "seg": "code_8005C718",
    "vram": 2147865032,
    "rom": 157720,
-   "asm": "asm/nonmatchings/code_8005C718/func_8005D1C8.s"
+   "asm": "asm/nonmatchings/code_8005C718/func_8005D1C8.s",
+   "c": "src/code_8005C718/func_8005D1C8.c",
+   "own": {}
   },
   {
    "name": "sumSaveBytes",
@@ -6356,7 +6368,11 @@
    "seg": "code_8005C718",
    "vram": 2147879852,
    "rom": 172540,
-   "asm": "asm/nonmatchings/code_8005C718/func_80060BAC.s"
+   "asm": "asm/nonmatchings/code_8005C718/func_80060BAC.s",
+   "c": "src/code_8005C718/func_80060BAC.c",
+   "own": {
+    ".rodata": 2148345808
+   }
   },
   {
    "name": "debugHookNoop",
@@ -7682,7 +7698,9 @@
    "seg": "code_80069E10_035A64",
    "vram": 2147930236,
    "rom": 222924,
-   "asm": "asm/nonmatchings/code_80069E10_035A64/func_8006D07C.s"
+   "asm": "asm/nonmatchings/code_80069E10_035A64/func_8006D07C.s",
+   "c": "src/code_80069E10_035A64/func_8006D07C.c",
+   "own": {}
   },
   {
    "name": "invertMatrix3x3",
@@ -7771,6 +7789,24 @@
    "vram": 2147933608,
    "rom": 226296,
    "asm": "asm/nonmatchings/code_80069E10_035A64/func_8006DDA8.s"
+  },
+  {
+   "name": "func_8006E034",
+   "seg": "code_80069E10_035A64",
+   "vram": 2147934260,
+   "rom": 226948,
+   "asm": "asm/nonmatchings/code_80069E10_035A64/func_8006E034.s",
+   "c": "src/code_80069E10_035A64/func_8006E034.c",
+   "own": {}
+  },
+  {
+   "name": "func_8006E0B4",
+   "seg": "code_80069E10_035A64",
+   "vram": 2147934388,
+   "rom": 227076,
+   "asm": "asm/nonmatchings/code_80069E10_035A64/func_8006E0B4.s",
+   "c": "src/code_80069E10_035A64/func_8006E0B4.c",
+   "own": {}
   },
   {
    "name": "func_8006E2F4",
@@ -8100,7 +8136,9 @@
    "seg": "code_80069E10_03978C",
    "vram": 2147947504,
    "rom": 240192,
-   "asm": "asm/nonmatchings/code_80069E10_03978C/func_800713F0.s"
+   "asm": "asm/nonmatchings/code_80069E10_03978C/func_800713F0.s",
+   "c": "src/code_80069E10_03978C/func_800713F0.c",
+   "own": {}
   },
   {
    "name": "absInt",
@@ -8204,7 +8242,9 @@
    "seg": "code_80069E10_03978C",
    "vram": 2147961088,
    "rom": 253776,
-   "asm": "asm/nonmatchings/code_80069E10_03978C/func_80074900.s"
+   "asm": "asm/nonmatchings/code_80069E10_03978C/func_80074900.s",
+   "c": "src/code_80069E10_03978C/func_80074900.c",
+   "own": {}
   },
   {
    "name": "updateSelectItemActor",
@@ -8364,7 +8404,9 @@
    "seg": "code_80078860",
    "vram": 2147977960,
    "rom": 270648,
-   "asm": "asm/nonmatchings/code_80078860/func_80078AE8.s"
+   "asm": "asm/nonmatchings/code_80078860/func_80078AE8.s",
+   "c": "src/code_80078860/func_80078AE8.c",
+   "own": {}
   },
   {
    "name": "isColorKeyInRange",
@@ -8423,7 +8465,9 @@
    "seg": "code_8007AE1C_0447DC",
    "vram": 2147987852,
    "rom": 280540,
-   "asm": "asm/nonmatchings/code_8007AE1C_0447DC/func_8007B18C.s"
+   "asm": "asm/nonmatchings/code_8007AE1C_0447DC/func_8007B18C.s",
+   "c": "src/code_8007AE1C_0447DC/func_8007B18C.c",
+   "own": {}
   },
   {
    "name": "initRacerGroupSlots",
@@ -8600,7 +8644,11 @@
    "seg": "code_8007AE1C_046BF8",
    "vram": 2147998964,
    "rom": 291652,
-   "asm": "asm/nonmatchings/code_8007AE1C_046BF8/func_8007DCF4.s"
+   "asm": "asm/nonmatchings/code_8007AE1C_046BF8/func_8007DCF4.s",
+   "c": "src/code_8007AE1C_046BF8/func_8007DCF4.c",
+   "own": {
+    ".rodata": 2148361760
+   }
   },
   {
    "name": "updateRacerImpactSensors",
@@ -8681,7 +8729,9 @@
    "seg": "code_8007AE1C_0483D4",
    "vram": 2148003204,
    "rom": 295892,
-   "asm": "asm/nonmatchings/code_8007AE1C_0483D4/func_8007ED84.s"
+   "asm": "asm/nonmatchings/code_8007AE1C_0483D4/func_8007ED84.s",
+   "c": "src/code_8007AE1C_0483D4/func_8007ED84.c",
+   "own": {}
   },
   {
    "name": "clearPlayerSoundSlots",
@@ -8866,7 +8916,9 @@
    "seg": "code_8007AE1C_04B834",
    "vram": 2148016612,
    "rom": 309300,
-   "asm": "asm/nonmatchings/code_8007AE1C_04B834/func_800821E4.s"
+   "asm": "asm/nonmatchings/code_8007AE1C_04B834/func_800821E4.s",
+   "c": "src/code_8007AE1C_04B834/func_800821E4.c",
+   "own": {}
   },
   {
    "name": "updateRacerInputs",
@@ -9031,14 +9083,22 @@
    "seg": "code_80086C40_050D88",
    "vram": 2148038456,
    "rom": 331144,
-   "asm": "asm/nonmatchings/code_80086C40_050D88/func_80087738.s"
+   "asm": "asm/nonmatchings/code_80086C40_050D88/func_80087738.s",
+   "c": "src/code_80086C40_050D88/func_80087738.c",
+   "own": {
+    ".rodata": 2148364144
+   }
   },
   {
    "name": "func_80087F2C",
    "seg": "code_80086C40_05157C",
    "vram": 2148040492,
    "rom": 333180,
-   "asm": "asm/nonmatchings/code_80086C40_05157C/func_80087F2C.s"
+   "asm": "asm/nonmatchings/code_80086C40_05157C/func_80087F2C.s",
+   "c": "src/code_80086C40_05157C/func_80087F2C.c",
+   "own": {
+    ".rodata": 2148364408
+   }
   },
   {
    "name": "func_80088ABC",
@@ -9463,7 +9523,9 @@
    "seg": "code_80086C40_055DBC",
    "vram": 2148058988,
    "rom": 351676,
-   "asm": "asm/nonmatchings/code_80086C40_055DBC/func_8008C76C.s"
+   "asm": "asm/nonmatchings/code_80086C40_055DBC/func_8008C76C.s",
+   "c": "src/code_80086C40_055DBC/func_8008C76C.c",
+   "own": {}
   },
   {
    "name": "requestLoadById",
@@ -10053,7 +10115,9 @@
    "seg": "code_80086C40_05CCC8",
    "vram": 2148087416,
    "rom": 380104,
-   "asm": "asm/nonmatchings/code_80086C40_05CCC8/func_80093678.s"
+   "asm": "asm/nonmatchings/code_80086C40_05CCC8/func_80093678.s",
+   "c": "src/code_80086C40_05CCC8/func_80093678.c",
+   "own": {}
   },
   {
    "name": "updateRaceSceneFrame",
@@ -10144,7 +10208,9 @@
    "seg": "code_80086C40_05E350",
    "vram": 2148093184,
    "rom": 385872,
-   "asm": "asm/nonmatchings/code_80086C40_05E350/func_80094D00.s"
+   "asm": "asm/nonmatchings/code_80086C40_05E350/func_80094D00.s",
+   "c": "src/code_80086C40_05E350/func_80094D00.c",
+   "own": {}
   },
   {
    "name": "resetGameFlags",
@@ -10295,7 +10361,9 @@
    "seg": "code_80086C40_060288",
    "vram": 2148101176,
    "rom": 393864,
-   "asm": "asm/nonmatchings/code_80086C40_060288/func_80096C38.s"
+   "asm": "asm/nonmatchings/code_80086C40_060288/func_80096C38.s",
+   "c": "src/code_80086C40_060288/func_80096C38.c",
+   "own": {}
   },
   {
    "name": "clearPlayerFlagBytes",
@@ -10391,7 +10459,9 @@
    "seg": "code_80086C40_061428",
    "vram": 2148105688,
    "rom": 398376,
-   "asm": "asm/nonmatchings/code_80086C40_061428/func_80097DD8.s"
+   "asm": "asm/nonmatchings/code_80086C40_061428/func_80097DD8.s",
+   "c": "src/code_80086C40_061428/func_80097DD8.c",
+   "own": {}
   },
   {
    "name": "actorStepAnimGroup",
@@ -10594,7 +10664,11 @@
    "seg": "code_80086C40_063950",
    "vram": 2148115200,
    "rom": 407888,
-   "asm": "asm/nonmatchings/code_80086C40_063950/func_8009A300.s"
+   "asm": "asm/nonmatchings/code_80086C40_063950/func_8009A300.s",
+   "c": "src/code_80086C40_063950/func_8009A300.c",
+   "own": {
+    ".rodata": 2148369600
+   }
   },
   {
    "name": "getCarClassFactor",
@@ -10881,7 +10955,9 @@
    "seg": "code_80086C40_067AD0",
    "vram": 2148131968,
    "rom": 424656,
-   "asm": "asm/nonmatchings/code_80086C40_067AD0/func_8009E480.s"
+   "asm": "asm/nonmatchings/code_80086C40_067AD0/func_8009E480.s",
+   "c": "src/code_80086C40_067AD0/func_8009E480.c",
+   "own": {}
   },
   {
    "name": "resolveTrackPosition",
@@ -10906,7 +10982,9 @@
    "seg": "code_80086C40_068194",
    "vram": 2148133700,
    "rom": 426388,
-   "asm": "asm/nonmatchings/code_80086C40_068194/func_8009EB44.s"
+   "asm": "asm/nonmatchings/code_80086C40_068194/func_8009EB44.s",
+   "c": "src/code_80086C40_068194/func_8009EB44.c",
+   "own": {}
   },
   {
    "name": "setRacerColorAndReset",
@@ -11157,7 +11235,9 @@
    "seg": "code_80086C40_06A444",
    "vram": 2148142580,
    "rom": 435268,
-   "asm": "asm/nonmatchings/code_80086C40_06A444/func_800A0DF4.s"
+   "asm": "asm/nonmatchings/code_80086C40_06A444/func_800A0DF4.s",
+   "c": "src/code_80086C40_06A444/func_800A0DF4.c",
+   "own": {}
   },
   {
    "name": "nextSerialId",
@@ -11302,7 +11382,9 @@
    "seg": "code_80086C40_06BB54",
    "vram": 2148148484,
    "rom": 441172,
-   "asm": "asm/nonmatchings/code_80086C40_06BB54/func_800A2504.s"
+   "asm": "asm/nonmatchings/code_80086C40_06BB54/func_800A2504.s",
+   "c": "src/code_80086C40_06BB54/func_800A2504.c",
+   "own": {}
   },
   {
    "name": "getNextTrackSegment",
@@ -11492,7 +11574,9 @@
    "seg": "code_80086C40_06D670",
    "vram": 2148155424,
    "rom": 448112,
-   "asm": "asm/nonmatchings/code_80086C40_06D670/resetCarToTrackStart.s"
+   "asm": "asm/nonmatchings/code_80086C40_06D670/resetCarToTrackStart.s",
+   "c": "src/code_80086C40_06D670/resetCarToTrackStart.c",
+   "own": {}
   },
   {
    "name": "findRacerTrackPoint",
@@ -12131,7 +12215,11 @@
    "seg": "code_80086C40_078F30",
    "vram": 2148203260,
    "rom": 495948,
-   "asm": "asm/nonmatchings/code_80086C40_078F30/func_800AFAFC.s"
+   "asm": "asm/nonmatchings/code_80086C40_078F30/func_800AFAFC.s",
+   "c": "src/code_80086C40_078F30/func_800AFAFC.c",
+   "own": {
+    ".rodata": 2148371608
+   }
   },
   {
    "name": "slideActorAlongCollision",
@@ -12352,7 +12440,9 @@
    "seg": "code_800B5150",
    "vram": 2148229464,
    "rom": 522152,
-   "asm": "asm/nonmatchings/code_800B5150/func_800B6158.s"
+   "asm": "asm/nonmatchings/code_800B5150/func_800B6158.s",
+   "c": "src/code_800B5150/func_800B6158.c",
+   "own": {}
   },
   {
    "name": "drawStackedRows",
@@ -12724,7 +12814,11 @@
    "seg": "code_800B5150",
    "vram": 2148243612,
    "rom": 536300,
-   "asm": "asm/nonmatchings/code_800B5150/func_800B989C.s"
+   "asm": "asm/nonmatchings/code_800B5150/func_800B989C.s",
+   "c": "src/code_800B5150/func_800B989C.c",
+   "own": {
+    ".rodata": 2148385304
+   }
   },
   {
    "name": "buildNameIdTables",
@@ -12855,7 +12949,9 @@
    "seg": "code_800B5150",
    "vram": 2148249576,
    "rom": 542264,
-   "asm": "asm/nonmatchings/code_800B5150/func_800BAFE8.s"
+   "asm": "asm/nonmatchings/code_800B5150/func_800BAFE8.s",
+   "c": "src/code_800B5150/func_800BAFE8.c",
+   "own": {}
   },
   {
    "name": "adjustTintChannel",
@@ -12898,7 +12994,11 @@
    "seg": "code_800B5150",
    "vram": 2148252144,
    "rom": 544832,
-   "asm": "asm/nonmatchings/code_800B5150/func_800BB9F0.s"
+   "asm": "asm/nonmatchings/code_800B5150/func_800BB9F0.s",
+   "c": "src/code_800B5150/func_800BB9F0.c",
+   "own": {
+    ".rodata": 2148389928
+   }
   },
   {
    "name": "updateRacerSlotTree",
@@ -13447,7 +13547,9 @@
    "seg": "code_800C4D68_08EFF0",
    "vram": 2148293024,
    "rom": 585712,
-   "asm": "asm/nonmatchings/code_800C4D68_08EFF0/func_800C59A0.s"
+   "asm": "asm/nonmatchings/code_800C4D68_08EFF0/func_800C59A0.s",
+   "c": "src/code_800C4D68_08EFF0/func_800C59A0.c",
+   "own": {}
   },
   {
    "name": "resetWheelSprays",
@@ -14504,7 +14606,9 @@
    "seg": "code_800CD8E4",
    "vram": 2148326976,
    "rom": 619664,
-   "asm": "asm/nonmatchings/code_800CD8E4/func_800CDE40.s"
+   "asm": "asm/nonmatchings/code_800CD8E4/func_800CDE40.s",
+   "c": "src/code_800CD8E4/func_800CDE40.c",
+   "own": {}
   },
   {
    "name": "func_800CE61C",
@@ -16480,6 +16584,7 @@
   "func_8001F690": 2147612304,
   "func_8001F6E0": 2147612384,
   "func_8001F7E0": 2147612640,
+  "D_8001F800": 2147612672,
   "D_8001F804": 2147612676,
   "D_8001F808": 2147612680,
   "func_8001F810": 2147612688,
@@ -17035,7 +17140,9 @@
   "func_80055890": 2147834000,
   "func_80055CB0": 2147835056,
   "func_80055D80": 2147835264,
+  "func_80055E84": 2147835524,
   "func_80055EA0": 2147835552,
+  "func_80056268": 2147836520,
   "func_8005649C": 2147837084,
   "func_80056554": 2147837268,
   "func_80056604": 2147837444,
@@ -17045,6 +17152,7 @@
   "func_80056790": 2147837840,
   "D_800569B0": 2147838384,
   "D_800569C0": 2147838400,
+  "func_80056A2C": 2147838508,
   "func_80056BD4": 2147838932,
   "func_80056C44_code_8004EA30": 2147839044,
   "func_80056F70": 2147839856,
@@ -17781,6 +17889,7 @@
   "D_8007B624": 2147989028,
   "func_8007B6F0": 2147989232,
   "func_8007B718": 2147989272,
+  "func_8007B880": 2147989632,
   "func_8007B9D0": 2147989968,
   "D_8007BC00": 2147990528,
   "D_8007BC60": 2147990624,
@@ -17804,6 +17913,7 @@
   "func_8007D240": 2147996224,
   "func_8007D2A0": 2147996320,
   "func_8007D3B0": 2147996592,
+  "func_8007D4B4": 2147996852,
   "func_8007DAA4": 2147998372,
   "func_8007DC60": 2147998816,
   "func_8007DCE0": 2147998944,
@@ -17829,6 +17939,7 @@
   "func_8007F5A4": 2148005284,
   "func_8007F5DC": 2148005340,
   "func_8007F6B0": 2148005552,
+  "func_8007F758": 2148005720,
   "func_8007F7C0": 2148005824,
   "func_8007F7F0": 2148005872,
   "func_8007F8E4": 2148006116,
@@ -17858,6 +17969,7 @@
   "D_8008197C": 2148014460,
   "func_80081BA0": 2148015008,
   "func_80081D20": 2148015392,
+  "func_80081E78": 2148015736,
   "func_80081ED0": 2148015824,
   "func_80081F30": 2148015920,
   "func_80081F80": 2148016000,
@@ -17971,6 +18083,7 @@
   "func_8008BED0": 2148056784,
   "func_8008BFE4": 2148057060,
   "func_8008C11C": 2148057372,
+  "func_8008C16C": 2148057452,
   "func_8008C380": 2148057984,
   "func_8008C3A0": 2148058016,
   "func_8008C3A4": 2148058020,
@@ -17992,6 +18105,8 @@
   "func_8008D470": 2148062320,
   "func_8008D4A0": 2148062368,
   "func_8008D600": 2148062720,
+  "func_8008D73C": 2148063036,
+  "func_8008D784": 2148063108,
   "func_8008D7EC": 2148063212,
   "func_8008D810": 2148063248,
   "func_8008D82C": 2148063276,
@@ -18056,6 +18171,7 @@
   "func_80090C20": 2148076576,
   "func_80090DB8": 2148076984,
   "func_80090DD0": 2148077008,
+  "func_80090EE0": 2148077280,
   "func_80090FBC": 2148077500,
   "func_80091020": 2148077600,
   "func_80091100": 2148077824,
@@ -18085,6 +18201,7 @@
   "func_80092B50": 2148084560,
   "func_80092C90": 2148084880,
   "func_80092D24": 2148085028,
+  "func_80092D60": 2148085088,
   "func_80092E90": 2148085392,
   "func_80092F00": 2148085504,
   "func_80093090": 2148085904,
@@ -18134,6 +18251,7 @@
   "func_80095224": 2148094500,
   "func_80095250": 2148094544,
   "func_8009526C": 2148094572,
+  "func_800952AC": 2148094636,
   "func_80095344": 2148094788,
   "func_80095368": 2148094824,
   "func_800953D0": 2148094928,
@@ -18187,6 +18305,7 @@
   "D_80097870": 2148104304,
   "func_800978C4": 2148104388,
   "func_800978E0": 2148104416,
+  "func_80097A50": 2148104784,
   "func_80097A9C": 2148104860,
   "func_80097CB0": 2148105392,
   "func_80097E58": 2148105816,
@@ -18286,12 +18405,15 @@
   "func_8009E720": 2148132640,
   "func_8009E770": 2148132720,
   "func_8009E7EC": 2148132844,
+  "func_8009E890": 2148133008,
   "func_8009EA08": 2148133384,
   "func_8009EAC0": 2148133568,
   "func_8009ECA8": 2148134056,
   "func_8009ED40": 2148134208,
   "func_8009EE40": 2148134464,
+  "func_8009F194": 2148135316,
   "func_8009F280": 2148135552,
+  "func_8009F3A8": 2148135848,
   "func_8009F5FC": 2148136444,
   "func_8009F840": 2148137024,
   "func_8009F8A0": 2148137120,
@@ -18305,6 +18427,7 @@
   "func_800A04DC": 2148140252,
   "func_800A04F8": 2148140280,
   "func_800A058C": 2148140428,
+  "func_800A075C": 2148140892,
   "func_800A07C0": 2148140992,
   "func_800A07D4": 2148141012,
   "func_800A0830": 2148141104,
@@ -18607,9 +18730,13 @@
   "func_800BB2CC": 2148250316,
   "func_800BB8D0": 2148251856,
   "func_800BB900": 2148251904,
+  "func_800BC094": 2148253844,
   "func_800BE6C0": 2148263616,
   "D_800BF1B4": 2148266420,
   "D_800BF2F0": 2148266736,
+  "D_800BF430": 2148267056,
+  "D_800BF450": 2148267088,
+  "func_800C032C": 2148270892,
   "func_800C0488": 2148271240,
   "func_800C0540": 2148271424,
   "D_800C0680": 2148271744,
@@ -18655,14 +18782,19 @@
   "func_800C4D60": 2148289888,
   "func_800C5270": 2148291184,
   "func_800C68B0": 2148296880,
+  "func_800C7FA0": 2148302752,
   "D_800C83A0": 2148303776,
   "D_800C9360": 2148307808,
   "func_800C9580": 2148308352,
+  "func_800C98E0": 2148309216,
   "D_800C9CF0": 2148310256,
   "D_800CA570": 2148312432,
   "D_800CA5D0": 2148312528,
+  "func_800CAFC0": 2148315072,
   "D_800CFA70": 2148334192,
   "func_800D05A0": 2148337056,
+  "func_800D1278": 2148340344,
+  "func_800D13B0": 2148340656,
   "D_800D20AB": 2148343979,
   "D_800D20B0": 2148343984,
   "D_800D20C0": 2148344000,
@@ -20433,6 +20565,7 @@
   "D_80151BF8": 2148867064,
   "D_80151BFC": 2148867068,
   "carSlots": 2148867072,
+  "D_80151C00": 2148867072,
   "D_80151C01": 2148867073,
   "D_80151C02": 2148867074,
   "D_80151C04": 2148867076,
@@ -20475,6 +20608,7 @@
   "D_801531CC": 2148872652,
   "D_801531D0": 2148872656,
   "racerBodies": 2148872660,
+  "D_801531D4": 2148872660,
   "D_801531D8": 2148872664,
   "D_801531DC": 2148872668,
   "D_80153204": 2148872708,
@@ -20554,6 +20688,7 @@
   "gTrackMarkerSegment": 2148966716,
   "gSlotIndex": 2148966718,
   "gTrackSegmentCount": 2148966720,
+  "D_8016A140": 2148966720,
   "gTrackSegmentTable": 2148966724,
   "D_8016A148": 2148966728,
   "D_8016A14C": 2148966732,
@@ -20636,6 +20771,7 @@
   "D_8016D768": 2148980584,
   "gRacerSlotCount": 2148981016,
   "gSlotBatchStep": 2148981018,
+  "D_8016D91A": 2148981018,
   "gSceneSlotCount": 2148981020,
   "volumeBarActor": 2148981024,
   "D_8016D924": 2148981028,

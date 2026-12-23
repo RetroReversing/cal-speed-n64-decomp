@@ -185,9 +185,10 @@
       "name": "code_80001410/func_80002024",
       "target_path": "build/asm/nonmatchings/code_80001410/func_80002024.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/code_80001410/func_80002024.c"
+      },
+      "base_path": "build/src/code_80001410/func_80002024.o"
     },
     {
       "name": "code_80001410/func_800027FC",
@@ -3868,9 +3869,10 @@
       "name": "code_80053710/func_800596FC",
       "target_path": "build/asm/nonmatchings/code_80053710/func_800596FC.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/code_80053710/func_800596FC.c"
+      },
+      "base_path": "build/src/code_80053710/func_800596FC.o"
     },
     {
       "name": "code_80053710/updateAnimObject",
@@ -4019,9 +4021,10 @@
       "name": "code_8005C718/func_8005C718",
       "target_path": "build/asm/nonmatchings/code_8005C718/func_8005C718.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/code_8005C718/func_8005C718.c"
+      },
+      "base_path": "build/src/code_8005C718/func_8005C718.o"
     },
     {
       "name": "code_8005C718/fillClippedRect",
@@ -4071,9 +4074,10 @@
       "name": "code_8005C718/func_8005D1C8",
       "target_path": "build/asm/nonmatchings/code_8005C718/func_8005D1C8.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/code_8005C718/func_8005D1C8.c"
+      },
+      "base_path": "build/src/code_8005C718/func_8005D1C8.o"
     },
     {
       "name": "code_8005C718/sumSaveBytes",
@@ -4367,9 +4371,10 @@
       "name": "code_8005C718/func_80060BAC",
       "target_path": "build/asm/nonmatchings/code_8005C718/func_80060BAC.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/code_8005C718/func_80060BAC.c"
+      },
+      "base_path": "build/src/code_8005C718/func_80060BAC.o"
     },
     {
       "name": "code_8005C718/debugHookNoop",
@@ -5696,9 +5701,10 @@
       "name": "code_80069E10_035A64/func_8006D07C",
       "target_path": "build/asm/nonmatchings/code_80069E10_035A64/func_8006D07C.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/code_80069E10_035A64/func_8006D07C.c"
+      },
+      "base_path": "build/src/code_80069E10_035A64/func_8006D07C.o"
     },
     {
       "name": "code_80069E10_035A64/invertMatrix3x3",
@@ -5788,6 +5794,24 @@
         "complete": false,
         "source_path": null
       }
+    },
+    {
+      "name": "code_80069E10_035A64/func_8006E034",
+      "target_path": "build/asm/nonmatchings/code_80069E10_035A64/func_8006E034.o",
+      "metadata": {
+        "complete": true,
+        "source_path": "src/code_80069E10_035A64/func_8006E034.c"
+      },
+      "base_path": "build/src/code_80069E10_035A64/func_8006E034.o"
+    },
+    {
+      "name": "code_80069E10_035A64/func_8006E0B4",
+      "target_path": "build/asm/nonmatchings/code_80069E10_035A64/func_8006E0B4.o",
+      "metadata": {
+        "complete": true,
+        "source_path": "src/code_80069E10_035A64/func_8006E0B4.c"
+      },
+      "base_path": "build/src/code_80069E10_035A64/func_8006E0B4.o"
     },
     {
       "name": "code_80069E10_035A64/func_8006E2F4",
@@ -6120,9 +6144,10 @@
       "name": "code_80069E10_03978C/func_800713F0",
       "target_path": "build/asm/nonmatchings/code_80069E10_03978C/func_800713F0.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/code_80069E10_03978C/func_800713F0.c"
+      },
+      "base_path": "build/src/code_80069E10_03978C/func_800713F0.o"
     },
     {
       "name": "code_80069E10_03978C/absInt",
@@ -6225,9 +6250,10 @@
       "name": "code_80069E10_03978C/func_80074900",
       "target_path": "build/asm/nonmatchings/code_80069E10_03978C/func_80074900.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/code_80069E10_03978C/func_80074900.c"
+      },
+      "base_path": "build/src/code_80069E10_03978C/func_80074900.o"
     },
     {
       "name": "code_80069E10_03978C/updateSelectItemActor",
@@ -6385,9 +6411,10 @@
       "name": "code_80078860/func_80078AE8",
       "target_path": "build/asm/nonmatchings/code_80078860/func_80078AE8.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/code_80078860/func_80078AE8.c"
+      },
+      "base_path": "build/src/code_80078860/func_80078AE8.o"
     },
     {
       "name": "code_80078860/isColorKeyInRange",
@@ -6446,9 +6473,10 @@
       "name": "code_8007AE1C_0447DC/func_8007B18C",
       "target_path": "build/asm/nonmatchings/code_8007AE1C_0447DC/func_8007B18C.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/code_8007AE1C_0447DC/func_8007B18C.c"
+      },
+      "base_path": "build/src/code_8007AE1C_0447DC/func_8007B18C.o"
     },
     {
       "name": "code_8007AE1C_044ED0/initRacerGroupSlots",
@@ -6629,9 +6657,10 @@
       "name": "code_8007AE1C_046BF8/func_8007DCF4",
       "target_path": "build/asm/nonmatchings/code_8007AE1C_046BF8/func_8007DCF4.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/code_8007AE1C_046BF8/func_8007DCF4.c"
+      },
+      "base_path": "build/src/code_8007AE1C_046BF8/func_8007DCF4.o"
     },
     {
       "name": "code_8007AE1C_046BF8/updateRacerImpactSensors",
@@ -6709,9 +6738,10 @@
       "name": "code_8007AE1C_0483D4/func_8007ED84",
       "target_path": "build/asm/nonmatchings/code_8007AE1C_0483D4/func_8007ED84.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/code_8007AE1C_0483D4/func_8007ED84.c"
+      },
+      "base_path": "build/src/code_8007AE1C_0483D4/func_8007ED84.o"
     },
     {
       "name": "code_8007AE1C_048C20/clearPlayerSoundSlots",
@@ -6896,9 +6926,10 @@
       "name": "code_8007AE1C_04B834/func_800821E4",
       "target_path": "build/asm/nonmatchings/code_8007AE1C_04B834/func_800821E4.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/code_8007AE1C_04B834/func_800821E4.c"
+      },
+      "base_path": "build/src/code_8007AE1C_04B834/func_800821E4.o"
     },
     {
       "name": "code_8007AE1C_04BD54/updateRacerInputs",
@@ -7064,17 +7095,19 @@
       "name": "code_80086C40_050D88/func_80087738",
       "target_path": "build/asm/nonmatchings/code_80086C40_050D88/func_80087738.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/code_80086C40_050D88/func_80087738.c"
+      },
+      "base_path": "build/src/code_80086C40_050D88/func_80087738.o"
     },
     {
       "name": "code_80086C40_05157C/func_80087F2C",
       "target_path": "build/asm/nonmatchings/code_80086C40_05157C/func_80087F2C.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/code_80086C40_05157C/func_80087F2C.c"
+      },
+      "base_path": "build/src/code_80086C40_05157C/func_80087F2C.o"
     },
     {
       "name": "code_80086C40_05210C/func_80088ABC",
@@ -7504,9 +7537,10 @@
       "name": "code_80086C40_055DBC/func_8008C76C",
       "target_path": "build/asm/nonmatchings/code_80086C40_055DBC/func_8008C76C.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/code_80086C40_055DBC/func_8008C76C.c"
+      },
+      "base_path": "build/src/code_80086C40_055DBC/func_8008C76C.o"
     },
     {
       "name": "code_80086C40_055DBC/requestLoadById",
@@ -8094,9 +8128,10 @@
       "name": "code_80086C40_05CCC8/func_80093678",
       "target_path": "build/asm/nonmatchings/code_80086C40_05CCC8/func_80093678.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/code_80086C40_05CCC8/func_80093678.c"
+      },
+      "base_path": "build/src/code_80086C40_05CCC8/func_80093678.o"
     },
     {
       "name": "code_80086C40_05D884/updateRaceSceneFrame",
@@ -8189,9 +8224,10 @@
       "name": "code_80086C40_05E350/func_80094D00",
       "target_path": "build/asm/nonmatchings/code_80086C40_05E350/func_80094D00.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/code_80086C40_05E350/func_80094D00.c"
+      },
+      "base_path": "build/src/code_80086C40_05E350/func_80094D00.o"
     },
     {
       "name": "code_80086C40_05E730/resetGameFlags",
@@ -8339,9 +8375,10 @@
       "name": "code_80086C40_060288/func_80096C38",
       "target_path": "build/asm/nonmatchings/code_80086C40_060288/func_80096C38.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/code_80086C40_060288/func_80096C38.c"
+      },
+      "base_path": "build/src/code_80086C40_060288/func_80096C38.o"
     },
     {
       "name": "code_80086C40_060C44/clearPlayerFlagBytes",
@@ -8441,9 +8478,10 @@
       "name": "code_80086C40_061428/func_80097DD8",
       "target_path": "build/asm/nonmatchings/code_80086C40_061428/func_80097DD8.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/code_80086C40_061428/func_80097DD8.c"
+      },
+      "base_path": "build/src/code_80086C40_061428/func_80097DD8.o"
     },
     {
       "name": "code_80086C40_061428/actorStepAnimGroup",
@@ -8646,9 +8684,10 @@
       "name": "code_80086C40_063950/func_8009A300",
       "target_path": "build/asm/nonmatchings/code_80086C40_063950/func_8009A300.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/code_80086C40_063950/func_8009A300.c"
+      },
+      "base_path": "build/src/code_80086C40_063950/func_8009A300.o"
     },
     {
       "name": "code_80086C40_063E44/getCarClassFactor",
@@ -8938,9 +8977,10 @@
       "name": "code_80086C40_067AD0/func_8009E480",
       "target_path": "build/asm/nonmatchings/code_80086C40_067AD0/func_8009E480.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/code_80086C40_067AD0/func_8009E480.c"
+      },
+      "base_path": "build/src/code_80086C40_067AD0/func_8009E480.o"
     },
     {
       "name": "code_80086C40_067E78/resolveTrackPosition",
@@ -8964,9 +9004,10 @@
       "name": "code_80086C40_068194/func_8009EB44",
       "target_path": "build/asm/nonmatchings/code_80086C40_068194/func_8009EB44.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/code_80086C40_068194/func_8009EB44.c"
+      },
+      "base_path": "build/src/code_80086C40_068194/func_8009EB44.o"
     },
     {
       "name": "code_80086C40_0686E8/setRacerColorAndReset",
@@ -9220,9 +9261,10 @@
       "name": "code_80086C40_06A444/func_800A0DF4",
       "target_path": "build/asm/nonmatchings/code_80086C40_06A444/func_800A0DF4.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/code_80086C40_06A444/func_800A0DF4.c"
+      },
+      "base_path": "build/src/code_80086C40_06A444/func_800A0DF4.o"
     },
     {
       "name": "code_80086C40_06A948/nextSerialId",
@@ -9369,9 +9411,10 @@
       "name": "code_80086C40_06BB54/func_800A2504",
       "target_path": "build/asm/nonmatchings/code_80086C40_06BB54/func_800A2504.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/code_80086C40_06BB54/func_800A2504.c"
+      },
+      "base_path": "build/src/code_80086C40_06BB54/func_800A2504.o"
     },
     {
       "name": "code_80086C40_06C034/getNextTrackSegment",
@@ -9563,9 +9606,10 @@
       "name": "code_80086C40_06D670/resetCarToTrackStart",
       "target_path": "build/asm/nonmatchings/code_80086C40_06D670/resetCarToTrackStart.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/code_80086C40_06D670/resetCarToTrackStart.c"
+      },
+      "base_path": "build/src/code_80086C40_06D670/resetCarToTrackStart.o"
     },
     {
       "name": "code_80086C40_06D670/findRacerTrackPoint",
@@ -10205,9 +10249,10 @@
       "name": "code_80086C40_078F30/func_800AFAFC",
       "target_path": "build/asm/nonmatchings/code_80086C40_078F30/func_800AFAFC.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/code_80086C40_078F30/func_800AFAFC.c"
+      },
+      "base_path": "build/src/code_80086C40_078F30/func_800AFAFC.o"
     },
     {
       "name": "code_80086C40_078F30/slideActorAlongCollision",
@@ -10427,9 +10472,10 @@
       "name": "code_800B5150/func_800B6158",
       "target_path": "build/asm/nonmatchings/code_800B5150/func_800B6158.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/code_800B5150/func_800B6158.c"
+      },
+      "base_path": "build/src/code_800B5150/func_800B6158.o"
     },
     {
       "name": "code_800B5150/drawStackedRows",
@@ -10802,9 +10848,10 @@
       "name": "code_800B5150/func_800B989C",
       "target_path": "build/asm/nonmatchings/code_800B5150/func_800B989C.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/code_800B5150/func_800B989C.c"
+      },
+      "base_path": "build/src/code_800B5150/func_800B989C.o"
     },
     {
       "name": "code_800B5150/buildNameIdTables",
@@ -10935,9 +10982,10 @@
       "name": "code_800B5150/func_800BAFE8",
       "target_path": "build/asm/nonmatchings/code_800B5150/func_800BAFE8.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/code_800B5150/func_800BAFE8.c"
+      },
+      "base_path": "build/src/code_800B5150/func_800BAFE8.o"
     },
     {
       "name": "code_800B5150/adjustTintChannel",
@@ -10979,9 +11027,10 @@
       "name": "code_800B5150/func_800BB9F0",
       "target_path": "build/asm/nonmatchings/code_800B5150/func_800BB9F0.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/code_800B5150/func_800BB9F0.c"
+      },
+      "base_path": "build/src/code_800B5150/func_800BB9F0.o"
     },
     {
       "name": "code_800B5150/updateRacerSlotTree",
@@ -11531,9 +11580,10 @@
       "name": "code_800C4D68_08EFF0/func_800C59A0",
       "target_path": "build/asm/nonmatchings/code_800C4D68_08EFF0/func_800C59A0.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/code_800C4D68_08EFF0/func_800C59A0.c"
+      },
+      "base_path": "build/src/code_800C4D68_08EFF0/func_800C59A0.o"
     },
     {
       "name": "code_800C4D68_08EFF0/resetWheelSprays",
@@ -12575,9 +12625,10 @@
       "name": "code_800CD8E4/func_800CDE40",
       "target_path": "build/asm/nonmatchings/code_800CD8E4/func_800CDE40.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/code_800CD8E4/func_800CDE40.c"
+      },
+      "base_path": "build/src/code_800CD8E4/func_800CDE40.o"
     },
     {
       "name": "code_800CD8E4/func_800CE61C",
