@@ -7739,14 +7739,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:74b6b7d6d2f64d8714e526c39afc4cc6aa83742d59019958b83f72cde731e400"
  },
  {
-  "function": "func_800CE61C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] No compile attempts this session. Inherited m2c-draft candidate (da29dce0d7ffee1294e9, score 36359) is far from match. Target is a 678-instruction display-list builder (2712 bytes): outer loop over D_801347F4 entries (stride 44) with flag-gated emission blocks, plus a tail block gated on D_8012FD88/var_s4. Draft is dense with M2C_FIELD casts and goto merges. Next step: rewrite outer loop cleanly as a for-loop and verify the emission branches one at a time rather than running local repairs on the draft.",
-  "by": "claude-haiku-73",
-  "created_at": 1797214177.1211672,
-  "score_before": 36359,
-  "score_after": 36359
- },
- {
   "function": "func_800CF0B4",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Inherited candidate e880ae6e9d83f29e1e4d scores 35888 under the function's profile (35128 under -G8, recorded only). try_local_repairs(compare=true) gave no improvement: loop_address_hoist made it worse (36730); signedness and declaration-order variants tie at 35888. Mismatch is structural, not register-level: target frame is addiu $sp,-0x70 with sw $s1 at 0x5c, candidate frame is -0x68 with $s2 at 0x58, and about 519 rows differ. The draft is an m2c output with many do{}while(0) artifacts and a repaired loop, so the C needs a clean rewrite from the target assembly, starting with the prologue and the local frame (sp28 u16, sp30, sp3C[6]). Next step: rewrite the function from get_assembly, fixing the frame size first, then the four guLookAtF call sites, before touching any repairs.",
   "by": "claude-haiku-73",
@@ -8490,15 +8482,6 @@
   "score_before": 19389,
   "score_after": 15714,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:f19645a6f6c5ff157cc44f90095953afbdd4828a5dd462acbb8c755bc4c99884"
- },
- {
-  "function": "func_800CE61C",
-  "text": "Measured this session: score 36359 (46.3%), target 678 insns vs draft 655. First mismatch is the prologue: target frame 0x60 with sw $s6 at 0x50 and move $t5,$a0 / move $s6,$a2 at entry; candidate has move $t6,$a0 and sw $fp at 0x58 with move $fp,$a1. So the values carried across the outer loop land in the wrong saved registers. A loop_address_hoist of &D_80022DC4 scored 39609 (worse); do not take it. Target also uses lui $s3,%hi(D_8014B880) 42 times, which suggests the candidate's var_s3/var_s1 base pointers should be recomputed per iteration instead of carried. Next step: keep arg2 in a local live across the outer loop and recompute &D_8014B880 per entry, then re-check the prologue before editing the emission blocks.\nloop_address_hoist of &D_80022DC4 (variant 1, worse at 39609); no-op comment patch to get a measured baseline\nbaseline 36359 unchanged; first mismatch is prologue register/stack assignment for arg0/arg2",
-  "by": "claude-haiku-72",
-  "created_at": 1797223829.430241,
-  "score_before": 40584,
-  "score_after": 36359,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:39f010854d497fced6327d565eb01aeddd085e990e395a49fa587afdba357419"
  },
  {
   "function": "func_80002024",
@@ -10531,5 +10514,22 @@
   "score_before": 47980,
   "score_after": 37505,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:faa3e6e66490dc8aac70a588b372623701f8083fd0c480687743593195160e8b"
+ },
+ {
+  "function": "func_800CE61C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] No compile attempts this session. Inherited m2c-draft candidate (da29dce0d7ffee1294e9, score 36359) is far from match. Target is a 678-instruction display-list builder (2712 bytes): outer loop over D_801347F4 entries (stride 44) with flag-gated emission blocks, plus a tail block gated on D_8012FD88/var_s4. Draft is dense with M2C_FIELD casts and goto merges. Next step: rewrite outer loop cleanly as a for-loop and verify the emission branches one at a time rather than running local repairs on the draft.",
+  "by": "claude-haiku-73",
+  "created_at": 1797214177.1211672,
+  "score_before": 36359,
+  "score_after": 36359
+ },
+ {
+  "function": "func_800CE61C",
+  "text": "Measured this session: score 36359 (46.3%), target 678 insns vs draft 655. First mismatch is the prologue: target frame 0x60 with sw $s6 at 0x50 and move $t5,$a0 / move $s6,$a2 at entry; candidate has move $t6,$a0 and sw $fp at 0x58 with move $fp,$a1. So the values carried across the outer loop land in the wrong saved registers. A loop_address_hoist of &D_80022DC4 scored 39609 (worse); do not take it. Target also uses lui $s3,%hi(D_8014B880) 42 times, which suggests the candidate's var_s3/var_s1 base pointers should be recomputed per iteration instead of carried. Next step: keep arg2 in a local live across the outer loop and recompute &D_8014B880 per entry, then re-check the prologue before editing the emission blocks.\nloop_address_hoist of &D_80022DC4 (variant 1, worse at 39609); no-op comment patch to get a measured baseline\nbaseline 36359 unchanged; first mismatch is prologue register/stack assignment for arg0/arg2",
+  "by": "claude-haiku-72",
+  "created_at": 1797223829.430241,
+  "score_before": 40584,
+  "score_after": 36359,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:39f010854d497fced6327d565eb01aeddd085e990e395a49fa587afdba357419"
  }
 ]
