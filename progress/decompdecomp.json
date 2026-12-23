@@ -1,7 +1,7 @@
 {
  "format": 3,
- "saved_at": 1798046798.455413,
- "revision": 3329,
+ "saved_at": 1798046882.867075,
+ "revision": 3330,
  "title": "CAL SPEED",
  "platform": "n64",
  "game": {
@@ -627,6 +627,19 @@
     "-fschedule-insns",
     "-fschedule-insns2"
    ]
+  },
+  "542264:2148249576": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "function": "setupRacerPalette",
+   "vram": 2148249576
   }
  },
  "instructions": "",
@@ -673,7 +686,8 @@
   "local_source_206158431422": "common_local_source_206158431422.h",
   "local_source_206158431485": "common_local_source_206158431485.h",
   "local_source_206158431570": "common_local_source_206158431570.h",
-  "local_source_206158431587": "common_local_source_206158431587.h"
+  "local_source_206158431587": "common_local_source_206158431587.h",
+  "code_800B5150": "common_code_800B5150.h"
  },
  "functions": {
   "main": {
@@ -28167,6 +28181,12 @@
    "name": "p2ModeFlag",
    "address": 2148798685,
    "size": 1,
+   "kind": "data"
+  },
+  {
+   "name": "gTrackDataDefaults",
+   "address": 2148798692,
+   "size": 0,
    "kind": "data"
   },
   {

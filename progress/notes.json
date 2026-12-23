@@ -6890,14 +6890,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:0e29bba3e6730b3e65f02a096b7573e08114af51f8d77f3a520eab1e7754dfd9"
  },
  {
-  "function": "setupRacerPalette",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled by me; released to avoid holding the claim. The handoff draft has undeclared globals (D_800954EC, D_8014FD56, D_8014A908, D_800EAE0C, D_800F8834, D_800E8782, D_800F8820) and uses M2C_UNALIGNED32 which the compiler rejects. Next step: declare the globals in the header, replace M2C_UNALIGNED32 with plain s32 copies, then compile and check the two copy loops (the 0x10-byte block copy into sp28 and into the D_800F8834 target) for the -O1 -fschedule-insns profile noted in the handoff.",
-  "by": "claude-haiku-72",
-  "created_at": 1797205580.2817202,
-  "score_before": 16993,
-  "score_after": 16993
- },
- {
   "function": "repelCarFromZone",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on by me; released so the claim does not sit idle. Handoff facts: the machine draft scores 10090 under gcc-2.7.2-kmc -O1 and 11886 under its own profile; the saved C scores 883-1098. The draft declares `void *D_8008197C_arg` with a misplaced alias and uses fabsf/f32 literals, so it needs a clean compile before any diff reading. Next step: compile the saved C as-is under its own profile, then check the float-compare branch chain against the target before changing anything.",
   "by": "claude-haiku-72",
@@ -8437,15 +8429,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:0af869a66c63be00e62c1931cb53c89ef0b7edf85ece2223e6338aa1472293b2"
  },
  {
-  "function": "setupRacerPalette",
-  "text": "Best candidate revision 222deef4fe8ff5468d53 (score 13069, 34.6%); the untested sp228[1] variant (3dd65d4db53f7f3be5e1) changes nothing. Changes that helped from the handoff draft: removed M2C_UNALIGNED32 and the m2c field macros, declared the locals as real arrays s32 sp10[6], s32 sp28[128] (the 0x200 table copy from D_80141BC8 into sp28 with the end at sp28+0x200), and the copy-back to D_800F8834 target. Frame: target is 0x248 with buffer at sp+0x28 and the saved regs at sp+0x230..0x244. Ours with sp10[6] and sp228[2] is 0x250; sp10[4] puts the buffer at 0x20 (worse); sp228[8] is 0x268. Remaining diff: the target copies the 0x200 table with lwl/lwr pairs (unaligned loads), so the source reads through an unaligned/packed type or memcpy, not plain s32 loads; the first copy also differs in order (andi $v0,$v0,3 alignment test before the loop). Next step: make the first copy a packed struct or memcpy-shaped copy of 0x200 bytes and check that the frame drops by 8 (it is one 8-byte slot too big).",
-  "by": "claude-haiku-73",
-  "created_at": 1797222067.052286,
-  "score_before": 16993,
-  "score_after": 13069,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:a3fe339a0bdbd93fb6ced2eb2df1c979de6c55753a016ca7337eb002da8b80d8"
- },
- {
   "function": "updateWheelSuspension",
   "text": "Best now revision b6936a0a9db79200dd31, score 8194 (was 8261). Clean rewrite with FLD(base, off, T) raw-offset macro: loop structure matches (clear loop over arg0+0xB8 [4][3] words, u16 clear at 0x862..0x868, call loop of func_800AF1EC with flags at sp+0x28 and sp18 at sp+0x18, clamp/neg/branch block, sqrt normalize at 0x3D8..0x3E0, final 4-float sum vs -3000 then func_80080FCC). Remaining diff is frame/register allocation: target saves s0-s7 + ra in a 0x58 frame with s2=arg0 and pointer regs s1/s3-s6; mine uses a smaller frame. Only one rewrite was compiled; not further explored. Next step: in loop 3 walk a pointer (arg0+0x620) instead of computing i*4 offsets, so s1 is the loop pointer as in the target, and keep the 0x314+idx*4 store through one shared pointer.",
   "by": "claude-haiku-72",
@@ -9508,15 +9491,6 @@
   "score_before": 2019,
   "score_after": 3874,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:d8b9d9166b6f95487d1f6b5c2c4834f5293d55f6f7f3fea3a101a1d38a8b8437"
- },
- {
-  "function": "setupRacerPalette",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 16381 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -fschedule-insns -fschedule-insns2 (7 functions of this project were built with it), 18368 under its own settings (the saved C: 13069); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797743312.719776,
-  "score_before": 13069,
-  "score_after": 16381,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:a3fe339a0bdbd93fb6ced2eb2df1c979de6c55753a016ca7337eb002da8b80d8"
  },
  {
   "function": "updateImpactSensor",
@@ -10606,5 +10580,31 @@
   "score_before": 12033,
   "score_after": 12033,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:4049831c3a65404e73cea91e3edc5ed5720b4d547e00073f0ebda2f4badd542e:8052e7840702dc4451c377b0a27003aa7f5323a2877ceb9d0863d8f883cfb599"
+ },
+ {
+  "function": "setupRacerPalette",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled by me; released to avoid holding the claim. The handoff draft has undeclared globals (D_800954EC, D_8014FD56, D_8014A908, D_800EAE0C, D_800F8834, D_800E8782, D_800F8820) and uses M2C_UNALIGNED32 which the compiler rejects. Next step: declare the globals in the header, replace M2C_UNALIGNED32 with plain s32 copies, then compile and check the two copy loops (the 0x10-byte block copy into sp28 and into the D_800F8834 target) for the -O1 -fschedule-insns profile noted in the handoff.",
+  "by": "claude-haiku-72",
+  "created_at": 1797205580.2817202,
+  "score_before": 16993,
+  "score_after": 16993
+ },
+ {
+  "function": "setupRacerPalette",
+  "text": "Best candidate revision 222deef4fe8ff5468d53 (score 13069, 34.6%); the untested sp228[1] variant (3dd65d4db53f7f3be5e1) changes nothing. Changes that helped from the handoff draft: removed M2C_UNALIGNED32 and the m2c field macros, declared the locals as real arrays s32 sp10[6], s32 sp28[128] (the 0x200 table copy from D_80141BC8 into sp28 with the end at sp28+0x200), and the copy-back to D_800F8834 target. Frame: target is 0x248 with buffer at sp+0x28 and the saved regs at sp+0x230..0x244. Ours with sp10[6] and sp228[2] is 0x250; sp10[4] puts the buffer at 0x20 (worse); sp228[8] is 0x268. Remaining diff: the target copies the 0x200 table with lwl/lwr pairs (unaligned loads), so the source reads through an unaligned/packed type or memcpy, not plain s32 loads; the first copy also differs in order (andi $v0,$v0,3 alignment test before the loop). Next step: make the first copy a packed struct or memcpy-shaped copy of 0x200 bytes and check that the frame drops by 8 (it is one 8-byte slot too big).",
+  "by": "claude-haiku-73",
+  "created_at": 1797222067.052286,
+  "score_before": 16993,
+  "score_after": 13069,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:a3fe339a0bdbd93fb6ced2eb2df1c979de6c55753a016ca7337eb002da8b80d8"
+ },
+ {
+  "function": "setupRacerPalette",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 16381 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -fschedule-insns -fschedule-insns2 (7 functions of this project were built with it), 18368 under its own settings (the saved C: 13069); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797743312.719776,
+  "score_before": 13069,
+  "score_after": 16381,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:a3fe339a0bdbd93fb6ced2eb2df1c979de6c55753a016ca7337eb002da8b80d8"
  }
 ]
