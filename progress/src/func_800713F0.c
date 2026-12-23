@@ -50,7 +50,7 @@ extern s32 D_800E3D34;
 extern s32 *D_800E3D38;
 extern s32 *D_800E3D3C;
 extern s32 p2Choice;
-extern s16 D_800F8254[];
+extern s16 gPresetCursor[];
 extern s16 D_80134350;
 extern s8 D_8012FD80;
 extern s8 D_8014156F;
@@ -132,7 +132,7 @@ void func_800713F0(void) {
         } else if (D_80076C2F != 0) {
             prev2 = setActiveEntryIndex(2);
             for (i = 0, y = 0x73; i < 6; i++) {
-                loadColorRow((-(D_800F8254[p2Choice] == i) & 0x13) | 1);
+                loadColorRow((-(gPresetCursor[p2Choice] == i) & 0x13) | 1);
                 applyValueByMode(getRightAlignedTextX(D_800B2944[gMenuPage][i], 0xB4), y, D_800B2944[gMenuPage][i]);
                 y += 0xF;
             }

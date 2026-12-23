@@ -7535,7 +7535,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:a30e48018815da15296c8a4c971b6cbc032437119e582cadd291b526ba2f4660"
  },
  {
-  "function": "func_80075444",
+  "function": "updateAudioOptionsScreen",
   "text": "Stalled at saved best d1b8eb9601151694524a (score 8378). This session: (1) a plain-global rewrite of the held D_80150B32 pointer blocks scored 10358 (worse; discard). (2) try_local_repairs families spill_normalization and stack_padding have no untried applicable repairs on the saved best. (3) The target frame is 0x28 saving only $s0 and $ra, while the saved best's frame and register use differ, so the early-block structure is probably off, not just registers. Next step: restructure the first block (the arg0==0 early return and the D_80078738 init block) against the target prologue before tuning the later branches. Untested.",
   "by": "claude-haiku-73",
   "created_at": 1797212391.725465,
@@ -7613,7 +7613,7 @@
   "score_after": 14123
  },
  {
-  "function": "func_800A64EC",
+  "function": "setupPlayerSelectObjects",
   "text": "Not matched. Best is revision 6ed4cab5bdfad7d36aa5 (score 12845; saved 12863 with the sp84/sp7C init swap, variant 5). Main mismatch is the stack frame: target 0xd8 (ra at 0xac, fp at 0xa8), ours 0xc0 (ra at 0x94). The target carries about 0x18 more bytes of locals, probably extra f64/f32 spill slots around the sp64/sp20 region, but I did not find the exact declarations. Variants 1, 2 and 6 (sp5C/sp4C reorder, __repair_entry_var_s7 copy) scored worse; 3 and 4 were neutral. Releasing now because the next experiment (guessing extra locals) is speculative and I did not test it. Next step: determine which spill slots the target uses at sp+0x64..0xa0 from get_assembly(focus=\"mismatch\"), then declare matching locals and re-run try_local_repairs on 6ed4cab5bdfad7d36aa5.",
   "by": "claude-haiku-73",
   "created_at": 1797212856.28396,
@@ -7622,7 +7622,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:6ea8bb8e484c7a02b3ef7eb8aa4f6551e5095faa6be16c7fb181a70886fb9027"
  },
  {
-  "function": "func_80074900",
+  "function": "updatePresetSelectScreen",
   "text": "Not matched. Saved best is 97bfd00e0ff693b830f3 at 11418 (m2c-derived, garbled gotos). I tried a clean rewrite (copy loop of 35x16-byte records into a 0x230 local, the func_800B405C/func_80075300/func_800C854C calls, and the early returns). It scored 41427 (stub: 69 of 451 target insns, because the nested flag-loop and the func_800C7FD4 tail were dropped). Discarded; saved best is still the start point. Target frame is 0x270 (ours 0x248), so the local buffer is larger than 0x230 and the spill slots (sw $ra at 0x268, $s0/$s1 at 0x260/0x264) matter. Next step: rebuild the loop over D_800954D0[D_800F5F44] (m1/m2/m4 flags) from the asm, starting at the .L80074964 block, and keep the saved best's structure for the tail.",
   "by": "claude-haiku-73",
   "created_at": 1797212992.653161,
@@ -9681,7 +9681,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:7588168da6ed814a6dc8ea7b2d196f67a741c1b4720227c7444b0041d630868a"
  },
  {
-  "function": "func_80075444",
+  "function": "updateAudioOptionsScreen",
   "text": "Profile probe: this saved C scores 7321 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -fschedule-insns -fschedule-insns2 (7 functions of this project were built with it), 8378 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797743359.249509,

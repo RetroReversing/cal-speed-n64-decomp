@@ -1,5 +1,5 @@
-void func_80074900(s32);
-void func_80075444(s32);
+void updatePresetSelectScreen(s32);
+void updateAudioOptionsScreen(s32);
 void func_800898DC(s32);
 void menuSetActive(s32);
 void menuUpdatePlayerSelect(s32);
@@ -40,13 +40,13 @@ extern s16 gActiveMenuScreen;
         updateP2SelectMenu(active);
         break;
     case 6:
-        func_80074900(active);
+        updatePresetSelectScreen(active);
         break;
     case 7:
         noopOverlayHook(active);
         break;
     case 9:
-        func_80075444(active);
+        updateAudioOptionsScreen(active);
         break;
     case 10:
         updateMenuPageList(active);

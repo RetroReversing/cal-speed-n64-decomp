@@ -42,8 +42,8 @@ extern char sNoRumblePakLabel[];
 extern char sPlayer2Label[];
 extern s32 gSetupScreenRunning;
 extern s32 gSetupScreenResult;
-extern TreeRec D_800E4F30[];
-extern TreeRec D_800E4FB8[][4];
+extern TreeRec gPlayerWedgeObjs[];
+extern TreeRec gPlayerClampObjs[][4];
 extern TreeRec D_800E4FBC[][4];
 extern RingSlot gSlotRing[];
 extern HudObj *gHudTintObj;
@@ -91,10 +91,10 @@ s32 updatePlayerSetupScreen(void) {
                 }
             }
             for (j = 0; j < 4; j++) {
-                setSlotTreeFlags(D_800E4FB8[i][j].tree, 1, 3);
+                setSlotTreeFlags(gPlayerClampObjs[i][j].tree, 1, 3);
                 setSlotTreeFlags(D_800E4FBC[i][j].tree, 1, 3);
             }
-            setSlotTreeFlags(D_800E4F30[i].tree, 1, 3);
+            setSlotTreeFlags(gPlayerWedgeObjs[i].tree, 1, 3);
         }
         for (j = 0; j < 9; j++) {
             gHudTintObj[j].dirty = 1;

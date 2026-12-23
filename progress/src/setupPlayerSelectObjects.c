@@ -34,26 +34,26 @@ s32 dialogGetOrSetMode(s32);
 
 extern s32 gPlayerTintModes[];
 extern s32 gPlayer1Character[];
-extern s32 D_800AAF00[];
+extern s32 gPlayerSetupPending[];
 extern char D_800AAF08[];
 extern char gIdentityBasis[];
-extern const Vec3 D_800D87A4[];
+extern const Vec3 kPlayerStartPos[];
 extern s32 D_800D87BC;
 extern char D_800E4F18[];
 extern char D_800E4F20[];
-extern ClampObj D_800E4F30[];
-extern ClampObj D_800E4FB8[][4];
+extern ClampObj gPlayerWedgeObjs[];
+extern ClampObj gPlayerClampObjs[][4];
 extern s16 gAnimGroupCount;
 extern u8 gBankCount;
 extern s16 playerCount;
 extern Xform gTransformMatrix[];
 
-void func_800A64EC(s32 arg0) {
+/* Sets up the player-select view when arg0 is 0 (two-player layout and rectangles); otherwise spawns each player's wedge and clamp objects at their start positions. */ void setupPlayerSelectObjects(s32 arg0) {
     Vec3 pos;
     Vec3 target;
     s32 i;
     s32 j;
-    s32 sign;
+    s32 side;
     void *slot;
     s16 id;
 
@@ -82,57 +82,57 @@ void func_800A64EC(s32 arg0) {
         }
     } else {
         for (i = 0; i < playerCount; i++) {
-            D_800E4F30[i].pos.x = pos.x = D_800D87A4[i].x;
-            D_800E4F30[i].pos.y = pos.y = D_800D87A4[i].y;
-            D_800E4F30[i].pos.z = pos.z = D_800D87A4[i].z;
-            sign = (i == 0) ? -1 : 1;
+            gPlayerWedgeObjs[i].pos.x = pos.x = kPlayerStartPos[i].x;
+            gPlayerWedgeObjs[i].pos.y = pos.y = kPlayerStartPos[i].y;
+            gPlayerWedgeObjs[i].pos.z = pos.z = kPlayerStartPos[i].z;
+            side = (i == 0) ? -1 : 1;
             slot = allocPoolSlot();
-            copyMatrix3x3(gIdentityBasis, D_800E4F30[i].basis);
+            copyMatrix3x3(gIdentityBasis, gPlayerWedgeObjs[i].basis);
             id = spawnSlot(findAssetIndexByName("WEDGENICHIMEN", 0, gBankCount - 1, 1), slot, 1, -1, 0x40);
-            D_800E4F30[i].id = id;
-            setObjectPosAndGetMatrix(id, &pos, D_800E4F30[i].basis);
+            gPlayerWedgeObjs[i].id = id;
+            setObjectPosAndGetMatrix(id, &pos, gPlayerWedgeObjs[i].basis);
             for (j = 0; j < 4; j++) {
-                if (D_800AAF00[i] != 0) {
-                    D_800E4FB8[i][j].pos.y = D_800D87A4[i].y;
+                if (gPlayerSetupPending[i] != 0) {
+                    gPlayerClampObjs[i][j].pos.y = kPlayerStartPos[i].y;
                     switch (j) {
                     case 0:
-                        D_800E4FB8[i][j].pos.z = D_800D87A4[i].z;
-                        D_800E4FB8[i][j].pos.x = D_800D87A4[i].x + sign * 17.236;
+                        gPlayerClampObjs[i][j].pos.z = kPlayerStartPos[i].z;
+                        gPlayerClampObjs[i][j].pos.x = kPlayerStartPos[i].x + side * 17.236;
                         break;
                     case 1:
-                        D_800E4FB8[i][j].pos.x = D_800D87A4[i].x;
-                        D_800E4FB8[i][j].pos.z = D_800D87A4[i].z - 17.236;
+                        gPlayerClampObjs[i][j].pos.x = kPlayerStartPos[i].x;
+                        gPlayerClampObjs[i][j].pos.z = kPlayerStartPos[i].z - 17.236;
                         break;
                     case 2:
-                        D_800E4FB8[i][j].pos.z = D_800D87A4[i].z;
-                        D_800E4FB8[i][j].pos.x = D_800D87A4[i].x - sign * 17.236;
+                        gPlayerClampObjs[i][j].pos.z = kPlayerStartPos[i].z;
+                        gPlayerClampObjs[i][j].pos.x = kPlayerStartPos[i].x - side * 17.236;
                         break;
                     case 3:
-                        D_800E4FB8[i][j].pos.x = D_800D87A4[i].x;
-                        D_800E4FB8[i][j].pos.z = D_800D87A4[i].z + 17.236;
+                        gPlayerClampObjs[i][j].pos.x = kPlayerStartPos[i].x;
+                        gPlayerClampObjs[i][j].pos.z = kPlayerStartPos[i].z + 17.236;
                         break;
                     }
                 }
                 slot = allocPoolSlot();
-                if (D_800AAF00[i] != 0) {
-                    copyMatrix3x3(gIdentityBasis, D_800E4FB8[i][j].basis);
-                    rotateMatrixY(j * 1.5707964f, D_800E4FB8[i][j].basis);
+                if (gPlayerSetupPending[i] != 0) {
+                    copyMatrix3x3(gIdentityBasis, gPlayerClampObjs[i][j].basis);
+                    rotateMatrixY(j * 1.5707964f, gPlayerClampObjs[i][j].basis);
                 }
                 id = spawnSlot(findAssetIndexByName("CLAMPLNICHIMEN", 0, gBankCount - 1, 1), slot, 1, -1, 0x40);
-                D_800E4FB8[i][j].id = id;
-                setObjectPosAndGetMatrix(id, &D_800E4FB8[i][j].pos, D_800E4FB8[i][j].basis);
+                gPlayerClampObjs[i][j].id = id;
+                setObjectPosAndGetMatrix(id, &gPlayerClampObjs[i][j].pos, gPlayerClampObjs[i][j].basis);
                 slot = allocPoolSlot();
                 id = spawnSlot(findAssetIndexByName("CLAMPRNICHIMEN", 0, gBankCount - 1, 1), slot, 1, -1, 0x40);
-                D_800E4FB8[i][j].id2 = id;
-                setObjectPosAndGetMatrix(id, &D_800E4FB8[i][j].pos, D_800E4FB8[i][j].basis);
-                if (D_800AAF00[i] != 0) {
-                    D_800E4FB8[i][j].unk3C = j;
-                    D_800E4FB8[i][j].unk40 = D_800D87BC * 8;
+                gPlayerClampObjs[i][j].id2 = id;
+                setObjectPosAndGetMatrix(id, &gPlayerClampObjs[i][j].pos, gPlayerClampObjs[i][j].basis);
+                if (gPlayerSetupPending[i] != 0) {
+                    gPlayerClampObjs[i][j].unk3C = j;
+                    gPlayerClampObjs[i][j].unk40 = D_800D87BC * 8;
                 }
             }
-            if (D_800AAF00[i] != 0) {
+            if (gPlayerSetupPending[i] != 0) {
                 gPlayer1Character[i] = 0;
-                D_800AAF00[i] = 0;
+                gPlayerSetupPending[i] = 0;
             }
             gPlayerTintModes[i] = 0;
         }

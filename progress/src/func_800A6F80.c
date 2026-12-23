@@ -57,7 +57,7 @@ extern s32 D_800AAC78[];
 extern s32 D_800AAC88;
 extern s32 D_800AAE4C[];
 extern const s32 D_800D87BC;
-extern ClampObj D_800E4FB8[][4];
+extern ClampObj gPlayerClampObjs[][4];
 extern s32 D_800E5328[];
 extern s32 D_801426FC;
 extern PlayerRec gPlayerTintFades[];
@@ -70,7 +70,7 @@ extern RingSlot gSlotRing[];
 extern s32 gTintPalette[];
 extern s16 playerCount;
 
-#define TINT_ID (D_800E4FB8[player][gPlayer1Character[player]].tint % 21)
+#define TINT_ID (gPlayerClampObjs[player][gPlayer1Character[player]].tint % 21)
 #define FIXED_TINT(id) \
     ((id) == 2 || (id) == 3 || (id) == 4 || (id) == 6 || (id) == 7 || (id) == 12 || (id) == 13 || (id) == 17 || \
      (id) == 19 || (id) == 20)
@@ -87,8 +87,8 @@ void func_800A6F80(void) {
             playMenuSound(0x56);
             if (D_800AAE4C[player] != -1) {
                 D_800AAE4C[player] = -1;
-                D_800E4FB8[player][gPlayer1Character[player]].timer += D_800D87BC * 8;
-                D_800E4FB8[player][gPlayer1Character[player]].timer %= D_800D87BC * 8;
+                gPlayerClampObjs[player][gPlayer1Character[player]].timer += D_800D87BC * 8;
+                gPlayerClampObjs[player][gPlayer1Character[player]].timer %= D_800D87BC * 8;
             } else if (D_800AAC60[0] == 0 && D_800AAC60[1] == 0) {
                 D_801426FC = 1;
                 D_800AAC88 = 1;
@@ -161,10 +161,10 @@ void func_800A6F80(void) {
                             if (pos < 0) {
                                 pos = gPlayer1Character[player] + 2;
                             }
-                            gSlotRing[D_800E4FB8[player][pos].tint].used = 1;
-                            slot = stepSlotRing(player, D_800E4FB8[player][gPlayer1Character[player]].tint,
+                            gSlotRing[gPlayerClampObjs[player][pos].tint].used = 1;
+                            slot = stepSlotRing(player, gPlayerClampObjs[player][gPlayer1Character[player]].tint,
                                                 player ? -dir : dir, 2);
-                            D_800E4FB8[player][pos].tint = slot;
+                            gPlayerClampObjs[player][pos].tint = slot;
                             gSlotRing[slot].pos = pos;
                             gSlotRing[slot].used = 0;
                         } else if (D_800AAC60[player] != dir) {

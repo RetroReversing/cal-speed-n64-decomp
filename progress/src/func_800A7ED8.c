@@ -33,13 +33,13 @@ extern f32 D_800AADF8[];
 extern s32 D_800AAE4C[];
 extern s32 D_800AAE54;
 extern f32 gIdentityBasis[];
-extern const Vec3 D_800D87A4[];
+extern const Vec3 kPlayerStartPos[];
 extern const s32 D_800D87BC;
 extern const f32 D_800D87C0;
 extern const f64 D_800D8850;
 extern const f64 D_800D8858;
-extern ClampObj D_800E4F30[];
-extern ClampObj D_800E4FB8[][4];
+extern ClampObj gPlayerWedgeObjs[];
+extern ClampObj gPlayerClampObjs[][4];
 extern RingSlot gSlotRing[];
 extern s32 D_800E5328[];
 extern s16 playerCount;
@@ -59,58 +59,58 @@ void func_800A7ED8(void) {
     for (i = 0; i < playerCount; i++) {
         if (D_800AAC60[i] == 0) {
             if (D_800AAE4C[i] != -1) {
-                if (D_800E4FB8[i][gPlayer1Character[i]].timer < 0) {
+                if (gPlayerClampObjs[i][gPlayer1Character[i]].timer < 0) {
                     continue;
                 }
-                rotateMatrixY((i != 0) ? D_800D87C0 * -2.0f : D_800D87C0 * 2.0f, D_800E4FB8[i][gPlayer1Character[i]].basis);
-                D_800E4FB8[i][gPlayer1Character[i]].timer -= 4;
-                if (D_800E4FB8[i][gPlayer1Character[i]].timer < 0) {
-                    if ((playerCount == 1) || (D_800E4FB8[(i == 0)][gPlayer1Character[(i == 0)]].timer < 0)) {
+                rotateMatrixY((i != 0) ? D_800D87C0 * -2.0f : D_800D87C0 * 2.0f, gPlayerClampObjs[i][gPlayer1Character[i]].basis);
+                gPlayerClampObjs[i][gPlayer1Character[i]].timer -= 4;
+                if (gPlayerClampObjs[i][gPlayer1Character[i]].timer < 0) {
+                    if ((playerCount == 1) || (gPlayerClampObjs[(i == 0)][gPlayer1Character[(i == 0)]].timer < 0)) {
                         D_800AAE54 = 1;
                         return;
                     }
                 }
             } else {
-                rotateMatrixY(((i == 0) ? D_800D87C0 : -D_800D87C0) / 2.0f, D_800E4FB8[i][gPlayer1Character[i]].basis);
-                D_800E4FB8[i][gPlayer1Character[i]].timer--;
-                if (D_800E4FB8[i][gPlayer1Character[i]].timer < 0) {
-                    D_800E4FB8[i][gPlayer1Character[i]].timer += D_800D87BC * 8;
+                rotateMatrixY(((i == 0) ? D_800D87C0 : -D_800D87C0) / 2.0f, gPlayerClampObjs[i][gPlayer1Character[i]].basis);
+                gPlayerClampObjs[i][gPlayer1Character[i]].timer--;
+                if (gPlayerClampObjs[i][gPlayer1Character[i]].timer < 0) {
+                    gPlayerClampObjs[i][gPlayer1Character[i]].timer += D_800D87BC * 8;
                 }
             }
-            setObjectPosAndGetMatrix(D_800E4FB8[i][gPlayer1Character[i]].id, 0, D_800E4FB8[i][gPlayer1Character[i]].basis);
-            setObjectPosAndGetMatrix(D_800E4FB8[i][gPlayer1Character[i]].id2, 0, D_800E4FB8[i][gPlayer1Character[i]].basis);
+            setObjectPosAndGetMatrix(gPlayerClampObjs[i][gPlayer1Character[i]].id, 0, gPlayerClampObjs[i][gPlayer1Character[i]].basis);
+            setObjectPosAndGetMatrix(gPlayerClampObjs[i][gPlayer1Character[i]].id2, 0, gPlayerClampObjs[i][gPlayer1Character[i]].basis);
         } else {
             D_800AAC78[i]--;
             dir = (D_800AAC60[i] == 1) ? 1 : -1;
-            rotateMatrixY((i != 0) ? D_800D87C0 * dir : -(D_800D87C0 * dir), D_800E4F30[i].basis);
-            setObjectPosAndGetMatrix(D_800E4F30[i].id, 0, D_800E4F30[i].basis);
+            rotateMatrixY((i != 0) ? D_800D87C0 * dir : -(D_800D87C0 * dir), gPlayerWedgeObjs[i].basis);
+            setObjectPosAndGetMatrix(gPlayerWedgeObjs[i].id, 0, gPlayerWedgeObjs[i].basis);
             for (j = 0; j < 4; j++) {
                 if (dir == D_800E5328[i]) {
-                    angle = (f32) D_800E4FB8[i][j].unk3C * 3.1415927f / 2.0f
+                    angle = (f32) gPlayerClampObjs[i][j].unk3C * 3.1415927f / 2.0f
                           - (f32) ((i != 0) ? -dir : dir) * D_800D87C0 * (f32) (D_800D87BC - D_800AAC78[i]);
                 } else {
-                    angle = (f32) D_800E4FB8[i][j].unk3C * 3.1415927f / 2.0f
+                    angle = (f32) gPlayerClampObjs[i][j].unk3C * 3.1415927f / 2.0f
                           + (f32) ((i != 0) ? -dir : dir) * D_800D87C0 * (f32) D_800AAC78[i];
                 }
-                D_800E4FB8[i][j].pos.x = D_800D87A4[i].x - (d = cosineF(angle) * D_800D8850, (i != 0) ? (negated = -d) : d);
-                D_800E4FB8[i][j].pos.z = D_800D87A4[i].z - sinf(angle) * D_800D8858;
-                rotateMatrixY((i != 0) ? D_800D87C0 * dir : -(D_800D87C0 * dir), D_800E4FB8[i][j].basis);
-                setObjectPosAndGetMatrix(D_800E4FB8[i][j].id, &D_800E4FB8[i][j].pos, D_800E4FB8[i][j].basis);
-                setObjectPosAndGetMatrix(D_800E4FB8[i][j].id2, &D_800E4FB8[i][j].pos, D_800E4FB8[i][j].basis);
+                gPlayerClampObjs[i][j].pos.x = kPlayerStartPos[i].x - (d = cosineF(angle) * D_800D8850, (i != 0) ? (negated = -d) : d);
+                gPlayerClampObjs[i][j].pos.z = kPlayerStartPos[i].z - sinf(angle) * D_800D8858;
+                rotateMatrixY((i != 0) ? D_800D87C0 * dir : -(D_800D87C0 * dir), gPlayerClampObjs[i][j].basis);
+                setObjectPosAndGetMatrix(gPlayerClampObjs[i][j].id, &gPlayerClampObjs[i][j].pos, gPlayerClampObjs[i][j].basis);
+                setObjectPosAndGetMatrix(gPlayerClampObjs[i][j].id2, &gPlayerClampObjs[i][j].pos, gPlayerClampObjs[i][j].basis);
             }
             if (D_800AAC78[i] == 0) {
                 D_800AAC60[i] = 0;
                 if (D_800E5328[i] == dir) {
                     for (j = 0; j < 4; j++) {
                         if (i == 0) {
-                            D_800E4FB8[i][j].unk3C -= dir;
+                            gPlayerClampObjs[i][j].unk3C -= dir;
                         } else {
-                            D_800E4FB8[i][j].unk3C += dir;
+                            gPlayerClampObjs[i][j].unk3C += dir;
                         }
-                        if (D_800E4FB8[i][j].unk3C < 0) {
-                            D_800E4FB8[i][j].unk3C = 3;
-                        } else if (D_800E4FB8[i][j].unk3C >= 4) {
-                            D_800E4FB8[i][j].unk3C = 0;
+                        if (gPlayerClampObjs[i][j].unk3C < 0) {
+                            gPlayerClampObjs[i][j].unk3C = 3;
+                        } else if (gPlayerClampObjs[i][j].unk3C >= 4) {
+                            gPlayerClampObjs[i][j].unk3C = 0;
                         }
                     }
                 }
@@ -126,11 +126,11 @@ void func_800A7ED8(void) {
                 i = 0;
                 k = gSlotRing[j].pos;
             }
-            pos[0] = D_800E4FB8[i][k].pos.x;
-            pos[1] = D_800E4FB8[i][k].pos.y - D_800AADF8[j % 21];
-            pos[2] = D_800E4FB8[i][k].pos.z;
+            pos[0] = gPlayerClampObjs[i][k].pos.x;
+            pos[1] = gPlayerClampObjs[i][k].pos.y - D_800AADF8[j % 21];
+            pos[2] = gPlayerClampObjs[i][k].pos.z;
             updateRacerDisplay(j, i, gPlayerSlotIdsA[i][j % 21], gPlayerSlotIdsB[i][j % 21], pos,
-                          D_800E4FB8[i][k].basis, 0);
+                          gPlayerClampObjs[i][k].basis, 0);
         } else {
             pos[0] = 0.0f;
             pos[1] = 0.0f;

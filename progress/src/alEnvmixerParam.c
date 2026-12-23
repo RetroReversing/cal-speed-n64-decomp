@@ -43,7 +43,7 @@
 /* identical to alEnvmixerParam in Lode Runner 3D (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8007E110 in Tigger's Honey Hunt (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alEnvmixerParam in RAINBOW SIX (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80074900 in TOM AND JERRY (local match library) (matched), with its names changed by decompdecomp */
+/* identical to updatePresetSelectScreen in TOM AND JERRY (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alEnvmixerParam in Toy Story 2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8002875C in TOP GEAR RALLY 2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alSynStartVoiceParams in TRIPLE PLAY 2000 (local match library) (matched), with its names changed by decompdecomp */

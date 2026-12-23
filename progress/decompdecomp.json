@@ -1,7 +1,7 @@
 {
  "format": 3,
- "saved_at": 1798047748.6233,
- "revision": 3349,
+ "saved_at": 1798047895.917732,
+ "revision": 3352,
  "title": "CAL SPEED",
  "platform": "n64",
  "game": {
@@ -4123,16 +4123,15 @@
    "readable": true,
    "build": "src/code_80069E10_03978C/updateP2SelectMenu.c"
   },
-  "func_80074900": {
+  "updatePresetSelectScreen": {
    "vram": 2147961088,
    "matched_by": "manual-51bae2f81f9f465d",
-   "readable": false
+   "readable": true
   },
   "updateSelectItemActor": {
    "vram": 2147962892,
    "matched_by": "manual-b6ea6bf885ce453f",
-   "readable": true,
-   "build": "src/code_80069E10_03978C/updateSelectItemActor.c"
+   "readable": true
   },
   "playMenuButtonSound": {
    "vram": 2147963384,
@@ -4154,8 +4153,7 @@
   "refreshActorDisplayOffset": {
    "vram": 2147963532,
    "matched_by": "manual-64ddb8e95c074ba2",
-   "readable": true,
-   "build": "src/code_80069E10_03978C/refreshActorDisplayOffset.c"
+   "readable": true
   },
   "updateVolumeBar": {
    "vram": 2147963648,
@@ -4163,10 +4161,10 @@
    "readable": true,
    "build": "src/code_80069E10_03978C/updateVolumeBar.c"
   },
-  "func_80075444": {
+  "updateAudioOptionsScreen": {
    "vram": 2147963972,
    "matched_by": "manual-665e3f64a17c4bb6",
-   "readable": false
+   "readable": true
   },
   "updateMenuPageList": {
    "vram": 2147965728,
@@ -6234,10 +6232,10 @@
    "readable": true,
    "build": "src/code_80086C40_06FA1C/setPlayerViewRects.c"
   },
-  "func_800A64EC": {
+  "setupPlayerSelectObjects": {
    "vram": 2148164844,
    "matched_by": "manual-565e4a223ee04673",
-   "readable": false
+   "readable": true
   },
   "initPlayerSlotRings": {
    "vram": 2148166628,
@@ -12416,7 +12414,7 @@
    "status": "open"
   },
   {
-   "name": "func_80074900",
+   "name": "updatePresetSelectScreen",
    "vram": 2147961088,
    "size": 1804,
    "status": "open"
@@ -12458,7 +12456,7 @@
    "status": "open"
   },
   {
-   "name": "func_80075444",
+   "name": "updateAudioOptionsScreen",
    "vram": 2147963972,
    "size": 1756,
    "status": "open"
@@ -14594,7 +14592,7 @@
    "status": "open"
   },
   {
-   "name": "func_800A64EC",
+   "name": "setupPlayerSelectObjects",
    "vram": 2148164844,
    "size": 1784,
    "status": "open"
@@ -21262,6 +21260,12 @@
    "kind": "func"
   },
   {
+   "name": "updatePresetSelectScreen",
+   "address": 2147961088,
+   "size": 1804,
+   "kind": "func"
+  },
+  {
    "name": "updateSelectItemActor",
    "address": 2147962892,
    "size": 492,
@@ -21295,6 +21299,12 @@
    "name": "updateVolumeBar",
    "address": 2147963648,
    "size": 324,
+   "kind": "func"
+  },
+  {
+   "name": "updateAudioOptionsScreen",
+   "address": 2147963972,
+   "size": 1756,
    "kind": "func"
   },
   {
@@ -21472,6 +21482,24 @@
    "kind": "data"
   },
   {
+   "name": "gPresetScreenOpen",
+   "address": 2147976972,
+   "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "gPresetScreenClosing",
+   "address": 2147976988,
+   "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "gPresetScreenActor",
+   "address": 2147977000,
+   "size": 4,
+   "kind": "data"
+  },
+  {
    "name": "volumeBarTimer",
    "address": 2147977004,
    "size": 4,
@@ -21480,6 +21508,24 @@
   {
    "name": "volumeBarState",
    "address": 2147977008,
+   "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "gAudioOptionsInitialized",
+   "address": 2147977016,
+   "size": 1,
+   "kind": "data"
+  },
+  {
+   "name": "gAudioOptionsActor",
+   "address": 2147977020,
+   "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "gAudioOptionsClosing",
+   "address": 2147977028,
    "size": 4,
    "kind": "data"
   },
@@ -23902,6 +23948,12 @@
    "kind": "func"
   },
   {
+   "name": "setupPlayerSelectObjects",
+   "address": 2148164844,
+   "size": 1784,
+   "kind": "func"
+  },
+  {
    "name": "initPlayerSlotRings",
    "address": 2148166628,
    "size": 692,
@@ -23971,6 +24023,12 @@
    "name": "gSlotRingEnabled",
    "address": 2148183640,
    "size": 168,
+   "kind": "data"
+  },
+  {
+   "name": "gPlayerSetupPending",
+   "address": 2148183808,
+   "size": 0,
    "kind": "data"
   },
   {
@@ -26482,6 +26540,12 @@
    "kind": "data"
   },
   {
+   "name": "kPlayerStartPos",
+   "address": 2148370340,
+   "size": 0,
+   "kind": "data"
+  },
+  {
    "name": "gArrowNameFormat",
    "address": 2148370472,
    "size": 0,
@@ -27244,6 +27308,18 @@
    "kind": "data"
   },
   {
+   "name": "gSfxVolumeSlider",
+   "address": 2148416800,
+   "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "gMusicVolumeSlider",
+   "address": 2148416804,
+   "size": 4,
+   "kind": "data"
+  },
+  {
    "name": "gColorKeyCount",
    "address": 2148416836,
    "size": 4,
@@ -27505,6 +27581,18 @@
    "name": "gSetupScreenResult",
    "address": 2148421420,
    "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "gPlayerWedgeObjs",
+   "address": 2148421424,
+   "size": 0,
+   "kind": "data"
+  },
+  {
+   "name": "gPlayerClampObjs",
+   "address": 2148421560,
+   "size": 0,
    "kind": "data"
   },
   {
@@ -27949,6 +28037,12 @@
    "name": "gSaveNoData",
    "address": 2148500048,
    "size": 1,
+   "kind": "data"
+  },
+  {
+   "name": "gPresetCursor",
+   "address": 2148500052,
+   "size": 0,
    "kind": "data"
   },
   {
@@ -28519,6 +28613,12 @@
    "name": "gfxDLPtr",
    "address": 2148799856,
    "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "gPresetDupFlags",
+   "address": 2148799860,
+   "size": 0,
    "kind": "data"
   },
   {
@@ -30216,7 +30316,7 @@
   },
   {
    "address": 2147976884,
-   "type": "u8",
+   "type": "s8",
    "source": "match"
   },
   {
@@ -30275,12 +30375,42 @@
    "source": "match"
   },
   {
+   "address": 2147976972,
+   "type": "s32",
+   "source": "match"
+  },
+  {
+   "address": 2147976988,
+   "type": "s32",
+   "source": "match"
+  },
+  {
+   "address": 2147977000,
+   "type": "s32",
+   "source": "match"
+  },
+  {
    "address": 2147977004,
    "type": "s32",
    "source": "match"
   },
   {
    "address": 2147977008,
+   "type": "s32",
+   "source": "match"
+  },
+  {
+   "address": 2147977016,
+   "type": "u8",
+   "source": "match"
+  },
+  {
+   "address": 2147977020,
+   "type": "s32",
+   "source": "match"
+  },
+  {
+   "address": 2147977028,
    "type": "s32",
    "source": "match"
   },
@@ -30486,7 +30616,7 @@
   },
   {
    "address": 2148095184,
-   "type": "LeadSlot[]",
+   "type": "IndexedRow[]",
    "source": "match"
   },
   {
@@ -30682,6 +30812,11 @@
   {
    "address": 2148183640,
    "type": "s32[2][21]",
+   "source": "match"
+  },
+  {
+   "address": 2148183808,
+   "type": "s32[]",
    "source": "match"
   },
   {
@@ -30881,7 +31016,7 @@
   },
   {
    "address": 2148308352,
-   "type": "u8[]",
+   "type": "char[]",
    "source": "match"
   },
   {
@@ -31092,6 +31227,11 @@
   {
    "address": 2148370224,
    "type": "f64",
+   "source": "match"
+  },
+  {
+   "address": 2148370340,
+   "type": "const Vec3[]",
    "source": "match"
   },
   {
@@ -31685,6 +31825,16 @@
    "source": "match"
   },
   {
+   "address": 2148416800,
+   "type": "f32",
+   "source": "match"
+  },
+  {
+   "address": 2148416804,
+   "type": "f32",
+   "source": "match"
+  },
+  {
    "address": 2148416836,
    "type": "s32",
    "source": "match"
@@ -31887,6 +32037,16 @@
   {
    "address": 2148421420,
    "type": "s32",
+   "source": "match"
+  },
+  {
+   "address": 2148421424,
+   "type": "ClampObj[]",
+   "source": "match"
+  },
+  {
+   "address": 2148421560,
+   "type": "ClampObj[][4]",
    "source": "match"
   },
   {
@@ -32260,6 +32420,11 @@
    "source": "match"
   },
   {
+   "address": 2148500052,
+   "type": "s16[]",
+   "source": "match"
+  },
+  {
    "address": 2148500056,
    "type": "f32",
    "source": "match"
@@ -32426,7 +32591,7 @@
   },
   {
    "address": 2148710328,
-   "type": "Six[]",
+   "type": "s8[][6]",
    "source": "match"
   },
   {
@@ -32710,6 +32875,11 @@
    "source": "match"
   },
   {
+   "address": 2148799860,
+   "type": "u8[][6]",
+   "source": "match"
+  },
+  {
    "address": 2148799880,
    "type": "s16",
    "source": "match"
@@ -32781,7 +32951,7 @@
   },
   {
    "address": 2148802048,
-   "type": "u32",
+   "type": "s32",
    "source": "match"
   },
   {
@@ -33196,7 +33366,7 @@
   },
   {
    "address": 2148872624,
-   "type": "Mtx43[]",
+   "type": "Xform[]",
    "source": "match"
   },
   {

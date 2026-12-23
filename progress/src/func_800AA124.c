@@ -52,7 +52,7 @@ typedef struct {
 
 s32 acquireSlot(s32, s32);
 void clearSlotTreeFlags(s32, s32, s32);
-void func_800A64EC(s32);
+void setupPlayerSelectObjects(s32);
 s32 updatePlayerSetupScreen(void);
 void updateRacerDisplay(s16, s16, u8, u8, f32 *, void *, s32);
 void initPlayerColorTables(void);
@@ -84,8 +84,8 @@ extern s32 D_800AAF24;
 extern const s32 D_800D8750;
 extern s32 D_800D8754;
 extern const s32 D_800D87BC;
-extern ClampObj D_800E4F30[];
-extern ClampObj D_800E4FB8[][4];
+extern ClampObj gPlayerWedgeObjs[];
+extern ClampObj gPlayerClampObjs[][4];
 extern s32 D_801426FC;
 extern f32 D_8015320C;
 extern PlayerRec gPlayerTintFades[];
@@ -118,7 +118,7 @@ void func_800AA124(void) {
         loadSoundBankBlock();
         initPlayerColorTables();
         setPlayerViewRects();
-        func_800A64EC(1);
+        setupPlayerSelectObjects(1);
         initPlayerSlotRings();
         D_801426FC = 1;
         D_800AAF24 = 1;
@@ -134,10 +134,10 @@ void func_800AA124(void) {
             case -1:
                 for (i = 0; i < playerCount; i++) {
                     for (j = 0; j < 4; j++) {
-                        clearSlotTreeFlags(D_800E4FB8[i][j].id, 0, 3);
-                        clearSlotTreeFlags(D_800E4FB8[i][j].id2, 0, 3);
+                        clearSlotTreeFlags(gPlayerClampObjs[i][j].id, 0, 3);
+                        clearSlotTreeFlags(gPlayerClampObjs[i][j].id2, 0, 3);
                     }
-                    clearSlotTreeFlags(D_800E4F30[i].id, 0, 3);
+                    clearSlotTreeFlags(gPlayerWedgeObjs[i].id, 0, 3);
                     for (j = 0; j < 42; j++) {
                         if (gSlotRing[j].used == 0) {
                             if (j < 21) {
@@ -147,16 +147,16 @@ void func_800AA124(void) {
                                 side = 0;
                                 k = gSlotRing[j].pos;
                             }
-                            pos[0] = D_800E4FB8[side][k].pos.x;
-                            pos[1] = D_800E4FB8[side][k].pos.y - D_800AADF8[j % 21];
-                            pos[2] = D_800E4FB8[side][k].pos.z;
+                            pos[0] = gPlayerClampObjs[side][k].pos.x;
+                            pos[1] = gPlayerClampObjs[side][k].pos.y - D_800AADF8[j % 21];
+                            pos[2] = gPlayerClampObjs[side][k].pos.z;
                             updateRacerDisplay(j, side, gPlayerSlotIdsA[side][j % 21], gPlayerSlotIdsB[side][j % 21], pos,
-                                          D_800E4FB8[side][k].basis, 0);
+                                          gPlayerClampObjs[side][k].basis, 0);
                         }
                     }
                     D_800AAE4C[i] = -1;
-                    D_800E4FB8[i][gPlayer1Character[i]].timer += D_800D87BC * 8;
-                    D_800E4FB8[i][gPlayer1Character[i]].timer %= D_800D87BC * 8;
+                    gPlayerClampObjs[i][gPlayer1Character[i]].timer += D_800D87BC * 8;
+                    gPlayerClampObjs[i][gPlayer1Character[i]].timer %= D_800D87BC * 8;
                 }
                 for (j = 0; j < 9; j++) {
                     if (playerCount >= 2) {
@@ -193,7 +193,7 @@ void func_800AA124(void) {
                     markSaveRange(&gPlayerTintFades[i].obj->flags, 4);
                 }
                 gPlayMode = 7;
-                func_800A64EC(0);
+                setupPlayerSelectObjects(0);
                 updatePlayerPresets(0);
                 D_800AAE4C[0] = -1;
                 D_800AAE4C[1] = -1;
@@ -205,7 +205,7 @@ void func_800AA124(void) {
             }
         } else {
             for (i = 0; i < playerCount; i++) {
-                gPlayerTintFades[i].obj->flags = (gPlayerTintFades[i].obj->flags & ~0x1F) | (D_800E4FB8[i][gPlayer1Character[i]].tint % 21);
+                gPlayerTintFades[i].obj->flags = (gPlayerTintFades[i].obj->flags & ~0x1F) | (gPlayerClampObjs[i][gPlayer1Character[i]].tint % 21);
             }
             markSaveRange(&gPlayerTintFades[i].obj->flags, 4);
             resetSceneState(1);

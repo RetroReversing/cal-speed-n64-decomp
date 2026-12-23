@@ -12,8 +12,8 @@ void setVoiceSoundBase(s32, s16);
 void loadColorRow(s32);
 void applyValueByMode(s16, s16, void *);
 s32 pauseConfirmUpdate(s32);
-s32 func_80074900(s32);
-s32 func_80075444(s32);
+s32 updatePresetSelectScreen(s32);
+s32 updateAudioOptionsScreen(s32);
 void updatePlayerPresets(s32);
 void resetAllSceneState(void);
 f32 getTimeSinceMark(void);
@@ -158,14 +158,14 @@ void func_8006E2F4(void) {
         applyValueByMode(getCenteredTextX((s32) D_800D2B68, (s16) (volumeBarActor->x + 0x43)), volumeBarActor->y + 0x87, D_800D2B68);
         break;
     case 2:
-        if (func_80075444(1) == 0) {
-            func_80075444(0);
+        if (updateAudioOptionsScreen(1) == 0) {
+            updateAudioOptionsScreen(0);
             MENU_STATE = 1;
         }
         return;
     case 3:
-        if (func_80074900(1) == 0) {
-            func_80074900(0);
+        if (updatePresetSelectScreen(1) == 0) {
+            updatePresetSelectScreen(0);
             updatePlayerPresets(0);
             MENU_STATE = 1;
         }

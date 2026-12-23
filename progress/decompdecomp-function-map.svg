@@ -2078,7 +2078,7 @@
 <g><title>updateP2SelectMenu: {&#x27;matched&#x27;: 1}</title>
 <rect x="480.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80074900: {&#x27;matched&#x27;: 1}</title>
+<g><title>updatePresetSelectScreen: {&#x27;matched&#x27;: 1}</title>
 <rect x="490.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>updateSelectItemActor: {&#x27;matched&#x27;: 1}</title>
@@ -2099,7 +2099,7 @@
 <g><title>updateVolumeBar: {&#x27;matched&#x27;: 1}</title>
 <rect x="550.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80075444: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateAudioOptionsScreen: {&#x27;matched&#x27;: 1}</title>
 <rect x="560.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>updateMenuPageList: {&#x27;matched&#x27;: 1}</title>
@@ -3167,7 +3167,7 @@
 <g><title>setPlayerViewRects: {&#x27;matched&#x27;: 1}</title>
 <rect x="110.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800A64EC: {&#x27;matched&#x27;: 1}</title>
+<g><title>setupPlayerSelectObjects: {&#x27;matched&#x27;: 1}</title>
 <rect x="120.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>initPlayerSlotRings: {&#x27;matched&#x27;: 1}</title>
