@@ -74,7 +74,7 @@ void func_800A6F80(void);
 void func_800A7ED8(void);
 void drawPlayerSetupInfo(void);
 
-extern s32 D_800AAC68[];
+extern s32 gPlayerTintModes[];
 extern s32 D_800AAC88;
 extern s32 D_800AAC8C;
 extern f32 D_800AADF8[];
@@ -197,8 +197,8 @@ void func_800AA124(void) {
                 updatePlayerPresets(0);
                 D_800AAE4C[0] = -1;
                 D_800AAE4C[1] = -1;
-                D_800AAC68[0] = 0;
-                D_800AAC68[1] = 0;
+                gPlayerTintModes[0] = 0;
+                gPlayerTintModes[1] = 0;
                 D_800AAE54 = 0;
                 D_800AAF24 = 0;
                 break;
@@ -213,8 +213,8 @@ void func_800AA124(void) {
             setupMenuView(1);
             D_800AAE4C[0] = -1;
             D_800AAE4C[1] = -1;
-            D_800AAC68[0] = 0;
-            D_800AAC68[1] = 0;
+            gPlayerTintModes[0] = 0;
+            gPlayerTintModes[1] = 0;
             if (gRandomRacerIds == 1) {
                 releaseHeldActorAndSlot();
                 gPlayMode = 0;

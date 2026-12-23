@@ -7588,7 +7588,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:19b600b87e254ec1f68c6b3ba0e5b44644375bba30475960b06090937e0ec3c8"
  },
  {
-  "function": "func_800B0E80",
+  "function": "resolveWheelTrackContact",
   "text": "Not matched. Best is revision dbbe4afe0b97dd6ccb92 (score 8899, 79.4%, 453 insns vs 434). Control flow and arithmetic largely line up; the main differences are frame and register layout. Target frame is 0x180 with saves at the top (s4 at 0x138, ra at 0x148, the fp-area at 0x178); ours is 0xa0. Target passes sp+0x100 as the buffer to func_800AE488, which writes 9 words (0x0..0x20), so the local array it fills is at least 0x24 bytes and sits above the 0x100 mark; our sp100 is too small or misplaced. The linker also reports .rodata+0x0/0x8/0x10/0x14 that the ROM lacks, so some float literals (0.03125f, 0.0) are emitted as rodata the target does not have; constants may be doubles from D_800D8CD8/D_800D8CE0 instead. Next step: enlarge the frame by making sp100 an array of 0x24+ bytes placed after sp80, then try the stack_padding and spill_normalization repair families with try_local_repairs before changing the body.",
   "by": "claude-haiku-73",
   "created_at": 1797212753.119576,

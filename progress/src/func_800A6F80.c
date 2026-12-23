@@ -51,7 +51,7 @@ s32 stepSlotRing(s32, s32, s32, s32);
 void tintArrowPalette(s32, s32);
 
 extern s32 D_800AAC60[];
-extern s32 D_800AAC68[];
+extern s32 gPlayerTintModes[];
 extern s32 D_800AAC70[];
 extern s32 D_800AAC78[];
 extern s32 D_800AAC88;
@@ -82,7 +82,7 @@ void func_800A6F80(void) {
     s32 slot;
 
     for (player = 0; player < playerCount; player++) {
-        D_800AAC70[player] = D_800AAC68[player];
+        D_800AAC70[player] = gPlayerTintModes[player];
         if (gPlayerTintFades[player].pressed & 0x4000) {
             playMenuSound(0x56);
             if (D_800AAE4C[player] != -1) {
@@ -103,10 +103,10 @@ void func_800A6F80(void) {
         if (D_800AAE4C[player] == -1) {
             if (gPlayerTintFades[player].pressed & 0x800) {
                 playMenuSound(0x52);
-                if (--D_800AAC68[player] < 0) {
-                    D_800AAC68[player] = 0;
+                if (--gPlayerTintModes[player] < 0) {
+                    gPlayerTintModes[player] = 0;
                 } else {
-                    switch (D_800AAC68[player]) {
+                    switch (gPlayerTintModes[player]) {
                     case 3:
                         tintArrowPalette(player * 3 + 1, 0);
                         break;
@@ -122,16 +122,16 @@ void func_800A6F80(void) {
                 }
             }
             if (gPlayerTintFades[player].pressed & 0x400) {
-                if (D_800AAC68[player] == 2 && TINT_ID == 6) {
+                if (gPlayerTintModes[player] == 2 && TINT_ID == 6) {
                     return;
                 }
                 playMenuSound(0x54);
-                if (D_800AAC68[player] == 2 && FIXED_TINT(TINT_ID)) {
-                    D_800AAC68[player]++;
-                } else if (++D_800AAC68[player] == 7) {
-                    D_800AAC68[player] = 6;
+                if (gPlayerTintModes[player] == 2 && FIXED_TINT(TINT_ID)) {
+                    gPlayerTintModes[player]++;
+                } else if (++gPlayerTintModes[player] == 7) {
+                    gPlayerTintModes[player] = 6;
                 } else {
-                    switch (D_800AAC68[player]) {
+                    switch (gPlayerTintModes[player]) {
                     case 4:
                         tintArrowPalette(player * 3 + 1, 1);
                         break;
@@ -151,7 +151,7 @@ void func_800A6F80(void) {
                     playMenuSound(0x5A);
                 }
                 dir = (gPlayerTintFades[player].held & 0x200) ? -1 : 1;
-                switch (D_800AAC68[player]) {
+                switch (gPlayerTintModes[player]) {
                 case 0:
                     if ((dir == -1 && D_800AAC60[player] != -1) || (dir == 1 && D_800AAC60[player] != 1)) {
                         if (D_800AAC60[player] == 0) {

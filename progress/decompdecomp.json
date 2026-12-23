@@ -1,7 +1,7 @@
 {
  "format": 3,
- "saved_at": 1798047649.893223,
- "revision": 3347,
+ "saved_at": 1798047748.6233,
+ "revision": 3349,
  "title": "CAL SPEED",
  "platform": "n64",
  "game": {
@@ -6264,8 +6264,7 @@
   "func_800A8790": {
    "vram": 2148173712,
    "matched_by": "manual-0324b02f31a04e52",
-   "readable": false,
-   "build": "src/code_80086C40_071528/func_800A8790.c"
+   "readable": false
   },
   "updatePlayerHudTints": {
    "vram": 2148176300,
@@ -6276,7 +6275,7 @@
   "drawPlayerSetupInfo": {
    "vram": 2148177032,
    "matched_by": "manual-4239adf77c9d4074",
-   "readable": false
+   "readable": true
   },
   "updatePlayerSetupScreen": {
    "vram": 2148178772,
@@ -6536,17 +6535,15 @@
    "readable": true,
    "build": "src/code_80086C40_07A054/applyWheelContactForce.c"
   },
-  "func_800B0E80": {
+  "resolveWheelTrackContact": {
    "vram": 2148208256,
    "matched_by": "manual-d4c6d94fa86c41cf",
-   "readable": false,
-   "build": "src/code_80086C40_07A4D0/func_800B0E80.c"
+   "readable": true
   },
   "checkQuadTrackSegments": {
    "vram": 2148209992,
    "matched_by": "manual-8f2c4d7e7e574ca8",
-   "readable": true,
-   "build": "src/code_80086C40_07AB98/checkQuadTrackSegments.c"
+   "readable": true
   },
   "updateWheelContacts": {
    "vram": 2148210212,
@@ -14915,7 +14912,7 @@
    "status": "open"
   },
   {
-   "name": "func_800B0E80",
+   "name": "resolveWheelTrackContact",
    "vram": 2148208256,
    "size": 1736,
    "status": "open"
@@ -23947,6 +23944,12 @@
    "kind": "data"
   },
   {
+   "name": "gPlayerTintModes",
+   "address": 2148183144,
+   "size": 0,
+   "kind": "data"
+  },
+  {
    "name": "gPlayer1Character",
    "address": 2148183168,
    "size": 4,
@@ -23956,6 +23959,12 @@
    "name": "gPlayer2Character",
    "address": 2148183172,
    "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "kCarNames",
+   "address": 2148183184,
+   "size": 0,
    "kind": "data"
   },
   {
@@ -24244,6 +24253,12 @@
    "name": "applyWheelContactForce",
    "address": 2148207108,
    "size": 1148,
+   "kind": "func"
+  },
+  {
+   "name": "resolveWheelTrackContact",
+   "address": 2148208256,
+   "size": 1736,
    "kind": "func"
   },
   {
@@ -30645,6 +30660,11 @@
    "source": "match"
   },
   {
+   "address": 2148183144,
+   "type": "s32[]",
+   "source": "match"
+  },
+  {
    "address": 2148183168,
    "type": "s32[]",
    "source": "match"
@@ -30652,6 +30672,11 @@
   {
    "address": 2148183172,
    "type": "s32",
+   "source": "match"
+  },
+  {
+   "address": 2148183184,
+   "type": "char[][17]",
    "source": "match"
   },
   {
@@ -31866,7 +31891,7 @@
   },
   {
    "address": 2148421616,
-   "type": "s32[][4][17]",
+   "type": "TintRec[][4]",
    "source": "match"
   },
   {

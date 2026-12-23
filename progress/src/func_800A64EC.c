@@ -32,7 +32,7 @@ void rotateMatrixY(f32, void *);
 s32 findAssetIndexByName(char *name, s32 a1, s8 bank, s32 a3);
 s32 dialogGetOrSetMode(s32);
 
-extern s32 D_800AAC68[];
+extern s32 gPlayerTintModes[];
 extern s32 gPlayer1Character[];
 extern s32 D_800AAF00[];
 extern char D_800AAF08[];
@@ -134,7 +134,7 @@ void func_800A64EC(s32 arg0) {
                 gPlayer1Character[i] = 0;
                 D_800AAF00[i] = 0;
             }
-            D_800AAC68[i] = 0;
+            gPlayerTintModes[i] = 0;
         }
     }
 }

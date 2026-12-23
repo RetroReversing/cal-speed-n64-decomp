@@ -3326,7 +3326,7 @@
 <g><title>applyWheelContactForce: {&#x27;matched&#x27;: 1}</title>
 <rect x="640.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800B0E80: {&#x27;matched&#x27;: 1}</title>
+<g><title>resolveWheelTrackContact: {&#x27;matched&#x27;: 1}</title>
 <rect x="650.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>checkQuadTrackSegments: {&#x27;matched&#x27;: 1}</title>
