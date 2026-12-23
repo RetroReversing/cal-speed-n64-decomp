@@ -7992,7 +7992,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:8052e7840702dc4451c377b0a27003aa7f5323a2877ceb9d0863d8f883cfb599"
  },
  {
-  "function": "func_800835D4",
+  "function": "updateCareerSelectScreen",
   "text": "[Released without compiling it once; notes not checked by a compile.] Claimed but not started: 13932-byte function, no compile yet. Released so another agent can take it.",
   "by": "claude-haiku-72",
   "created_at": 1797215966.017737,
@@ -8743,7 +8743,7 @@
   "score_after": 97723
  },
  {
-  "function": "func_800835D4",
+  "function": "updateCareerSelectScreen",
   "text": "[Released without compiling it once; notes not checked by a compile.] Claimed by an agent at low effort and released unstarted, with no compile. The function is 13932 bytes, so it is a multi-hour structured rewrite. Next step: start from get_assembly and split the function into blocks before any compile.",
   "by": "claude-haiku-73",
   "created_at": 1797225856.292644,
@@ -8838,7 +8838,7 @@
   "score_after": 97723
  },
  {
-  "function": "func_800835D4",
+  "function": "updateCareerSelectScreen",
   "text": "[Released without compiling it once; notes not checked by a compile.] Released without a compile of my own. The candidate (revision f30db10e0f5672e273f5, score 290378) is the m2c goto-only draft: the flowgraph is not reducible, so the switch fallthroughs and block_N labels are not usable as written. Its per-block pattern (func_800C99FC/func_800CA014/func_800CB204 sequences keyed on D_800954EC offsets 0x40A/0x41D/0x430/0x52F, D_8014FD56 mode dispatch) repeats about 10 times and should be rebuilt as a helper or loop from the assembly, not patched block by block. Next step: start from get_assembly at the entry 0x800835D4 and the top-level dispatch on D_8014FD56 (modes 3, 4, other), then write a structured C skeleton with the per-mode branches before tuning registers. Do not start from this draft's arithmetic: the float constants are plausible but unverified.",
   "by": "claude-haiku-72",
   "created_at": 1797226872.722352,

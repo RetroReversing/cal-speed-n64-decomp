@@ -51,7 +51,7 @@ extern s16 gStickTrimY;
 extern s16 gStickTrimX;
 extern OutVtx *gSlotVtxBuf;
 extern OutVtx D_80134870[][1600];
-extern s32 gfxInitDone;
+extern s32 gTlutMode;
 extern s32 gNextEntryIndex;
 extern s32 D_80020AC0[];
 extern s32 gLastTlut;
@@ -76,7 +76,7 @@ extern ScissorRect gScissorRect;
     s32 n;
     s32 i;
 
-    gfxInitDone = -1;
+    gTlutMode = -1;
     gLastTlut = 0;
     gLastTexInfo = 0;
     cone = gConeRecords;

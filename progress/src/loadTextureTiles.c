@@ -14,7 +14,7 @@ typedef struct { u16 x0; u16 y0; u16 x1; u16 y1; } TexRect;
 
 s32 getMagnitudeBucket(s32 value);
 void emitPaletteLoad(Gfx **gfxList, Pal *pal);
-extern s32 gfxInitDone;
+extern s32 gTlutMode;
 
 #define PACKET(a, b) { Gfx *cmd = gfx++; cmd->w0 = (a); cmd->w1 = (u32) (b); }
 
@@ -83,7 +83,7 @@ extern s32 gfxInitDone;
         LOAD_WHOLE((fmt) | 0x100000, fmt, (tex->width * tex->height + 3) >> 2, tex->width / 16, ((tex->width >> 1) + 7) >> 3) \
     }
 
-void loadTextureTiles(Gfx **gfxList, Texture *tex, Pal *palettes, TexRect *rect, TexRect *window) {
+/* Emits RDP commands that load a texture (the whole image or one rectangle of it) into TMEM, switching the TLUT mode when the format needs it, then loads its palette. */ void loadTextureTiles(Gfx **gfxList, Texture *tex, Pal *palettes, TexRect *rect, TexRect *window) {
     Gfx *gfx;
     s32 maskS;
     s32 maskT;
@@ -123,8 +123,8 @@ void loadTextureTiles(Gfx **gfxList, Texture *tex, Pal *palettes, TexRect *rect,
             wrapT |= 1;
         }
         if (tex->format == 0) {
-            if (gfxInitDone != 0) {
-                gfxInitDone = 0;
+            if (gTlutMode != 0) {
+                gTlutMode = 0;
                 SET_TLUT_MODE(0)
             }
             if (tex->size == 2) {
@@ -133,8 +133,8 @@ void loadTextureTiles(Gfx **gfxList, Texture *tex, Pal *palettes, TexRect *rect,
                 LOAD_32(0x180000)
             }
         } else if (tex->format == 2) {
-            if (gfxInitDone != 1) {
-                gfxInitDone = 1;
+            if (gTlutMode != 1) {
+                gTlutMode = 1;
                 SET_TLUT_MODE(0x8000)
             }
             if (tex->size == 1) {
@@ -143,8 +143,8 @@ void loadTextureTiles(Gfx **gfxList, Texture *tex, Pal *palettes, TexRect *rect,
                 LOAD_4(0x400000)
             }
         } else if (tex->format == 4) {
-            if (gfxInitDone != 0) {
-                gfxInitDone = 0;
+            if (gTlutMode != 0) {
+                gTlutMode = 0;
                 SET_TLUT_MODE(0)
             }
             if (tex->size == 1) {
@@ -153,8 +153,8 @@ void loadTextureTiles(Gfx **gfxList, Texture *tex, Pal *palettes, TexRect *rect,
                 LOAD_4(0x800000)
             }
         } else if (tex->format == 3) {
-            if (gfxInitDone != 0) {
-                gfxInitDone = 0;
+            if (gTlutMode != 0) {
+                gTlutMode = 0;
                 SET_TLUT_MODE(0)
             }
             if (tex->size == 2) {

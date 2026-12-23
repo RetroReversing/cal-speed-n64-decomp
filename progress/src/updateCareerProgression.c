@@ -60,7 +60,7 @@ void initSaveModeDefaults(Save *, u32);
 void setupMenuView(s32);
 void updateCarSlots(s32, s32);
 void sortStandingsOrder(void);
-void func_800835D4(s32);
+void updateCareerSelectScreen(s32);
 s32 waitForMenuConfirm(void);
 s32 waitForPromptConfirm(void);
 s32 updateTrackPreviewScreen(s32);
@@ -86,7 +86,7 @@ extern s16 gDisplayMode;
 
     if (active == 0) {
         if (gCareerFlowStep == 0) {
-            func_800835D4(0);
+            updateCareerSelectScreen(0);
         }
         freeActor(gCareerActorBatch);
         setupMenuView(1);
@@ -437,7 +437,7 @@ extern s16 gDisplayMode;
         }
         break;
     case 0:
-        func_800835D4(active);
+        updateCareerSelectScreen(active);
         break;
     case 4:
         if (updateRewardShowcase(gCareerRewardId) != 0) {

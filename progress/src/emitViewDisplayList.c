@@ -58,7 +58,7 @@ extern u8 gDialogActiveBox;
 extern s16 D_800F93DC;
 extern Camera gConeRecords[];
 extern s16 gRootLinks[];
-extern s32 gfxInitDone;
+extern s32 gTlutMode;
 extern f32 D_8013438C;
 extern s16 D_8013439C;
 extern s16 playerCount;
@@ -109,9 +109,9 @@ void emitViewDisplayList(s32 view, Body *body, s32 pass) {
     PACKET(0xE3000A01, 0x100000);
     PACKET(0xD9FFFFFF, 0x10000);
     PACKET(0xE2001D00, 0);
-    if (gfxInitDone != 1) {
+    if (gTlutMode != 1) {
         PACKET(0xE3001001, 0x8000);
-        gfxInitDone = 1;
+        gTlutMode = 1;
     }
     if (cam->ortho != 0) {
         guOrtho(&gDynamicGfx->proj[view], -cam->width / 2.0f, cam->width / 2.0f, -cam->height / 2.0f, cam->height / 2.0f,
@@ -179,7 +179,7 @@ void emitViewDisplayList(s32 view, Body *body, s32 pass) {
     if (D_8013439C >= 0) {
         D_800F93DC = 1;
         emitNodeTreeGfx(&gGfxWritePtr, &gSlotTable[D_8013439C], view, 0, 1, 0, NULL, 1);
-        gfxInitDone = -1;
+        gTlutMode = -1;
         gSlotTable[gRacerSlotRecs[view].node].flags ^= 0x40000;
     }
     emitSlotDisplayList(view, body, 1);

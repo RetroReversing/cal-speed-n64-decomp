@@ -1,7 +1,7 @@
 {
  "format": 3,
- "saved_at": 1798050613.477486,
- "revision": 3420,
+ "saved_at": 1798050770.11833,
+ "revision": 3421,
  "title": "CAL SPEED",
  "platform": "n64",
  "game": {
@@ -4644,10 +4644,10 @@
    "matched_by": "manual-61fa58ae0b054c57",
    "readable": true
   },
-  "func_800835D4": {
+  "updateCareerSelectScreen": {
    "vram": 2148021716,
    "matched_by": "manual-0e3ec8df585e4fab",
-   "readable": false
+   "readable": true
   },
   "waitForMenuConfirm": {
    "vram": 2148035648,
@@ -8022,13 +8022,12 @@
   "loadTextureTiles": {
    "vram": 2148318316,
    "matched_by": "manual-b58efcf5e2d54c22",
-   "readable": false
+   "readable": true
   },
   "emitObjectLodDisplayList": {
    "vram": 2148325604,
    "matched_by": "manual-e5fabc9fd0d9403f",
-   "readable": true,
-   "build": "src/gfx/dl/emitObjectLodDisplayList.c"
+   "readable": true
   },
   "emitNodeTreeGfx": {
    "vram": 2148326976,
@@ -12960,7 +12959,7 @@
    "status": "open"
   },
   {
-   "name": "func_800835D4",
+   "name": "updateCareerSelectScreen",
    "vram": 2148021716,
    "size": 13932,
    "status": "open"
@@ -22250,6 +22249,12 @@
    "kind": "func"
   },
   {
+   "name": "updateCareerSelectScreen",
+   "address": 2148021716,
+   "size": 13932,
+   "kind": "func"
+  },
+  {
    "name": "waitForMenuConfirm",
    "address": 2148035648,
    "size": 188,
@@ -29120,7 +29125,7 @@
    "kind": "data"
   },
   {
-   "name": "gfxInitDone",
+   "name": "gTlutMode",
    "address": 2148728200,
    "size": 4,
    "kind": "data"
@@ -31609,7 +31614,7 @@
   },
   {
    "address": 2148095212,
-   "type": "ColorHead *",
+   "type": "SaveRef[]",
    "source": "match"
   },
   {
@@ -32069,7 +32074,7 @@
   },
   {
    "address": 2148308352,
-   "type": "Mat",
+   "type": "f32[]",
    "source": "match"
   },
   {
@@ -34084,7 +34089,7 @@
   },
   {
    "address": 2148747162,
-   "type": "u8",
+   "type": "volatile u8",
    "source": "match"
   },
   {
@@ -34484,7 +34489,7 @@
   },
   {
    "address": 2148838522,
-   "type": "u8",
+   "type": "s8",
    "source": "match"
   },
   {
@@ -34749,7 +34754,7 @@
   },
   {
    "address": 2148872624,
-   "type": "IndexedRow[]",
+   "type": "Transform[]",
    "source": "match"
   },
   {

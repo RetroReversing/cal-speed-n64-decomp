@@ -192,7 +192,7 @@ extern void *gCareerSelectActor;
 extern Transform gTransformMatrix[];
 extern s8 D_8016D186;
 
-void func_800835D4(s32 arg0) {
+/* Shows or hides the career select screen: when active is 0 it frees the screen's actors; otherwise it builds the career labels and rankings for the current display mode and ticks the animations. */ void updateCareerSelectScreen(s32 active) {
     char buf[24];
     Vec dir;
     s32 i;
@@ -202,7 +202,7 @@ void func_800835D4(s32 arg0) {
     void *pool;
     s32 assetId;
 
-    if (arg0 == 0) {
+    if (active == 0) {
         freeActor(D_8008A88C);
         if (gDisplayMode == 3) {
             releaseRecordKeepLink(D_800E3E38[0].id);
