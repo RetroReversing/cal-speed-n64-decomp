@@ -7807,14 +7807,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:ce2d78b8b6dc9d43bd6319072e4bc257e90163c4aae9db992461ef2009b33561"
  },
  {
-  "function": "func_8009B1A4",
-  "text": "Saved candidate revision 73c53a45ba94c8626f0f is a raw m2c draft that does not compile as-is: many temporaries used but not declared (temp_ft1_2..temp_ft1_6, temp_ft2_2..4, temp_fv0_7, temp_fa0_6, temp_ft0_5/6, temp_fv1_6, temp_v0_7 etc. partly declared), M2C_UNK pointer types, and M2C_BITS_F32 used as an argument. Not yet scored. Fixing declarations and the M2C_FIELD casts is the first step before any assembly comparison. Next step: declare the missing temporaries, replace M2C_FIELD with typed struct accesses, then compile_and_diff to get a baseline score.",
-  "by": "claude-haiku-72",
-  "created_at": 1797215631.565425,
-  "score_before": 25343,
-  "score_after": 25343
- },
- {
   "function": "func_800D00A8",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on: released unstarted to end this session. The saved draft (revision 487b3dd2fc63f30894e6) has undeclared globals (D_80134870, D_800EC504, D_801531B0, D_800F9778, D_8001FF68, D_800F977A, D_800F977C, D_800F977E), so it fails to compile. Next step: declare those symbols, then compile_and_diff for a baseline.",
   "by": "claude-haiku-72",
@@ -10531,5 +10523,13 @@
   "score_before": 43545,
   "score_after": 43144,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:33a7e922707ea5d20e56957b8d5d3fdafbf1e0c6b9fbf6b991239c026155e6a0"
+ },
+ {
+  "function": "func_8009B1A4",
+  "text": "Saved candidate revision 73c53a45ba94c8626f0f is a raw m2c draft that does not compile as-is: many temporaries used but not declared (temp_ft1_2..temp_ft1_6, temp_ft2_2..4, temp_fv0_7, temp_fa0_6, temp_ft0_5/6, temp_fv1_6, temp_v0_7 etc. partly declared), M2C_UNK pointer types, and M2C_BITS_F32 used as an argument. Not yet scored. Fixing declarations and the M2C_FIELD casts is the first step before any assembly comparison. Next step: declare the missing temporaries, replace M2C_FIELD with typed struct accesses, then compile_and_diff to get a baseline score.",
+  "by": "claude-haiku-72",
+  "created_at": 1797215631.565425,
+  "score_before": 25343,
+  "score_after": 25343
  }
 ]
