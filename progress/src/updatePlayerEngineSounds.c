@@ -30,7 +30,7 @@ extern LeadSlot gPlayerTintFades[];
 extern RacerState gRacerStates[];
 extern SoundSlot gLeadSoundSlot[];
 extern s16 playerCount;
-extern s16 D_80142A48[];
+extern s16 gEngineSoundLevels[];
 void playMenuSound(s32);
 void stopPlayerSounds(s16);
 void func_8007ED84(s16);
@@ -40,22 +40,25 @@ void setSoundSlotLevel(s16, s16, s32);
 void setSinglePlayerSoundLevelAlt(s16, s16);
 void setSoundSlotLevelAlt(s16, s16, s32);
 
-void func_8007D638(s16 arg0, s8 arg1) {
+/* Updates the engine sound of every player's racer from its speed and lead state. When playing is 0
+ * the racer's sounds are stopped; when skipUpdate is set nothing else changes. Plays the start/finish
+ * cue when the lead racer changes state. */
+void updatePlayerEngineSounds(s16 playing, s8 skipUpdate) {
     RacerState *racer;
     s16 i;
     s16 state;
     u16 speed;
-    s16 v;
+    s16 level;
 
     state = 0;
     for (i = 0; i < playerCount; i++) {
         racer = &gRacerStates[gPlayerTintFades[i].racer];
         speed = racer->f438 * racer->f438 + 19.6608;
-        if (arg0 == 0) {
+        if (playing == 0) {
             stopPlayerSounds(racer->id);
             continue;
         }
-        if (arg1 != 0) {
+        if (skipUpdate != 0) {
             continue;
         }
         if (racer->x6B8 == 1) {
@@ -77,19 +80,19 @@ void func_8007D638(s16 arg0, s8 arg1) {
             } else if (gLeadSoundSlot[i].c == 2) {
                 setSoundSlotLevelAlt(0, 0, i);
             }
-            D_80142A48[0] = ((v = speed >> 10) > 0x150) ? 0x150 : v;
-            D_80142A48[1] = 0x400;
-            setSinglePlayerSoundLevelAlt(0x400, D_80142A48[0]);
+            gEngineSoundLevels[0] = ((level = speed >> 10) > 0x150) ? 0x150 : level;
+            gEngineSoundLevels[1] = 0x400;
+            setSinglePlayerSoundLevelAlt(0x400, gEngineSoundLevels[0]);
             gLeadSoundSlot[i].c = 10;
             clearPlayerSoundSlots(racer->id);
         } else {
             if (racer->x7C6 > 0) {
-                D_80142A48[0] = ((v = speed >> 10) > 0x150) ? 0x150 : v;
+                gEngineSoundLevels[0] = ((level = speed >> 10) > 0x150) ? 0x150 : level;
             } else {
-                D_80142A48[0] = 0;
+                gEngineSoundLevels[0] = 0;
             }
-            D_80142A48[1] = 0x400;
-            setSinglePlayerSoundLevelAlt(0x400, D_80142A48[0]);
+            gEngineSoundLevels[1] = 0x400;
+            setSinglePlayerSoundLevelAlt(0x400, gEngineSoundLevels[0]);
             if (racer->mode0 == 1 || racer->mode1 == 1) {
                 if (gLeadSoundSlot[i].c == 0) {
                     setSinglePlayerSoundLevel(0, 0);
@@ -97,8 +100,8 @@ void func_8007D638(s16 arg0, s8 arg1) {
                     setSoundSlotLevelAlt(0, 0, i);
                 }
                 gLeadSoundSlot[i].b = (abs(racer->x7C6) < 0x1FF) ? 0x1FF : ((abs(racer->x7C6) > 0x3FF) ? 0x3FF : abs(racer->x7C6));
-                gLeadSoundSlot[i].a = ((v = speed >> 8) > 0x380) ? 0x380 : v;
-                if (v < 3) {
+                gLeadSoundSlot[i].a = ((level = speed >> 8) > 0x380) ? 0x380 : level;
+                if (level < 3) {
                     gLeadSoundSlot[i].a = 0;
                 } else if (gLeadSoundSlot[i].a < 100) {
                     gLeadSoundSlot[i].a = 100;
@@ -115,7 +118,7 @@ void func_8007D638(s16 arg0, s8 arg1) {
                     playMenuSound(0x3F);
                 }
                 gLeadSoundSlot[i].b = (abs(racer->x7C6) < 0x1FF) ? 0x1FF : ((abs(racer->x7C6) > 0x3FF) ? 0x3FF : abs(racer->x7C6));
-                gLeadSoundSlot[i].a = ((v = speed >> 8) > 0x380) ? 0x380 : v;
+                gLeadSoundSlot[i].a = ((level = speed >> 8) > 0x380) ? 0x380 : level;
                 setSoundSlotLevelAlt(gLeadSoundSlot[i].b, gLeadSoundSlot[i].a, i);
                 gLeadSoundSlot[i].c = 2;
             } else {
@@ -125,7 +128,7 @@ void func_8007D638(s16 arg0, s8 arg1) {
                     setSoundSlotLevelAlt(0, 0, i);
                 }
                 gLeadSoundSlot[i].b = (abs(racer->x7C6) < 0x1FF) ? 0x1FF : ((abs(racer->x7C6) > 0x3FF) ? 0x3FF : abs(racer->x7C6));
-                gLeadSoundSlot[i].a = ((v = speed >> 8) > 0x380) ? 0x380 : v;
+                gLeadSoundSlot[i].a = ((level = speed >> 8) > 0x380) ? 0x380 : level;
                 if (gLeadSoundSlot[i].a < 0x200) {
                     gLeadSoundSlot[i].a = 0x200;
                 }

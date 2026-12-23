@@ -1,5 +1,5 @@
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-s32 func_8007D638();
+s32 updatePlayerEngineSounds();
 s32 func_8007DCF4();
 s32 updateRacerImpactSensors();
 s32 updateRacerSound();
@@ -24,7 +24,7 @@ extern u8 D_80153228;
         func_8007DCF4(arg0);
     }
     if (gSlotReleaseFlag != 0) {
-        func_8007D638(arg0, arg1);
+        updatePlayerEngineSounds(arg0, arg1);
     }
     if ((sSoundTicks != 0) & (arg1 == 0)) {
         updateRacerSound(racer, 0);

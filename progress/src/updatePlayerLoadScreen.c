@@ -11,21 +11,21 @@ void drawTimeRecords(s32, s32, s32, s32);
 extern u16 buttonsPressed;
 extern s32 gColorLookupTable;
 extern s8 *gLookupTableB;
-extern s32 D_80097A40;
+extern s32 gPlayerLoadScreenActive;
 extern s32 gMenuPage;
 extern s32 D_800B301C[][4];
 extern s32 D_800B35B0[];
-extern char D_800D7844[];
-extern char D_800D7850[];
+extern char kPlayer1Label[];
+extern char kNoPlayerLoadedText[];
 extern char D_800D7864[];
 extern char D_800D7870[];
 extern char D_800D7888[];
 extern char D_800D7894[];
 extern char D_800D789C[];
 extern char D_800D78A8[];
-extern s32 D_800E4790;
-extern s32 D_800E4794;
-extern s32 D_800E4798;
+extern s32 gPlayerLoadScreenOpen;
+extern s32 gPlayerLoadConfirmSel;
+extern s32 gPlayerLoadNeedsRetry;
 extern u8 D_800E482A[];
 extern u8 D_800E482B;
 extern s8 gColorIndex;
@@ -38,13 +38,15 @@ extern s16 gDisplayMode;
 extern s16 gPendingSaveSlots[];
 extern s16 D_8016D174;
 
-s32 func_80096578(void) {
+/* Runs the player-load screen: shows each player's load status and the confirm/cancel choice, and
+ * returns 0 while the screen is open and 1 once it is dismissed. */
+s32 updatePlayerLoadScreen(void) {
     s32 i;
     s32 labelX;
     s32 rowY;
     s32 locked;
 
-    if (D_80097A40 == 0) {
+    if (gPlayerLoadScreenActive == 0) {
         drawTimeRecords(0, gColorIndex, 0, 0);
         if (gRandomRacerIds == 1) {
             func_80060BAC(gColorLookupTable, gDisplayMode, D_800E482A, 0, 0, 0);
@@ -69,17 +71,17 @@ s32 func_80096578(void) {
         if (gPendingSaveSlots[0] == -1) {
             return 1;
         }
-        D_800E4794 = 0;
-        D_800E4798 = 0;
-        D_80097A40 = 1;
-        D_800E4790 = 1;
+        gPlayerLoadConfirmSel = 0;
+        gPlayerLoadNeedsRetry = 0;
+        gPlayerLoadScreenActive = 1;
+        gPlayerLoadScreenOpen = 1;
     }
-    if (updateVolumeBar(D_800E4790) != 0) {
+    if (updateVolumeBar(gPlayerLoadScreenOpen) != 0) {
         return 0;
     }
-    if (D_800E4790 == 0) {
-        D_80097A40 = 0;
-        D_800E4794 = 0;
+    if (gPlayerLoadScreenOpen == 0) {
+        gPlayerLoadScreenActive = 0;
+        gPlayerLoadConfirmSel = 0;
         return 1;
     }
     func_8005D1C8(0);
@@ -93,16 +95,16 @@ s32 func_80096578(void) {
         rowY += getActiveEntryAdvance();
     }
     rowY += 8;
-    applyValueByMode(getCenteredTextX((s32) D_800D7844, labelX), rowY, (s32) D_800D7844);
+    applyValueByMode(getCenteredTextX((s32) kPlayer1Label, labelX), rowY, (s32) kPlayer1Label);
     rowY += 0xA;
     if (gPendingSaveSlots[0] == -1) {
-        applyValueByMode(getCenteredTextX((s32) D_800D7850, labelX), rowY, (s32) D_800D7850);
+        applyValueByMode(getCenteredTextX((s32) kNoPlayerLoadedText, labelX), rowY, (s32) kNoPlayerLoadedText);
     } else if (gPlayer1HasRumblePak != 0) {
         applyValueByMode(getCenteredTextX((s32) D_800D7864, labelX), rowY, (s32) D_800D7864);
     } else if (D_800F9780[gPendingSaveSlots[0]] != 0) {
         applyValueByMode(getCenteredTextX((s32) D_800D7870, labelX), rowY, (s32) D_800D7870);
     } else {
-        loadColorRow(D_800E4798 != 0 ? 0x13 : 1);
+        loadColorRow(gPlayerLoadNeedsRetry != 0 ? 0x13 : 1);
         locked = 1;
         applyValueByMode(getCenteredTextX(D_800B35B0[gMenuPage], labelX), rowY, D_800B35B0[gMenuPage]);
     }
@@ -110,36 +112,36 @@ s32 func_80096578(void) {
     if (playerCount >= 2) {
         applyValueByMode(getCenteredTextX((s32) D_800D7888, labelX), 0xA2, (s32) D_800D7888);
         if (D_8016D174 == -1) {
-            applyValueByMode(getCenteredTextX((s32) D_800D7850, labelX), 0xAC, (s32) D_800D7850);
+            applyValueByMode(getCenteredTextX((s32) kNoPlayerLoadedText, labelX), 0xAC, (s32) kNoPlayerLoadedText);
         } else if (gPlayer2HasRumblePak != 0) {
             applyValueByMode(getCenteredTextX((s32) D_800D7864, labelX), 0xAC, (s32) D_800D7864);
         } else if (D_800F9780[D_8016D174] != 0) {
             applyValueByMode(getCenteredTextX((s32) D_800D7870, labelX), 0xAC, (s32) D_800D7870);
         } else {
-            loadColorRow(D_800E4798 != 0 ? 0x13 : 1);
+            loadColorRow(gPlayerLoadNeedsRetry != 0 ? 0x13 : 1);
             locked = 1;
             applyValueByMode(getCenteredTextX(D_800B35B0[gMenuPage], labelX), 0xAC, D_800B35B0[gMenuPage]);
         }
     }
-    loadColorRow(D_800E4794 == 0 ? 0x13 : 1);
+    loadColorRow(gPlayerLoadConfirmSel == 0 ? 0x13 : 1);
     applyValueByMode(0x7B, 0xC3, (s32) D_800D7894);
-    loadColorRow(D_800E4794 != 0 ? 0x13 : 1);
+    loadColorRow(gPlayerLoadConfirmSel != 0 ? 0x13 : 1);
     applyValueByMode(0xA6, 0xBE, (s32) D_800D789C);
     applyValueByMode(0x97, 0xC8, (s32) D_800D78A8);
-    if ((buttonsPressed & 0x200) && (D_800E4794 != 0)) {
-        D_800E4794 = 0;
-    } else if ((buttonsPressed & 0x100) && (D_800E4794 == 0)) {
-        D_800E4794 = 1;
+    if ((buttonsPressed & 0x200) && (gPlayerLoadConfirmSel != 0)) {
+        gPlayerLoadConfirmSel = 0;
+    } else if ((buttonsPressed & 0x100) && (gPlayerLoadConfirmSel == 0)) {
+        gPlayerLoadConfirmSel = 1;
     }
     if (buttonsPressed & 0x8000) {
-        if (D_800E4794 == 0) {
+        if (gPlayerLoadConfirmSel == 0) {
             if (locked) {
-                D_800E4798 = 1;
+                gPlayerLoadNeedsRetry = 1;
                 return 0;
             }
             flushSaveSlots(1);
         }
-        D_800E4790 = 0;
+        gPlayerLoadScreenOpen = 0;
     }
     return 0;
 }

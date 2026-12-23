@@ -2204,7 +2204,7 @@
 <g><title>resetRacerSlot: {&#x27;matched&#x27;: 1}</title>
 <rect x="100.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8007D638: {&#x27;matched&#x27;: 1}</title>
+<g><title>updatePlayerEngineSounds: {&#x27;matched&#x27;: 1}</title>
 <rect x="110.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8007DCF4: {&#x27;matched&#x27;: 1}</title>
@@ -2486,7 +2486,7 @@
 <g><title>assignLoadBlock: {&#x27;matched&#x27;: 1}</title>
 <rect x="240.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8008C76C: {&#x27;matched&#x27;: 1}</title>
+<g><title>setupRacerLoadBanks: {&#x27;matched&#x27;: 1}</title>
 <rect x="250.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>requestLoadById: {&#x27;matched&#x27;: 1}</title>
@@ -2744,7 +2744,7 @@
 <g><title>runNameEntry: {&#x27;matched&#x27;: 1}</title>
 <rect x="300.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80096578: {&#x27;matched&#x27;: 1}</title>
+<g><title>updatePlayerLoadScreen: {&#x27;matched&#x27;: 1}</title>
 <rect x="310.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80096C38: {&#x27;matched&#x27;: 1}</title>

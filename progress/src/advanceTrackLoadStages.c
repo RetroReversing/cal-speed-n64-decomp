@@ -3,7 +3,7 @@ void func_80078AE8(void);
 void clearSlotStateAndReset(void);
 void registerSlotTables(s32 block, s32 slot);
 s32 acquireSlot(s32 id, s32 flags);
-void func_8008C76C(s32);
+void setupRacerLoadBanks(s32);
 void preloadSlot1A(void);
 void preloadSlot1B(void);
 void preloadSlot1C(void);
@@ -227,7 +227,7 @@ extern s32 gPlayMode;
     if (gPlayMode != 2) {
         func_80078AE8();
         if ((reinit & 0xFF) == 0) {
-            func_8008C76C(0);
+            setupRacerLoadBanks(0);
         }
     }
     initSoundSystem(gPlayMode != 2, 1);

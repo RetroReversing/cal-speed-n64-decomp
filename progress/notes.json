@@ -7518,7 +7518,7 @@
   "score_after": 29093
  },
  {
-  "function": "func_8007D638",
+  "function": "updatePlayerEngineSounds",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked in this session; released so the claim does not lapse. The draft has an invalid do{}while(0) inside an if/else and goto block_38/block_97 labels, plus undeclared D_* globals. Best recorded is 23333 under its own profile (22728 with -O2 -fno-expensive-optimizations). Next: rebuild the switch-like if/else chain for the three func_800AE* cases from the assembly, then tune.",
   "by": "claude-haiku-73",
   "created_at": 1797211901.842056,
@@ -7579,7 +7579,7 @@
   "score_after": 3215
  },
  {
-  "function": "func_80096578",
+  "function": "updatePlayerLoadScreen",
   "text": "Clean rewrite (goto-chain for D_8014FD56 with block_13/14/15, tail collapsed to 'if D_8016D172 == -1 return 1') scores 13851 (67.9%), worse than saved best 8458 from the machine draft. Target frame is 0x50 and ours is 0x40: target spills s0-s5 and ra at 0x30-0x48, so there is probably a 0x10-byte local that is still used. Address rows: target uses D_800D7850 at the first 'D_8016D172 == -1' branch and D_800D7864 later; ours picked them in a different order, so the string/branch order in the second chain needs checking against the asm. Not tried: restoring the draft's var_a0/var_a2 shape with the 0x10-byte local.",
   "by": "claude-haiku-72",
   "created_at": 1797212708.462122,
@@ -8585,7 +8585,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:86de09ae6dc7252cace904cf1fa9c4836c94b62aa13775be9a22dcfacb4d025a"
  },
  {
-  "function": "func_8007D638",
+  "function": "updatePlayerEngineSounds",
   "text": "No match. Best stays 23333 (revision 9d370cf45e3291dcb723). try_local_repairs(compare) on that revision: masked_value_reuse, cfg_integer_lifetimes, copy_register_reuse variants scored 23333, 23588, 23333; none improved. Measured diff: 387 mismatch rows of 538, so the draft is structurally far off, not a register-only problem. Frame: target allocates 0x50 and saves s0-s5, fp, ra, s6, s7 with `sb $a1,0x1f($sp)` and `sh $a0,0x16($sp)`; the draft allocates 0x60 and adds an extra s4 save with `move $s4,$zero`. The target computes D_80142A48 into s7 (`lui $s7`, then `addiu fp,s7,2`), while the draft puts D_8012B79C in fp first. Next step: rewrite the prologue and loop head so the frame is 0x50 and the first loop has the same live set, then judge again before touching the branches.",
   "by": "claude-haiku-72",
   "created_at": 1797223611.573778,
@@ -9672,7 +9672,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:60b41d585906112b304858208e873cfa5752fc12d003d682da4f52eb5912b083"
  },
  {
-  "function": "func_8008C76C",
+  "function": "setupRacerLoadBanks",
   "text": "Profile probe: this saved C scores 16542 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -fschedule-insns -fschedule-insns2 (7 functions of this project were built with it), 18556 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797743357.5982878,
