@@ -7746,14 +7746,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:318595b91bf67e7f6e31f92a22b3043d567a57be6c85afbcd387dfeea3e091bc"
  },
  {
-  "function": "updatePauseMenu",
-  "text": "Stalled at score 10727 (saved draft, revision 1ced3ab08c1ae64199f9). Local repairs: declaration-order tie at 10727; loop-hoist regressed to 13237; others 10927-11267. Frame mismatch: target -0x28 with ra at 0x24, candidate -0x30 with extra s5 save. Next step (untested): rewrite the first loop to hoist five globals into s0 (D_801427C0), s1 (D_80134354), s2 (1), s3 (D_8016D17E), s4 (-1), then fix frame size. My one compile this claim was a truncated partial body, invalid as evidence.\ntry_local_repairs on the saved draft (6 families); best tie 10727\nNo improvement; frame mismatch remains",
-  "by": "claude-haiku-72",
-  "created_at": 1797213833.304369,
-  "score_before": 10727,
-  "score_after": 10727
- },
- {
   "function": "updateCharSelectCarousel",
   "text": "Compiled saved candidate 3ac6032edb5992237b35 (+ void func_800C8AB4 prototype fix, revision 1c31478f65f92a582018): score 32501, unchanged. Local repairs (loop counter rename, call init, declaration order, signedness) all stayed at 32501 or worse (u32 sp20 gave 33101). Frame is the first mismatch: target addiu $sp,-0x108 vs candidate -0xd0, so the local/spill layout is wrong and the loop body is mis-structured (raw address diffs show D_800E5328/D_800AAC80 swapped in the loop). Draft needs a restructure, not repairs. Next step: rebuild the locals from the target frame offsets (ra at 0xDC, s7 at 0xD4, sp30 buffer for func_800C88EC) and re-derive the loop body from the assembly before touching registers.",
   "by": "claude-haiku-73",
@@ -10606,5 +10598,13 @@
   "score_before": 12033,
   "score_after": 12033,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:4049831c3a65404e73cea91e3edc5ed5720b4d547e00073f0ebda2f4badd542e:8052e7840702dc4451c377b0a27003aa7f5323a2877ceb9d0863d8f883cfb599"
+ },
+ {
+  "function": "updatePauseMenu",
+  "text": "Stalled at score 10727 (saved draft, revision 1ced3ab08c1ae64199f9). Local repairs: declaration-order tie at 10727; loop-hoist regressed to 13237; others 10927-11267. Frame mismatch: target -0x28 with ra at 0x24, candidate -0x30 with extra s5 save. Next step (untested): rewrite the first loop to hoist five globals into s0 (D_801427C0), s1 (D_80134354), s2 (1), s3 (D_8016D17E), s4 (-1), then fix frame size. My one compile this claim was a truncated partial body, invalid as evidence.\ntry_local_repairs on the saved draft (6 families); best tie 10727\nNo improvement; frame mismatch remains",
+  "by": "claude-haiku-72",
+  "created_at": 1797213833.304369,
+  "score_before": 10727,
+  "score_after": 10727
  }
 ]

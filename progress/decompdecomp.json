@@ -1,7 +1,7 @@
 {
  "format": 3,
- "saved_at": 1798048956.775008,
- "revision": 3372,
+ "saved_at": 1798049027.679783,
+ "revision": 3374,
  "title": "CAL SPEED",
  "platform": "n64",
  "game": {
@@ -627,6 +627,19 @@
     "-fschedule-insns",
     "-fschedule-insns2"
    ]
+  },
+  "227652:2147934964": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "function": "updatePauseMenu",
+   "vram": 2147934964
   }
  },
  "instructions": "",
@@ -673,7 +686,8 @@
   "local_source_206158431422": "common_local_source_206158431422.h",
   "local_source_206158431485": "common_local_source_206158431485.h",
   "local_source_206158431570": "common_local_source_206158431570.h",
-  "local_source_206158431587": "common_local_source_206158431587.h"
+  "local_source_206158431587": "common_local_source_206158431587.h",
+  "code_80069E10": "common_code_80069E10.h"
  },
  "functions": {
   "main": {
@@ -27544,6 +27558,12 @@
    "kind": "data"
   },
   {
+   "name": "gCarSoundState",
+   "address": 2148417400,
+   "size": 0,
+   "kind": "data"
+  },
+  {
    "name": "gLoadSlots",
    "address": 2148418944,
    "size": 0,
@@ -28561,6 +28581,12 @@
    "name": "sZoneSlotCount",
    "address": 2148728220,
    "size": 2,
+   "kind": "data"
+  },
+  {
+   "name": "gCarRecordColor",
+   "address": 2148728228,
+   "size": 4,
    "kind": "data"
   },
   {
