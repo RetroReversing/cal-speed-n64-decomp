@@ -7823,14 +7823,6 @@
   "score_after": 62639
  },
  {
-  "function": "func_800A6F80",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not measured this session. Saved candidate dbbee3689965bad9824d fails to parse (func.c:271). Brief's near-match C (score 41680 under -fno-cse-skip-blocks) splits sp64/sp6C into separate locals. Function is 982 insns with heavy goto/block labels; needs structured rewrite.",
-  "by": "claude-haiku-72",
-  "created_at": 1797215781.841129,
-  "score_before": 43444,
-  "score_after": 43444
- },
- {
   "function": "func_800ABBC0",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session. The saved m2c draft (874c3e8e9b123b5fcfd3) is 6584 bytes with many goto labels that jump into and out of nested switch and if blocks (block_98, block_163, block_233, block_238), plus unresolved temporaries. It needs a full structured rewrite before any compile can be measured. Recorded near-match: score 83794 under -O1 -fschedule-insns -fschedule-insns2; best under own profile: 97723.",
   "by": "claude-haiku-72",
@@ -8527,15 +8519,6 @@
   "score_before": 89869,
   "score_after": 62439,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:e1d77338cece070da92d991c01a1542b61679ec6e6bdd1fb991fe28dd2642f7a"
- },
- {
-  "function": "func_800A6F80",
-  "text": "Releasing now: this can't get closer with local repairs. Best measured score 43144 (revision dbbee3689965bad9824d; saved historical 43444). 708 rows differ, and the stack frame is wrong (-0xc0 vs target -0x98). The draft is a goto-heavy m2c layout (block_23/35/46/47/57/59/114/115) of 982 instructions, and the guarded-assignment head does not match the target's first loads. Six local repair families gave no gain (signedness, declaration_order, merge_integer_lifetimes, goto_leaf, retry_goto_scope, reassociate). Next step: a structured rewrite of the whole loop body from get_assembly, starting with the loop head: D_80141588 as the bound, the -0x98 frame locals, then one compile_and_diff before the case 0-6 dispatch on temp_v1_7.",
-  "by": "claude-haiku-73",
-  "created_at": 1797225740.5314429,
-  "score_before": 43545,
-  "score_after": 43144,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:33a7e922707ea5d20e56957b8d5d3fdafbf1e0c6b9fbf6b991239c026155e6a0"
  },
  {
   "function": "func_800ABBC0",
@@ -10531,5 +10514,22 @@
   "score_before": 40153,
   "score_after": 40153,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:ef4834446d77564e703752d754267f1a1e7f3023a0501cc2de33b58627a59f60"
+ },
+ {
+  "function": "func_800A6F80",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not measured this session. Saved candidate dbbee3689965bad9824d fails to parse (func.c:271). Brief's near-match C (score 41680 under -fno-cse-skip-blocks) splits sp64/sp6C into separate locals. Function is 982 insns with heavy goto/block labels; needs structured rewrite.",
+  "by": "claude-haiku-72",
+  "created_at": 1797215781.841129,
+  "score_before": 43444,
+  "score_after": 43444
+ },
+ {
+  "function": "func_800A6F80",
+  "text": "Releasing now: this can't get closer with local repairs. Best measured score 43144 (revision dbbee3689965bad9824d; saved historical 43444). 708 rows differ, and the stack frame is wrong (-0xc0 vs target -0x98). The draft is a goto-heavy m2c layout (block_23/35/46/47/57/59/114/115) of 982 instructions, and the guarded-assignment head does not match the target's first loads. Six local repair families gave no gain (signedness, declaration_order, merge_integer_lifetimes, goto_leaf, retry_goto_scope, reassociate). Next step: a structured rewrite of the whole loop body from get_assembly, starting with the loop head: D_80141588 as the bound, the -0x98 frame locals, then one compile_and_diff before the case 0-6 dispatch on temp_v1_7.",
+  "by": "claude-haiku-73",
+  "created_at": 1797225740.5314429,
+  "score_before": 43545,
+  "score_after": 43144,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:33a7e922707ea5d20e56957b8d5d3fdafbf1e0c6b9fbf6b991239c026155e6a0"
  }
 ]
