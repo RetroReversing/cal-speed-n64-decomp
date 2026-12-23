@@ -1,0 +1,597 @@
+/* identical to func_80081760 in monopoly (local match library) (matched), with its names changed by decompdecomp */
+/* identical to osStopThread in NHL 99 (local match library) (matched), with its names changed by decompdecomp */
+/* identical to osStopThread in NFL BLITZ (local match library) (matched), with its names changed by decompdecomp */
+/* identical to func_80081F90 in NIGHTMARE CREATURES (local match library) (matched), with its names changed by decompdecomp */
+/* identical to func_80021320 in FIGHTER DESTINY2 (local match library) (matched), with its names changed by decompdecomp */
+/* identical to osStopThread in WIN BACK (local match library) (matched), with its names changed by decompdecomp */
+/* identical to func_80023CD0 in TOP GEAR RALLY 2 (local match library) (matched), with its names changed by decompdecomp */
+/* identical to func_8001F4C0 in WCW BACKSTAGE (local match library) (matched), with its names changed by decompdecomp */
+/* identical to func_800702D0 in NITRO64 (local match library) (matched), with its names changed by decompdecomp */
+/* identical to osStopThread in POLARISSNOCROSS (local match library) (matched), with its names changed by decompdecomp */
+/* identical to func_80098B40 in ROAD RASH 64 (local match library) (matched), with its names changed by decompdecomp */
+/* identical to func_80069140 in TRIPLE PLAY 2000 (local match library) (matched), with its names changed by decompdecomp */
+/* identical to func_80003A60 in NBA Live 99 (local match library) (matched), with its names changed by decompdecomp */
+/* identical to func_80075150 in Command&Conquer (local match library) (matched), with its names changed by decompdecomp */
+/* identical to osStopThread in READY 2 RUMBLE (local match library) (matched), with its names changed by decompdecomp */
+/* identical to func_800033A0 in NBA LIVE 2000 (local match library) (matched), with its names changed by decompdecomp */
+/* identical to osStopThread in OgreBattle64 (local match library) (matched), with its names changed by decompdecomp */
+/* identical to func_8001F690 in LEGORacers (local match library) (matched), with its names changed by decompdecomp */
+/* identical to func_80066140 in PAPER MARIO (local match library) (matched), with its names changed by decompdecomp */
+/* identical to func_800691F0 in GEX: ENTER THE GECKO (local match library) (matched), with its names changed by decompdecomp */
+
+
+
+
+
+
+
+
+
+
+
+typedef volatile unsigned long long vu64;
+typedef volatile signed char vs8;
+typedef volatile short vs16;
+
+typedef volatile long long vs64;
+
+
+typedef s32 OSPri;
+typedef s32 OSId;
+typedef union {
+    struct {
+        f32 f_odd;
+        f32 f_even;
+    } f;
+    f64 d;
+} __OSfp;
+typedef struct {
+    u64 at, v0, v1, a0, a1, a2, a3;
+    u64 t0, t1, t2, t3, t4, t5, t6, t7;
+    u64 s0, s1, s2, s3, s4, s5, s6, s7;
+    u64 t8, t9;
+    u64 gp, sp, s8, ra;
+    u64 lo, hi;
+    u32 sr, pc, cause, badvaddr, rcp;
+    u32 fpcsr;
+    __OSfp fp0, fp2, fp4, fp6, fp8, fp10, fp12, fp14;
+    __OSfp fp16, fp18, fp20, fp22, fp24, fp26, fp28, fp30;
+} __OSThreadContext;
+typedef struct {
+    u32 flag;
+    u32 count;
+    u64 time;
+} __OSThreadprofile_s;
+typedef struct OSThread_s {
+    struct OSThread_s *D_800B83A0;
+    OSPri priority;
+    struct OSThread_s **queue;
+    struct OSThread_s *tlnext;
+    u16 D_800B8284;
+    u16 flags;
+    OSId id;
+    int fp;
+    __OSThreadprofile_s *thprof;
+    __OSThreadContext context;
+} OSThread;
+extern void func_800571C0(OSThread *, OSId, void (*)(void *), void *, void *, OSPri);
+extern void func_8005DF20(OSThread *);
+extern void func_8005E970(void);
+extern void func_80057950(OSThread *);
+extern void osStopThread(OSThread *);
+extern OSId osGetThreadId(OSThread *);
+extern void func_80057880(OSThread *, OSPri);
+extern OSPri func_8005DFF0(OSThread *);
+typedef u32 OSEvent;
+typedef void *OSMesg;
+typedef struct OSMesgQueue_s {
+    OSThread *mtqueue;
+    OSThread *fullqueue;
+    s32 validCount;
+    s32 first;
+    s32 msgCount;
+    OSMesg *msg;
+} OSMesgQueue;
+extern void func_80057190(OSMesgQueue *, OSMesg *, s32);
+extern s32 func_800576F0(OSMesgQueue *, OSMesg, s32);
+extern s32 func_8005E0A0(OSMesgQueue *, OSMesg, s32);
+extern s32 func_800575C0(OSMesgQueue *, OSMesg *, s32);
+extern void func_80057820(OSEvent, OSMesgQueue *, OSMesg);
+typedef u32 OSIntMask;
+typedef u32 OSHWIntr;
+extern OSIntMask osGetIntMask(void);
+extern OSIntMask func_8005DE00(OSIntMask);
+typedef u32 OSPageMask;
+extern void osMapTLB(s32, OSPageMask, void *, u32, u32, s32);
+extern void func_8005DEC0(void);
+extern void osUnmapTLB(s32);
+extern void osUnmapTLBAll(void);
+extern void osSetTLBASID(s32);
+typedef struct {
+    u32 errStatus;
+    void *dramAddr;
+    void *C2Addr;
+    u32 sectorSize;
+    u32 C1ErrNum;
+    u32 C1ErrSector[4];
+} __OSBlockInfo;
+typedef struct {
+    u32 cmdType;
+    u16 transferMode;
+    u16 blockNum;
+    s32 sectorNum;
+    u32 devAddr;
+    u32 bmCtlShadow;
+    u32 seqCtlShadow;
+    __OSBlockInfo block[2];
+} __OSTranxInfo;
+typedef struct OSPiHandle_s {
+    struct OSPiHandle_s *D_800B83A0;
+    u8 type;
+    u8 latency;
+    u8 pageSize;
+    u8 relDuration;
+    u8 pulse;
+    u8 domain;
+    u32 baseAddress;
+    u32 speed;
+    __OSTranxInfo transferInfo;
+} OSPiHandle;
+typedef struct {
+    u8 type;
+    u32 address;
+} OSPiInfo;
+typedef struct {
+    u16 type;
+    u8 pri;
+    u8 status;
+    OSMesgQueue *retQueue;
+} OSIoMesgHdr;
+typedef struct {
+    OSIoMesgHdr hdr;
+    void *dramAddr;
+    u32 devAddr;
+    u32 size;
+    OSPiHandle *piHandle;
+} OSIoMesg;
+typedef struct {
+    s32 active;
+    OSThread *thread;
+    OSMesgQueue *cmdQueue;
+    OSMesgQueue *evtQueue;
+    OSMesgQueue *acsQueue;
+    s32 (*dma)(s32, u32, void *, u32);
+    s32 (*edma)(OSPiHandle *, s32, u32, void *, u32);
+} OSDevMgr;
+extern OSPiHandle *D_800795DC;
+extern u32 osPiGetStatus(void);
+extern s32 osPiGetDeviceType(void);
+extern s32 osPiWriteIo(u32, u32);
+extern s32 osPiReadIo(u32, u32 *);
+extern s32 func_8005C0B0(OSIoMesg *, s32, s32, u32, void *, u32, OSMesgQueue *);
+extern void func_8005B500(OSPri, OSMesgQueue *, OSMesg *, s32);
+extern OSPiHandle *func_8005BA20(void);
+extern OSPiHandle *func_8005BB00(void);
+extern OSPiHandle *osDriveRomInit(void);
+extern s32 osEPiDeviceType(OSPiHandle *, OSPiInfo *);
+extern s32 osEPiWriteIo(OSPiHandle *, u32 , u32 );
+extern s32 osEPiReadIo(OSPiHandle *, u32 , u32 *);
+extern s32 func_8005B980(OSPiHandle *, OSIoMesg *, s32);
+extern s32 osEPiLinkHandle(OSPiHandle *);
+typedef struct {
+    u32 ctrl;
+    u32 width;
+    u32 burst;
+    u32 vSync;
+    u32 hSync;
+    u32 leap;
+    u32 hStart;
+    u32 xScale;
+    u32 vCurrent;
+} OSViCommonRegs;
+typedef struct {
+    u32 origin;
+    u32 yScale;
+    u32 vStart;
+    u32 vBurst;
+    u32 vIntr;
+} OSViFieldRegs;
+typedef struct {
+    u8 type;
+    OSViCommonRegs comRegs;
+    OSViFieldRegs fldRegs[2];
+} OSViMode;
+extern OSViMode D_800799B0[];
+extern OSViMode osViModeNtscLpn1;
+extern OSViMode osViModeNtscLpf1;
+extern OSViMode D_8007A6E0;
+extern OSViMode osViModeNtscLaf1;
+extern OSViMode osViModeNtscLpn2;
+extern OSViMode osViModeNtscLpf2;
+extern OSViMode osViModeNtscLan2;
+extern OSViMode osViModeNtscLaf2;
+extern OSViMode osViModeNtscHpn1;
+extern OSViMode osViModeNtscHpf1;
+extern OSViMode osViModeNtscHan1;
+extern OSViMode osViModeNtscHaf1;
+extern OSViMode osViModeNtscHpn2;
+extern OSViMode osViModeNtscHpf2;
+extern OSViMode osViModePalLpn1;
+extern OSViMode osViModePalLpf1;
+extern OSViMode D_8007A730;
+extern OSViMode osViModePalLaf1;
+extern OSViMode osViModePalLpn2;
+extern OSViMode osViModePalLpf2;
+extern OSViMode osViModePalLan2;
+extern OSViMode osViModePalLaf2;
+extern OSViMode osViModePalHpn1;
+extern OSViMode osViModePalHpf1;
+extern OSViMode osViModePalHan1;
+extern OSViMode osViModePalHaf1;
+extern OSViMode osViModePalHpn2;
+extern OSViMode osViModePalHpf2;
+extern OSViMode osViModeMpalLpn1;
+extern OSViMode osViModeMpalLpf1;
+extern OSViMode D_8007A780;
+extern OSViMode osViModeMpalLaf1;
+extern OSViMode osViModeMpalLpn2;
+extern OSViMode osViModeMpalLpf2;
+extern OSViMode osViModeMpalLan2;
+extern OSViMode osViModeMpalLaf2;
+extern OSViMode osViModeMpalHpn1;
+extern OSViMode osViModeMpalHpf1;
+extern OSViMode osViModeMpalHan1;
+extern OSViMode osViModeMpalHaf1;
+extern OSViMode osViModeMpalHpn2;
+extern OSViMode osViModeMpalHpf2;
+extern OSViMode osViModeFpalLpn1;
+extern OSViMode osViModeFpalLpf1;
+extern OSViMode osViModeFpalLan1;
+extern OSViMode osViModeFpalLaf1;
+extern OSViMode osViModeFpalLpn2;
+extern OSViMode osViModeFpalLpf2;
+extern OSViMode osViModeFpalLan2;
+extern OSViMode osViModeFpalLaf2;
+extern OSViMode osViModeFpalHpn1;
+extern OSViMode osViModeFpalHpf1;
+extern OSViMode osViModeFpalHan1;
+extern OSViMode osViModeFpalHaf1;
+extern OSViMode osViModeFpalHpn2;
+extern OSViMode osViModeFpalHpf2;
+extern u32 osViGetStatus(void);
+extern u32 osViGetCurrentMode(void);
+extern u32 osViGetCurrentLine(void);
+extern u32 osViGetCurrentField(void);
+extern void *func_800623A0(void);
+extern void *func_800623E0(void);
+extern void osViSetXScale(f32);
+extern void osViSetYScale(f32);
+extern void osViExtendVStart(u32);
+extern void func_80058AE0(u32);
+extern void func_800627B0(OSViMode *);
+extern void func_80062750(OSMesgQueue *, OSMesg, u32);
+extern void func_80062800(void *);
+extern void func_80062B40(u8);
+extern void osViFade(u8, u16);
+extern void osViRepeatLine(u8);
+extern void func_80062420(OSPri);
+extern u32 osAiGetStatus(void);
+extern u32 func_80058900(void);
+extern s32 func_80058910(u32);
+extern s32 func_80058A40(void *, u32);
+typedef u64 OSTime;
+typedef struct OSTimer_s {
+ struct OSTimer_s *D_800B83A0;
+ struct OSTimer_s *prev;
+ OSTime interval;
+ OSTime value;
+ OSMesgQueue *mq;
+ OSMesg msg;
+} OSTimer;
+extern OSTime func_8005E010(void);
+extern void osSetTime(OSTime);
+extern int func_8005E530(OSTimer *, OSTime, OSTime,
+       OSMesgQueue *, OSMesg);
+extern int osStopTimer(OSTimer *);
+typedef struct {
+ u16 type;
+ u8 status;
+ u8 errno;
+}OSContStatus;
+typedef struct {
+ u16 button;
+ s8 stick_x;
+ s8 stick_y;
+ u8 errno;
+} OSContPad;
+typedef struct {
+ void *address;
+ u8 databuffer[32];
+        u8 addressCrc;
+ u8 dataCrc;
+ u8 errno;
+} OSContRamIo;
+extern s32 func_80058ED0(OSMesgQueue *, u8 *, OSContStatus *);
+extern s32 osContReset(OSMesgQueue *, OSContStatus *);
+extern s32 osContStartQuery(OSMesgQueue *);
+extern s32 func_80058CF0(OSMesgQueue *);
+extern s32 func_800591E0(u8);
+extern void osContGetQuery(OSContStatus *);
+extern void func_80058D78(OSContPad *);
+typedef struct {
+ int status;
+ OSMesgQueue *queue;
+ int channel;
+ u8 id[32];
+ u8 label[32];
+ int version;
+ int dir_size;
+ int inode_table;
+ int minode_table;
+ int dir_table;
+ int inode_start_page;
+ u8 banks;
+ u8 activebank;
+} OSPfs;
+typedef struct {
+ u32 file_size;
+   u32 game_code;
+   u16 company_code;
+   char ext_name[4];
+   char game_name[16];
+} OSPfsState;
+extern s32 func_8005A6E0(OSMesgQueue *, OSPfs *, int);
+extern s32 func_8005A8B0(OSPfs *);
+extern s32 osPfsInit(OSMesgQueue *, OSPfs *, int);
+extern s32 osPfsReFormat(OSPfs *, OSMesgQueue *, int);
+extern s32 func_80064020(OSPfs *);
+extern s32 func_80059240(OSPfs *, u16, u32, u8 *, u8 *, int, s32 *);
+extern s32 func_8005A340(OSPfs *, u16, u32, u8 *, u8 *, s32 *);
+extern s32 func_80059830(OSPfs *, u16, u32, u8 *, u8 *);
+extern s32 func_80059CD0(OSPfs *, s32, u8, int, int, u8 *);
+extern s32 func_8005A100(OSPfs *, s32, OSPfsState *);
+extern s32 osPfsGetLabel(OSPfs *, u8 *, int *);
+extern s32 osPfsSetLabel(OSPfs *, u8 *);
+extern s32 func_80064730(OSMesgQueue *, u8 *);
+extern s32 func_8005A4D0(OSPfs *, s32 *);
+extern s32 func_8005A5E0(OSPfs *, s32 *, s32 *);
+typedef struct {
+  u16 fixed1;
+  u16 start_address;
+  u8 nintendo_chr[0x30];
+  u8 game_title[16];
+  u16 company_code;
+  u8 body_code;
+  u8 cart_type;
+  u8 rom_size;
+  u8 ram_size;
+  u8 country_code;
+  u8 fixed2;
+  u8 version;
+  u8 isum;
+  u16 sum;
+} OSGbpakId;
+extern s32 osGbpakInit(OSMesgQueue *, OSPfs *, int);
+extern s32 osGbpakPower(OSPfs *, s32);
+extern s32 osGbpakGetStatus(OSPfs *, u8 *);
+extern s32 osGbpakReadWrite(OSPfs *, u16, u16, u8 *, u16);
+extern s32 osGbpakReadId(OSPfs *, OSGbpakId *, u8 *);
+extern s32 osGbpakCheckConnector(OSPfs *, u8 *);
+typedef struct {
+  OSMesgQueue *__mq;
+  int __channel;
+  s32 __mode;
+  u8 cmd_status;
+} OSVoiceHandle;
+typedef struct {
+  u16 warning;
+  u16 answer_num;
+  u16 voice_level;
+  u16 voice_sn;
+  u16 voice_time;
+  u16 answer[5];
+  u16 distance[5];
+} OSVoiceData;
+extern s32 osVoiceInit(OSMesgQueue *, OSVoiceHandle *, int);
+extern s32 osVoiceCheckWord(u8 *data);
+extern s32 osVoiceClearDictionary(OSVoiceHandle *, u8);
+extern s32 osVoiceControlGain(OSVoiceHandle *, s32, s32);
+extern s32 osVoiceSetWord(OSVoiceHandle *, u8 *);
+extern s32 osVoiceStartReadData(OSVoiceHandle *);
+extern s32 osVoiceStopReadData(OSVoiceHandle *);
+extern s32 osVoiceGetReadData(OSVoiceHandle *, OSVoiceData *);
+extern s32 osVoiceMaskDictionary(OSVoiceHandle *, u8 *, int);
+extern void osVoiceCountSyllables(u8 *, u32 *);
+extern void osInvalDCache(void *, s32);
+extern void osInvalICache(void *, s32);
+extern void osWritebackDCache(void *, s32);
+extern void func_80057160(void);
+typedef struct {
+ u16 *histo_base;
+ u32 histo_size;
+ u32 *text_start;
+ u32 *text_end;
+} OSProf;
+extern void osProfileInit(OSProf *, u32 profcnt);
+extern void osProfileStart(u32);
+extern void osProfileFlush(void);
+extern void osProfileStop(void);
+extern void osThreadProfileClear(OSId);
+extern void osThreadProfileInit(void);
+extern void osThreadProfileStart(void);
+extern void osThreadProfileStop(void);
+extern u32 osThreadProfileReadCount(OSId);
+extern u32 osThreadProfileReadCountTh(OSThread*);
+extern OSTime osThreadProfileReadTime(OSId);
+extern OSTime osThreadProfileReadTimeTh(OSThread*);
+extern u32 func_80066340(void);
+extern s32 D_80000304;
+extern void *osRomBase;
+extern s32 osTvType;
+extern s32 D_8000030C;
+extern s32 D_80000310;
+extern s32 D_80000314;
+extern u32 D_80000318;
+extern s32 D_8000031C[];
+extern u64 osClockRate;
+extern OSIntMask D_80079550;
+extern void func_80057290(void);
+extern void osExit(void);
+extern u32 osGetMemSize(void);
+extern s32 osAfterPreNMI(void);
+extern s32 osEepromProbe(OSMesgQueue *);
+extern s32 osEepromRead(OSMesgQueue *, u8, u8 *);
+extern s32 osEepromWrite(OSMesgQueue *, u8, u8 *);
+extern s32 osEepromLongRead(OSMesgQueue *, u8, u8 *, int);
+extern s32 osEepromLongWrite(OSMesgQueue *, u8, u8 *, int);
+extern OSPiHandle *osFlashReInit(u8 latency, u8 pulse,
+                 u8 page_size, u8 rel_duration, u32 start);
+extern OSPiHandle *osFlashInit(void);
+extern void osFlashReadStatus(u8 *flash_status);
+extern void osFlashReadId(u32 *flash_type, u32 *flash_maker);
+extern void osFlashClearStatus(void);
+extern s32 osFlashAllErase(void);
+extern s32 osFlashSectorErase(u32 page_num);
+extern s32 osFlashWriteBuffer(OSIoMesg *mb, s32 priority,
+                void *dramAddr, OSMesgQueue *mq);
+extern s32 osFlashWriteArray(u32 page_num);
+extern s32 osFlashReadArray(OSIoMesg *mb, s32 priority, u32 page_num,
+                void *dramAddr, u32 n_pages, OSMesgQueue *mq);
+extern void osFlashChange(u32 flash_num);
+extern void osFlashAllEraseThrough(void);
+extern void osFlashSectorEraseThrough(u32 page_num);
+extern s32 osFlashCheckEraseEnd(void);
+extern void __osInitialize_common(void);
+extern void __osInitialize_autodetect(void);
+extern void __osInitialize_msp(void);
+extern void __osInitialize_kmc(void);
+extern void __osInitialize_isv(void);
+extern void __osInitialize_emu(void);
+extern s32 osTestHost(void);
+extern void func_8005EC60(void *, u32);
+extern void osWriteHost(void *, u32);
+extern void osAckRamromRead(void);
+extern void osAckRamromWrite(void);
+extern void func_8005E9C0(u8 *sendBuf, u32 sendSize);
+extern u32 func_80057AB0(void *);
+extern void * osPhysicalToVirtual(u32);
+extern u32 osDpGetStatus(void);
+extern void osDpSetStatus(u32);
+extern void osDpGetCounters(u32 *);
+extern s32 func_80061F40(void *, u64);
+extern s32 func_8005AFE0(OSMesgQueue *, OSPfs *, int);
+extern s32 func_8005AC60(OSPfs *);
+extern s32 func_8005AE20(OSPfs *);
+extern void bcopy(const void *, void *, int);
+extern int bcmp(const void *, const void *, int);
+extern void bzero(void *, int);
+extern int func_8005C290(char *s, const char *fmt, ...);
+extern void func_80038B8C(const char *fmt, ...);
+extern u32 func_80066330(void);
+extern void __osSetCause(u32);
+extern u32 __osGetCompare(void);
+extern void func_80066350(u32);
+extern u32 __osGetConfig(void);
+extern void __osSetConfig(u32);
+extern void __osSetCount(u32);
+extern u32 func_8005DCF0(void);
+extern void func_8005DEB0(u32);
+extern u32 __osDisableInt(void);
+extern void __osRestoreInt(u32);
+extern u32 __osGetWatchLo(void);
+extern void __osSetWatchLo(u32);
+extern u32 func_8005DEA0(u32);
+extern u32 __osGetFpcCsr(void);
+extern void __osSetHWIntrRoutine(OSHWIntr interrupt,
+          s32 (*handler)(void));
+extern void __osGetHWIntrRoutine(OSHWIntr interrupt,
+          s32 (**handler)(void));
+extern void func_8005E4F0(OSHWIntr);
+extern void func_8005E4A0(OSHWIntr);
+extern u32 __osGetTLBASID(void);
+extern u32 __osGetTLBPageMask(s32);
+extern u32 __osGetTLBHi(s32);
+extern u32 __osGetTLBLo0(s32);
+extern u32 __osGetTLBLo1(s32);
+extern u32 __osSiGetStatus(void);
+extern s32 func_80058CA0(u32, u32);
+extern s32 func_80058C50(u32, u32 *);
+extern s32 func_80062BC0(s32, void *);
+extern u32 func_800663A0(void);
+extern void func_800663B0(u32);
+extern s32 func_800663C0(u32);
+extern s32 func_80069300(u32, u32);
+extern s32 func_800692B0(u32, u32 *);
+extern s32 func_800663F0(s32, u32, void *, u32);
+extern void __osError(s16, s16, ...);
+extern OSThread * __osGetCurrFaultedThread(void);
+extern OSThread * __osGetNextFaultedThread(OSThread *);
+extern void __osGIOInit(s32);
+extern void __osGIOInterrupt(s32);
+extern void __osGIORawInterrupt(s32);
+extern OSThread * func_800691E0(void);
+extern void __osSyncPutChars(int, int, const char *);
+extern int __osAtomicDec(unsigned int *p);
+extern u32 func_8005EA40(u8 *buf, u32 size, u32 type);
+typedef struct __OSEventState
+{
+    OSMesgQueue *messageQueue;
+    OSMesg message;
+} __OSEventState;
+extern struct D_80079560
+{
+    OSThread *D_800B83A0;
+    OSPri priority;
+} D_80079560;
+extern void __osEnqueueAndYield(OSThread **);
+extern void __osDequeueThread(OSThread **, OSThread *);
+extern void __osEnqueueThread(OSThread **, OSThread *);
+extern OSThread *__osPopThread(OSThread **);
+extern void func_8005DB5C(void);
+extern void D_8005DCD8(void);
+extern void func_8005E808(OSTime);
+extern OSTime func_8005E868(OSTimer *);
+extern void func_8005E624(void);
+extern u32 func_8005DD40(void *);
+extern int func_80066380(void);
+extern OSThread *__osRunningThread;
+extern OSThread *D_8007956C;
+extern OSThread *D_80079574;
+extern OSThread *D_80079568;
+extern OSTimer *D_80079640;
+extern OSTimer D_8014F328;
+extern OSTime D_800E8EB8;
+extern u32 D_800B83E0;
+extern u32 D_800E5B9C;
+extern u32 D_801539B0;
+extern u32 D_8007954C;
+extern OSMesgQueue D_801546D8;
+extern OSProf *D_800C0AB0;
+extern OSProf *D_8015468C;
+extern u32 D_800BF1B4;
+extern __OSEventState D_80156B18[];
+extern void func_8005E5D0(void);
+extern s32 func_80061F20(void);
+extern int func_80066360(void);
+extern void* __printfunc;
+
+/**
+ * Parameter and local names, and comment.
+ */
+void osStopThread(OSThread* stopTarget) {
+    register u32 savedInt = __osDisableInt();
+    register u16 D_800B8284;
+    D_800B8284 = (stopTarget == 0) ? (1 << 2): stopTarget->D_800B8284;
+    switch (D_800B8284) {
+        case (1 << 2):
+            __osRunningThread->D_800B8284 = (1 << 0);
+            __osEnqueueAndYield(0);
+            break;
+        case (1 << 1):
+        case (1 << 3):
+            stopTarget->D_800B8284 = (1 << 0);
+            __osDequeueThread(stopTarget->queue, stopTarget);
+            break;
+    }
+    __osRestoreInt(savedInt);
+}

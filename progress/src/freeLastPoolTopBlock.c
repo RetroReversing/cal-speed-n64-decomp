@@ -1,0 +1,11 @@
+/* identical to func_80001570 in Donald Duck Goin' Qu (local match library) (matched), with its names changed by decompdecomp */
+/* identical to func_8000C3C8 in MarioParty2 (local match library) (matched), with its names changed by decompdecomp */
+/* identical to func_80001560 in Rayman 2 (local match library) (matched), with its names changed by decompdecomp */
+/* identical to func_80018E1C in NASCAR 2000 (local match library) (matched), with its names changed by decompdecomp */
+/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
+extern s32 gPoolLastTopBlock;
+extern s32 gPoolTopPtr;
+
+/* Frees the most recent top-down pool block by resetting gPoolTopPtr to gPoolLastTopBlock. */ void freeLastPoolTopBlock(void) {
+    gPoolTopPtr = gPoolLastTopBlock;
+}
