@@ -744,6 +744,19 @@
    "timeout": 20,
    "function": "updateRacerTransform",
    "vram": 2147990004
+  },
+  "464168:2148171480": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "function": "func_800A7ED8",
+   "vram": 2148171480
   }
  },
  "instructions": "",
@@ -798,7 +811,8 @@
   "code_8007AE1C_048E34": "common_code_8007AE1C_048E34.h",
   "code_80053710": "common_code_80053710.h",
   "code_80086C40_050408": "common_code_80086C40_050408.h",
-  "code_8007AE1C_045044": "common_code_8007AE1C_045044.h"
+  "code_8007AE1C_045044": "common_code_8007AE1C_045044.h",
+  "code_80086C40_071528": "common_code_80086C40_071528.h"
  },
  "functions": {
   "main": {
@@ -5758,8 +5772,8 @@
   },
   "func_800A7ED8": {
    "vram": 2148171480,
-   "best_score": 32501,
-   "best_by": ""
+   "matched_by": "manual-b07cab2ec28b4a89",
+   "readable": false
   },
   "func_800A8790": {
    "vram": 2148173712,
