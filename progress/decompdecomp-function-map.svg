@@ -3065,7 +3065,7 @@
 <g><title>getPrevTrackSegment: {&#x27;matched&#x27;: 1}</title>
 <rect x="570.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800A2A3C: {&#x27;matched&#x27;: 1}</title>
+<g><title>loadTrackData: {&#x27;matched&#x27;: 1}</title>
 <rect x="580.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>updateTrackDistances: {&#x27;matched&#x27;: 1}</title>
@@ -3389,7 +3389,7 @@
 <g><title>setMenuItemHighlight: {&#x27;matched&#x27;: 1}</title>
 <rect x="50.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800B6158: {&#x27;matched&#x27;: 1}</title>
+<g><title>drawPlateText: {&#x27;matched&#x27;: 1}</title>
 <rect x="60.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>drawStackedRows: {&#x27;matched&#x27;: 1}</title>

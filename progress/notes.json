@@ -7049,7 +7049,7 @@
   "score_after": 6579
  },
  {
-  "function": "func_800A2A3C",
+  "function": "loadTrackData",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on; released to end the session. The saved m2c draft has M2C_FIELD and M2C_UNALIGNED32 macros without definitions in the compile, undeclared D_ globals, and goto-based loops. Recorded note: under -O1 this draft once scored 19752 (not exact). Next step: replace the M2C macros with plain struct field accesses, declare the globals, then compile once.",
   "by": "claude-haiku-73",
   "created_at": 1797206530.008335,
@@ -7163,7 +7163,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:2d9a50465de5ae9b66f861ce75c44b4a55f24d8839077d04631a09dc0f2e0b39"
  },
  {
-  "function": "func_800B6158",
+  "function": "drawPlateText",
   "text": "Best 12386 (51.9%), revision ba03ad59861e919a1d08 (the 2bdab866 variant with extern s8 D_80141147 scores the same). Helped: D_80141150 must be word-loaded, *(s32 *)(D_80141150 + arg0*0x74); simple word-copy loops beat the m2c aligned/unaligned split. Worse: packed-struct unaligned copy (18361; gcc 2.7 emits byte shifts, not lwl/lwr); u8 array for D_80141147 (13231). Still differs: target has an aligned/unaligned dual copy (or/andi 3/beqz, lwl/lwr) for D_8016D930 and D_800F7820, a 0x38 frame with saved s4 at 0x30, and signed lb reads. Next step: recreate the (dst|src)&3 dual path with a copy idiom that makes gcc emit lwl/lwr.\npacked-struct unaligned copy; u8 array for D_80141147; simple word copies with s32 pointers\nsimple copies 12386; packed-struct variant 18361; u8 array 13231; extern s8 D_80141147 no change",
   "by": "claude-haiku-73",
   "created_at": 1797207725.319306,
@@ -8375,7 +8375,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:16222e1b7bd361a7039845a5ae900e94586f5948c578bc624625348485dc512d"
  },
  {
-  "function": "func_800A2A3C",
+  "function": "loadTrackData",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled yet. Read the first 135 target instructions: the prologue copies a 16-byte struct from D_801410E4+0x32C with lwl/lwr unaligned loads into D_80142700 (fields at 0, 4, 8 (u8), 0xC). Then nested do/while loops over D_80142708 and D_8016D184 with a 'loop_N' pattern that m2c emitted as goto; these probably need plain for/while loops. Next step: rewrite the struct copy as memcpy-free field copies with an unaligned-safe read, then compile the prologue section alone to check the loop shape.",
   "by": "claude-haiku-72",
   "created_at": 1797220942.2991512,
@@ -8769,7 +8769,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:ada4e89ecc4ac8b06a52a58b8463e2b49000e3f7bdeacfdf2b3531b54f8b4874"
  },
  {
-  "function": "func_800A2A3C",
+  "function": "loadTrackData",
   "text": "Compiles with plain struct copies: __attribute__((packed)) is rejected by gcc-2.7.2-kmc, so use struct { u8 b[16]; } for the unaligned 16-byte copy. Current candidate (revision 81ee96fdcdb2417b0243) scores 21854, worse than the saved 19953. Its prologue frame is 0x38 vs target 0x18, so it keeps too many temporaries live across the loops. The empty for-loops (k=1..3, k<count) are real loop bodies in the target and need a different shape; not yet verified. Next step: restore saved_best, reduce locals (drop i/j/k/n/off/arg3 temporaries) and check whether the frame drops to 0x18 before judging other diffs.\nplain u8[16] / u8[8] struct copies in place of packed attributes, with the m2c loop structure\ncompiles; score 21854 (worse than saved 19953); frame 0x38 vs target 0x18",
   "by": "claude-haiku-73",
   "created_at": 1797226208.651546,

@@ -1,7 +1,7 @@
 {
  "format": 3,
- "saved_at": 1798045858.200949,
- "revision": 3317,
+ "saved_at": 1798045922.747841,
+ "revision": 3320,
  "title": "CAL SPEED",
  "platform": "n64",
  "game": {
@@ -5662,8 +5662,7 @@
   "resetSlipLagState": {
    "vram": 2148117584,
    "matched_by": "",
-   "readable": true,
-   "build": "src/code_80086C40_0642A0/resetSlipLagState.c"
+   "readable": true
   },
   "resetRacerRecord": {
    "vram": 2148117724,
@@ -6059,10 +6058,10 @@
    "readable": true,
    "build": "src/code_80086C40_06C034/getPrevTrackSegment.c"
   },
-  "func_800A2A3C": {
+  "loadTrackData": {
    "vram": 2148149820,
    "matched_by": "manual-33a033606c474bfe",
-   "readable": false
+   "readable": true
   },
   "updateTrackDistances": {
    "vram": 2148150840,
@@ -6687,11 +6686,10 @@
    "readable": true,
    "build": "src/code_800B5150/setMenuItemHighlight.c"
   },
-  "func_800B6158": {
+  "drawPlateText": {
    "vram": 2148229464,
    "matched_by": "manual-8c4b1f033dcb47aa",
-   "readable": false,
-   "build": "src/code_800B5150/func_800B6158.c"
+   "readable": true
   },
   "drawStackedRows": {
    "vram": 2148230496,
@@ -14431,7 +14429,7 @@
    "status": "open"
   },
   {
-   "name": "func_800A2A3C",
+   "name": "loadTrackData",
    "vram": 2148149820,
    "size": 1020,
    "status": "open"
@@ -15079,7 +15077,7 @@
    "status": "open"
   },
   {
-   "name": "func_800B6158",
+   "name": "drawPlateText",
    "vram": 2148229464,
    "size": 1032,
    "status": "open"
@@ -23577,6 +23575,12 @@
    "kind": "func"
   },
   {
+   "name": "loadTrackData",
+   "address": 2148149820,
+   "size": 1020,
+   "kind": "func"
+  },
+  {
    "name": "updateTrackDistances",
    "address": 2148150840,
    "size": 284,
@@ -24336,6 +24340,12 @@
    "name": "setMenuItemHighlight",
    "address": 2148229312,
    "size": 152,
+   "kind": "func"
+  },
+  {
+   "name": "drawPlateText",
+   "address": 2148229464,
+   "size": 1032,
    "kind": "func"
   },
   {
@@ -27471,6 +27481,12 @@
    "kind": "data"
   },
   {
+   "name": "gTrackPathCounts",
+   "address": 2148452604,
+   "size": 8,
+   "kind": "data"
+  },
+  {
    "name": "gChannelLevels",
    "address": 2148452644,
    "size": 0,
@@ -28095,6 +28111,12 @@
    "kind": "data"
   },
   {
+   "name": "gTrackSlotTable",
+   "address": 2148798676,
+   "size": 4,
+   "kind": "data"
+  },
+  {
    "name": "p2ModeFlag",
    "address": 2148798685,
    "size": 1,
@@ -28236,6 +28258,12 @@
    "name": "gfxRenderMode",
    "address": 2148802008,
    "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "gTrackPathPoints",
+   "address": 2148802016,
+   "size": 0,
    "kind": "data"
   },
   {
@@ -31561,6 +31589,11 @@
    "source": "match"
   },
   {
+   "address": 2148452604,
+   "type": "s16[4]",
+   "source": "match"
+  },
+  {
    "address": 2148452644,
    "type": "s16[]",
    "source": "match"
@@ -32058,6 +32091,11 @@
   {
    "address": 2148798668,
    "type": "f32",
+   "source": "match"
+  },
+  {
+   "address": 2148798676,
+   "type": "TrackSlot *",
    "source": "match"
   },
   {
@@ -32607,7 +32645,7 @@
   },
   {
    "address": 2148872792,
-   "type": "TrackPath[]",
+   "type": "TrackPath[4]",
    "source": "match"
   },
   {

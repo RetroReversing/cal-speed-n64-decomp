@@ -6,7 +6,7 @@ extern s32 D_80141290;
 extern s32 D_80141304;
 extern s32 D_80141378;
 void setMenuSlotEntry(s32 slot, s32 kind, s32 value);
-void func_800B6158(s32 arg0, u8 *arg1, s32 arg2, s32 arg3);
+void drawPlateText(s32 arg0, u8 *arg1, s32 arg2, s32 arg3);
 void drawStackedRows(void);
 
 void setMenuSlotsForState(s32 state) {
@@ -18,41 +18,41 @@ void setMenuSlotsForState(s32 state) {
     case 0:
         switch (D_801411A8) {
         case 1:
-            func_800B6158(0, D_800DBDCC, 8, 1);
+            drawPlateText(0, D_800DBDCC, 8, 1);
             setMenuSlotEntry(0, 3, 0);
             break;
         case 2:
-            func_800B6158(0, D_800DBDCC, 8, 0);
+            drawPlateText(0, D_800DBDCC, 8, 0);
             setMenuSlotEntry(0, 5, 0);
             break;
         }
         switch (D_8014121C) {
         case 1:
-            func_800B6158(1, D_800DBDD8, 8, 1);
+            drawPlateText(1, D_800DBDD8, 8, 1);
             setMenuSlotEntry(1, 3, 6);
             break;
         case 2:
-            func_800B6158(1, D_800DBDD8, 8, 0);
+            drawPlateText(1, D_800DBDD8, 8, 0);
             setMenuSlotEntry(1, 5, 6);
             break;
         }
         switch (D_80141290) {
         case 1:
-            func_800B6158(2, D_800DBDE4, 7, 1);
+            drawPlateText(2, D_800DBDE4, 7, 1);
             setMenuSlotEntry(2, 3, 12);
             break;
         case 2:
-            func_800B6158(2, D_800DBDE4, 7, 0);
+            drawPlateText(2, D_800DBDE4, 7, 0);
             setMenuSlotEntry(2, 5, 12);
             break;
         }
         switch (D_80141304) {
         case 1:
-            func_800B6158(3, D_800DBDEC, 7, 1);
+            drawPlateText(3, D_800DBDEC, 7, 1);
             setMenuSlotEntry(3, 3, 18);
             break;
         case 2:
-            func_800B6158(3, D_800DBDEC, 7, 0);
+            drawPlateText(3, D_800DBDEC, 7, 0);
             setMenuSlotEntry(3, 5, 18);
             break;
         }
@@ -63,41 +63,41 @@ void setMenuSlotsForState(s32 state) {
     case 2:
         switch (D_801411A8) {
         case 1:
-            func_800B6158(0, D_800DBDF4, 4, 1);
+            drawPlateText(0, D_800DBDF4, 4, 1);
             setMenuSlotEntry(0, 3, 0);
             break;
         case 2:
-            func_800B6158(0, D_800DBDF4, 4, 0);
+            drawPlateText(0, D_800DBDF4, 4, 0);
             setMenuSlotEntry(0, 5, 0);
             break;
         }
         switch (D_8014121C) {
         case 1:
-            func_800B6158(1, D_800DBDFC, 4, 1);
+            drawPlateText(1, D_800DBDFC, 4, 1);
             setMenuSlotEntry(1, 3, 6);
             break;
         case 2:
-            func_800B6158(1, D_800DBDFC, 4, 0);
+            drawPlateText(1, D_800DBDFC, 4, 0);
             setMenuSlotEntry(1, 5, 6);
             break;
         }
         switch (D_80141290) {
         case 1:
-            func_800B6158(2, D_800DBE04, 6, 1);
+            drawPlateText(2, D_800DBE04, 6, 1);
             setMenuSlotEntry(2, 3, 12);
             break;
         case 2:
-            func_800B6158(2, D_800DBE04, 6, 0);
+            drawPlateText(2, D_800DBE04, 6, 0);
             setMenuSlotEntry(2, 5, 12);
             break;
         }
         switch (D_80141304) {
         case 1:
-            func_800B6158(3, D_800DBE0C, 6, 1);
+            drawPlateText(3, D_800DBE0C, 6, 1);
             setMenuSlotEntry(3, 3, 18);
             break;
         case 2:
-            func_800B6158(3, D_800DBE0C, 6, 0);
+            drawPlateText(3, D_800DBE0C, 6, 0);
             setMenuSlotEntry(3, 5, 18);
             break;
         }
@@ -108,21 +108,21 @@ void setMenuSlotsForState(s32 state) {
     case 4:
         switch (D_801411A8) {
         case 1:
-            func_800B6158(0, D_800DBE14, 8, 1);
+            drawPlateText(0, D_800DBE14, 8, 1);
             setMenuSlotEntry(0, 3, 0);
             break;
         case 2:
-            func_800B6158(0, D_800DBE14, 8, 0);
+            drawPlateText(0, D_800DBE14, 8, 0);
             setMenuSlotEntry(0, 5, 0);
             break;
         }
         switch (D_8014121C) {
         case 1:
-            func_800B6158(1, D_800DBE20, 5, 1);
+            drawPlateText(1, D_800DBE20, 5, 1);
             setMenuSlotEntry(1, 3, 6);
             break;
         case 2:
-            func_800B6158(1, D_800DBE20, 5, 0);
+            drawPlateText(1, D_800DBE20, 5, 0);
             setMenuSlotEntry(1, 5, 6);
             break;
         }
@@ -156,21 +156,21 @@ void setMenuSlotsForState(s32 state) {
     case 999:
         switch (D_801411A8) {
         case 1:
-            func_800B6158(0, D_800DBE28, 8, 1);
+            drawPlateText(0, D_800DBE28, 8, 1);
             setMenuSlotEntry(0, 3, 0);
             break;
         case 2:
-            func_800B6158(0, D_800DBE28, 8, 0);
+            drawPlateText(0, D_800DBE28, 8, 0);
             setMenuSlotEntry(0, 5, 0);
             break;
         }
         switch (D_8014121C) {
         case 1:
-            func_800B6158(1, D_800DBE34, 8, 1);
+            drawPlateText(1, D_800DBE34, 8, 1);
             setMenuSlotEntry(1, 3, 6);
             break;
         case 2:
-            func_800B6158(1, D_800DBE34, 8, 0);
+            drawPlateText(1, D_800DBE34, 8, 0);
             setMenuSlotEntry(1, 5, 6);
             break;
         }
@@ -187,31 +187,31 @@ void setMenuSlotsForState(s32 state) {
     case 1:
         switch (D_801411A8) {
         case 1:
-            func_800B6158(0, D_800DBE40, 6, 1);
+            drawPlateText(0, D_800DBE40, 6, 1);
             setMenuSlotEntry(0, 3, 0);
             break;
         case 2:
-            func_800B6158(0, D_800DBE40, 6, 0);
+            drawPlateText(0, D_800DBE40, 6, 0);
             setMenuSlotEntry(0, 5, 0);
             break;
         }
         switch (D_8014121C) {
         case 1:
-            func_800B6158(1, D_800DBE48, 8, 1);
+            drawPlateText(1, D_800DBE48, 8, 1);
             setMenuSlotEntry(1, 3, 6);
             break;
         case 2:
-            func_800B6158(1, D_800DBE48, 8, 0);
+            drawPlateText(1, D_800DBE48, 8, 0);
             setMenuSlotEntry(1, 5, 6);
             break;
         }
         switch (D_80141290) {
         case 1:
-            func_800B6158(2, D_800DBE54, 6, 1);
+            drawPlateText(2, D_800DBE54, 6, 1);
             setMenuSlotEntry(2, 3, 12);
             break;
         case 2:
-            func_800B6158(2, D_800DBE54, 6, 0);
+            drawPlateText(2, D_800DBE54, 6, 0);
             setMenuSlotEntry(2, 5, 12);
             break;
         }
@@ -225,51 +225,51 @@ void setMenuSlotsForState(s32 state) {
     case 12:
         switch (D_801411A8) {
         case 1:
-            func_800B6158(0, D_800DBE5C, 5, 1);
+            drawPlateText(0, D_800DBE5C, 5, 1);
             setMenuSlotEntry(0, 3, 0);
             break;
         case 2:
-            func_800B6158(0, D_800DBE5C, 5, 0);
+            drawPlateText(0, D_800DBE5C, 5, 0);
             setMenuSlotEntry(0, 5, 0);
             break;
         }
         switch (D_8014121C) {
         case 1:
-            func_800B6158(1, D_800DBE64, 5, 1);
+            drawPlateText(1, D_800DBE64, 5, 1);
             setMenuSlotEntry(1, 3, 6);
             break;
         case 2:
-            func_800B6158(1, D_800DBE64, 5, 0);
+            drawPlateText(1, D_800DBE64, 5, 0);
             setMenuSlotEntry(1, 5, 6);
             break;
         }
         switch (D_80141290) {
         case 1:
-            func_800B6158(2, D_800DBE6C, 5, 1);
+            drawPlateText(2, D_800DBE6C, 5, 1);
             setMenuSlotEntry(2, 3, 12);
             break;
         case 2:
-            func_800B6158(2, D_800DBE6C, 5, 0);
+            drawPlateText(2, D_800DBE6C, 5, 0);
             setMenuSlotEntry(2, 5, 12);
             break;
         }
         switch (D_80141304) {
         case 1:
-            func_800B6158(3, D_800DBE74, 5, 1);
+            drawPlateText(3, D_800DBE74, 5, 1);
             setMenuSlotEntry(3, 3, 18);
             break;
         case 2:
-            func_800B6158(3, D_800DBE74, 5, 0);
+            drawPlateText(3, D_800DBE74, 5, 0);
             setMenuSlotEntry(3, 5, 18);
             break;
         }
         switch (D_80141378) {
         case 1:
-            func_800B6158(4, D_800DBE7C, 3, 1);
+            drawPlateText(4, D_800DBE7C, 3, 1);
             setMenuSlotEntry(4, 3, 24);
             break;
         case 2:
-            func_800B6158(4, D_800DBE7C, 3, 0);
+            drawPlateText(4, D_800DBE7C, 3, 0);
             setMenuSlotEntry(4, 5, 24);
             break;
         }
@@ -286,21 +286,21 @@ void setMenuSlotsForState(s32 state) {
         }
         switch (D_80141304) {
         case 1:
-            func_800B6158(3, D_800DBDF4, 4, 1);
+            drawPlateText(3, D_800DBDF4, 4, 1);
             setMenuSlotEntry(3, 3, 18);
             break;
         case 2:
-            func_800B6158(3, D_800DBDF4, 4, 0);
+            drawPlateText(3, D_800DBDF4, 4, 0);
             setMenuSlotEntry(3, 5, 18);
             break;
         }
         switch (D_80141378) {
         case 1:
-            func_800B6158(4, D_800DBE80, 5, 1);
+            drawPlateText(4, D_800DBE80, 5, 1);
             setMenuSlotEntry(4, 3, 24);
             break;
         case 2:
-            func_800B6158(4, D_800DBE80, 5, 0);
+            drawPlateText(4, D_800DBE80, 5, 0);
             setMenuSlotEntry(4, 5, 24);
             break;
         }
