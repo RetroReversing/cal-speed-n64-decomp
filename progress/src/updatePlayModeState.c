@@ -33,13 +33,13 @@ s32 resetRaceState();
 s32 activateEnabledRows();
 s32 cancelStaleMenuTimer();
 s32 applyRacerSettings();
-s32 func_80096C38();
+s32 updateRaceResultsRecords();
 s32 clearPlayerFlagBytes();
 s32 updateSlotObjArc();
 s32 resetSlotFlags();
 s32 racersAreSlow();
 s32 updateAmbientMix();
-s32 func_800AA124();
+s32 updateCharSelectScreen();
 s32 func_800ABBC0();
 s32 updateRaceCountdown();
 f32 getTimeSinceMark();
@@ -106,7 +106,7 @@ extern u32 gPlayMode;
         break;
     case 2:
         D_8007B87C = 1;
-        func_800AA124();
+        updateCharSelectScreen();
         break;
     case 7:
         resetFrameTiming();
@@ -206,7 +206,7 @@ loop_13:
         updatePakCheckState();
         break;
     case 6:
-        func_80096C38();
+        updateRaceResultsRecords();
         break;
     }
     if (((gPlayMode == 3) | (gPlayMode == 0xA)) != 0) {

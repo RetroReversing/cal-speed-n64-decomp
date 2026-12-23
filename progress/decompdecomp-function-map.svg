@@ -2747,7 +2747,7 @@
 <g><title>updatePlayerLoadScreen: {&#x27;matched&#x27;: 1}</title>
 <rect x="310.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80096C38: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateRaceResultsRecords: {&#x27;matched&#x27;: 1}</title>
 <rect x="320.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>clearPlayerFlagBytes: {&#x27;matched&#x27;: 1}</title>
@@ -3182,7 +3182,7 @@
 <g><title>updateCharSelectCarousel: {&#x27;matched&#x27;: 1}</title>
 <rect x="160.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800A8790: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateActorPlayerTint: {&#x27;matched&#x27;: 1}</title>
 <rect x="170.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>updatePlayerHudTints: {&#x27;matched&#x27;: 1}</title>
@@ -3194,7 +3194,7 @@
 <g><title>updatePlayerSetupScreen: {&#x27;matched&#x27;: 1}</title>
 <rect x="200.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800AA124: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateCharSelectScreen: {&#x27;matched&#x27;: 1}</title>
 <rect x="210.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>actorStateDisplayHandler: {&#x27;matched&#x27;: 1}</title>
@@ -3317,7 +3317,7 @@
 <g><title>findVertexInBox: {&#x27;matched&#x27;: 1}</title>
 <rect x="610.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800AFAFC: {&#x27;matched&#x27;: 1}</title>
+<g><title>applyWheelTrackContact: {&#x27;matched&#x27;: 1}</title>
 <rect x="620.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>slideActorAlongCollision: {&#x27;matched&#x27;: 1}</title>

@@ -100,17 +100,17 @@ extern char D_800D6DD0[];
 extern char D_800D6DDC[];
 extern char D_800D6DE8[];
 extern char D_800D6DF4[];
-extern SoundState D_800E3F78;
+extern SoundState gCarSoundState;
 extern SlotTab gSlotItemTable[];
-extern u8 D_8012FDA4[4];
+extern u8 gCarRecordColor[4];
 extern u8 gBankCount;
 extern u8 gSoundBankBlock[];
 
-void initCarObject(CarObj *obj, s32 kind) {
-    u16 id;
-    s32 i;
+/* Builds the car's display objects for one character: picks its body asset, sets the head and four body parts from the per-character offset tables, and records the sound state. */ void initCarObject(CarObj *obj, s32 carIndex) {
+    u16 assetId;
+    s32 partIndex;
 
-    switch (kind) {
+    switch (carIndex) {
     case 0:
         acquireSlot(0x29, 0);
         obj->bank = findAssetIndexByName(D_800D6CD8, 0, (s8) (gBankCount - 1), 1);
@@ -196,23 +196,23 @@ void initCarObject(CarObj *obj, s32 kind) {
         obj->bank = findAssetIndexByName(D_800D6DDC, 0, (s8) (gBankCount - 1), 1);
         break;
     }
-    D_800E3F78.unk0 = 0;
-    D_800E3F78.unk10 = 0;
-    D_800E3F78.unk11 = 0xFF;
-    D_800E3F78.unk12 = 0x8000;
-    D_800E3F78.buf = allocPoolBlock(0x200, 0);
+    gCarSoundState.unk0 = 0;
+    gCarSoundState.unk10 = 0;
+    gCarSoundState.unk11 = 0xFF;
+    gCarSoundState.unk12 = 0x8000;
+    gCarSoundState.buf = allocPoolBlock(0x200, 0);
     obj->slots[0] = allocSlot(obj->bank, obj->head.mtx, 3, -1, 0x4601C);
     copyMatrix3x3(gIdentityBasis, obj->head.mtx);
     scaleMatrix3x3(obj->head.mtx, obj->head.mtx, 2.5f);
     obj->head.a = 0;
     obj->head.b = 0.0f;
     obj->head.c = 0;
-    D_8012FDA4[0] = 0xCC;
-    D_8012FDA4[1] = 0xCC;
-    D_8012FDA4[2] = 0xCC;
-    D_8012FDA4[3] = 0xFF;
-    copyRecordWord(obj->slots[0], D_8012FDA4);
-    switch (kind) {
+    gCarRecordColor[0] = 0xCC;
+    gCarRecordColor[1] = 0xCC;
+    gCarRecordColor[2] = 0xCC;
+    gCarRecordColor[3] = 0xFF;
+    copyRecordWord(obj->slots[0], gCarRecordColor);
+    switch (carIndex) {
     case 0:
         obj->head.b += 0.9f;
         break;
@@ -276,39 +276,39 @@ void initCarObject(CarObj *obj, s32 kind) {
         break;
     }
     obj->partBank = findAssetIndexByName(D_800D6DE8, 0, (s8) (gBankCount - 1), 1);
-    for (i = 0; i < 4; i++) {
-        obj->slots[i + 1] = allocSlot(obj->partBank, obj->parts[i].mtx, 3, obj->slots[0], 4);
-        copyMatrix3x3(gIdentityBasis, obj->parts[i].mtx);
-        obj->parts[i].b = 0.0f;
-        obj->parts[i].a = 0;
-        obj->parts[i].c = 0;
-        obj->parts[i].b += 0.5f;
-        scaleMatrix3x3(obj->parts[i].mtx, obj->parts[i].mtx, gRacerRearScales[kind]);
-        scaleMatrix3x3(obj->parts[i].mtx, obj->parts[i].mtx, gRacerFrontScales[kind]);
-        switch (kind) {
+    for (partIndex = 0; partIndex < 4; partIndex++) {
+        obj->slots[partIndex + 1] = allocSlot(obj->partBank, obj->parts[partIndex].mtx, 3, obj->slots[0], 4);
+        copyMatrix3x3(gIdentityBasis, obj->parts[partIndex].mtx);
+        obj->parts[partIndex].b = 0.0f;
+        obj->parts[partIndex].a = 0;
+        obj->parts[partIndex].c = 0;
+        obj->parts[partIndex].b += 0.5f;
+        scaleMatrix3x3(obj->parts[partIndex].mtx, obj->parts[partIndex].mtx, gRacerRearScales[carIndex]);
+        scaleMatrix3x3(obj->parts[partIndex].mtx, obj->parts[partIndex].mtx, gRacerFrontScales[carIndex]);
+        switch (carIndex) {
         case 0:
-            obj->parts[i].c = D_800D5194[i].c;
-            obj->parts[i].a = D_800D5194[i].a;
+            obj->parts[partIndex].c = D_800D5194[partIndex].c;
+            obj->parts[partIndex].a = D_800D5194[partIndex].a;
             break;
         case 4:
-            obj->parts[i].c = D_800D5C14[i].c;
-            obj->parts[i].a = D_800D5C14[i].a;
+            obj->parts[partIndex].c = D_800D5C14[partIndex].c;
+            obj->parts[partIndex].a = D_800D5C14[partIndex].a;
             break;
         case 18:
-            obj->parts[i].c = D_800D5CF4[i].c;
-            obj->parts[i].a = D_800D5CF4[i].a;
+            obj->parts[partIndex].c = D_800D5CF4[partIndex].c;
+            obj->parts[partIndex].a = D_800D5CF4[partIndex].a;
             break;
         case 13:
-            obj->parts[i].c = D_800D55F4[i].c;
-            obj->parts[i].a = D_800D55F4[i].a;
+            obj->parts[partIndex].c = D_800D55F4[partIndex].c;
+            obj->parts[partIndex].a = D_800D55F4[partIndex].a;
             break;
         case 1:
         case 7:
         case 9:
         case 10:
         case 12:
-            obj->parts[i].c = D_800D57B4[i].c;
-            obj->parts[i].a = D_800D57B4[i].a;
+            obj->parts[partIndex].c = D_800D57B4[partIndex].c;
+            obj->parts[partIndex].a = D_800D57B4[partIndex].a;
             break;
         case 3:
         case 5:
@@ -317,36 +317,36 @@ void initCarObject(CarObj *obj, s32 kind) {
         case 14:
         case 16:
         case 17:
-            obj->parts[i].c = D_800D5894[i].c;
-            obj->parts[i].a = D_800D5894[i].a;
+            obj->parts[partIndex].c = D_800D5894[partIndex].c;
+            obj->parts[partIndex].a = D_800D5894[partIndex].a;
             break;
         case 2:
-            obj->parts[i].c = D_800D5DD4[i].c;
-            obj->parts[i].a = D_800D5DD4[i].a;
+            obj->parts[partIndex].c = D_800D5DD4[partIndex].c;
+            obj->parts[partIndex].a = D_800D5DD4[partIndex].a;
             break;
         case 19:
-            obj->parts[i].c = D_800D5514[i].c;
-            obj->parts[i].a = D_800D5514[i].a;
+            obj->parts[partIndex].c = D_800D5514[partIndex].c;
+            obj->parts[partIndex].a = D_800D5514[partIndex].a;
             break;
         case 20:
-            obj->parts[i].c = D_800D5EB4[i].c;
-            obj->parts[i].a = D_800D5EB4[i].a;
+            obj->parts[partIndex].c = D_800D5EB4[partIndex].c;
+            obj->parts[partIndex].a = D_800D5EB4[partIndex].a;
             break;
         case 11:
-            obj->parts[i].c = D_800D5274[i].c;
-            obj->parts[i].a = D_800D5274[i].a;
+            obj->parts[partIndex].c = D_800D5274[partIndex].c;
+            obj->parts[partIndex].a = D_800D5274[partIndex].a;
             break;
         case 15:
-            obj->parts[i].c = D_800D5F94[i].c;
-            obj->parts[i].a = D_800D5F94[i].a;
+            obj->parts[partIndex].c = D_800D5F94[partIndex].c;
+            obj->parts[partIndex].a = D_800D5F94[partIndex].a;
             break;
         }
     }
-    findAssetByName(D_800D6DF4, &id, 0, (s8) (gBankCount - 1), 1);
-    setSlotEntryValue(obj->slots[1], D_800E3F78.entry = (s32) (gSlotItemTable[id >> 10].items + ((id & 0x3FF) << 5)), -1);
-    memcpy((void *) D_800E3F78.buf, gSoundBankBlock, 0x200);
+    findAssetByName(D_800D6DF4, &assetId, 0, (s8) (gBankCount - 1), 1);
+    setSlotEntryValue(obj->slots[1], gCarSoundState.entry = (s32) (gSlotItemTable[assetId >> 10].items + ((assetId & 0x3FF) << 5)), -1);
+    memcpy((void *) gCarSoundState.buf, gSoundBankBlock, 0x200);
     initLookupTables(1);
-    buildChannelCurveTable((s16 *) D_800E3F78.buf, gColorLookupTable->levels[kind].levelA,
-                           gColorLookupTable->levels[kind].levelB);
-    setSlotRecordWord(obj->slots[0], &D_800E3F78);
+    buildChannelCurveTable((s16 *) gCarSoundState.buf, gColorLookupTable->levels[carIndex].levelA,
+                           gColorLookupTable->levels[carIndex].levelB);
+    setSlotRecordWord(obj->slots[0], &gCarSoundState);
 }

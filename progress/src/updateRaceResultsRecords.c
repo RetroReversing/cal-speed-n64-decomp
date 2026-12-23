@@ -44,10 +44,10 @@ extern u8 D_800D78B8[];
 extern s32 D_800E479C;
 extern s32 D_800E47A0;
 extern s32 D_800E47A4;
-extern s32 D_800E47A8;
-extern s32 D_800E47AC;
-extern u32 D_800E47B0;
-extern u32 D_800E47B4;
+extern s32 gPlayer1RecordRow;
+extern s32 gPlayer2RecordRow;
+extern u32 gPlayer1RecordTime;
+extern u32 gPlayer2RecordTime;
 extern s32 D_800E47B8;
 extern s32 D_800E47BC;
 extern u8 D_800E47C0[];
@@ -70,14 +70,14 @@ extern s16 gPendingSaveSlots[];
 extern s8 D_8016D187;
 extern s32 gPlayMode;
 
-void func_80096C38(void) {
+/* Runs the race results step: checks each player's finish time against the course records, inserts new records, runs name entry for them, then waits for the player to continue. */ void updateRaceResultsRecords(void) {
     char pad[24];
     s32 i;
     s32 j;
-    s32 found;
-    s32 sec;
-    s32 cs;
-    s32 min;
+    s32 inserted;
+    s32 seconds;
+    s32 centiseconds;
+    s32 minutes;
 
     if (D_80097A44 == 0) {
         updateChoiceBoxes(0);
@@ -92,19 +92,19 @@ void func_80096C38(void) {
                 D_800E482A[i] = D_80151C00[i].id;
             }
         }
-        D_800E47AC = -1;
-        D_800E47A8 = -1;
+        gPlayer2RecordRow = -1;
+        gPlayer1RecordRow = -1;
         D_800E47B8 = 0;
         D_800E47BC = 0;
         if (gRandomRacerIds != 2) {
-            sec = (s32) D_80151C00[0].time % 60;
-            cs = (s32) (D_80151C00[0].time * 100.0f) % 100;
-            min = (s32) (D_80151C00[0].time / 60.0f);
-            D_800E47B0 = (min << 26) + (sec << 14) + cs;
+            seconds = (s32) D_80151C00[0].time % 60;
+            centiseconds = (s32) (D_80151C00[0].time * 100.0f) % 100;
+            minutes = (s32) (D_80151C00[0].time / 60.0f);
+            gPlayer1RecordTime = (minutes << 26) + (seconds << 14) + centiseconds;
             i = 0;
-            found = 0;
+            inserted = 0;
             do {
-                if (gTimeRecords[gColorIndex][i].time > D_800E47B0 && D_800E47B0 != 0) {
+                if (gTimeRecords[gColorIndex][i].time > gPlayer1RecordTime && gPlayer1RecordTime != 0) {
                     for (j = 4; i < j; j--) {
                         copyString(gTimeRecords[gColorIndex][j].name, gTimeRecords[gColorIndex][j - 1].name);
                         gTimeRecords[gColorIndex][j].time = gTimeRecords[gColorIndex][j - 1].time;
@@ -114,22 +114,22 @@ void func_80096C38(void) {
                     } else {
                         copyString(gTimeRecords[gColorIndex][i].name, (u8 *) D_800954D0[0].p + 2);
                     }
-                    D_800E47A8 = i;
-                    gTimeRecords[gColorIndex][i].time = D_800E47B0;
-                    found = 1;
+                    gPlayer1RecordRow = i;
+                    gTimeRecords[gColorIndex][i].time = gPlayer1RecordTime;
+                    inserted = 1;
                 } else {
                     i++;
                 }
-            } while (i < 5 && found == 0);
+            } while (i < 5 && inserted == 0);
             if (playerCount >= 2) {
-                sec = (s32) D_80151C00[1].time % 60;
-                cs = (s32) (D_80151C00[1].time * 100.0f) % 100;
-                min = (s32) (D_80151C00[1].time / 60.0f);
-                D_800E47B4 = (min << 26) + (sec << 14) + cs;
+                seconds = (s32) D_80151C00[1].time % 60;
+                centiseconds = (s32) (D_80151C00[1].time * 100.0f) % 100;
+                minutes = (s32) (D_80151C00[1].time / 60.0f);
+                gPlayer2RecordTime = (minutes << 26) + (seconds << 14) + centiseconds;
                 i = 0;
-                found = 0;
+                inserted = 0;
                 do {
-                    if (gTimeRecords[gColorIndex][i].time > D_800E47B4 && D_800E47B4 != 0) {
+                    if (gTimeRecords[gColorIndex][i].time > gPlayer2RecordTime && gPlayer2RecordTime != 0) {
                         for (j = 4; i < j; j--) {
                             copyString(gTimeRecords[gColorIndex][j].name, gTimeRecords[gColorIndex][j - 1].name);
                             gTimeRecords[gColorIndex][j].time = gTimeRecords[gColorIndex][j - 1].time;
@@ -139,30 +139,30 @@ void func_80096C38(void) {
                         } else {
                             copyString(gTimeRecords[gColorIndex][i].name, (u8 *) D_800954D0[1].p + 2);
                         }
-                        D_800E47AC = i;
-                        gTimeRecords[gColorIndex][i].time = D_800E47B4;
-                        found = 1;
+                        gPlayer2RecordRow = i;
+                        gTimeRecords[gColorIndex][i].time = gPlayer2RecordTime;
+                        inserted = 1;
                     } else {
                         i++;
                     }
-                } while (i < 5 && found == 0);
+                } while (i < 5 && inserted == 0);
             }
         }
-        if (D_800E47A8 == -1 && D_800E47AC == -1) {
+        if (gPlayer1RecordRow == -1 && gPlayer2RecordRow == -1) {
             D_800E47A4 = 1;
         } else {
             D_800E47A4 = 0;
-            if (D_800E47A8 != -1) {
+            if (gPlayer1RecordRow != -1) {
                 D_800E47B8 = 1;
             }
-            if (D_800E47AC != -1) {
+            if (gPlayer2RecordRow != -1) {
                 D_800E47BC = 1;
             }
         }
-        if (D_800E47A8 != -1) {
+        if (gPlayer1RecordRow != -1) {
             D_800E47C0[0] = D_800D78B8[0];
         }
-        if (D_800E47AC != -1) {
+        if (gPlayer2RecordRow != -1) {
             D_800E47CA[0] = D_800D78B8[0];
         }
         D_800E47A0 = 0;
@@ -190,10 +190,10 @@ void func_80096C38(void) {
         if (strcmp(D_800D78B8, D_800E47C0) == 0) {
             copyString(D_800E47C0, (u8 *) D_800954D0[0].p + 2);
         }
-        copyString(gTimeRecords[gColorIndex][D_800E47A8].name, D_800E47C0);
+        copyString(gTimeRecords[gColorIndex][gPlayer1RecordRow].name, D_800E47C0);
         D_8016D187 = 1;
         D_800E47B8 = 0;
-        gTimeRecords[gColorIndex][D_800E47A8].time = D_800E47B0;
+        gTimeRecords[gColorIndex][gPlayer1RecordRow].time = gPlayer1RecordTime;
         if (D_800E47BC == 0) {
             D_800E47A4 = 1;
         }
@@ -205,13 +205,13 @@ void func_80096C38(void) {
         if (strcmp(D_800D78B8, D_800E47CA) == 0) {
             copyString(D_800E47CA, (u8 *) D_800954D0[1].p + 2);
         }
-        copyString(gTimeRecords[gColorIndex][D_800E47AC].name, D_800E47CA);
+        copyString(gTimeRecords[gColorIndex][gPlayer2RecordRow].name, D_800E47CA);
         D_800E47BC = 0;
         D_800E47A4 = 1;
-        gTimeRecords[gColorIndex][D_800E47AC].time = D_800E47B4;
+        gTimeRecords[gColorIndex][gPlayer2RecordRow].time = gPlayer2RecordTime;
     }
     if (D_800E47A4 != 0) {
-        drawTimeRecords(1, gColorIndex, D_800E47A8, D_800E47AC);
+        drawTimeRecords(1, gColorIndex, gPlayer1RecordRow, gPlayer2RecordRow);
     }
     if (D_80141070 & 0x9000) {
         D_800E47D4 = 1;

@@ -7746,6 +7746,14 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:318595b91bf67e7f6e31f92a22b3043d567a57be6c85afbcd387dfeea3e091bc"
  },
  {
+  "function": "updatePauseMenu",
+  "text": "Stalled at score 10727 (saved draft, revision 1ced3ab08c1ae64199f9). Local repairs: declaration-order tie at 10727; loop-hoist regressed to 13237; others 10927-11267. Frame mismatch: target -0x28 with ra at 0x24, candidate -0x30 with extra s5 save. Next step (untested): rewrite the first loop to hoist five globals into s0 (D_801427C0), s1 (D_80134354), s2 (1), s3 (D_8016D17E), s4 (-1), then fix frame size. My one compile this claim was a truncated partial body, invalid as evidence.\ntry_local_repairs on the saved draft (6 families); best tie 10727\nNo improvement; frame mismatch remains",
+  "by": "claude-haiku-72",
+  "created_at": 1797213833.304369,
+  "score_before": 10727,
+  "score_after": 10727
+ },
+ {
   "function": "updateCharSelectCarousel",
   "text": "Compiled saved candidate 3ac6032edb5992237b35 (+ void func_800C8AB4 prototype fix, revision 1c31478f65f92a582018): score 32501, unchanged. Local repairs (loop counter rename, call init, declaration order, signedness) all stayed at 32501 or worse (u32 sp20 gave 33101). Frame is the first mismatch: target addiu $sp,-0x108 vs candidate -0xd0, so the local/spill layout is wrong and the loop body is mis-structured (raw address diffs show D_800E5328/D_800AAC80 swapped in the loop). Draft needs a restructure, not repairs. Next step: rebuild the locals from the target frame offsets (ra at 0xDC, s7 at 0xD4, sp30 buffer for func_800C88EC) and re-derive the loop body from the assembly before touching registers.",
   "by": "claude-haiku-73",
@@ -7782,7 +7790,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:cdf813438fc1cc01f3f2e0c5815fc82ae59cada8f6894222c3d17f88b2fa04a1"
  },
  {
-  "function": "func_80096C38",
+  "function": "updateRaceResultsRecords",
   "text": "Releasing on purpose: cannot get closer in this session. Measured 12990 for saved C 72cb4c6e25e46b01db57; best local repair 12905 (revision 7921b47026770ce8d458) is a stray brace move, not a structural fix. The stack frame (target -0x50, ra at 0x48, s7 at 0x44) and the two scan loops (D_8014B1A0 / D_8014B1AC) need a hand rewrite from get_assembly, plus declarations for the undeclared externs D_800E47A0, D_800E479C, D_800E47D4, D_8016D928, D_800EC51A, D_8016D187, D_80141070, D_801347F8. Next step: rewrite the two scan loops as one loop from the assembly, declare those externs, and compile before touching registers.",
   "by": "claude-haiku-73",
   "created_at": 1797214059.396168,
@@ -7807,7 +7815,7 @@
   "score_after": 35888
  },
  {
-  "function": "func_800AA124",
+  "function": "updateCharSelectScreen",
   "text": "Stalled at score 24757 (60.5%, saved best now revision 47b153d90df33263b721; was 25087). Removing the MULT_HI line was accepted. Local repair families (loop_counter_reassign, merge_integer_lifetimes, callee_parameter_width, signedness) gave no improvement. Open problems: frame is 0x50 vs target 0x70 (saved registers sit at the wrong offsets); the call to func_8005FC4C has an extra third argument in the draft (`temp_a2`), which the 2-arg prototype rejects; the `void **` pointer walk (var_s0_4, var_s2_2, stride 0x30) and the `%` by 21 (`x - ((hi>>2) - (x>>31))*21`, i.e. plain `x % 21`) are untested as a replacement. Draft's `*var_s0_4 * (s32)7` is invalid on void*.",
   "by": "claude-haiku-72",
   "created_at": 1797214344.320696,
@@ -7840,7 +7848,7 @@
   "score_after": 25001
  },
  {
-  "function": "func_800A8790",
+  "function": "updateActorPlayerTint",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted. The saved draft does not compile: it has parse errors at the `case` labels (`func.c:95` and later, `before 'C80'` / `'C84'`) and a stray `phantom_wide` block at `case 16`. Clean it up first, then compile. The function is a switch over arg0->0x2C with 0x18 / 0xE result fields. The draft's `D_8007D411` / `D_8007D426` / `D_8007D451` / `D_8007D466` array pairs, and the `% 21` index, need checking against the real arrays before the switch is written. Next step: rewrite the draft as a plain switch (no goto blocks) and compile with compile_and_diff.",
   "by": "claude-haiku-72",
   "created_at": 1797214636.2583911,
@@ -7857,7 +7865,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:cb78bb165f685d955dde9e4d827aefbf854f35011ad41ff9d433484cd2edb35c"
  },
  {
-  "function": "func_800AFAFC",
+  "function": "applyWheelTrackContact",
   "text": "Compiled candidate bbf5331316307eb7f8f6 (restored after a mistaken comment-only compile, which left the candidate revision broken, so use this revision): score 17304. Mismatch: the frame is 0x1f0 but the target is 0x148 (saved regs at 0x128..0x108), so the local array and spill slots are oversized. The linked data differs at D_800D8CA0: it is a jump table of 6 code addresses 0x800B0278..0x800B02AC in the ROM, and our switch yields different entries (0x800B0374...). Our switch on (*temp_s2 & 0xF) has the wrong case order/targets. Do not compile source-only comments. Next step: shrink the u8 sp[256] local and rewrite the switch with the 0x800D8CA0 table's case layout, then check the stack diff before touching registers.",
   "by": "claude-haiku-72",
   "created_at": 1797214853.960913,
@@ -8665,7 +8673,7 @@
   "score_after": 25001
  },
  {
-  "function": "func_800A8790",
+  "function": "updateActorPlayerTint",
   "text": "Not matched. My rewrite (flat switch, cases 0-37 grouped by shared bodies, no goto) compiles but scores 60429, far worse than the saved best 21279. It emits 198 of the target's 647 instructions, and the target's frame is -0x18 against my -0x30. The linker also reports the jump table at D_800D8860 differs from the ROM, so the case-to-body mapping is wrong. The target body is much larger: many `addu`/`sll`/`lw D_800AAC68` loads, which suggests the per-index work is unrolled rather than looped. Use the saved best as the start, not this candidate. Next step: rebuild the switch from the target's jump-table entries (get the 0x800D8860 table order) before touching any arithmetic.",
   "by": "claude-haiku-73",
   "created_at": 1797225017.390131,
@@ -9718,7 +9726,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:85a8da248400c8861b9a62b151349ad11e6361bb49a5092fdae160affc1c0de6"
  },
  {
-  "function": "func_800AFAFC",
+  "function": "applyWheelTrackContact",
   "text": "Profile probe: this saved C scores 14836 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -fschedule-insns -fschedule-insns2 (7 functions of this project were built with it), 17304 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797743376.902535,
@@ -10598,13 +10606,5 @@
   "score_before": 12033,
   "score_after": 12033,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:4049831c3a65404e73cea91e3edc5ed5720b4d547e00073f0ebda2f4badd542e:8052e7840702dc4451c377b0a27003aa7f5323a2877ceb9d0863d8f883cfb599"
- },
- {
-  "function": "updatePauseMenu",
-  "text": "Stalled at score 10727 (saved draft, revision 1ced3ab08c1ae64199f9). Local repairs: declaration-order tie at 10727; loop-hoist regressed to 13237; others 10927-11267. Frame mismatch: target -0x28 with ra at 0x24, candidate -0x30 with extra s5 save. Next step (untested): rewrite the first loop to hoist five globals into s0 (D_801427C0), s1 (D_80134354), s2 (1), s3 (D_8016D17E), s4 (-1), then fix frame size. My one compile this claim was a truncated partial body, invalid as evidence.\ntry_local_repairs on the saved draft (6 families); best tie 10727\nNo improvement; frame mismatch remains",
-  "by": "claude-haiku-72",
-  "created_at": 1797213833.304369,
-  "score_before": 10727,
-  "score_after": 10727
  }
 ]

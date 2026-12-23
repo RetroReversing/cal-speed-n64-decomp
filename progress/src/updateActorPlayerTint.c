@@ -22,7 +22,7 @@ extern s32 gTintPalette[];
 #define GREEN(p, base) slot = SLOT(p); c = gTintPalette[slot] & 0x7C0; tint = c / 31 + (base)
 #define BLUE(p, base) slot = SLOT(p); c = (gTintPalette[slot] & 0x3E) << 5; tint = c / 31 + (base)
 
-s32 func_800A8790(TintActor *actor) {
+/* Sets the tint actor's flag and colour tint for its kind, using each player's selected car colours from the palette, then refreshes the actor's display. */ s32 updateActorPlayerTint(TintActor *actor) {
     s32 slot;
     s32 c;
     s16 tint;
