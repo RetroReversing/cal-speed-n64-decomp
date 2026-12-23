@@ -63,7 +63,7 @@ void sortStandingsOrder(void);
 void func_800835D4(s32);
 s32 waitForMenuConfirm(void);
 s32 waitForPromptConfirm(void);
-s32 func_80087738(s32);
+s32 updateTrackPreviewScreen(s32);
 s32 func_80087F2C(s32);
 void initSlotFlags(s32, s32);
 void freeActor(s32);
@@ -406,7 +406,7 @@ void func_80088ABC(s32 arg0) {
     }
     switch (D_800E4558) {
     case 3:
-        if (func_80087738(D_800E4560) != 0) {
+        if (updateTrackPreviewScreen(D_800E4560) != 0) {
             gColorLookupTable[0].p->flags |= 1 << D_800E4560;
             markSaveRange(&gColorLookupTable[0].p->flags, 4);
             fillSaveRoster(gColorLookupTable[0].p, gDisplayMode);

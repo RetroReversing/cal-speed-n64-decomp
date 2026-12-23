@@ -58,7 +58,7 @@ void *endGfxDisplayList(void);
 s32 readViCounter(void);
 s32 readViCurrCounter(void);
 OSTime osGetTime(void);
-void func_8005496C(TaskBuf *);
+void buildFrameDisplayList(TaskBuf *);
 void submitGfxTask(TaskBuf *);
 void func_8000A080(s32);
 void probeControllerPaks(void);
@@ -120,7 +120,7 @@ void probeControllerPaks(void);
                 } else {
                     gFrameDeltaSec = gFrameTicks * 0.02f;
                 }
-                func_8005496C(&gGfxTasks[(s8) gGfxTaskIndex]);
+                buildFrameDisplayList(&gGfxTasks[(s8) gGfxTaskIndex]);
                 D_80020148 = 1;
                 osSendMesg(D_800200E0, &D_801410F0, 1);
                 D_8001F804++;

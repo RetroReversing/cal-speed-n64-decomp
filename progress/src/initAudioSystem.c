@@ -94,7 +94,7 @@ void osCreateMesgQueue(void *mq, void *msg, s32 count);
 void osCreateThread(void *t, s32 id, void (*entry)(void *), void *arg, void *sp, s32 pri);
 void osStartThread(void *t);
 void *alDmaCacheInit(u8 **dmaState);
-void func_80056FC4(void *arg);
+void audioThreadLoop(void *arg);
 
 extern s32 osTvType;
 extern void *gAudioHeapBase;
@@ -134,8 +134,8 @@ extern u8 D_D69FC0[];
 extern u8 D_D73AE0[];
 extern u8 D_D78C40[];
 
-extern AMAudioMgr D_8015B1E8;
-#define am D_8015B1E8
+extern AMAudioMgr gAudioMgr;
+#define am gAudioMgr
 
 /* Boots the audio system: sets up the audio heap, loads the sample bank and
  * sequence data over DMA, initialises the synth, the music sequencer and the
@@ -197,7 +197,7 @@ void initAudioSystem(void) {
     osCreateMesgQueue(&am.audioReplyMsgQ, am.audioReplyMsgBuf, 8);
     osCreateMesgQueue(&am.audioFrameMsgQ, am.audioFrameMsgBuf, 8);
     osCreateMesgQueue(gDmaMsgQueue, D_800F77A0, 0x20);
-    osCreateThread(am.thread, 3, func_80056FC4, 0, D_80151AE0, 0xC);
+    osCreateThread(am.thread, 3, audioThreadLoop, 0, D_80151AE0, 0xC);
     osStartThread(am.thread);
     seqpConfig.maxVoices = 0x18;
     seqpConfig.maxEvents = 0x2BC;

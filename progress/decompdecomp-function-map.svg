@@ -1112,7 +1112,7 @@
 <g><title>appendClearFrameDl: {&#x27;matched&#x27;: 1}</title>
 <rect x="460.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8005496C: {&#x27;matched&#x27;: 1}</title>
+<g><title>buildFrameDisplayList: {&#x27;matched&#x27;: 1}</title>
 <rect x="470.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>submitGfxTask: {&#x27;matched&#x27;: 1}</title>
@@ -1226,7 +1226,7 @@
 <g><title>initAudioSystem: {&#x27;matched&#x27;: 1}</title>
 <rect x="40.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80056FC4: {&#x27;matched&#x27;: 1}</title>
+<g><title>audioThreadLoop: {&#x27;matched&#x27;: 1}</title>
 <rect x="50.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>audioSendFrameTask: {&#x27;matched&#x27;: 1}</title>
@@ -2354,7 +2354,7 @@
 <g><title>func_80086DB8: {&#x27;matched&#x27;: 1}</title>
 <rect x="600.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80087738: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateTrackPreviewScreen: {&#x27;matched&#x27;: 1}</title>
 <rect x="610.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80087F2C: {&#x27;matched&#x27;: 1}</title>

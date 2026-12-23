@@ -1,7 +1,7 @@
 {
  "format": 3,
- "saved_at": 1798048285.17227,
- "revision": 3361,
+ "saved_at": 1798048469.09323,
+ "revision": 3364,
  "title": "CAL SPEED",
  "platform": "n64",
  "game": {
@@ -2233,10 +2233,10 @@
    "readable": true,
    "build": "src/code_80053710/appendClearFrameDl.c"
   },
-  "func_8005496C": {
+  "buildFrameDisplayList": {
    "vram": 2147830124,
    "matched_by": "manual-33e34800bc4746c0",
-   "readable": false
+   "readable": true
   },
   "submitGfxTask": {
    "vram": 2147832168,
@@ -2457,17 +2457,15 @@
    "matched_by": "manual-a1f046a08e004281",
    "readable": true
   },
-  "func_80056FC4": {
+  "audioThreadLoop": {
    "vram": 2147839940,
    "matched_by": "manual-7e3dca454d434896",
-   "readable": false,
-   "build": "src/code_80053710/func_80056FC4.c"
+   "readable": true
   },
   "audioSendFrameTask": {
    "vram": 2147841984,
    "matched_by": "manual-0735ad9bfc1742b8",
-   "readable": true,
-   "build": "src/code_80053710/audioSendFrameTask.c"
+   "readable": true
   },
   "handleAudioUnderrun": {
    "vram": 2147842400,
@@ -4644,11 +4642,10 @@
    "matched_by": "manual-7463200b20204ddd",
    "readable": false
   },
-  "func_80087738": {
+  "updateTrackPreviewScreen": {
    "vram": 2148038456,
    "matched_by": "manual-8aa11736a4dc4af2",
-   "readable": false,
-   "build": "src/code_80086C40_050D88/func_80087738.c"
+   "readable": true
   },
   "func_80087F2C": {
    "vram": 2148040492,
@@ -10456,7 +10453,7 @@
    "status": "open"
   },
   {
-   "name": "func_8005496C",
+   "name": "buildFrameDisplayList",
    "vram": 2147830124,
    "size": 2044,
    "status": "open"
@@ -10684,7 +10681,7 @@
    "status": "open"
   },
   {
-   "name": "func_80056FC4",
+   "name": "audioThreadLoop",
    "vram": 2147839940,
    "size": 2044,
    "status": "open"
@@ -12954,7 +12951,7 @@
    "status": "open"
   },
   {
-   "name": "func_80087738",
+   "name": "updateTrackPreviewScreen",
    "vram": 2148038456,
    "size": 2036,
    "status": "open"
@@ -19118,6 +19115,12 @@
    "kind": "func"
   },
   {
+   "name": "buildFrameDisplayList",
+   "address": 2147830124,
+   "size": 2044,
+   "kind": "func"
+  },
+  {
    "name": "submitGfxTask",
    "address": 2147832168,
    "size": 608,
@@ -19355,6 +19358,12 @@
    "name": "initAudioSystem",
    "address": 2147838584,
    "size": 1356,
+   "kind": "func"
+  },
+  {
+   "name": "audioThreadLoop",
+   "address": 2147839940,
+   "size": 2044,
    "kind": "func"
   },
   {
@@ -22091,6 +22100,12 @@
    "name": "waitForPromptConfirm",
    "address": 2148035836,
    "size": 188,
+   "kind": "func"
+  },
+  {
+   "name": "updateTrackPreviewScreen",
+   "address": 2148038456,
+   "size": 2036,
    "kind": "func"
   },
   {
@@ -29330,6 +29345,12 @@
    "kind": "data"
   },
   {
+   "name": "gAudioMgr",
+   "address": 2148905448,
+   "size": 0,
+   "kind": "data"
+  },
+  {
    "name": "gQuadNodePool",
    "address": 2148906096,
    "size": 4,
@@ -29832,7 +29853,7 @@
   },
   {
    "address": 2147612672,
-   "type": "Mtx *",
+   "type": "s32",
    "source": "match"
   },
   {
@@ -29962,7 +29983,7 @@
   },
   {
    "address": 2147614940,
-   "type": "Gfx *",
+   "type": "s32",
    "source": "match"
   },
   {
@@ -29997,7 +30018,7 @@
   },
   {
    "address": 2147617472,
-   "type": "s8[]",
+   "type": "s32",
    "source": "match"
   },
   {
@@ -30122,7 +30143,7 @@
   },
   {
    "address": 2147628544,
-   "type": "SaveSlot[]",
+   "type": "s32",
    "source": "match"
   },
   {
@@ -30707,7 +30728,7 @@
   },
   {
    "address": 2148095212,
-   "type": "s32",
+   "type": "SaveRow *",
    "source": "match"
   },
   {
@@ -32507,7 +32528,7 @@
   },
   {
    "address": 2148499536,
-   "type": "Slot_800F8050[]",
+   "type": "SlotTab[]",
    "source": "match"
   },
   {
@@ -32837,7 +32858,7 @@
   },
   {
    "address": 2148747162,
-   "type": "u8",
+   "type": "volatile u8",
    "source": "match"
   },
   {
@@ -33467,7 +33488,7 @@
   },
   {
    "address": 2148872660,
-   "type": "IndexedRow[]",
+   "type": "f32[]",
    "source": "match"
   },
   {
@@ -33503,6 +33524,11 @@
   {
    "address": 2148905440,
    "type": "f32[]",
+   "source": "match"
+  },
+  {
+   "address": 2148905448,
+   "type": "AMAudioMgr",
    "source": "match"
   },
   {

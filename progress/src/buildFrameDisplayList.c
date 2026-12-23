@@ -68,7 +68,7 @@ void gfxStartFrame(void);
 void initOverrideState(void);
 s32 dialogSetMode(s32);
 
-void func_8005496C(Task *task) {
+/* Builds the frame's display list into the task's buffer: resets the cursors, draws the letterbox and fills, then applies the VI and filter settings for the frame. */ void buildFrameDisplayList(Task *task) {
     Dynamic *dyn = task->dyn;
 
     gMtxCursor = (s32) dyn->m180;
