@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 typedef struct {
     char pad0[0x83A];
     s16 pathSlot;

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 extern char gScheduler[];
 extern u8 D_80082E40;
 extern s32 D_80082E3C;
@@ -87,3 +87,4 @@ void updateFadeWeight();
         }
     }
 }
+

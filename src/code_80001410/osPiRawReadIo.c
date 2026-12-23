@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 extern u32 osRomBase;
 extern char D_8001BE64[];
 extern char D_8001BE68[];

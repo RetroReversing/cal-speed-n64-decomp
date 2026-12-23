@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 typedef struct { s32 w[0x198 / 4]; } Big;
 extern s32 D_800D8A58;
 
@@ -13,3 +13,4 @@ extern s32 D_800D8A58;
         spinCount++;
     } while (spinCount < 0x11);
 }
+

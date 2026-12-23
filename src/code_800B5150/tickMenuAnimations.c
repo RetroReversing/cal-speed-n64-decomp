@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 typedef struct MenuSlot {
     u8 pad0[0xA];
     s16 objA;
@@ -76,3 +76,4 @@ s32 tickMenuAnimations(void) {
     }
     return busy;
 }
+

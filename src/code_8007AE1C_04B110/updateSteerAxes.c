@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 #define F32_AT(p, o) (*(f32 *)((s8 *)(p) + (o)))
 
 f32 clampScaledValue(s32, f32, f32);
@@ -33,3 +33,4 @@ f32 clampScaledValue(s32, f32, f32);
         *(volatile f32 *)((s8 *)axes + 0x718) = 0.0f;
     }
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
 typedef struct { u32 w0; u32 w1; } Gfx;
 typedef struct { s32 m[4][4]; } Mtx;
@@ -214,3 +214,4 @@ s32 func_800CDE40(Gfx **arg0, Node *node, s32 view, s32 depth, s32 arg4, s32 arg
     *arg0 = gfx;
     return count;
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 typedef struct TriggerBox {
     f32 front;
     f32 back;
@@ -244,3 +244,4 @@ void func_80078AE8(void) {
         D_80153278 = 0;
     }
 }
+

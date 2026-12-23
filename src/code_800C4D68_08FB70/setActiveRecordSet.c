@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 typedef struct { f32 x; f32 y; f32 z; u32 type; s16 id; s16 pad; } PlacedRec;
 extern PlacedRec gPlacedRecordSets[][8];
 extern f32 gPlacedMatrices[8][12];
@@ -79,3 +79,4 @@ s16 allocSlot(s32 handle, f32 *m, s32 a, s32 b, s32 c);
     wobblePhaseB = 0.0f;
     updateWobbleTables(0.0f);
 }
+

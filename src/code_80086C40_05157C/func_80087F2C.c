@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 void setMenuSlotsForState(s32);
 void setVertexAnimPlaying(s32);
 s32 tickMenuAnimations(void);
@@ -259,3 +259,4 @@ s32 func_80087F2C(s32 arg0) {
     }
     return 0;
 }
+

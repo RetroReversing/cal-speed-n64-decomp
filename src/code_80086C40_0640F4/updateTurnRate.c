@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -21,3 +21,4 @@ extern f32 m2c_fbits;
 /* Sets obj's turn rate at +0x408 (radians) to 720 degrees divided by the value at +0x50 of the object at obj's +0x0. */ void updateTurnRate(void *obj) {
     M2C_FIELD(obj, f32 *, 0x408) = (f32) ((720.0f / M2C_FIELD(M2C_FIELD(obj, M2C_UNK **, 0), f32 *, 0x50)) * 0.017453292f);
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 typedef struct {
     s16 x;
     s16 y;
@@ -204,3 +204,4 @@ void func_800B0E80(Car *car, u16 *seg, Arg *contact) {
         contact->data = NULL;
     }
 }
+

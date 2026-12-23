@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 s32 pakMutexLock(void);
 s32 pakMutexUnlock(void);
 s32 loadPakSaveSlot(s32);
@@ -22,3 +22,4 @@ extern char saveSlotStatus[];
     }
     func_80068730(7);
 }
+

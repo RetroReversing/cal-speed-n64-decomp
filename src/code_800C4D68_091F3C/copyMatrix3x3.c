@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 /* Copies a 3x3 float matrix (nine floats, row-major) from src to dst. */
 void copyMatrix3x3(f32 *src, f32 *dst) {
     dst[0] = src[0];
@@ -12,3 +12,4 @@ void copyMatrix3x3(f32 *src, f32 *dst) {
     dst[7] = src[7];
     dst[8] = src[8];
 }
+

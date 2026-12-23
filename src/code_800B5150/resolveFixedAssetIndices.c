@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 extern s32 findAssetByName();
 extern s32 fixedAssetNames[];
 extern char fixedAssetIndices[];
@@ -28,3 +28,4 @@ extern u8 gBankCount;
         findAssetByName(name, outIndex, 0, maxBank, flag);
     } while (count < 6);
 }
+

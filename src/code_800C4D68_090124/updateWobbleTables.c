@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 s32 setPoolEntryValue();
 extern char gPurpleSlotIds[];
@@ -48,3 +48,4 @@ extern f32 wobblePhaseC;
     setPoolEntryValue(D_800EC3E2, -1, *(u16 *)(gGreenSlotIds + ((s32) wobblePhaseC * 2)));
     setPoolEntryValue(D_800EC3DE, -1, *(u16 *)(gJumpSlotIds + ((s32) wobblePhaseB * 2)));
 }
+

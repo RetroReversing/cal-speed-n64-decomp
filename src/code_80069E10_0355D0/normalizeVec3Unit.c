@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 f32 sqrtf(f32);
 
 /* Normalizes a 3-vector in place and sets w to 1; a zero vector becomes +X. Returns the original length. */

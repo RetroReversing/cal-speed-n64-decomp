@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 typedef struct { u8 b[0x200]; } Blk200;
 
 void *findAssetInBanks(void *, void *, s32, s8, s32);
@@ -17,3 +17,4 @@ void loadSoundBankBlock(void) {
     func_8008C76C(1);
     initSoundSystem(1, 0);
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 extern signed char D_80020ACA ;
 void updateRacerInputs ( ) ;
 s32 func_8005D1C8 ( ) ;
@@ -58,3 +58,4 @@ extern s32 gPlayMode ;
     }
     return 0;
 }
+

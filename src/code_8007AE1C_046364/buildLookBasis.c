@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 f32 sqrtf(f32);
 
 /* Builds a 3x3 orthonormal basis (right, up, forward) from a forward vector, using world up as the reference; writes 9 floats to basis. */ void buildLookBasis(f32 *basis, f32 *forward) {
@@ -31,3 +31,4 @@ f32 sqrtf(f32);
     basis[7] = forward[1];
     basis[8] = forward[2];
 }
+

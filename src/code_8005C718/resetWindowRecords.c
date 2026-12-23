@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 void updateSaveChecksum(u8 *, s32);
 void markSaveRange(s32, s32);
 extern u8 gWindowValues[];
@@ -28,3 +28,4 @@ typedef struct { u8 pad[0x18]; s32 flags; u8 pad2[0x534 - 0x1C]; Rec recs[21]; }
     }
     markSaveRange((s32)&window->flags, 4);
 }
+

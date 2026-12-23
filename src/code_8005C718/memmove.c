@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 /* Copies size bytes from src to dst; copies backwards when the regions overlap with dst after src. */ u8 *memmove(u8 *dst, u8 *src, s32 size) {
     u8 *dstPtr;
     u8 *srcPtr;
@@ -31,3 +31,4 @@
     }
     return dst;
 }
+

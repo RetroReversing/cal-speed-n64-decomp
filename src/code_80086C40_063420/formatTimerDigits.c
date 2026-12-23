@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 s32 formatTimerDigits(f32 time, s8 *buf, u8 mode) {
     u32 v;
     u32 min;
@@ -35,3 +35,4 @@ s32 formatTimerDigits(f32 time, s8 *buf, u8 mode) {
     }
     return 0;
 }
+

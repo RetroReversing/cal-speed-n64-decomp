@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 /* Expands packed runs (3-bit length, 13-bit start) into out: values equal to target fill from the front, others fill from the back. */ void splitRunTableByValue(u8 *packed, s32 count, s16 *out, s32 target) {
     s16 *backCursor;
     s16 *front;
@@ -34,3 +34,4 @@
         } while (remaining > 0);
     }
 }
+

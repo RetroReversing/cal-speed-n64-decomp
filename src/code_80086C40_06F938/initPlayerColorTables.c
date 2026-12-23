@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 typedef struct {
     u8 pad0[0x14];
     u32 flags;
@@ -34,3 +34,4 @@ extern s16 playerCount;
         gPlayerColorFlags[player].v = (gColorLookupTable[player].obj->flags >> 20) & 1;
     }
 }
+

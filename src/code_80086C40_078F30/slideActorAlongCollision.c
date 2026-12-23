@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 f32 vec3Length(f32 *);
 void mulMat3Vec3(f32 *, f32 *, f32 *);
 void buildDirBasis(f32 *, s32);
@@ -116,3 +116,4 @@ loop:
     }
     return node;
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 f32 func_8006D07C(f32 *m) {
     return m[0] * (m[5] * m[10] * m[15] + m[6] * m[11] * m[13] + m[7] * m[9] * m[14]
                  - m[7] * m[10] * m[13] - m[5] * m[11] * m[14] - m[6] * m[9] * m[15])
@@ -10,3 +10,4 @@ f32 func_8006D07C(f32 *m) {
          - m[12] * (m[1] * m[6] * m[11] + m[2] * m[7] * m[9] + m[3] * m[5] * m[10]
                  - m[3] * m[6] * m[9] - m[1] * m[7] * m[10] - m[2] * m[5] * m[11]);
 }
+

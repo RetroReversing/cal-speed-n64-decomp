@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 extern s8 gSquashScaleIndex;
 extern f32 gSquashScaleTable[];
 void copyMatrix3x3(void *arg0, f32 *arg1);
@@ -25,3 +25,4 @@ void submitObjectDraw(void *obj) {
         }
     }
 }
+

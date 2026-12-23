@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 extern s32 sSfxBaseRates;
 extern s32 sSfxSlotIds;
 extern f32 gSfxPitch;
@@ -21,3 +21,4 @@ extern s32 gSoundSlotPitch;
     }
     gSfxPitch = *pitch;
 }
+

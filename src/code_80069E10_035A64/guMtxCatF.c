@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 /* Concatenates two 4x4 float matrices: r = m * n (row-major, r[i][j] = sum_k m[i][k] * n[k][j]). */
 void guMtxCatF(f32 (*m)[4], f32 (*n)[4], f32 (*r)[4]) {
     r[0][0] = (f32) ((m[0][0] * n[0][0]) + (m[0][1] * n[1][0]) + (m[0][2] * n[2][0]) + (m[0][3] * n[3][0]));

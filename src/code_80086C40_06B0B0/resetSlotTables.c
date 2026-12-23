@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 typedef struct {
     u16 flags;
     s16 unk2;
@@ -60,3 +60,4 @@ void resetSlotTables(void) {
         gTrackData.slotIndex = 0;
     }
 }
+

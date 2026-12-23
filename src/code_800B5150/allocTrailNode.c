@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 typedef struct Node {
     struct Node *prev;
     struct Node *next;
@@ -80,3 +80,4 @@ extern f32 racerBodies[3];
     *(s16 *)((u8 *)node->mC + 0x52) = 0x1F0;
     return node;
 }
+

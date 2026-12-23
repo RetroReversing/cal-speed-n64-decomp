@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 void func_80009B80(void *);
 void func_8000A080(s32);
 void initLoadBuffers(s32);
@@ -86,3 +86,4 @@ extern s32 D_80142084;
     *(u8 * *)&gFrameEntries = doneQueueSlot;
     *(s32 *)&D_80142084 = doneQueueVal;
 }
+

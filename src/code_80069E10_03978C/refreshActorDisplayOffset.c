@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 s32 updateActorDisplayState(void *);
 void refreshActorDisplay(void *);
 extern f32 D_800E3D20;

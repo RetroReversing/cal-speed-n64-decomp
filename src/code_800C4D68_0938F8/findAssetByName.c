@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -56,3 +56,4 @@ s32 findAssetByName(u8 *name, s16 *outId, s8 firstBank, s8 lastBank) {
     *outId = ((found - gSlotItemTable[bank].m0) >> 5) | (bank << 10);
     return found;
 }
+

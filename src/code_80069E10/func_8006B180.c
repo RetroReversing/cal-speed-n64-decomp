@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 void ensureTimingInit(void);
 void updateCachedBytes(s32 arg0, u8 arg1, u8 arg2, u8 arg3, u8 arg4);
 extern u8 D_8006BD88;
@@ -44,3 +44,4 @@ void func_8006B180(s32 arg0) {
         updateCachedBytes(1, D_8006BD98[arg0].m4, D_8006BD98[arg0].m5, D_8006BD98[arg0].m6, D_8006BD98[arg0].m7);
     }
 }
+

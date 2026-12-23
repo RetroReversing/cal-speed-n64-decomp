@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 void *allocTrailNode(s32 a1);
 void updateRacerEdgeMarker(void *a0, s16 a1, s32 a2, s32 a3);
 s32 setSlotObjEntries(s32 a0, s32 a1, void *a2, s32 a3, s32 a4, s32 a5);
@@ -28,3 +28,4 @@ s32 setSlotObjEntries(s32 a0, s32 a1, void *a2, s32 a3, s32 a4, s32 a5);
         setSlotObjEntries(*(s32 *)((u8 *)node + 0xC), 4, (u8 *)trail + 0x2C, -2, 0, 0);
     }
 }
+

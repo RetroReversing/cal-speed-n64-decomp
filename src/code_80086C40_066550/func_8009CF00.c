@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 typedef struct {
     u8 pad0[6];
     u8 limit;
@@ -218,3 +218,4 @@ void func_8009CF00(s16 idx) {
     D_800E4D50[idx][1] = base[1];
     D_800E4D50[idx][2] = base[2];
 }
+

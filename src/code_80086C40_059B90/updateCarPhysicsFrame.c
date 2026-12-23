@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 typedef struct {
     u8 pad0[0x74];
     f32 wheel[4][3];
@@ -184,3 +184,4 @@ extern s32 gPlayMode;
     }
     car->time += car->dt;
 }
+

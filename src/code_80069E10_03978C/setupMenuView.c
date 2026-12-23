@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 void *setConeRecord(s32, f32, f32, f32, f32, f32, f32);
 void setConeRecordPair(s32, s32, s32);
 void setRectRecord(void *, s16, s16, s16, u16);
@@ -37,3 +37,4 @@ extern f32 D_8015320C;
         buildLookBasis(viewPos + 1, basisDir.v);
     }
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 typedef struct {
     f32 v0[3];
     f32 v1[3];
@@ -21,3 +21,4 @@ extern Entry D_8014B6A0[];
     }
     D_8014B6A0[index].s = value;
 }
+

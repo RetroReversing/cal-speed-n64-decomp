@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 typedef struct { s32 v; } __attribute__((packed)) U4;
 typedef struct { f32 x; f32 y; } Vec2f;
 s32 findAssetByName();
@@ -31,3 +31,4 @@ typedef struct { u8 hdr[8]; VtxRec v[3]; } Blk;
         }
     }
 }
+

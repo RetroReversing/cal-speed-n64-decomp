@@ -1,5 +1,5 @@
-#include "common_local_source_206158430995.h"
-
+#include "decompdecomp_sync_b98ab7828f411fd1dc95.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -45,3 +45,4 @@ extern M2C_UNK gPoolBlockTable;
     gFinishDl = M2C_FIELD(findAssetByName(&D_800D72E4, &entryIndex, 0, (s8) (gBankCount - 1), 1), s32 *, 0x18);
     walkDisplayList(trackDl, 0xA, 0);
 }
+

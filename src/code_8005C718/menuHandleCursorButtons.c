@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 /* Handles menu button presses for the current pad: toggles the mode flag on A/B, plays the menu sounds, and on Start confirms the highlighted item (or steps to the next menu state) before redrawing the menu. */
 extern char buttonsPressed[];
 extern s32 padIndex;

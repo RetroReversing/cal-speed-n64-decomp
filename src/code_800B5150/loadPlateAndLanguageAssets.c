@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 typedef struct { u8 b[0x800]; } Blk800;
 
 u8 getSlotGroup(s32);
@@ -29,3 +29,4 @@ extern Blk800 gPlate3Block;
     freeTopPoolBlock(slot);
     gLanguageAsset = *(s32 *)((char *)findAssetByName(&gAssetNameLanguage, &assetIndex, 0, (s8)(gBankCount - 1), 1) + 0x18);
 }
+

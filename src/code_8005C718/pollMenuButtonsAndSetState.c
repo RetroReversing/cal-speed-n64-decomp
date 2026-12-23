@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 extern void func_80068730(s32);
 extern void playMenuButtonSound(u16);
 typedef struct { u16 f0; u8 pad[46]; } Slot_800954D2;
@@ -18,3 +18,4 @@ extern u8 gPadButtons[];
         func_80068730(8);
     }
 }
+

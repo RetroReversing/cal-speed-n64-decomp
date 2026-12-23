@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 void computeSfxPitch(f32 *arg0, s32 arg1, s32 arg2);
 void sfxLookupLevels(s32 *levelA, s32 *levelB, s32 index);
 s32 computeSfxVolume(s32 arg0, s32 arg1, s32 arg2);
@@ -39,3 +39,4 @@ void startSfxEvent(s16 index) {
     gSfxPitchOverride = -1.0f;
     gSfxEventFlags[index] = 1;
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 void setPackedHalfword(s32 value);
 void setPackedHalfwordAlt(s32 value);
 extern char gConeRecords[];
@@ -24,3 +24,4 @@ void *setConeRecordPosColor(s16 posX, s16 posY, s8 red, s8 green, u8 blue, u8 al
     setPackedHalfwordAlt(packedColor);
     return rec;
 }
+

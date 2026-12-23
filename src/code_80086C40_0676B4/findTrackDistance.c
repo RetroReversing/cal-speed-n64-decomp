@@ -1,4 +1,5 @@
-#include "common.h"
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 
 extern u16 gTrackPointCount[];
 extern s32 gTrackSlots;
@@ -34,3 +35,4 @@ extern IndexedRow gTrackStartTable[];
         findTrackDistance(*(s8 *)slot, *(u16 *)(slot + 2), refPosition - position, outSegment, outDistance);
     }
 }
+

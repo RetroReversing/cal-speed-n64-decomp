@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
@@ -107,3 +107,4 @@ s32 func_8009E480(s32 slot, s32 offset, s32 *outSlot, s32 *outOffset, u8 flag, s
     findTrackDistance(endSlot, endOffset, total2 - (total * total2) / accum, outSlot, outOffset);
     return 1;
 }
+

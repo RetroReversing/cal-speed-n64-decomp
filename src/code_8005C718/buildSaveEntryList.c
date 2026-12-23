@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 extern u8 saveSlotBuffers[];
 extern u16 gPadButtons;
 extern s32 rowHeight;
@@ -47,3 +47,4 @@ void buildSaveEntryList(void)
   if (c) { r = gMaxVisibleRows; if (i < r) r = i; }
   gSaveEntryVisibleCount = r; }
 }
+

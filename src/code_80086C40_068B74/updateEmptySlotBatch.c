@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 s32 updateRacerFrame(s16, f32);
 u8 getSlotReleaseFlag(void);
 s32 func_8007ED84(s16);
@@ -43,3 +43,4 @@ void updateEmptySlotBatch(f32 dt) {
         }
     }
 }
+

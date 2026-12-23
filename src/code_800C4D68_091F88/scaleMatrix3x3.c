@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 /* Writes dst = src * scale for a 3x3 float matrix (12-byte rows), element by element. */ void scaleMatrix3x3(f32 *src, f32 *dst, f32 scale) {
     char *srcRow;
@@ -31,3 +31,4 @@ loop_2:
         dstRow += 0xC;
     } while (row < 3);
 }
+

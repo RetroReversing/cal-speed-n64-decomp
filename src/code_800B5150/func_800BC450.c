@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 typedef struct { u8 b[0x200]; } Blk200;
 typedef struct { s16 f0; u8 pad[0x8B2]; } ActorSlot;
 typedef struct { u8 pad0[0x14]; s32 objs[0x30]; s8 flag; u8 padD5[0x13]; } RacerRoot;
@@ -66,3 +66,4 @@ void func_800BC450(void) {
         }
     }
 }
+

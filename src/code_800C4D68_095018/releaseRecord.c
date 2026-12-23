@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -23,3 +23,4 @@ M2C_UNK unlinkRecordTree(s16, s32, M2C_UNK);           /* extern */
 /* Releases record recordId through unlinkRecordTree with the group-clear flag off; clearLink is passed as its link-clear flag. */ void releaseRecord(s16 recordId, s32 clearLink) {
     unlinkRecordTree(recordId, clearLink & 0xFF, 0);
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 /* If the word is an F5 (G_SETTILE) command, replaces two of its size fields in the next word with their log2 values (bit counts), then returns 2 words. */ s32 convertSetTileCmd(u32 *words) {
     s32 log2Field;
     s32 log2Field2;
@@ -35,3 +35,4 @@
     }
     return 2;
 }
+

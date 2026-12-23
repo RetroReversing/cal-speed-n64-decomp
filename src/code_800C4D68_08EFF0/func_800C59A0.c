@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 void freePoolSlot(s16 *slot);
 extern volatile f32 gFrameDeltaSec;
 extern u8 gWheelSprayPool;
@@ -117,3 +117,4 @@ void func_800C59A0(void) {
         }
     }
 }
+

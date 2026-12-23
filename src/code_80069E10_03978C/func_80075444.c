@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 extern u16 gMenuItemIndex;
 extern u16 listCursor;
 extern u16 gMenuListIndex[];
@@ -208,3 +208,4 @@ s32 func_80075444(s32 arg0) {
     }
     return 1;
 }
+

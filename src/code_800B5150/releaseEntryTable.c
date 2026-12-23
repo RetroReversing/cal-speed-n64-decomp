@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 s32 freeTopPoolBlock();
 s32 releaseRecordKeepLink();
@@ -29,3 +29,4 @@ extern char D_8014114E[];
     D_800B71A4 = 0;
     D_800B71A8 = 0;
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 typedef struct { u8 used; } Slot;
 typedef struct {
     u8 loaded;
@@ -144,3 +144,4 @@ void func_800BB9F0(s16 racer, s16 mode, u8 tintA, u8 tintB, s32 pos, void *basis
         }
     }
 }
+

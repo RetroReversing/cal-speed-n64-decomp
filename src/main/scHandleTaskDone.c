@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 s32 func_80009720(void *);
 void scHandleRdpTask(void *, void *);
 void scStartTasks(void *, s32, s32);
@@ -60,3 +60,4 @@ void scHandleTaskDone(void *sched) {
         scStartTasks(sched, startA, startB);
     }
 }
+

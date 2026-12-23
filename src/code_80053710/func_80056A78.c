@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 typedef struct {
     s32 maxVVoices;
     s32 maxPVoices;
@@ -233,3 +233,4 @@ void func_80056A78(void) {
     sfxListTail = D_8014193C - 4;
     D_80058180 = 1;
 }
+

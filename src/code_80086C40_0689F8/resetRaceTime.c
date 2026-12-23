@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 /* identical to func_80087ADC in Donald Duck Goin' Qu (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80053FBC in MarioParty2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8006ACC4 in RAMPAGE2 (local match library) (matched), with its names changed by decompdecomp */
@@ -14,3 +14,4 @@ extern s32 gRaceTime;
 /* Resets the race timer to zero. */ void resetRaceTime(void) {
     gRaceTime = 0;
 }
+

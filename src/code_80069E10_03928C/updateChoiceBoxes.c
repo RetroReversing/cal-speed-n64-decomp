@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 void freeActor(void *);
 void drawBorderedRect(s32, s32, s32, s32, s32, s32, s32, u8);
 void releaseRectSlots(u8);
@@ -55,3 +55,4 @@ void updateChoiceBoxes(u8 show) {
         }
     }
 }
+

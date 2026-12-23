@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 typedef struct { u8 b[0x800]; } Blk800;
 
 void *findAssetByName(void *, void *, s8, s8, s32);
@@ -70,3 +70,4 @@ void func_800B6158(s32 arg0, u8 *arg1, s32 arg2, s32 arg3) {
         }
     }
 }
+

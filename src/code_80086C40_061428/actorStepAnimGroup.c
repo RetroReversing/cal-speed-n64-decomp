@@ -1,5 +1,5 @@
-#include "common_local_source_206158431113.h"
-
+#include "decompdecomp_sync_b98ab7828f411fd1dc95.h"
+#line 1 "func.c"
 /* Steps an actor through its animation group: picks the group's speed, starts it, and marks the animation dirty. Returns 1 when the group is finished or the actor is still busy. */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES

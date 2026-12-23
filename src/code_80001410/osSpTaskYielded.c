@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 /* adapted from similar verified C in osSpTaskYielded in V-RALLY-PAL (matched), with its names changed by decompdecomp */
 u32 spGetStatus();
 
@@ -18,3 +18,4 @@ u32 spGetStatus();
   }
   return signal;
 }
+

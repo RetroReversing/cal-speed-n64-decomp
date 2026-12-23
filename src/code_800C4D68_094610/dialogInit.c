@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 extern unsigned short gStickTrimLimitX;
 extern unsigned short gStickTrimLimitY;
@@ -58,3 +58,4 @@ short __repair_constant = -1;
     initConeRecord(1, D_800D20D0, D_801343A8, gConeAngleDeg, 0, 320.0f, 120.0f, 160.0f, 180.0f);
     D_8013438C = 1.0f;
 }
+

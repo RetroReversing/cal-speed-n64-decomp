@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 typedef struct {
     s16 a;
     s16 b;
@@ -143,3 +143,4 @@ void func_8007D638(s16 arg0, s8 arg1) {
         playMenuSound(0x4002);
     }
 }
+

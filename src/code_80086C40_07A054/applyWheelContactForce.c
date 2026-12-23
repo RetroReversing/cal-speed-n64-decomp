@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 void unpackS16Matrix(void *, void *);
 void mulMat3Vec3(void *, void *, void *);
 void multiplyVec3ByMat3(void *, void *, void *);

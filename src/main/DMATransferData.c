@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 /* identical to func_8001615C in CruisnExotica (local match library) (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 s32 osInvalDCache();
@@ -15,3 +15,4 @@ extern char D_800200F8[];
     osPiStartDma(ioMesg, 0, 0, romAddr, ramAddr, size, D_800200F8);
     osRecvMesg(D_800200F8, &doneMsg, 1);
 }
+

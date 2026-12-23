@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 extern void *gActorPool[];
 extern s32 gActorPoolUsed;
 
@@ -31,3 +31,4 @@ s32 allocDisplayEntry(u16, s32, s32, s32, s32, s32, s32);
     refreshActorDisplay(actor);
     return actor;
 }
+

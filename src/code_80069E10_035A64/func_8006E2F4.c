@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 void playMenuSound(s32);
 void queueMessage40(void);
 void probeControllerPaks(void);
@@ -259,3 +259,4 @@ void func_8006E2F4(void) {
         D_800E2B88 = 1;
     }
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 typedef struct { s16 id; char pad[0x8B2]; } SlotRec;
 extern SlotRec gSceneSlots[];
 typedef struct { s8 m0; char pad1[0x8B3]; } KindRow;
@@ -62,3 +62,4 @@ extern s8 gSceneSlotCount;
         D_80151C01[placeIds[i]][0] = i;
     }
 }
+

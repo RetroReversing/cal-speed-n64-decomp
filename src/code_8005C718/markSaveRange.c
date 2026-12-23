@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 /* identical to func_80057730 in MarioParty2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80420FE4 in Turok 3: Shadow of O (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800AC500 (matched), with its names changed by decompdecomp */
@@ -13,3 +13,4 @@ s32 markSaveBlocks();
 /* Marks the save blocks covering [addr, addr + size) as in use. */ void markSaveRange(s32 addr, s32 size) {
     markSaveBlocks(addr, size, 0);
 }
+

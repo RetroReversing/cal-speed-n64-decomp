@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 extern char D_80130350[];
 extern s32 D_80142088;
 extern s32 D_80142714;
@@ -62,3 +62,4 @@ extern struct Ent gSlotTable[];
     vtx[1] = Q(hi[1]);
     vtx[2] = Q(hi[2]);
 }
+

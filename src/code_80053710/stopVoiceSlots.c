@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 void sendSoundStopCommand(s32);
 extern s32 gSfxLayerVoices[];
 extern s32 gVoiceSoundBase[2];
@@ -23,3 +23,4 @@ extern s32 gSfxEventFlags[2];
         }
     }
 }
+

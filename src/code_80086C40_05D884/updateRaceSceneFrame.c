@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 extern float gFrameDeltaSec;
 void func_8007F7F8(void);
 void updateSlots(void);
@@ -49,3 +49,4 @@ extern s32 gPlayMode;
         spawnSceneActors();
     }
 }
+

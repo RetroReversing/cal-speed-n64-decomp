@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 void mulMat3Vec3(void *, void *, void *);
 f32 sqrtf(f32);
 
@@ -39,3 +39,4 @@ f32 sqrtf(f32);
     *(f32 *)((s8 *)partner + 0x120) = *(f32 *)((s8 *)partner + 0x120) - pushLocal[1];
     *(f32 *)((s8 *)partner + 0x124) = *(f32 *)((s8 *)partner + 0x124) - pushLocal[2];
 }
+

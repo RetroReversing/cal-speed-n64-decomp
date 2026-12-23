@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 extern short gStickTrimLimitX;
 extern short gStickTrimX;
 extern short gStickTrimLimitY;
@@ -30,3 +30,4 @@ extern volatile u8 gPadStickY[];
         padButtons++;
     } while (offset < 8);
 }
+

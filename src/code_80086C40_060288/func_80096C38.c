@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 typedef struct {
     char name[12];
     u32 time;
@@ -225,3 +225,4 @@ void func_80096C38(void) {
     }
     updateRaceIntro(1, 0, gColorIndex);
 }
+

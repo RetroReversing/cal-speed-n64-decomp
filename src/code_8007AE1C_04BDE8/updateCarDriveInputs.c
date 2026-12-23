@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 extern f64 gSteerDeadzone;
 extern s8 gTurboActive;
@@ -88,3 +88,4 @@ extern s32 gPlayMode;
         M2C_FIELD(car, f32 *, 0x3F8 + wheelIndex * 4) = (f32) (-M2C_FIELD(car, f32 *, 0x424 + wheelIndex * 4) * M2C_FIELD(car, f32 *, 0x41C) * wheelSlipScale);
     }
 }
+

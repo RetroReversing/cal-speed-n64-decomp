@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 s32 refreshObjectAnimations();
 s16 findAssetIndexByName();
 extern s32 gNamePtrTable;
@@ -38,3 +38,4 @@ extern u8 gBankCount;
     }
     refreshObjectAnimations();
 }
+

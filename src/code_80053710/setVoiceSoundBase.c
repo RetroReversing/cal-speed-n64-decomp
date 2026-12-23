@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 s32 acquireSoundCmdLock();
 s32 wakeSoundThread();
 s32 pushSoundCommand();
@@ -13,3 +13,5 @@ extern char *gVoiceSoundBase[];
   gVoiceSoundBase[voice] = ((long long) base) + ((voice * 9) + 1);
   wakeSoundThread();
 }
+
+

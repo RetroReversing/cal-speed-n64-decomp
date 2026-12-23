@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 typedef struct RacerModel {
     u8 pad0[0x5C];
     void *parts[4];
@@ -198,3 +198,4 @@ void func_8009A300(Racer *p) {
     p->arr448[1] = 0;
     p->arr448[2] = 0;
 }
+

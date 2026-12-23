@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 s32 func_8005D1C8(s32);
 void initSaveSlotList(void);
 void refreshSaveSlotMenu(void);
@@ -40,3 +40,4 @@ extern u16 gPadButtons;
         }
     }
 }
+

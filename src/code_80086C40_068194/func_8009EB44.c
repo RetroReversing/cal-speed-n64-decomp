@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 typedef struct {
     u8 pad0[0x14];
     s32 w14;
@@ -211,3 +211,4 @@ void func_8009EB44(void) {
     gSlotBatchStep = 0;
     gEmptySlotCursor = 0;
 }
+

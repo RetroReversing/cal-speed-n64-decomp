@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 typedef struct {
     f32 x, y, z;
 } Vec3f;
@@ -152,3 +152,4 @@ void updateRacerRecord(RacerTask *task, s16 active) {
     }
     setSlotObjEntries(task->slot, 4, (f32 *) &cornerBuf, -2, gRecordDrawParams, 0);
 }
+

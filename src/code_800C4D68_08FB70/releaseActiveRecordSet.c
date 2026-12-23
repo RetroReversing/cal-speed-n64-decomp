@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 void releaseRecordKeepLink(s16 recordId);
 typedef struct { s32 active; s16 id; s16 pad; s32 rest[3]; } Rec;
 extern Rec gRecordSets[][8];
@@ -15,3 +15,4 @@ extern s32 gActiveRecordSet;
         }
     }
 }
+

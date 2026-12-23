@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 extern s32 clearSoundSlot(s32 *);
 extern s32 clearPlayerSoundSlots(s16);
 extern s32 setSinglePlayerSoundLevel(s16, s16);
@@ -31,3 +31,4 @@ void stopPlayerSounds(s16 player) {
     }
     clearPlayerSoundSlots(player);
 }
+

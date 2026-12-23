@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 void setActorFrameIndex(void *actor, s32 index);
 u8 setActorFlagAndRefresh(void *actor, s32 value);
 extern u8 gAnimGroupTable[][8];
@@ -35,3 +35,4 @@ extern s32 gPlayMode;
     }
     return 1;
 }
+

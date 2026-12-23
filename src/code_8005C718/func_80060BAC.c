@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 typedef struct { s32 idx[8]; u32 key[8]; } SortBuf;
 typedef struct { u8 pad0[0x10]; s16 rank; u8 pad12; u8 b13; u8 b14; u8 b15; u8 pad16[2]; } Entry;
 typedef struct { Entry e[8]; } Block;
@@ -170,3 +170,4 @@ void func_80060BAC(s8 *arg0, s32 arg1, u8 *arg2) {
         break;
     }
 }
+

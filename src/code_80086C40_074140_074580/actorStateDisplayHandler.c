@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 void refreshActorDisplay(void *);
 extern s32 D_800AD578;
 typedef struct { u8 pad0[0xE]; s16 unkE; u8 pad10[0x1C]; u32 state; } Obj800AAF30;

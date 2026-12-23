@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 typedef struct { f32 m[9]; } Mtx3f;
 void scaleMatrix3x3(f32 *, f32 *, f32);
 void rotateObjectByAngles(f32 *, f32 *);
@@ -48,3 +48,4 @@ extern char gBankEntries[];
         entry[11] = motion[2];
     }
 }
+

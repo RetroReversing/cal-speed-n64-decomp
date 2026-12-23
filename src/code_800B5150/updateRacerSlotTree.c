@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 typedef struct { s32 value; s32 parts[4]; s8 pad[0xC4]; s32 slots[4]; } SlotRoot;
 typedef struct { s32 slot; s8 pad[0x1AE]; s8 b1B2; s8 pad2[0x115]; } RacerRec;
 typedef struct { s8 mode; s8 pad[0x8B3]; } ModeRec;

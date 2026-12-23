@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 /* Converts the top three rows of a 4-wide float matrix into the N64 fixed-point layout, packing each value's integer and fraction halves into s32 words, then sets the bottom row to 0 0 0 1. */
 void matrixFloatToFixed(f32 src[][4], s32 *dst) {
     s32 row;

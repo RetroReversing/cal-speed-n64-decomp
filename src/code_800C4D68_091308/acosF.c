@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -23,3 +23,4 @@ M2C_UNK asinAcosCore(s32, M2C_UNK);                     /* extern */
 /* Arccosine of a value in [-1, 1], as an angle in radians; wraps the shared arc routine in its second mode, like asinF does in its first. */ void acosF(s32 cosValue) {
     asinAcosCore(cosValue, 1);
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -24,3 +24,4 @@ extern f32 gGameTime;
 /* Adds the load-done time stored at offset 0x40 of gLoadDoneQueue to gGameTime. */ void accumulateLoadTime(void) {
     gGameTime += M2C_FIELD(&gLoadDoneQueue, f32 *, 0x40);
 }
+

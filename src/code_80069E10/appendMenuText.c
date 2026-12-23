@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 /* Appends src to the menu text buffer dst and returns the buffer's start. A buffer is either a 0-terminated string or a 0xFF-prefixed list of (0, char) byte pairs ended by 0, 0; if either side is a pair list the result is a pair list. */
 u8 *appendMenuText(u8 *dst, const u8 *src) {
     u8 pairBuf[256];

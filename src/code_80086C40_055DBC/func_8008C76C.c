@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 typedef struct {
     u8 slot;
     u8 pad[3];
@@ -156,3 +156,4 @@ void func_8008C76C(s32 arg0) {
         gLoadValues[i] = gLoadValues[0];
     }
 }
+

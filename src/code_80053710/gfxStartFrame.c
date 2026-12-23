@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -75,3 +75,4 @@ typedef struct { s32 f0; s32 f4; s32 f8; s32 fC; s32 f10; s32 f14; } GfxDLWords;
         rdpEnableModes(1);
     }
 }
+

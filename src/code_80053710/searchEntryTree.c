@@ -1,5 +1,5 @@
-#include "common_local_source_206158430646.h"
-
+#include "decompdecomp_sync_b98ab7828f411fd1dc95.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -30,3 +30,4 @@ typedef struct {
     gCurrentEntry = (((Rec_func_8005913C_arg0 *) owner)->m4);
     searchTableNode(M2C_FIELD((((Rec_func_8005913C_arg0 *) owner)->m0), s32 *, 0x24), 0, key);
 }
+

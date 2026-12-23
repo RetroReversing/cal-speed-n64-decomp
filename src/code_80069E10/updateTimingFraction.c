@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 u64 osGetTime(void);
 extern u64 gTimingPeriod;
 extern f32 gTimingFraction;
@@ -15,3 +15,4 @@ extern f32 gTimingFraction;
     }
     gTimingFraction *= 2.0f;
 }
+

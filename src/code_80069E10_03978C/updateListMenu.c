@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 extern unsigned short listCursor;
 void playMenuSound();
 void releaseHeldActorAndSlot();
@@ -141,3 +141,4 @@ centredLeftX += edgeX; edgeX = centredLeftX;
     }
     return var_v0;
 }
+

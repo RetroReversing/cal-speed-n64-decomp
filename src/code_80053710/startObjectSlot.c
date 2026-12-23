@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -27,3 +27,4 @@ s32 buildSceneEntry(s32, s32, M2C_UNK, M2C_UNK, s32); /* extern */
     }
     return buildSceneEntry((M2C_FIELD(obj, s32 *, 0x24)), (M2C_FIELD(obj, s32 *, 0x24)), value, 0, 1);
 }
+

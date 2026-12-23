@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 s32 drawCursorNumber();
 s32 drawMenuLists();
@@ -26,3 +26,4 @@ extern u8 D_800E2455;
     }
     drawMenuEntries(startY, (gMenuPage * 0x1C) + D_800B3190, (gMenuPage * 0xC) + gMenuPageSecondaryEntries);
 }
+

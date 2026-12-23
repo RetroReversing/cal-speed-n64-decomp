@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 /* Steps the 1..4 level stored at state+0x720 down or up from the input buttons (decrement mask at input+0x14, increment mask at input+0x12), clamped to that range. */
 void stepLevelFromInput(u8 *state, u8 *input) {
     u16 buttons;

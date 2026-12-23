@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 extern void func_8006C490(void);
 extern double D_800D2AC8;
 /* Scales the 4x4 float matrix mtx by 1.0 / w, where w is the dot product of the vector vec

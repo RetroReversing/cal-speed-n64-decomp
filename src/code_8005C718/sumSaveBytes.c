@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 /* Returns the low 8 bits of the sum of the size bytes at data (save checksum helper). */ s32 sumSaveBytes(u8 *data, s32 size) {
     s32 remaining;
@@ -20,3 +20,4 @@
     }
     return sum & 0xFF;
 }
+

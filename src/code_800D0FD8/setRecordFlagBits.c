@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -22,3 +22,4 @@ extern f32 m2c_fbits;
 void setRecordFlagBits(void *record, s32 mask) {
     M2C_FIELD(record, u16 *, 2) = (u16) (M2C_FIELD(record, u16 *, 2) | mask);
 }
+

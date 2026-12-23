@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 extern u16 gPadButtons;
 typedef struct { u8 b0; u8 flags; u8 rest[0x5DA]; } SaveEntry;
 typedef struct { u8 hdr[0x5A0]; SaveEntry e[5]; u8 pad[0x14]; } SaveSlot;

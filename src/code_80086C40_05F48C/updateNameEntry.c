@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 char *strcpy(char *dest, const char *src);
 s32 func_8000E0D8(u8 *str);
 void func_8006B180(s32 color);
@@ -166,3 +166,4 @@ extern char gNameSpcLabel[];
     }
     return 0;
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 void copyMatrix3x3(void *, void *);
 s32 findQuadNode(s32, s32, s32, s16 *, void *);
 void splitRunTableByValue(void *, s32, u16 *, u16);
@@ -87,3 +87,4 @@ typedef struct {
     }
     return 0;
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 void *memset(void *dst, int value, unsigned int count);
 
 typedef struct {
@@ -112,3 +112,4 @@ void func_800596FC(KeyAnim *anim, f32 t, Key *keys, KeyVals *out) {
         out->v[j] = k0->vals.v[j] * h1 + k1->vals.v[j] * h2 + tin * h3 + tout * h4;
     }
 }
+

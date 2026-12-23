@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 void *memcpy(void *, const void *, u32);
 u8 *copyBoundedString(u8 *, u8 *, s32);
 s32 binarySearch(u8 *, s32, s32, s32, s32 *);
@@ -41,3 +41,4 @@ extern DefaultName D_800DD5A0;
     }
     return (-((foundAddr - gSlotAuxTable[i].m0) * 0x55555555) >> 3) | (i << 0xA);
 }
+

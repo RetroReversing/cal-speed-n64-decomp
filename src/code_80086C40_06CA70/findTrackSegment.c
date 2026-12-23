@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 s32 addPathSlot(s32, s32);
 extern s32 gTrackSlots;
 typedef struct { s16 a; s8 pad2[8]; s16 arr[0x23]; } Row;
@@ -39,3 +39,4 @@ s32 findTrackSegment(s32 node, s32 progress, s32 *outIndex, s32 depth) {
     p = (s16 *)((node << 4) + gTrackSlots);
     return findTrackSegment(*(s8 *)p, *(u16 *)((s8 *)p + 2), outIndex, depth + 1) & 0xFF;
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 void setSlotAnimFrame();
 s32 getAnimFrameEntry();
 s32 setSlotFlagBit();
@@ -53,3 +53,4 @@ void updateSlotEntry(void *slot, s32 flags) {
     slotOff = *(s32 *)((char *)slot + 8) * 0x38;
     *(s32 *)(gSlotTable + slotOff) &= ~0xC00;
 }
+

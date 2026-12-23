@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 void markSaveRange(s32 addr, s32 size);
 s32 randomUpTo(s32 maxValue);
 extern u8 gColorMapMode0[];

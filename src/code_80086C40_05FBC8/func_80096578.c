@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 s16 getCenteredTextX(s32, s16);
 s16 getActiveEntryAdvance(void);
 void applyValueByMode(s16, s16, s32);
@@ -145,3 +145,4 @@ s32 func_80096578(void) {
     }
     return 0;
 }
+

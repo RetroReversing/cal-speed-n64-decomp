@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 extern s16 gBoundsMin[];
 extern s16 D_800EC8CE;
 extern s16 D_800EC8D0;
@@ -34,3 +34,4 @@ extern u16 gBoundsVertCount;
 
     }
 }
+

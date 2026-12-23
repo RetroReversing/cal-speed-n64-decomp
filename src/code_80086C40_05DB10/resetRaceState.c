@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 void playMenuSound(s32);
 void queueMessage40(void);
 void probeControllerPaks(void);
@@ -58,3 +58,4 @@ extern s32 gPlayMode;
     }
     D_800F85A1 = 1;
 }
+

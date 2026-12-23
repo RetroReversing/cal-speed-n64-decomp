@@ -1,5 +1,5 @@
-#include "common_local_source_206158431587.h"
-
+#include "decompdecomp_sync_b98ab7828f411fd1dc95.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -29,3 +29,4 @@ extern s32 gNextEntryIndex;
     setEntryVectors(index, vecA, vecB, value);
     return index;
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 void updateCarSlots(s32, s32);
 void setMenuSlotsForState(s32);
 void *spawnActor(void *, s32, s32);
@@ -296,3 +296,4 @@ void func_800898DC(s32 arg0) {
         }
     }
 }
+

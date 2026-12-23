@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 void playMenuSound(s32);
 void pollSaveSlotChanges(void);
 void func_80068730(s32);
@@ -42,3 +42,4 @@ block_9:
         func_80068730(nextState);
     }
 }
+

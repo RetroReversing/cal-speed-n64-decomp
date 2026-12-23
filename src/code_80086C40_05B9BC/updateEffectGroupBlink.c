@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 typedef struct {
     s32 unk0;
     s16 unk4;
@@ -38,3 +38,4 @@ f32 randomFloat(f32 range);
         }
     }
 }
+

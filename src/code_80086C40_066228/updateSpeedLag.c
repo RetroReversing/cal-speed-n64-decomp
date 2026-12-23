@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 extern f32 lagOffset[];
 extern f32 lagVelocity[];
 extern s8 D_80141B5D;
@@ -50,3 +50,4 @@ void updateSpeedLag(void *car, f32 speed) {
     *(f32 *)((s8 *)car + 0x71C) = lagVelocity[idx];
     *(f32 *)((s8 *)car + 0x718) = lagOffset[idx];
 }
+

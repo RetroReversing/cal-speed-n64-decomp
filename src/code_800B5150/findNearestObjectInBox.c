@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 typedef struct {
     char pad0[0x34];
     f32 f34;
@@ -56,3 +56,4 @@ void findNearestObjectInBox(Obj *arg0, f32 *arg1, s32 *arg2, f32 *arg3, s32 *arg
         }
     }
 }
+

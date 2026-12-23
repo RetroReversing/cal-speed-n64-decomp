@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 void setActorFrameIndex(void *actor, s32 index);
 u8 setActorFlagAndRefresh(void *actor, s32 value);
 extern s8 gColorIndex;
@@ -40,3 +40,4 @@ extern u8 D_8014B7A0[];
     }
     return 1;
 }
+

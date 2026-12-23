@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 s32 func_8000BD40();
 void pakMutexLock();
 void pakMutexUnlock();
@@ -103,3 +103,4 @@ read:
     }
     return 0;
 }
+

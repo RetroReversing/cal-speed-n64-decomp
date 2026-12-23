@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 typedef struct Client {
     struct Client *next;
     void *msgQ;
@@ -104,3 +104,4 @@ extern volatile s32 gRacerReadyBlock;
         }
     }
 }
+

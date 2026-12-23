@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 typedef struct { u32 w0; u32 w1; } Gfx;
 typedef struct { u8 pad[0x10]; u8 first; u8 last; u8 pad2[2]; void *tlut; } Pal;
 extern u8 gLastTaskTicks[];

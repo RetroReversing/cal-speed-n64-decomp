@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 typedef struct Car {
     u8 pad0[0xE8];
     f32 corners[4][3];
@@ -132,3 +132,4 @@ void func_8007B18C(Car *car) {
         }
     }
 }
+

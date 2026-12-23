@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 s32 strcmp(u8 *s1, u8 *s2);
 void encodeMenuText(u8 *dst, u8 *src, u8 n);
 void drawMenuLists(s32 arg0, s32 *arg1, s32 *arg2, s32 *arg3, u8 arg4);
@@ -40,3 +40,4 @@ extern s32 nextMenuState;
     itemList[itemIndex] = NULL;
     drawMenuLists((D_800E2455 == 0 || gDeleteConfirmOpen != 0) ? 0x5F : 0x7A, (s32 *)itemList, 0, gMenuToggleValues[gMenuPage], deleteConfirmToggle);
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 typedef struct AudioInfo_s {
     s16 *data;
     u8 pad[0x74];
@@ -251,3 +251,4 @@ void func_80056FC4(void *arg) {
     }
     alClose(am.g);
 }
+

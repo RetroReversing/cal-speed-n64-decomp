@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 void resetStateFlags(void);
 void resetRaceTiming(void);
 void func_8006E2F4(void);
@@ -29,3 +29,4 @@ extern volatile s32 gMainLoopFrames;
         gMainLoopFrames++;
     }
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 extern u8 saveSlotBuffers[];
 extern u8 gColorLookupTable[];
 extern s32 rowHeight;
@@ -69,3 +69,4 @@ extern u16 gPadButtons;
         }
     }
 }
+

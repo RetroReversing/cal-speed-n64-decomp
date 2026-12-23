@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 typedef struct { f32 x, y, z; } Vec3f;
 typedef struct { f32 m[4][3]; } Mtx43;
 typedef struct { f32 x, y, z; s16 w, h; s32 value; } SlotEnt;
@@ -84,3 +84,4 @@ void func_80097DD8(void) {
         }
     }
 }
+

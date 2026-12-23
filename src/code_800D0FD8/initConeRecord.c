@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -52,3 +52,4 @@ extern f32 D_80142764;
     setPackedHalfwordAlt(((M2C_FIELD(record, u8 *, 0x52) >> 2) & 0x3E) | colorBitsAlt | 1);
     return record;
 }
+

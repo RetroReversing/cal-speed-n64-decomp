@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 s32 func_80097B60();
 s32 spawnActorBatch();
 extern char D_800D8480[];
@@ -49,3 +49,4 @@ block_end:
         gAnimGroupDirty = 0;
     }
 }
+

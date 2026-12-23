@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 typedef struct {
     s32 used;
     s32 pad;
@@ -149,3 +149,4 @@ s32 func_800A9B54(void) {
     }
     return 0;
 }
+

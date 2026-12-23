@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 /* Takes a free slot from the wheel spray pool (50 entries of 0x28 bytes), fills in its position, velocity, speed and lifetime, and returns it. Returns NULL if the pool is full. */
 f32 sqrtf(f32);
 s32 allocSlotObj(s32, s32, s32, s32 *, s32);

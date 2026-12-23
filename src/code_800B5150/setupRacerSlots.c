@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 s32 func_8000E0FC();
 s32 func_800BA8C4();
 void *findNumberedAsset();
@@ -40,3 +40,4 @@ extern Entry gRacerEntries[];
     clearSlotTreeFlags(*(u32 *)(gRacerSlotRoots + (racer * 0xE8)), 1, treeFlag);
     updateRacerPartTransforms(racer, partMode);
 }
+

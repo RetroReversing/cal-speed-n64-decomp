@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 u8 setActiveEntryIndex(u8);
 s16 getCenteredTextX(s32, s32);
 void applyValueByMode(s16, s16, s32);
@@ -56,3 +56,4 @@ extern s32 nextMenuState;
         rowY += 0x1E;
     } while (0); } if (index < 4) goto loop_1;
 }
+

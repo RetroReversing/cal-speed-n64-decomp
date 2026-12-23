@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 s32 createSlotAndNotify(s32, s32, s16, s32);
 s32 spawnSlot(s32, s32, s16, s16, s32);
 void *lookupObjectName(void *, s32 *, s32 *);
@@ -89,3 +89,4 @@ typedef struct {
         cur = (cur->next >= 0) ? (Obj *) (gObjectPool + cur->next * 0x64) : NULL;
     }
 }
+

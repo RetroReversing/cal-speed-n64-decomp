@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 typedef struct {
     u8 pad0[0xE];
     s16 tint;
@@ -55,3 +55,4 @@ s32 func_800A8790(TintActor *actor) {
     refreshActorDisplay(actor);
     return 1;
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 f32 vec3Length(f32 *);
 void mulMat3Vec3(f32 *, f32 *, f32 *);
 f32 dotVec3MtxRow1(f32 *, f32 *);
@@ -188,3 +188,4 @@ void func_800AFAFC(u8 *arg0, f32 *arg1, f32 *arg2, f32 *arg3, s32 arg4) {
         arg2[2] = arg1[2];
     }
 }
+

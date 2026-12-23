@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 void setActorAsset(void *actor, s32 name, s32 load);
 /* Sets the actor's state, then loads the asset name for that state from the variadic list (the last name if the state is past the end). */
 s32 setActorStateAsset(void *actor, s32 state, s32 assetCount, ...) {

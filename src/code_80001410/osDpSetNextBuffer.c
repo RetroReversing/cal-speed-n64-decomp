@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 /* identical to func_800872D0 in monopoly (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osDpSetNextBuffer in O.D.T (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osDpSetNextBuffer in NHL 99 (local match library) (matched), with its names changed by decompdecomp */
@@ -604,3 +604,4 @@ extern void* __printfunc;
     (*(vu32*)((u32)((0x04100000 + 0x04))|0xA0000000)=(u32)(osVirtualToPhysical(bufPtr) + size));
     return 0;
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 typedef struct { s16 x; s16 y; s16 z; u8 speed; u8 pad7; } PathPoint;
 typedef struct { u16 count; s16 pad2; PathPoint *points; } TrackPath;
 typedef struct { u16 flags; s16 time[2]; s16 unk6; s16 start[4]; u8 pad10[0x50 - 0x10]; } TrackSlot;
@@ -84,3 +84,4 @@ void func_800A2504(void) {
     } while (seg != gTrackData.markerSegment);
     gTrackData.slots[gTrackData.markerSegment].time[1] += t / 30.0f;
 }
+

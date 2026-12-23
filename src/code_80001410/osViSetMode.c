@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 /* adapted from similar verified C in osViSetMode in V-RALLY-PAL (matched), with its names changed by decompdecomp */
 s32 __osDisableInt();
 s32 __osRestoreInt();
@@ -24,3 +24,4 @@ extern void *__osViCurr;
   *((s32 *) (viCtx + 0xC)) = (s32) (*((s32 *) (((char *) (*modeSlot)) + 4)));
   __osRestoreInt(savedInt, modePtr);
 }
+

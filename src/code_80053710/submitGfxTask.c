@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 extern u64 gRspUcode[];
 extern u64 gRspUcodeData[];
 typedef struct { u32 w0, w1; } Gfx;
@@ -122,3 +122,4 @@ void submitGfxTask(Task *task) {
     }
     updateStickTrim();
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 extern u8 gDeleteConfirmOpen;
 extern u16 gPadButtons;
 extern f32 deleteConfirmToggle;
@@ -14,3 +14,4 @@ void handleOptionMenuButtons(s32);
     }
     handleOptionMenuButtons(0);
 }
+

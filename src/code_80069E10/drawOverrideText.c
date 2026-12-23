@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 extern s16 gStickTrimLimitX;
 extern s16 gStickTrimLimitY;
 void rdpEnableModes();
@@ -137,3 +137,4 @@ extern Font D_80069D74[];
         }
     }
 }
+

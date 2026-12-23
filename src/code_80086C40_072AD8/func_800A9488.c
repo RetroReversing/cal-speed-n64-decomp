@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 typedef struct {
     s32 tint;
     u8 pad[0x40];
@@ -132,3 +132,4 @@ void func_800A9488(void) {
         applyValueByMode(getCenteredTextX(buf, ((i == 0) && (playerCount >= 2)) ? y + 0x5A : y + 0x42), gHudTintObj->x + 0x29, buf);
     }
 }
+

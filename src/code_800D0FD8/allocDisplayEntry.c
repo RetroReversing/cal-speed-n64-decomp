@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 extern char gDisplayEntries[];
 extern char gActorSlotTable[];
 extern s32 gActorSlotPeak;
@@ -38,3 +38,4 @@ s32 allocDisplayEntry(s32 kind, s32 arg1, s32 arg2, s32 x, s32 y, s32 width, s32
     *(s8 *)(entry + 0x15) = 0;
     return i;
 }
+

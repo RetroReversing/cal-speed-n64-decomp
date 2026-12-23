@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 /* Flips the sign of the 4-float quaternion quat when that gives the closer match to ref, so the two describe the shortest rotation. */ void alignQuatSign(s32 ref, s32 quat) {
     f32 *elemPtr;
@@ -41,3 +41,4 @@
         } while (nextI2 < 4);
     }
 }
+

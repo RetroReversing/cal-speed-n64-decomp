@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 f64 modfD(f64 x, f64 *iptr);
 void *roundDecimalDigits(f64 value, s32 *exponent, void *bufStart, u8 *digitEnd, u8 digitChar, u8 *signChar);
 char *writeExponent();
@@ -161,3 +161,4 @@ eformat:
     }
     return t - startp;
 }
+

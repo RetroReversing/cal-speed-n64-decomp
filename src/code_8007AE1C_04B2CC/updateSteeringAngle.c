@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 f32 clampScaledValue(s32, f32, f32); /* matched callee */
 extern s8 gMirrorMode;
 
@@ -47,3 +47,4 @@ extern s8 gMirrorMode;
     }
     *(f32 *)((s8 *)racer + 0x710) = steer;
 }
+

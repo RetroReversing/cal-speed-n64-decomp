@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 s32 findAssetIndexByName(void *a0, s32 a1, s8 a2, s32 a3);
 s16 allocSlot(s32 a0, void *a1, s32 a2, s32 a3, s32 a4);
 void updateBankEntryMotion(f32 a0);
@@ -26,3 +26,4 @@ extern u8 gBankCount;
     } while (i < 0xCU);
     updateBankEntryMotion(0.0f);
 }
+

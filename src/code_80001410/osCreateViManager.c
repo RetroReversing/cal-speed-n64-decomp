@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 /* identical to func_80060A60 in NITRO64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8008F350 in ROAD RASH 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osCreateViManager in NASCAR 99 (local match library) (matched), with its names changed by decompdecomp */
@@ -93,3 +93,4 @@ static void viMgrMain(void *arg);
         osSetThreadPri(0, savedPri);
     }
 }
+

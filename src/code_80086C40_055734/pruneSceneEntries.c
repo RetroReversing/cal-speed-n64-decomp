@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 s32 clearSceneCounters(void);
 extern u32 D_800E4584[];
 extern u32 gPoolAllocPtrSnapshot;
@@ -33,3 +33,4 @@ extern u32 gPoolAllocPtr;
         entry += 3;
     } while (index < 25);
 }
+

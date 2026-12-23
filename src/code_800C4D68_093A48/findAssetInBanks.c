@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 u8 *copyString(u8 *, u8 *);
 s32 binarySearch(u8 *, s32, s32, s32, s32 *);
 extern u8 gBankCount;
@@ -37,3 +37,4 @@ extern IndexedRow gBankTable[];
   *packedIndex = (-((entry - gBankTable[bank].m0) * 0x55555555) >> 3) | (bank << 0xA);
   return entry;
 }
+

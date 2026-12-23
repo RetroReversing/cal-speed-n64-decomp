@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 s32 getPoolFreeBytes(void);
 s32 allocPoolBlock(s32, s32);
 typedef struct { u8 b0, b1, b2, b3, b4, b5, b6; } Rec7;
@@ -40,3 +40,4 @@ void assignLoadBlock(s32 id, s32 kind, s32 presetBlock) {
         gLoadBlocks[id].m14 = allocPoolBlock(0x200, 0);
     }
 }
+

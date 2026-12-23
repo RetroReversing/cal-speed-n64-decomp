@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 s32 osSetIntMask(s32);
 extern s32 osTvType;
 extern volatile f32 gGameTimeShadow;
@@ -19,3 +19,4 @@ extern volatile f32 gGameTime;
     gGameTimeShadow = gGameTime;
     osSetIntMask(savedIntMask);
 }
+

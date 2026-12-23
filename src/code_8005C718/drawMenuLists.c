@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -70,3 +70,4 @@ extern u8 D_800E2455;
     func_8006B180((-(firstFooterSelected == 0) & 0x13) | 1);
     applyValueByMode(getRightAlignedTextX(footerValues[1], baseX - 0xA), (s16) y, footerValues[1]);
 }
+

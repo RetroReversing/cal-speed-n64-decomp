@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 /* draft from the matched look-alike copyRecordWord (100% similar), tried by autopilot */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -24,3 +24,4 @@ extern M2C_UNK gRecordTable;
 /* Stores *value into the 32-bit field of the slot record table entry for slotIndex (14-byte records). */ void storeSlotRecordValue(s16 slotIndex, s32 *value) {
     *(&gRecordTable + slotIndex * 0xe) = *value;
 }
+

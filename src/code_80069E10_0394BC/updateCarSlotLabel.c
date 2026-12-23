@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 void refreshActorDisplay(void *);
 u8 setActorFlagAndRefresh(void *, s32);
 void setActorFrameRect(void *, s32, s32, s32);
@@ -60,3 +60,4 @@ extern s8 D_80020ACA;
     refreshActorDisplay(actor);
     return 1;
 }
+

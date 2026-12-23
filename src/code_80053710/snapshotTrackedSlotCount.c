@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 /* identical to func_80001570 in Donald Duck Goin' Qu (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8000C3C8 in MarioParty2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80001560 in Rayman 2 (local match library) (matched), with its names changed by decompdecomp */
@@ -11,3 +11,4 @@ extern s32 gTrackedSlotCountSnapshot;
 /* Copies the current tracked slot count into gTrackedSlotCountSnapshot. */ void snapshotTrackedSlotCount(void) {
     gTrackedSlotCountSnapshot = gTrackedSlotCount;
 }
+

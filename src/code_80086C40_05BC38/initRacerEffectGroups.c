@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 void *memcpy(void *, const void *, u32);
 
 typedef struct {
@@ -93,3 +93,4 @@ void initRacerEffectGroups(void) {
         }
     }
 }
+

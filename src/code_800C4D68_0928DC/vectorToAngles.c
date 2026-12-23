@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 f32 asinF(f32);
 f32 angleAtan2(f32, f32);
 
@@ -11,3 +11,4 @@ f32 angleAtan2(f32, f32);
         *yawOut = angleAtan2(-*(f32 *)((s8 *)vec + 0), *(f32 *)((s8 *)vec + 8));
     }
 }
+

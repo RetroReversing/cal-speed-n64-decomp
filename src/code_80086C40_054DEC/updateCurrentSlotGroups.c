@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 /* identical to func_8012F714 in WWF No Mercy (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8004296C in WWF War Zone (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8003460C in Rayman 2 (local match library) (matched), with its names changed by decompdecomp */
@@ -32,3 +32,4 @@ s32 findSlotById();                    /* extern */
 /* Looks up the current slot's id and updates its slot groups. */ void updateCurrentSlotGroups(void) {
     updateSlotGroups(findSlotById());
 }
+

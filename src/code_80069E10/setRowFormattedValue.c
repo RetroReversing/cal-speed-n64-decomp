@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 typedef char *va_list;
 #define va_start(ap, last) (ap = (va_list) __builtin_next_arg(last))
 #define va_end(ap)
@@ -15,3 +15,4 @@ void applyRowValue(s16, s16, s32, u8 *);
     vsprintfCore(text, format, argList);
     applyRowValue(x, y, value, text);
 }
+

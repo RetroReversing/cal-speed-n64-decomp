@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 extern void updateImpactSensor(s32, void *, f32);
 
 /* Runs the impact sensor update for the four wheel vectors and one extra vector in a racer, each with a 10000.0 limit. */ void updateRacerImpactSensors(s32 racer) {
@@ -12,3 +12,4 @@ extern void updateImpactSensor(s32, void *, f32);
     }
     updateImpactSensor(4, (u8 *)racer + 0x128, 10000.0f);
 }
+

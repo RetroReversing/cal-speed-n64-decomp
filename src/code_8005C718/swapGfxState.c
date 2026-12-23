@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 extern s32 D_800F8024;
 extern s32 gfxBufferIndex;
 extern s32 gfxViewportMinY;
@@ -95,3 +95,4 @@ typedef struct {
     *bytePtr = saved->b38;
     saved->b38 = savedByte;
 }
+

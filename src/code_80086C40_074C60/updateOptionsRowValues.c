@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 #define FIELD16(off) (*(u16 *)((u8 *)D_800AD718 + (off)))
 u8 setActiveEntryIndex(u8 arg0);
 s16 getCenteredTextX(s32 arg0, s32 arg1);
@@ -165,3 +165,5 @@ inline static s32 inline_fn(s32 arg0, s8 arg1)
 
   applyValueByMode(getCenteredTextX((s32) sp10, (s16) (FIELD16(0x4E) + 0x39)), (s16) (FIELD16(0x50) + 0xF), (s32) sp10);
 }
+
+

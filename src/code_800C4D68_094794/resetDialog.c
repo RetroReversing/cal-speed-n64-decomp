@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 /* identical to discardDoubleToInt64B (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -24,3 +24,4 @@ M2C_UNK dialogInit();                            /* extern */
 /* Resets the dialog system by calling dialogInit; called from resetGameSubsystems. */ void resetDialog(void) {
     dialogInit();
 }
+

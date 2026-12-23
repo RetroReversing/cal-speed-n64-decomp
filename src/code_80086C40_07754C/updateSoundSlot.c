@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 extern f32 gRacerSoundSpeed;
 extern s32 gSoundSlotFade[];
 extern f32 gSoundSlotVolume[];
@@ -22,3 +22,4 @@ extern f32 gSoundSlotPitch[];
     }
     gSoundSlotVolume[slot] = (f32)(volume & 0x7FFF);
 }
+

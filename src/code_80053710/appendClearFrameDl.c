@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 typedef struct {
     u32 w0;
     u32 w1;
@@ -37,3 +37,4 @@ void appendClearFrameDl(u16 fillColor) {
     cmd->w0 = 0xE7000000;
     cmd->w1 = 0;
 }
+

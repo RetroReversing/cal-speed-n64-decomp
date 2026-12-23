@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 extern s32 D_8001FF68;
 extern s32 gfxViewportMinY;
 extern s32 gfxViewportMaxX;
@@ -90,3 +90,4 @@ void func_8005C718(s32 x0, s32 y0, s32 x1, s32 y1, s32 s, s32 t) {
         }
     }
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 typedef struct {
     f32 max;
     f32 vec[3];
@@ -253,3 +253,4 @@ void func_8007DCF4(s16 arg0) {
         }
     }
 }
+

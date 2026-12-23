@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 extern u16 gColorSelect;
 extern u8 gColorIndex;
 extern u8 gGroupRacerIndex;
@@ -36,3 +36,4 @@ void setRacerColorAndReset(s32 arg0) {
     D_8013482D = 2;
     gGroupRacerIndex = leadPlayerSlot;
 }
+

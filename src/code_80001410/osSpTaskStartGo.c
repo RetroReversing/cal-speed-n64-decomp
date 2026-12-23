@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 /* identical to func_8007410C in Bust A Move 2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800A1BAC in Bust A Move '99 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osSpTaskStartGo in A Bug's Life (local match library) (matched), with its names changed by decompdecomp */
@@ -25,3 +25,4 @@ void spWriteStatus(u32 value);
     } while (spIsBusy() != 0);
     spWriteStatus(0x125);
 }
+

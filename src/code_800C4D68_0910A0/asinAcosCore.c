@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 f32 sqrtf(f32);
 extern f32 gArcOffsetsPos[];
 extern f32 gArcOffsetsNeg[];
@@ -43,3 +43,4 @@ f32 asinAcosCore(f32 x, s32 wantAcos) {
     }
     return value;
 }
+

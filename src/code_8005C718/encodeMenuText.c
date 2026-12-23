@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 extern u16 gMenuGlyphTable[];
 
 /* Converts a menu string to glyph codes via gMenuGlyphTable, dropping trailing zeros; chars from 0x42 up switch the output to 16-bit glyphs behind a 0xFF marker, and the result is zero-terminated. */ void encodeMenuText(u8 *out, u8 *text, u8 length) {
@@ -41,3 +41,4 @@ extern u16 gMenuGlyphTable[];
     }
     out[pos] = 0;
 }
+

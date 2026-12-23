@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 typedef struct { s32 a; s32 b; } __attribute__((packed)) Pk8;
 extern Pk8 gDefaultSaveName;
 extern char saveSlotBuffers[];

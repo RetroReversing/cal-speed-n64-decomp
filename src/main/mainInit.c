@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 void osScAddClient();
 void osCreateMesgQueue();
 s32 osRecvMesg();
@@ -57,3 +57,4 @@ extern char D_800DD620[];
     osRecvMesg(D_800200F8, 0, 1);
     mainThreadLoop(arg0);
 }
+

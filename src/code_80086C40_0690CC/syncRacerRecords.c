@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 void copyMatrix3x3(f32 *src, f32 *dst);
 void multiplyVec3ByMat3(f32 *src, f32 *dst, f32 *mat);
 void osStartThread(void *);
@@ -257,3 +257,4 @@ extern char D_8016D768[];
     }
     osStartThread(D_8016D768);
 }
+

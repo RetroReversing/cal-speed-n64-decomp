@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 typedef struct DmaLink {
     struct DmaLink *next;
     struct DmaLink *prev;
@@ -78,3 +78,4 @@ s32 getDmaCacheAddr(s32 romAddr, s32 length) {
 
     return osVirtualToPhysical(bufPtr) + offset;
 }
+

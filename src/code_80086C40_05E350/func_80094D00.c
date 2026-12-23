@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 typedef struct {
     s8 c[6];
 } Six;
@@ -111,3 +111,4 @@ void func_80094D00(void) {
     D_800EC8A0 = 0;
     D_80142738 = 3;
 }
+

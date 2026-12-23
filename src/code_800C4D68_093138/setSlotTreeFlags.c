@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 s32 getSlotFlags(s16 slotIndex);
 void setSlotFlags(s32 slotIndex, s32 flags);
 s32 getSlotChild(s32 slotIndex);
@@ -29,3 +29,4 @@ s32 getSlotSibling(s32 slotIndex);
         } while (slot != -1);
     }
 }
+

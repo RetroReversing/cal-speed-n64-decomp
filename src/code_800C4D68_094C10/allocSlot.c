@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 struct Ent {
     s32 a;
     s32 b;
@@ -63,3 +63,4 @@ void setSlotLink(s16, s16, s16);
     setSlotLink(slot, arg3, arg2);
     return slot;
 }
+
