@@ -2804,7 +2804,7 @@
 <g><title>updateCountdownFadeActor: {&#x27;matched&#x27;: 1}</title>
 <rect x="500.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800997A8: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateSpeedDigitActor: {&#x27;matched&#x27;: 1}</title>
 <rect x="510.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>updateRacerSlotActor: {&#x27;matched&#x27;: 1}</title>
@@ -2930,7 +2930,7 @@
 <g><title>countPointsToTarget: {&#x27;matched&#x27;: 1}</title>
 <rect x="120.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8009E480: {&#x27;matched&#x27;: 1}</title>
+<g><title>resolveTrackSlotOffset: {&#x27;matched&#x27;: 1}</title>
 <rect x="130.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>resolveTrackPosition: {&#x27;matched&#x27;: 1}</title>
@@ -3548,7 +3548,7 @@
 <g><title>setupSlotRecord: {&#x27;matched&#x27;: 1}</title>
 <rect x="580.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800BA8C4: {&#x27;matched&#x27;: 1}</title>
+<g><title>setupRacerSlotParts: {&#x27;matched&#x27;: 1}</title>
 <rect x="590.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>findNumberedAsset: {&#x27;matched&#x27;: 1}</title>
@@ -3725,7 +3725,7 @@
 <g><title>findNearestObjectInBox: {&#x27;matched&#x27;: 1}</title>
 <rect x="370.000" y="310" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800BFF90: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateNearestObjectFlags: {&#x27;matched&#x27;: 1}</title>
 <rect x="380.000" y="310" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>updateZoneBlend: {&#x27;matched&#x27;: 1}</title>

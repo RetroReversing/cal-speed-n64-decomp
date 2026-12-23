@@ -38,7 +38,7 @@ void copyMatrix3x3(f32 *src, f32 *dst);
 void rotateMatrixZ(f32 angle, f32 *m);
 void setYawMatrixFromDir(f32 (*m)[4]);
 void matrixFloatToFixed(f32 (*src)[4], Mtx *dst);
-void func_800BFF90(s32 view, Vec3 *pos, s32 arg2);
+void updateNearestObjectFlags(s32 view, Vec3 *pos, s32 arg2);
 s32 func_800CDE40(Gfx **gfx, Node *node, s32 view, s32 depth, s32 arg4, s32 arg5, Pal *pal, s32 arg7);
 void func_800CE61C(s32 view, Body *body, s32 pass);
 void func_80003A50(Mtx *m);
@@ -83,7 +83,7 @@ void func_800CF0B4(s32 arg0, Body *arg1) {
 
     cam = &gConeRecords[arg0];
     vp = &gDynamicGfx->vp[arg0];
-    func_800BFF90(arg0, &arg1->pos, 0);
+    updateNearestObjectFlags(arg0, &arg1->pos, 0);
     *vp = *cam->vp;
     vp->vp.vscale[0] = (s16) cam->width * 2;
     vp->vp.vscale[1] = (s16) cam->height * 2;

@@ -6906,7 +6906,7 @@
   "score_after": 883
  },
  {
-  "function": "func_800997A8",
+  "function": "updateSpeedDigitActor",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on; released unstarted. The draft does not compile as written: it uses undeclared globals (D_800EC51A, D_8016D928, D_800F8020, func_800954D0, D_80151BF8, D_800F6100) and has a broken brace nest in the switch on temp_s2. Next step: declare the globals, rewrite the temp_s2 switch as plain if/else, then compile.",
   "by": "claude-haiku-72",
   "created_at": 1797205634.440938,
@@ -6948,7 +6948,7 @@
   "score_after": 6037
  },
  {
-  "function": "func_800BA8C4",
+  "function": "setupRacerSlotParts",
   "text": "Rewrote from assembly (revision d11151ccda09f2d649e9, score 9465, 209 vs 223 insns). Call sequence and the loop match in shape: func_800BA7CC x5 (first with (D_800F85D0[arg0], arg1, -1, 0x6018, s4, 0, fp), then 4 calls with s6[0x2A], s5[0], 4, s4, 1..4, fp), func_800BA78C/74C with D_800BF3E0/E4, the 4-iteration loop with 0x50000 stride, D17F8/D17D4 with |0x2000, and CBA38 with &sp24. Remaining: frame 0x78 vs 0x58 (target saves s0-s7, fp, ra and has locals at 0x20..0x34 plus more space), the arg1 shift/sp34 placement (target keeps arg1<<16 in sp34 and s3 = sra), and the unaligned read of D_800DD2F0 (target uses lwl/lwr at 0x20 then copies to 0x24). Next step: fix the frame first by reproducing the local layout (sp34 at 0x34, sp20 at 0x20, the sp24 copy at 0x24), then match the s3/s4 register assignment (s3 = arg1, s4 = arg0 sign-extended).",
   "by": "claude-haiku-73",
   "created_at": 1797206028.1856089,
@@ -6990,7 +6990,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:04bd9d0616d3f13af52334001c64e501576d72173d4e5e2764287c258c8fe1b5"
  },
  {
-  "function": "func_8009E480",
+  "function": "resolveTrackSlotOffset",
   "text": "No match. Saved best 11819 (m2c-style draft with gotos, revision 5f277c0d876d76c3438b) is still the best. A clean structured rewrite scored 12925, and 12585 after making arg4 u8: the target loads arg4 with lbu from 0x7b($sp), so the parameter is u8. Both rewrites are structurally off: the target branches on the record flag and tail-calls with the record word. Facts: target frame 0x68, arg5 at 0x7c, arg4 at 0x78 (u8). Callees: func_8009DEAC, func_8009DF64 (matched, its prototype is u8 arg5 and u32 arg0), func_8009E064. Next step: keep the saved best's goto structure and fix only the arg4 type and the u16 loads at rec+2, +6, +0xA; then compare the first differing block around the bne $v1,$at pair.",
   "by": "claude-haiku-72",
   "created_at": 1797206276.962352,
@@ -6999,7 +6999,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:e4038de230bc8c6cfe1c559a64521dbf54cf34b28507f8400d08f1102aa835be"
  },
  {
-  "function": "func_800BFF90",
+  "function": "updateNearestObjectFlags",
   "text": "Rewrote the loop from asm (s0:s1 is a 64-bit one-hot mask, s4 is a block index 0..2 into 16-byte table entries, s6 is always 0 from the bgez delay slot so the func_800C8988 branch is dead in practice). Clean C of this shape scores 18161 (worse than saved best 10998). Two blockers: (1) the switch on D_800F779C becomes a .rodata jump table in our object, while the ROM uses a table at D_800DD490 (linker reports .rodata+0x0 and +0x40 with no ROM address); (2) target frame is 0x58 bytes with s7 holding arg2, ours is 0x50 with fp. Budget left was 3 compiles without improvement. Next step: try a local that forces 8 extra frame bytes (for example a second s32 temporary) and check whether the switch-table relocation can match, or leave the switch as an if-chain to see if the score moves below 10998.\nclean rewrite with 16-case switch, s6=0 dead branch, do-while loop; not better than saved best\nscore 18161, stack frame 0x50 vs 0x58, switch jump table relocated to .rodata",
   "by": "claude-haiku-73",
   "created_at": 1797206340.486128,
@@ -8498,7 +8498,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:fff063afe39eaddc15830bcb4f2fb35a7bf7a5eec17c677079928db78524ea93"
  },
  {
-  "function": "func_800997A8",
+  "function": "updateSpeedDigitActor",
   "text": "Best 7695 (64%) at revision 040011b54b2bb4c05afd. The m2c draft did not compile (undeclared globals, broken braces); the rewrite compiles. Verified from the assembly: v1 fields are hoisted into s0=(v1>>8)&0xF, s3=((v1>>12)&0xF)==0, s2=v1&0xF, s4=(v1>>4)&0xF before the D_800EC51A test; idx=func_800954D0[s0*0x30] (stored in s0 reg after the lbu); a1 is s16 (sign-test via a1<0, negate); the /10, /100, %10 digits are computed by magic-multiply in separate blocks, with s2==1 as the first branch and s2<2 as the next test. Shared tail: ((D_800EC51A!=1)&(idx==0)) store 0x64 at +0x10, then if (s4!=a2 || s3==0) write 0x2C and call func_800C83B4(arg0,a2,0xA,0xF). s2==3 block stores 0x6B. Tried and worse: `& 0x8000` sign test (7990), a1 as s32 (9660, 11062), hoisted magic-free rewrite. Remaining diff: the division blocks are laid out differently (target has the 0x66666667 magic for /10 in a separate block with per-block lui, we hoist the lui and compute /10 once). Next step (untested): write each digit as its own if-block (s2==1 block computes a2 with its own /10 inline, s2==0 block with its own /100, etc.) so the compiler duplicates the magic loads instead of sharing them.",
   "by": "claude-haiku-73",
   "created_at": 1797223197.186641,
@@ -9537,7 +9537,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:4dac9f95b4e30393190207ab28af899c3ef74d81358e23b763b56cca23785730"
  },
  {
-  "function": "func_800BA8C4",
+  "function": "setupRacerSlotParts",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 11284 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -fschedule-insns -fschedule-insns2 (7 functions of this project were built with it), 13261 under its own settings (the saved C: 9465); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797743319.249962,
@@ -10368,7 +10368,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:4049831c3a65404e73cea91e3edc5ed5720b4d547e00073f0ebda2f4badd542e:cd5027cffd71cb06cfb16c45d9c07e58ff9dae23a0ca62d689460c31929050b5"
  },
  {
-  "function": "func_800BA8C4",
+  "function": "setupRacerSlotParts",
   "text": "Hand-off of func_800BA8C4: best 347 (28 differing rows) in /tmp/dd-cal-opus-389/w/R/R8.c.\n\nRemaining rows (marker | target | candidate):\n  s | addiu $sp, $sp, -0x78 | addiu $sp, $sp, -0x60\n  s | sw $s3, 0x5c($sp) | sw $s3, 0x44($sp)\n  s | sw $s4, 0x60($sp) | sw $s4, 0x48($sp)\n  s | sw $ra, 0x74($sp) | sw $ra, 0x5c($sp)\n  s | sw $fp, 0x70($sp) | sw $fp, 0x58($sp)\n  s | sw $s7, 0x6c($sp) | sw $s7, 0x54($sp)\n  s | sw $s6, 0x68($sp) | sw $s6, 0x50($sp)\n  s | sw $s5, 0x64($sp) | sw $s5, 0x4c($sp)\n  s | sw $s2, 0x58($sp) | sw $s2, 0x40($sp)\n  s | sw $s1, 0x54($sp) | sw $s1, 0x3c($sp)\n  s | sw $s0, 0x50($sp) | sw $s0, 0x38($sp)\n  o |  | addiu $s0, $zero, 4\n  o |  | addiu $v0, $zero, 1\n  r | move $a1, $s3 | move $s2, $s4\n  < | move $s2, $s4 | \n  o | addiu $v0, $zero, 1 | \n  o | addiu $s0, $zero, 4 | move $a1, $s3\n  s | lw $ra, 0x74($sp) | lw $ra, 0x5c($sp)\n  s | lw $fp, 0x70($sp) | lw $fp, 0x58($sp)\n  s | lw $s7, 0x6c($sp) | lw $s7, 0x54($sp)\n  s | lw $s6, 0x68($sp) | lw $s6, 0x50($sp)\n  s | lw $s5, 0x64($sp) | lw $s5, 0x4c($sp)\n  s | lw $s4, 0x60($sp) | lw $s4, 0x48($sp)\n  s | lw $s3, 0x5c($sp) | lw $s3, 0x44($sp)\n  s | lw $s2, 0x58($sp) | lw $s2, 0x40($sp)\n  s | lw $s1, 0x54($sp) | lw $s1, 0x3c($sp)\n  s | lw $s0, 0x50($sp) | lw $s0, 0x38($sp)\n  s | addiu $sp, $sp, 0x78 | addiu $sp, $sp, 0x60\n\nRegister pairs (explain_regs.py):\n  $s2 where the target has $a1 (1 row):\n  why not $a1: block-local: local-alloc gives quantities registers in priority order and $a1 was taken or tied up in that block (also in $a1: pseudo 82 (0.53)). Move it: change its refs/length against those, or make it global (a use in another block).\n  cause: conflict: insn 186 sets $a1 as argument 2 of the call to setupSlotRecord (insn 192), C lines 44, 57, 58 while pseudo 134 is live: move that argument's computation or the value's last use.\n  cause: conflict: insn 217 sets $a1 as argument 2 of the call to setupSlotRecord (insn 223), C lines 44, 57, 58 while pseudo 134 is live: move that argument's computation or the value's last use.\n  cause: conflict: insn 248 sets $a1 as argument 2 of the call to setupSlotRecord (insn 254), C lines 44, 57, 58 while pseudo 134 is live: move that argument's computation or the value's last use.\n  why not $a1: $a1 is live across it (a fixed use: an argument, return value or call-clobbered register), so it can never get it: shorten its life or move the use of $a1.\n  cause: conflict: insn 500 sets $a1 as argument 2 of the call to setupSlotRecord (insn 506), C lines 44, 57, 58 while pseudo 245 is live: move that argument's computation or the value's last use.\n  $s4 where the target has $s3 (1 row):\n  why not $s3: $s3 is live across it (a fixed use: an argument, return value or call-clobbered register), so it can never get it: shorten its life or move the use of $s3.\n  why not $s3: a lower-priority conflicting pseudo (244, 0.08) prefers $s3, so find_reg's first pass skipped it (regs_someone_prefers): end that overlap, or drop that copy preference (the move into/out of $s3).\n\nTried (approach: score):\n  - do{}while(0) cse1 boundary before the four setupSlotRecord calls (racer/arg2 copies): part of 3091\n  - flags local for the literal 4: 2635\n  - x = 0; do{}while(0); if (x) { tbl = 0; flags = 0; } before the calls (cse2 skip-blocks invalidates tbl/flags): 1087, 887 with flags=4 after the do/while\n  - flags = 4 inside two nested do{}while(0) (flow weights refs; local-alloc gives flags s0): 822\n  - row adjust moved into setSlotEntryValue's argument: (c == 8 && (row += (kind+1)*21), row[kind]): 347\n  - real loops / -funroll-loops / inline helper / SN 0001,0004,0006 / KMC flag variants (-O1 sched, -fno-strength-reduce, -O3, -fforce-addr...): all worse or same; none changes the 0x60 frame\n  - unused s32 pad[6]: frame 0x78 but shifts every local (334, wrong layout, not kept)\n\nFindings:\nLeft at 347: (1) frame 0x78 vs 0x60: the target has 24 unused bytes AFTER the arg1<<16 spill slot at 0x34, i.e. allocated in reload (three more 8-byte spill slots or ",
   "by": "manual-8c8e4d5e18134b68",
   "created_at": 1797989536.049873,
@@ -10377,7 +10377,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:4049831c3a65404e73cea91e3edc5ed5720b4d547e00073f0ebda2f4badd542e:15801cdd5b139e3cc7caf93f8b4ebe80bc9291196fb783eaeccf388215cccd8e"
  },
  {
-  "function": "func_800BA8C4",
+  "function": "setupRacerSlotParts",
   "text": "Hand-off of func_800BA8C4: best 347 (28 differing rows) in /tmp/dd-cal-opus-389/w/R/R8.c.\n\nRemaining rows (marker | target | candidate):\n  s | addiu $sp, $sp, -0x78 | addiu $sp, $sp, -0x60\n  s | sw $s3, 0x5c($sp) | sw $s3, 0x44($sp)\n  s | sw $s4, 0x60($sp) | sw $s4, 0x48($sp)\n  s | sw $ra, 0x74($sp) | sw $ra, 0x5c($sp)\n  s | sw $fp, 0x70($sp) | sw $fp, 0x58($sp)\n  s | sw $s7, 0x6c($sp) | sw $s7, 0x54($sp)\n  s | sw $s6, 0x68($sp) | sw $s6, 0x50($sp)\n  s | sw $s5, 0x64($sp) | sw $s5, 0x4c($sp)\n  s | sw $s2, 0x58($sp) | sw $s2, 0x40($sp)\n  s | sw $s1, 0x54($sp) | sw $s1, 0x3c($sp)\n  s | sw $s0, 0x50($sp) | sw $s0, 0x38($sp)\n  o |  | addiu $s0, $zero, 4\n  o |  | addiu $v0, $zero, 1\n  r | move $a1, $s3 | move $s2, $s4\n  < | move $s2, $s4 | \n  o | addiu $v0, $zero, 1 | \n  o | addiu $s0, $zero, 4 | move $a1, $s3\n  s | lw $ra, 0x74($sp) | lw $ra, 0x5c($sp)\n  s | lw $fp, 0x70($sp) | lw $fp, 0x58($sp)\n  s | lw $s7, 0x6c($sp) | lw $s7, 0x54($sp)\n  s | lw $s6, 0x68($sp) | lw $s6, 0x50($sp)\n  s | lw $s5, 0x64($sp) | lw $s5, 0x4c($sp)\n  s | lw $s4, 0x60($sp) | lw $s4, 0x48($sp)\n  s | lw $s3, 0x5c($sp) | lw $s3, 0x44($sp)\n  s | lw $s2, 0x58($sp) | lw $s2, 0x40($sp)\n  s | lw $s1, 0x54($sp) | lw $s1, 0x3c($sp)\n  s | lw $s0, 0x50($sp) | lw $s0, 0x38($sp)\n  s | addiu $sp, $sp, 0x78 | addiu $sp, $sp, 0x60\n\nRegister pairs (explain_regs.py):\n  $s2 where the target has $a1 (1 row):\n  why not $a1: block-local: local-alloc gives quantities registers in priority order and $a1 was taken or tied up in that block (also in $a1: pseudo 82 (0.53)). Move it: change its refs/length against those, or make it global (a use in another block).\n  cause: conflict: insn 186 sets $a1 as argument 2 of the call to setupSlotRecord (insn 192), C lines 44, 57, 58 while pseudo 134 is live: move that argument's computation or the value's last use.\n  cause: conflict: insn 217 sets $a1 as argument 2 of the call to setupSlotRecord (insn 223), C lines 44, 57, 58 while pseudo 134 is live: move that argument's computation or the value's last use.\n  cause: conflict: insn 248 sets $a1 as argument 2 of the call to setupSlotRecord (insn 254), C lines 44, 57, 58 while pseudo 134 is live: move that argument's computation or the value's last use.\n  why not $a1: $a1 is live across it (a fixed use: an argument, return value or call-clobbered register), so it can never get it: shorten its life or move the use of $a1.\n  cause: conflict: insn 500 sets $a1 as argument 2 of the call to setupSlotRecord (insn 506), C lines 44, 57, 58 while pseudo 245 is live: move that argument's computation or the value's last use.\n  $s4 where the target has $s3 (1 row):\n  why not $s3: $s3 is live across it (a fixed use: an argument, return value or call-clobbered register), so it can never get it: shorten its life or move the use of $s3.\n  why not $s3: a lower-priority conflicting pseudo (244, 0.08) prefers $s3, so find_reg's first pass skipped it (regs_someone_prefers): end that overlap, or drop that copy preference (the move into/out of $s3).\n\nTried (approach: score):\n  - about 120 source variants scored with fast_judge (loops, unrolling, inline helper, CSE hiding, ternary/&& forms, SN and KMC flag variants): best 347\n\nFindings:\nWhy it cannot get closer by source spelling: every instruction and register now matches; what is left is the frame size (24 unused bytes the target's reload allocated after the 0x34 spill slot: no source construct tried adds reload-time slots without moving the locals) and one scheduling position (li s0,4) that follows from where the original set its flag. Both point at the original's hidden structure (dead code / allocator state), not at a spelling the permuter or rules can reach. Repair requests 1797989516-f46a, -feb5, -50ee hold the steps.",
   "by": "manual-8c8e4d5e18134b68",
   "created_at": 1797989556.633975,
@@ -10386,7 +10386,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:4049831c3a65404e73cea91e3edc5ed5720b4d547e00073f0ebda2f4badd542e:15801cdd5b139e3cc7caf93f8b4ebe80bc9291196fb783eaeccf388215cccd8e"
  },
  {
-  "function": "func_800BA8C4",
+  "function": "setupRacerSlotParts",
   "text": "handed off at 347: see the note (1 approaches tried)",
   "by": "manual-8c8e4d5e18134b68",
   "created_at": 1797989556.661009,
@@ -10395,7 +10395,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:4049831c3a65404e73cea91e3edc5ed5720b4d547e00073f0ebda2f4badd542e:15801cdd5b139e3cc7caf93f8b4ebe80bc9291196fb783eaeccf388215cccd8e"
  },
  {
-  "function": "func_800BA8C4",
+  "function": "setupRacerSlotParts",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: this session was told by its coordinator to skip func_800BA8C4 and take another function. Nothing tried, no evidence either way.",
   "by": "manual-eb68d0aa137541eb",
   "created_at": 1797993827.986051,
@@ -10403,7 +10403,7 @@
   "score_after": 347
  },
  {
-  "function": "func_800BA8C4",
+  "function": "setupRacerSlotParts",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: this session was told to skip func_800BA8C4 (assigned elsewhere). No attempts made.",
   "by": "manual-ab24eaed2c2b4275",
   "created_at": 1797995169.809719,
@@ -10411,7 +10411,7 @@
   "score_after": 347
  },
  {
-  "function": "func_800BA8C4",
+  "function": "setupRacerSlotParts",
   "text": "[Released without compiling it once; notes not checked by a compile.] Released unworked by cal-opus-418: the coordinator excluded this function from this session's assignment (claimed by the nearest strategy). No attempts made.",
   "by": "manual-ae41f7ced1b74957",
   "created_at": 1797997417.877339,
@@ -10419,7 +10419,7 @@
   "score_after": 347
  },
  {
-  "function": "func_800BA8C4",
+  "function": "setupRacerSlotParts",
   "text": "[Released without compiling it once; notes not checked by a compile.] Released unworked by session cal-opus-422: the coordinator excluded this function for this run (other matchers hold it in their plans). No experiments made; saved best 347 under its own profile, -O3 also 347.",
   "by": "manual-dfddfeaccf064414",
   "created_at": 1797999278.741646,
@@ -10445,7 +10445,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:4049831c3a65404e73cea91e3edc5ed5720b4d547e00073f0ebda2f4badd542e:cab1595431f8910b3da75541b041bc587d664318416cf6e407927ad4931493c7"
  },
  {
-  "function": "func_800BA8C4",
+  "function": "setupRacerSlotParts",
   "text": "[Released without compiling it once; notes not checked by a compile.] Released unworked by cal-opus-427: the coordinator excluded this function from this session. No attempts made; saved best 347 unchanged.",
   "by": "manual-d186decf4fd24667",
   "created_at": 1798001138.32842,
@@ -10480,7 +10480,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:9e0ee7f75738b9a3297d5239b2fa80ca93a30ab75bcbfe2c70cd16ec177d0d1d"
  },
  {
-  "function": "func_800BA8C4",
+  "function": "setupRacerSlotParts",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 11284 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -fschedule-insns -fschedule-insns2 (8 functions of this project were built with it), 13261 under its own settings (the saved C: 347); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1798013289.596647,
@@ -10525,7 +10525,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:4049831c3a65404e73cea91e3edc5ed5720b4d547e00073f0ebda2f4badd542e:ef1dfcfb5f32591eac6f8339593031a8a9d2d3b1b947518c6e8279e39ac57bdb"
  },
  {
-  "function": "func_800BA8C4",
+  "function": "setupRacerSlotParts",
   "text": "[Released without compiling it once; notes not checked by a compile.] Released unworked by a session whose coordinator excluded this function; no compiles made, nothing learned.",
   "by": "manual-cb57a2e651a14b91",
   "created_at": 1798026659.712637,
@@ -10533,7 +10533,7 @@
   "score_after": 347
  },
  {
-  "function": "func_800BA8C4",
+  "function": "setupRacerSlotParts",
   "text": "[Released without compiling it once; notes not checked by a compile.] Released unworked by cal-opus-441: the coordinator reserved this function for other work; nothing tried in this session.",
   "by": "manual-ff94fc4f2a4746ca",
   "created_at": 1798030006.336902,
@@ -10541,7 +10541,7 @@
   "score_after": 347
  },
  {
-  "function": "func_800BA8C4",
+  "function": "setupRacerSlotParts",
   "text": "[Released without compiling it once; notes not checked by a compile.] Released unworked by session cal-opus-445: the coordinator reserved this function for other work; no attempts made.",
   "by": "manual-b07cab2ec28b4a89",
   "created_at": 1798031063.003759,
@@ -10558,7 +10558,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:4049831c3a65404e73cea91e3edc5ed5720b4d547e00073f0ebda2f4badd542e:85a8da248400c8861b9a62b151349ad11e6361bb49a5092fdae160affc1c0de6"
  },
  {
-  "function": "func_800BA8C4",
+  "function": "setupRacerSlotParts",
   "text": "[Released without compiling it once; notes not checked by a compile.] Released unworked by this session at the coordinator's instruction (it is reserved elsewhere); no attempts made.",
   "by": "manual-f8fb131cef6c40dd",
   "created_at": 1798032859.183363,
@@ -10566,7 +10566,7 @@
   "score_after": 347
  },
  {
-  "function": "func_800BA8C4",
+  "function": "setupRacerSlotParts",
   "text": "[Released without compiling it once; notes not checked by a compile.] Released untouched by cal-opus-452: reserved by the coordinator, no attempts made.",
   "by": "manual-cff9aa429fc241ee",
   "created_at": 1798034599.42952,
@@ -10574,7 +10574,7 @@
   "score_after": 347
  },
  {
-  "function": "func_800BA8C4",
+  "function": "setupRacerSlotParts",
   "text": "[Released without compiling it once; notes not checked by a compile.] Drawn by the automatic claim and released untouched: no experiment was run in this session. The saved best and earlier notes stand.",
   "by": "manual-f72d0f1967e1405f",
   "created_at": 1798034642.619426,
@@ -10582,7 +10582,7 @@
   "score_after": 347
  },
  {
-  "function": "func_800BA8C4",
+  "function": "setupRacerSlotParts",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on: this session was asked to take another function.",
   "by": "manual-8ed1a73fed53489a",
   "created_at": 1798034756.738569,
