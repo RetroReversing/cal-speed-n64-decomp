@@ -46,7 +46,7 @@ void gameThreadMain(void *);
 void loadRequestThread(void *);
 
 void initDisplayConfig(void);
-void func_80056A78(void);
+void initAudioSystem(void);
 void callNoopFrameHook(void);
 void osCreateThread(void *, s32, void (*)(void *), void *, void *, s32);
 void osCreateMesgQueue(void *, void *, s32);
@@ -70,7 +70,7 @@ void probeControllerPaks(void);
     mesg = NULL;
     initDisplayConfig();
     if (gSfxMuted == 0) {
-        func_80056A78();
+        initAudioSystem();
     }
     callNoopFrameHook();
     osCreateThread(D_800F5F50, 8, loadRequestThread, NULL, &gfxViewportMinX, 3);

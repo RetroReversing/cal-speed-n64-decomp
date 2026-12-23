@@ -58,9 +58,9 @@ void setRacerTargetFromPoint(Racer *racer, s16 slotIdx, s16 pointIdx);
 void setRacerRowFlags(s16 racer);
 s32 getNextTrackSegment(s16 segment);
 void buildTrackPointMatrix(s32 segment, s32 pointIndex, f32 *matrix);
-extern Vec3f D_800D8630[];
-extern f32 D_800D86F0[];
-extern f32 D_800E4E80[];
+extern Vec3f gCarCenterOffsets[];
+extern f32 gColorCenterOffsets[];
+extern f32 gRacerTimerValues[];
 extern volatile f32 gGameTime;
 extern s8 gColorIndex;
 typedef struct { Vec3s *points; } RawPointsRef;
@@ -76,25 +76,31 @@ extern s16 gTrackSegmentCount;
 extern s16 gTrackStartTable[][0x28];
 extern s16 gPathIndexTable[];
 extern s32 gPlayMode;
-void resetCarToTrackStart(Racer *racer, u8 reset) {
+
+/* Puts a car back on the track: at the latched split point when split timing is
+ * off, at the start line when resetToStart is set, or at its current track
+ * point otherwise. Then sets the car's speed and wheel speeds and refreshes
+ * its centre and state. */
+void resetCarToTrackStart(Racer *racer, u8 resetToStart) {
     Vec3f center;
-    s16 slot;
-    RacerRecord *rec;
-    f32 t;
-    s32 seg;
-    s32 i;
-    f32 speed;
-    s16 *tbl;
-    s32 rowOff;
-    s32 path;
-    PathTable *pt;
-    u16 start;
-    slot = racer->pathSlot;
-    rec = &gRacerRecords[slot];
-    if ((gSlotKindTable[slot][0] ^ 8) == 0) {
-        t = D_800E4E80[racer->timerSlot];
-        if (t + 8.0f < gGameTime || gGameTime < t) {
-            D_800E4E80[racer->timerSlot] = gGameTime;
+    s16 slotIdx;
+    RacerRecord *record;
+    f32 timer;
+    s32 segIdx;
+    s32 wheelIdx;
+    f32 wheelSpeed;
+    s16 *pathIndexTbl;
+    s32 rowOffset;
+    s32 pathIdx;
+    PathTable *pathTable;
+    u16 startPoint;
+
+    slotIdx = racer->pathSlot;
+    record = &gRacerRecords[slotIdx];
+    if ((gSlotKindTable[slotIdx][0] ^ 8) == 0) {
+        timer = gRacerTimerValues[racer->timerSlot];
+        if (timer + 8.0f < gGameTime || gGameTime < timer) {
+            gRacerTimerValues[racer->timerSlot] = gGameTime;
         }
     }
     if (gSplitTimingOff != 0) {
@@ -102,62 +108,62 @@ void resetCarToTrackStart(Racer *racer, u8 reset) {
         racer->base.y = gRawTrackPoints.points[gLatchedSlotId].y;
         racer->base.z = gRawTrackPoints.points[gLatchedSlotId].z;
         buildTrackPointMatrix(-1, gLatchedSlotId, racer->srcMtx);
-        for (seg = gTrackSegmentCount - 1; seg >= 0; seg--) {
-            if (gLatchedSlotId >= gTrackStartTable[seg][0]) {
-                racer->unk84E = seg;
-                racer->unk850 = getNextTrackSegment(seg);
+        for (segIdx = gTrackSegmentCount - 1; segIdx >= 0; segIdx--) {
+            if (gLatchedSlotId >= gTrackStartTable[segIdx][0]) {
+                racer->unk84E = segIdx;
+                racer->unk850 = getNextTrackSegment(segIdx);
                 break;
             }
         }
         setRacerTargetFromPoint(racer, -1, gLatchedSlotId);
 
-        path = rec->path;
-        pt = &gTrackPaths[path];
-        rowOff = racer->unk84E * 0x50;
-        tbl = gPathIndexTable;
+        pathIdx = record->path;
+        pathTable = &gTrackPaths[pathIdx];
+        rowOffset = racer->unk84E * 0x50;
+        pathIndexTbl = gPathIndexTable;
 
-        racer->speed = pt->points[*(s16 *) ((u8 *) (tbl + path) + rowOff)].speed * 1.4666667f;
-        for (i = 0; i < 4; i++) {
-            racer->wheelVel[i].x = racer->speed;
-            speed = racer->wheelVel[i].x;
+        racer->speed = pathTable->points[*(s16 *) ((u8 *) (pathIndexTbl + pathIdx) + rowOffset)].speed * 1.4666667f;
+        for (wheelIdx = 0; wheelIdx < 4; wheelIdx++) {
+            racer->wheelVel[wheelIdx].x = racer->speed;
+            wheelSpeed = racer->wheelVel[wheelIdx].x;
             if (gPlayMode != 0) {
-                speed /= racer->wheels[i].radius;
+                wheelSpeed /= racer->wheels[wheelIdx].radius;
             }
-            racer->wheels[i].speed = speed;
+            racer->wheels[wheelIdx].speed = wheelSpeed;
         }
     } else {
-        if (reset) {
+        if (resetToStart) {
             racer->base.x = gRawTrackPoints.points[gTrackStartTable[racer->unk84E][0]].x;
             racer->base.y = gRawTrackPoints.points[gTrackStartTable[racer->unk84E][0]].y;
             racer->base.z = gRawTrackPoints.points[gTrackStartTable[racer->unk84E][0]].z;
             buildTrackPointMatrix(-1, gTrackStartTable[racer->unk84E][0], racer->srcMtx);
-            start = gTrackStartTable[racer->unk84E][0];
-            rec->slot = -1;
-            rec->slot2 = -1;
-            rec->flag112 = 0;
-            rec->flag140 = 0;
-            rec->index = start + 1;
-            rec->index2 = start;
+            startPoint = gTrackStartTable[racer->unk84E][0];
+            record->slot = -1;
+            record->slot2 = -1;
+            record->flag112 = 0;
+            record->flag140 = 0;
+            record->index = startPoint + 1;
+            record->index2 = startPoint;
         } else {
-            if (rec->slot < 0) {
-                racer->base.x = gRawTrackPoints.points[rec->index].x;
-                racer->base.y = gRawTrackPoints.points[rec->index].y;
-                racer->base.z = gRawTrackPoints.points[rec->index].z;
+            if (record->slot < 0) {
+                racer->base.x = gRawTrackPoints.points[record->index].x;
+                racer->base.y = gRawTrackPoints.points[record->index].y;
+                racer->base.z = gRawTrackPoints.points[record->index].z;
             } else {
-                racer->base.x = gTrackSlots.slots[rec->slot].points[rec->index].x;
-                racer->base.y = gTrackSlots.slots[rec->slot].points[rec->index].y;
-                racer->base.z = gTrackSlots.slots[rec->slot].points[rec->index].z;
+                racer->base.x = gTrackSlots.slots[record->slot].points[record->index].x;
+                racer->base.y = gTrackSlots.slots[record->slot].points[record->index].y;
+                racer->base.z = gTrackSlots.slots[record->slot].points[record->index].z;
             }
-            buildTrackPointMatrix(rec->slot, rec->index, racer->srcMtx);
+            buildTrackPointMatrix(record->slot, record->index, racer->srcMtx);
         }
         copyRacerLookupValue(racer->pathSlot);
     }
-    center.x = D_800D8630[racer->model].x + D_800D86F0[gColorIndex];
-    center.y = D_800D8630[racer->model].y;
-    center.z = D_800D8630[racer->model].z;
+    center.x = gCarCenterOffsets[racer->model].x + gColorCenterOffsets[gColorIndex];
+    center.y = gCarCenterOffsets[racer->model].y;
+    center.z = gCarCenterOffsets[racer->model].z;
     racer->center.x = center.x;
     racer->center.y = center.y;
     racer->center.z = center.z;
     updateCarState(racer);
-    setRacerRowFlags(slot);
+    setRacerRowFlags(slotIdx);
 }

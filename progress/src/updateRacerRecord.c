@@ -41,7 +41,7 @@ void setRecordFlagBit15(void *record);
 void clearRecordFlagBit15(void *record);
 void setRecordFlagBits(void *record, s32 mask);
 void clearRecordFlagBits(void *record, s32 mask);
-void freePoolSlot(void *slot);
+void releaseWheelSprayEffect(void *slot);
 void setSlotObjEntries(void *arg0, s32 arg1, f32 *arg2, s16 arg3, s32 *arg4, u16 arg5);
 extern s32 gRecordDrawParams[];
 extern u8 gRecordAlpha[];
@@ -74,7 +74,7 @@ void updateRacerRecord(RacerTask *task, s16 active) {
     st = &gRacerStates[task->index];
     if (active == 0) {
         if (task->slot != NULL) {
-            freePoolSlot(task->slot);
+            releaseWheelSprayEffect(task->slot);
         }
         task->unk18 = 0;
         task->unk4 = 0;

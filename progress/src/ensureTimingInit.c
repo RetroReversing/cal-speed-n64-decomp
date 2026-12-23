@@ -17,11 +17,11 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK updateTimingFraction();                            /* extern */
-extern u8 D_8006BD88;
+extern u8 gColorRowsReady;
 
-/* Runs updateTimingFraction once: the first call sets the flag D_8006BD88 and computes the initial timing fraction. */ void ensureTimingInit(void) {
-    if (D_8006BD88 == 0) {
-        D_8006BD88 = 1;
+/* Runs updateTimingFraction once: the first call sets the flag gColorRowsReady and computes the initial timing fraction. */ void ensureTimingInit(void) {
+    if (gColorRowsReady == 0) {
+        gColorRowsReady = 1;
         updateTimingFraction();
     }
 }

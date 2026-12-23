@@ -3,7 +3,7 @@ s16 getCenteredTextX(s32, s32);
 void applyValueByMode(s16, s16, s32);
 void sprintfFormat(void *, void *, s32);
 void menuFormatItemText(s32, void *);
-void func_8006B180(s32);
+void loadColorRow(s32);
 extern s32 gMenuPage;
 extern u8 D_800D2968[];
 extern u8 sControllerLabelFormat[];
@@ -29,7 +29,7 @@ extern s32 nextMenuState;
     }
     index = 0;
     if (nextMenuState == 0xE) {
-        func_8006B180(1);
+        loadColorRow(1);
         setActiveEntryIndex((-(gMenuPage == 3) & 6) | 2);
         applyValueByMode(getCenteredTextX((s32) D_800D2968, 0xA0), 0x37, (s32) D_800D2968);
         if (gMenuPage == 3) {
@@ -43,7 +43,7 @@ extern s32 nextMenuState;
     itemMask = colorMask;
     textPos = ((s32) rowY << 16) + 0xA0000;
     loop_1: { do {
-        func_8006B180((-(index == menuCursorIndex) & 0x13) | 1);
+        loadColorRow((-(index == menuCursorIndex) & 0x13) | 1);
         next = index + 1;
         sprintfFormat(labelPtr, sControllerLabelFormat, next);
         applyValueByMode(getCenteredTextX((s32) labelPtr, itemMask), rowY, (s32) labelPtr);

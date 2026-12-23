@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 s32 setActiveEntryIndex();
 s16 getCenteredTextX();
 s16 getRightAlignedTextX();
-s32 func_8006B180();
+s32 loadColorRow();
 s32 getActiveEntryAdvance();
 s32 applyValueByMode();
 extern u8 gDeleteConfirmOpen;
@@ -38,7 +38,7 @@ extern u8 D_800E2455;
     if (gMenuPage == 3) {
         setActiveEntryIndex(7);
     }
-    func_8006B180(1);
+    loadColorRow(1);
     if (*itemPtr != 0) {
         do {
             textX = getCenteredTextX(*itemPtr, (s16) baseX);
@@ -63,8 +63,8 @@ extern u8 D_800E2455;
     if (gMenuPage == 3) {
         setActiveEntryIndex(6);
     }
-    func_8006B180((-(firstFooterSelected != 0) & 0x13) | 1);
+    loadColorRow((-(firstFooterSelected != 0) & 0x13) | 1);
     applyValueByMode(baseX | 0xA, (s16) y, footerValues[0]);
-    func_8006B180((-(firstFooterSelected == 0) & 0x13) | 1);
+    loadColorRow((-(firstFooterSelected == 0) & 0x13) | 1);
     applyValueByMode(getRightAlignedTextX(footerValues[1], baseX - 0xA), (s16) y, footerValues[1]);
 }

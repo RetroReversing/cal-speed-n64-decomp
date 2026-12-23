@@ -18,7 +18,7 @@ s32 randomU15();
 f32 randomUnitFloat();
 void resetWheelSprayPool();
 s32 allocSprayParticle();
-s32 func_800C59A0();
+s32 updateWheelSprays();
 extern char gRacerStates[];
 extern char D_80151DB8[];
 extern u8 gWheelSprayActive;
@@ -68,5 +68,5 @@ void emitWheelSpray(s32 playerIdx) {
         }
         wheel += 1;
     } while (wheel < 4);
-    func_800C59A0();
+    updateWheelSprays();
 }

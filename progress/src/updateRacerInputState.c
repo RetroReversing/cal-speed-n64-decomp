@@ -11,10 +11,10 @@ typedef struct {
     u16 pressed;
     u8 pad8[0x28];
 } PlayerInput;
-extern PlayerInput leadPlayerSlot[];
+extern PlayerInput gPlayerTintFades[];
 extern u8 D_800E3DB8[];
 extern u8 D_800E3DC8[][16];
-extern u16 D_800E3DB0[];
+extern u16 gPadPressedEdges[];
 extern u16 D_800E3DBC[];
 extern u16 D_80134834[];
 extern u16 gPadButtons[];
@@ -48,8 +48,8 @@ void updateFadeWeight();
         if (gPadButtons[padIdx] != 0) {
             D_80082E3C = *(s32 *)(gScheduler + 0x27C);
         }
-        D_80134834[padIdx] = D_800E3DB0[padIdx];
-        D_800E3DB0[padIdx] = 0;
+        D_80134834[padIdx] = gPadPressedEdges[padIdx];
+        gPadPressedEdges[padIdx] = 0;
         D_800E3DBC[padIdx] = 0;
         D_800F5F32 |= D_80134834[padIdx];
         D_800F8252 |= gPadButtons[padIdx];
@@ -74,7 +74,7 @@ void updateFadeWeight();
             D_80141BC0 |= D_800E3DBC[padIdx];
         }
     }
-    player = leadPlayerSlot;
+    player = gPlayerTintFades;
     for (padIdx = 0; padIdx < playerCount; padIdx++, player++) {
         u8 *racer = gRacerStates + player->racer * 0x8B4;
         player->held = (player->controller != 5) ? D_80134834[player->controller] : 0;

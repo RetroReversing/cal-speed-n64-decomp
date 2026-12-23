@@ -5,7 +5,7 @@ void rdpDisableModes();
 void setGfxViewport();
 void emitPaletteCmds();
 void func_8005ACA4();
-void func_8005C718();
+void drawClippedTextureRect();
 extern char gOverrideColors[];
 extern s32 gOverrideFlags;
 extern s16 gOverrideOffsetX;
@@ -126,7 +126,7 @@ extern Font D_80069D74[];
             x += font->m7;
             y += font->m8;
         }
-        func_8005C718(x, y, x + w - glyph->x, y + glyph->h - glyph->y, glyph->x, glyph->y);
+        drawClippedTextureRect(x, y, x + w - glyph->x, y + glyph->h - glyph->y, glyph->x, glyph->y);
         if (glyph->w < 0) {
             x -= font->m7;
             y -= font->m8;

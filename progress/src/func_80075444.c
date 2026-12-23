@@ -10,7 +10,7 @@ void setVertexAnimPlaying();
 s32 setSoundSlotParams(s32 soundId, s32 paramB, s32 paramA);
 void stopSoundInSlots(s32 soundId);
 void sendSceneMessage(s32 msgHi, s32 msgLo);
-void func_8006B180();
+void loadColorRow();
 void playToggleSound(void);
 void freeActor();
 s32 spawnActorBatch();
@@ -103,21 +103,21 @@ s32 func_80075444(s32 arg0) {
     }
     setActiveEntryIndex(2);
     if (currentDisplayGroup == 0) {
-        func_8006B180(1);
+        loadColorRow(1);
     } else {
-        func_8006B180(2);
+        loadColorRow(2);
     }
     applyValueByMode(0x78, 0x72, (s32) D_800D4638);
     if (currentDisplayGroup == 1) {
-        func_8006B180(1);
+        loadColorRow(1);
     } else {
-        func_8006B180(2);
+        loadColorRow(2);
     }
     applyValueByMode(0x78, 0x8B, (s32) D_800D4648);
     if (currentDisplayGroup == 2) {
-        func_8006B180(1);
+        loadColorRow(1);
     } else {
-        func_8006B180(2);
+        loadColorRow(2);
     }
     applyValueByMode(0x78, 0xA4, (s32) D_800D4658);
     if (D_8013435E & 0x200) {

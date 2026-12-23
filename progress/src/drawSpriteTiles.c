@@ -43,7 +43,7 @@ void rdpDisableModes(s32);
 void applyOverrideLevel(s32);
 void emitPaletteCmds(void *, s32, s32, s32);
 void func_8005ACA4(s32, u8, u8, u16, u16, s32, u16, u16, u16, s32, s32);
-void func_8005C718(s32, s32, s32, s32, s32, s32);
+void drawClippedTextureRect(s32, s32, s32, s32, s32, s32);
 void fillClippedRect(s32, s32, s32, s32, void *);
 extern u8 D_800D20AB;
 extern u16 D_800D20E0[];
@@ -159,7 +159,7 @@ void drawSpriteTiles(Sprite *sp) {
             func_8005ACA4(tex->image, tex->fmt, tex->siz, tex->width, tex->height, 0, tex->height - (s + stripStep), spanT - 1, tex->height - s - 1, 0, retile);
             s += stripStep;
             nextY = y + stripStep;
-            func_8005C718(x, y, x + spanT - 1, nextY - 1, sp->t0, tex->height - s);
+            drawClippedTextureRect(x, y, x + spanT - 1, nextY - 1, sp->t0, tex->height - s);
             y = nextY;
         }
     } else {
@@ -170,7 +170,7 @@ void drawSpriteTiles(Sprite *sp) {
             next = s + stripStep;
             func_8005ACA4(tex->image, tex->fmt, tex->siz, tex->width, tex->height, 0, s, spanT - 1, next - 1, 0, retile);
             nextY2 = y + stripStep;
-            func_8005C718(x, y, x + spanT - 1, nextY2 - 1, sp->t0, s);
+            drawClippedTextureRect(x, y, x + spanT - 1, nextY2 - 1, sp->t0, s);
             s = next;
             y = nextY2;
         }

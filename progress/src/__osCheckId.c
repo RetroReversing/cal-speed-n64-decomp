@@ -1,4 +1,4 @@
-/* identical to func_8006B180 in NITRO64 (local match library) (matched), with its names changed by decompdecomp */
+/* identical to loadColorRow in NITRO64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800126F0 in Donald Duck Goin' Qu (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80091AA0 in ROAD RASH 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8003B630 in NASCAR 99 (local match library) (matched), with its names changed by decompdecomp */

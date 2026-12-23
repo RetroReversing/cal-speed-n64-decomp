@@ -25,7 +25,7 @@ extern s32 gPlayMode;
 s16 getRightAlignedTextX(s32 text, s32 rightX);
 void applyValueByMode(s16 value, s16 param, s32 index);
 void releaseHeldActorAndSlot(void);
-void func_8006B180();
+void loadColorRow();
 void setupMenuView(s32 arg0);
 void noopPlayModeHook();
 void noopDialogHook(void);
@@ -94,7 +94,7 @@ void dialogInit();
         }
         i++;
     } while (i < 2);
-    func_8006B180(0x11);
+    loadColorRow(0x11);
     for (j = 0; j < 10; j++) {
         applyValueByMode(getRightAlignedTextX(gMenuPages[gMenuPage][j].v[0], 0xB4), j * 10 + 0x3C, gMenuPages[gMenuPage][j].v[0]);
         row = gMenuPages[gMenuPage];

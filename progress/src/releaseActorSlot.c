@@ -1,9 +1,0 @@
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-extern char gActorSlotTable[];
-extern s32 gActorSlotCount;
-
-/* Marks actor slot slotIndex as released (state 2) if it is within the slot count. */ void releaseActorSlot(s32 slotIndex) {
-    if ((slotIndex >= 0) && (slotIndex < gActorSlotCount)) {
-        *(gActorSlotTable + (slotIndex << 5)) = 2;
-    }
-}

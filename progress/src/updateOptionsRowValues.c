@@ -2,7 +2,7 @@
 u8 setActiveEntryIndex(u8 arg0);
 s16 getCenteredTextX(s32 arg0, s32 arg1);
 void refreshActorDisplay(void *arg0);
-void func_8006B180(s32 arg0);
+void loadColorRow(s32 arg0);
 void applyValueByMode(s16 arg0, s16 arg1, s32 arg2);
 void sprintfFormat(s32 arg0, s32 arg1, ...);
 extern char D_800AD5CC[];
@@ -98,11 +98,11 @@ inline static s32 inline_fn(s32 arg0, s8 arg1)
 
   }
   setActiveEntryIndex(2);
-  func_8006B180((highlightMenuPage == 0) ? (1) : (2));
+  loadColorRow((highlightMenuPage == 0) ? (1) : (2));
   sprintfFormat(sp10, D_800D89E8, inline_fn((s32) D_800B2C08, gColorIndex));
   applyValueByMode(getCenteredTextX((s32) sp10, (s16) (FIELD16(0xE) + 0x3F)), (s16) (FIELD16(0x10) + 4), (s32) sp10);
   setActiveEntryIndex(1);
-  func_8006B180((highlightMenuPage == 1) ? (1) : (0x12));
+  loadColorRow((highlightMenuPage == 1) ? (1) : (0x12));
   switch (highlightRow)
   {
     case 0:
@@ -132,7 +132,7 @@ inline static s32 inline_fn(s32 arg0, s8 arg1)
   }
 
   applyValueByMode(getCenteredTextX((s32) sp10, (s16) (FIELD16(0xE) + 0x49)), (s16) (FIELD16(0x10) + 0x1E), (s32) sp10);
-  func_8006B180((highlightMenuPage == 2) ? (1) : (0x12));
+  loadColorRow((highlightMenuPage == 2) ? (1) : (0x12));
   switch (highlightRow)
   {
     case 0:

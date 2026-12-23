@@ -9,10 +9,10 @@ s32 osPfsReadWriteFile(void *, s32, u8, int, int, u8 *); /* matched callee */
 s32 initSaveSlotDefaults();
 s8 updatePakSaveSlotStatus();
 s8 loadPakSaveSlot();
-s32 func_8005EB68();
+s32 validateSaveSlot();
 s32 writeSaveSlotToPak();
 s32 updateSaveErrorDialog();
-s32 func_8006B180();
+s32 loadColorRow();
 s32 resetRaceTiming();
 s32 osInvalDCache();
 extern char saveSlotBuffers[];
@@ -62,7 +62,7 @@ read:
         return saveSlotStatus[slot];
     }
     saveSlotLoaded[slot] = 1;
-    if (func_8005EB68(slot, 0) & 0xFF) {
+    if (validateSaveSlot(slot, 0) & 0xFF) {
         repairChoice = 0;
         saveSlotStatus[slot] = -1;
         pakMutexUnlock();
@@ -78,7 +78,7 @@ read:
             initSaveSlotDefaults(slot);
             goto read;
         }
-        if (func_8005EB68(slot, 1) & 0xFF) {
+        if (validateSaveSlot(slot, 1) & 0xFF) {
             gSaveFlushMode = one;
             writeSaveSlotToPak(slot);
             i = 0;
@@ -90,7 +90,7 @@ read:
                 }
                 i += 1;
                 setActiveEntryIndex(menuFlag);
-                func_8006B180(1);
+                loadColorRow(1);
                 applyValueByMode(getCenteredTextX((s32) &kPakRepairedText, 0xA0), 0x78, (s32) &kPakRepairedText);
             } while (i < 0xC8);
         } else {

@@ -113,7 +113,7 @@ void func_8008D73C(void);
 void func_800C032C(s32, PlayerView *);
 void func_80055E84(void);
 void func_80056268(s32);
-void func_8009EB44(void);
+void initRacerStates(void);
 void func_800C98E0(void);
 void func_800BC450(void);
 void func_8007B880(void);
@@ -252,7 +252,7 @@ u8 func_80093678(u8 arg0, u8 arg1) {
         func_80056268(0x804D);
     }
     func_8007F758();
-    func_8009EB44();
+    initRacerStates();
     i = 7;
     while (i >= 0) {
         D_80134460[i--] = 0;

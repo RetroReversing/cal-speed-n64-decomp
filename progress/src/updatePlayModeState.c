@@ -48,7 +48,7 @@ s32 isCountdownNearEnd();
 s32 func_800B989C();
 s32 stopActiveSoundRecords();
 s32 updateZoneBlend();
-s32 func_800C4F34();
+s32 updatePlayerTint();
 s32 freeFinishedActors();
 f32 randomFloat(f32);
 s32 resetFrameTiming();
@@ -56,7 +56,7 @@ s32 func_800D00A8();
 extern s32 osTvType;
 extern u8 D_8007013C;
 extern s8 D_8007B87C;
-extern u8 leadPlayerSlot;
+extern u8 gPlayerTintFades;
 extern u8 secondPlayerSlot;
 extern char D_800D7370[];
 extern char D_800D7378[];
@@ -101,7 +101,7 @@ extern u32 gPlayMode;
         func_8006F240();
         break;
     case 1:
-        leadPlayerSlot = 0;
+        gPlayerTintFades = 0;
         func_800ABBC0();
         break;
     case 2:
@@ -139,7 +139,7 @@ extern u32 gPlayMode;
             if (playerIdx < playerCount) {
 loop_13:
                 soundId = playerIdx & 0xFF;
-                func_800C4F34(soundId);
+                updatePlayerTint(soundId);
                 playerIdx += 1;
                 if (playerIdx < playerCount) {
                     goto loop_13;
@@ -182,7 +182,7 @@ loop_13:
                 playMenuSound(0x401F);
             }
         } else if (isCountdownNearEnd() & 0xFF) {
-            if ((D_80141DD0 != 0) && ((D_80151C02[leadPlayerSlot].f0 == 0) || ((playerCount >= 2) && (D_80151C02[secondPlayerSlot].f0 == 0)))) {
+            if ((D_80141DD0 != 0) && ((D_80151C02[gPlayerTintFades].f0 == 0) || ((playerCount >= 2) && (D_80151C02[secondPlayerSlot].f0 == 0)))) {
                 timer = gGameTime;
                 threshold = 0.08f;
                 if (osTvType != 0) {
@@ -195,7 +195,7 @@ loop_13:
             gSpeedLockActive = 1;
             playMenuSound(0x1F);
         }
-        if ((D_80151C02[leadPlayerSlot].f0 != 0) || ((playerCount >= 2) && (D_80151C02[secondPlayerSlot].f0 != 0))) {
+        if ((D_80151C02[gPlayerTintFades].f0 != 0) || ((playerCount >= 2) && (D_80151C02[secondPlayerSlot].f0 != 0))) {
             updateChoiceBoxes(1);
         }
         break;

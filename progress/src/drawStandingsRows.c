@@ -1,7 +1,7 @@
 u8 setActiveEntryIndex(u8);
 void applyValueByMode(s16, s16, s32);
 void sprintfFormat(void *arg0, void *arg1, ...);
-s32 func_8006B180(s32);
+s32 loadColorRow(s32);
 extern char D_8008A6D4[][0x14];
 extern s32 D_8008A878;
 extern s16 D_8008A87A;
@@ -28,15 +28,15 @@ extern SortBuf standingsSortBuf;
     u32 minutes;
 
     setActiveEntryIndex(2);
-    func_8006B180(8);
+    loadColorRow(8);
     applyValueByMode((s16)(D_8008A878 + 0x37), D_8008A87E, (s32)D_800D6930);
     rowY = D_8008A87C + 0x14;
     setActiveEntryIndex(1);
     for (i = 0; i < 4; i++) {
         sprintfFormat(buf, D_800D693C, i + 1);
-        func_8006B180(8);
+        loadColorRow(8);
         applyValueByMode(D_8008A87A, rowY, (s32)buf);
-        func_8006B180(1);
+        loadColorRow(1);
         if (standingsSortBuf.idx[i] == 0 || (playerCount >= 2 && standingsSortBuf.idx[i] == 1)) {
             applyValueByMode(D_8008A878 + 8, rowY, (s32)gColorLookupTable->rec[gDisplayMode][standingsSortBuf.idx[i]].name);
         } else {
@@ -61,9 +61,9 @@ extern SortBuf standingsSortBuf;
     rowY = D_8008A87C + 0x14;
     for (i = 4; i < 8; i++) {
         sprintfFormat(buf, D_800D693C, i + 1);
-        func_8006B180(8);
+        loadColorRow(8);
         applyValueByMode(D_8008A878 + 0x61, rowY, (s32)buf);
-        func_8006B180(1);
+        loadColorRow(1);
         if (standingsSortBuf.idx[i] == 0 || (playerCount >= 2 && standingsSortBuf.idx[i] == 1)) {
             applyValueByMode(D_8008A878 + 0x69, rowY, (s32)gColorLookupTable->rec[gDisplayMode][standingsSortBuf.idx[i]].name);
         } else {

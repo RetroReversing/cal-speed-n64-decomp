@@ -6,7 +6,7 @@ s32 tickMenuAndVolumeBar();
 void setVertexAnimPlaying();
 s32 flushSaveSlots();
 s32 menuSetState();
-s32 func_8006B180();
+s32 loadColorRow();
 s32 setMenuItemHighlight();
 s32 setMenuSlotsForState();
 extern s32 D_800786E8;
@@ -19,7 +19,7 @@ extern u8 D_800954D1;
 extern u8 buttonsPressed[];
 extern s32 gColorLookupTable;
 extern u8 screenMode;
-extern u16 D_80095502;
+extern u16 gButtonsPressed2;
 extern s32 gLookupTableB;
 extern s32 gMenuPage;
 extern char D_800B34B4[];
@@ -85,7 +85,7 @@ extern IndexedRow D_800B2DAC[];
         D_800786EC = 1;
     }
     setActiveEntryIndex(2);
-    func_8006B180(1);
+    loadColorRow(1);
     applyValueByMode(getCenteredTextX(D_800D4390, 0xA5), 0x6B, D_800D4390);
     if (gPendingSaveSlots[D_800954D1] == -1) {
         applyValueByMode(getCenteredTextX(((s32 *)D_800B34B4)[gMenuPage], 0xA5), 0x75, ((s32 *)D_800B34B4)[gMenuPage]);
@@ -106,12 +106,12 @@ extern IndexedRow D_800B2DAC[];
             applyValueByMode(getCenteredTextX(gLookupTableB + 2, 0xA5), 0xB1, gLookupTableB + 2);
         }
     }
-    if ((*(u16 *) buttonsPressed & 0x4000) || ((playerCount >= 2) && (D_80095502 & 0x4000))) {
+    if ((*(u16 *) buttonsPressed & 0x4000) || ((playerCount >= 2) && (gButtonsPressed2 & 0x4000))) {
         playMenuSound(0x56);
         D_800786FC = 2;
         return;
     }
-    if ((*(u16 *) buttonsPressed & 0x8000) || ((D_80095502 & 0x8000) && (playerCount >= 2))) {
+    if ((*(u16 *) buttonsPressed & 0x8000) || ((gButtonsPressed2 & 0x8000) && (playerCount >= 2))) {
         playMenuSound(0x58);
         switch (gMainMenuItem) {
         case 0:
@@ -150,7 +150,7 @@ extern IndexedRow D_800B2DAC[];
             return;
         }
     }
-    if ((*(u16 *) buttonsPressed & 0x400) || ((playerCount >= 2) && (D_80095502 & 0x400))) {
+    if ((*(u16 *) buttonsPressed & 0x400) || ((playerCount >= 2) && (gButtonsPressed2 & 0x400))) {
         playMenuSound(0x54);
         setMenuItemHighlight(gMainMenuItem++, 0);
         if (gMainMenuItem >= 4) {
@@ -158,7 +158,7 @@ extern IndexedRow D_800B2DAC[];
         }
         setMenuItemHighlight(gMainMenuItem, 1);
     }
-    if ((*(u16 *) buttonsPressed & 0x800) || ((playerCount >= 2) && (D_80095502 & 0x800))) {
+    if ((*(u16 *) buttonsPressed & 0x800) || ((playerCount >= 2) && (gButtonsPressed2 & 0x800))) {
         playMenuSound(0x52);
         setMenuItemHighlight(gMainMenuItem--, 0);
         if (gMainMenuItem < 0) {

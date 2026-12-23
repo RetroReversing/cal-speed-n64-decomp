@@ -1,6 +1,6 @@
 char *strcpy(char *dest, const char *src);
 s32 func_8000E0D8(u8 *str);
-void func_8006B180(s32 color);
+void loadColorRow(s32 color);
 void sprintfFormat(char *dest, char *fmt, ...);
 s16 getCenteredTextX(char *str, s16 centerX);
 void applyValueByMode(s16 value, s16 param, char *str);
@@ -31,16 +31,16 @@ extern char gNameSpcLabel[];
     }
     screenCenter = 0xA5;
     rowY = 0x7D;
-    func_8006B180(1);
+    loadColorRow(1);
     sprintfFormat(textBuf, "PLAYER %d", playerIndex + 1);
     applyValueByMode(getCenteredTextX(textBuf, screenCenter), 0x70, textBuf);
     strcpy(textBuf, "ENTER YOUR NAME");
     applyValueByMode(getCenteredTextX(textBuf, screenCenter), 0x7A, textBuf);
-    func_8006B180(3);
+    loadColorRow(3);
     applyValueByMode(getCenteredTextX((char *) nameBuf, screenCenter), 0x87, (char *) nameBuf);
     for (charIndex = 0, colX = screenCenter - 54; charIndex < 36; charIndex++) {
         sprintfFormat(charBuf, "%c", nameCharset[charIndex]);
-        func_8006B180(gNameCursor == charIndex ? 0x13 : 1);
+        loadColorRow(gNameCursor == charIndex ? 0x13 : 1);
         applyValueByMode(getCenteredTextX(charBuf, colX + 6), rowY + 30, charBuf);
         if ((charIndex + 1) % 9 == 0) {
             colX = screenCenter - 54;
@@ -50,13 +50,13 @@ extern char gNameSpcLabel[];
         }
     }
     colX += 12;
-    func_8006B180(gNameCursor == -3 ? 0x13 : 1);
+    loadColorRow(gNameCursor == -3 ? 0x13 : 1);
     applyValueByMode(getCenteredTextX(gNameSpcLabel, colX + 6), rowY + 30, gNameSpcLabel);
     colX += 36;
-    func_8006B180(gNameCursor == -2 ? 0x13 : 1);
+    loadColorRow(gNameCursor == -2 ? 0x13 : 1);
     applyValueByMode(getCenteredTextX(gNameDelLabel, colX + 6), rowY + 30, gNameDelLabel);
     colX += 36;
-    func_8006B180(gNameCursor == -1 ? 0x13 : 1);
+    loadColorRow(gNameCursor == -1 ? 0x13 : 1);
     applyValueByMode(getCenteredTextX(gNameEndButton, colX + 6), rowY + 30, gNameEndButton);
 
     if (*(u16 *) ((u8 *) &D_800954D6 + playerIndex * 0x30) & 0x200) {

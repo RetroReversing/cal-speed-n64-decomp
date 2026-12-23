@@ -32,7 +32,7 @@ typedef struct {
     s8 m84C;
 } Rec_func_8009ACDC_arg0;
 
-/* Resets one racer's per-race record to its starting values. Racers of kind 1 take the next spawn slot (0-3, wrapping). Called from the race-setup loop in func_8009EB44. */ void resetRacerRecord(void *arg0, void *arg1) {
+/* Resets one racer's per-race record to its starting values. Racers of kind 1 take the next spawn slot (0-3, wrapping). Called from the race-setup loop in initRacerStates. */ void resetRacerRecord(void *arg0, void *arg1) {
     s32 temp_v0;
 
     (((Rec_func_8009ACDC_arg1 *) arg1)->m2A4) = 0;

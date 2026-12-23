@@ -9,7 +9,7 @@ void clearRacerReady(void);
 void setRacerReady(void);
 void resetSlotState(void);
 void setVoiceSoundBase(s32, s16);
-void func_8006B180(s32);
+void loadColorRow(s32);
 void applyValueByMode(s16, s16, void *);
 s32 pauseConfirmUpdate(s32);
 s32 func_80074900(s32);
@@ -124,36 +124,36 @@ void func_8006E2F4(void) {
     switch (MENU_STATE) {
     case 1:
         setActiveEntryIndex(2);
-        func_8006B180(1);
+        loadColorRow(1);
         applyValueByMode(getCenteredTextX((s32) D_800D2B38, (s16) (volumeBarActor->x + 0x43)), volumeBarActor->y + 0x34, D_800D2B38);
         if (D_800E2B84 == 0) {
-            func_8006B180(0x13);
+            loadColorRow(0x13);
         } else {
-            func_8006B180(1);
+            loadColorRow(1);
         }
         applyValueByMode(getCenteredTextX((s32) D_800D2B40, (s16) (volumeBarActor->x + 0x43)), volumeBarActor->y + 0x4B, D_800D2B40);
         if (D_800E2B84 == 1) {
-            func_8006B180(0x13);
+            loadColorRow(0x13);
         } else {
-            func_8006B180(1);
+            loadColorRow(1);
         }
         applyValueByMode(getCenteredTextX((s32) D_800D2B4C, (s16) (volumeBarActor->x + 0x43)), volumeBarActor->y + 0x5A, D_800D2B4C);
         if (D_800E2B84 == 2) {
-            func_8006B180(0x13);
+            loadColorRow(0x13);
         } else {
-            func_8006B180(1);
+            loadColorRow(1);
         }
         applyValueByMode(getCenteredTextX((s32) D_800D2B54, (s16) (volumeBarActor->x + 0x43)), volumeBarActor->y + 0x69, D_800D2B54);
         if (D_800E2B84 == 3) {
-            func_8006B180(0x13);
+            loadColorRow(0x13);
         } else {
-            func_8006B180(1);
+            loadColorRow(1);
         }
         applyValueByMode(getCenteredTextX((s32) D_800D2B60, (s16) (volumeBarActor->x + 0x43)), volumeBarActor->y + 0x78, D_800D2B60);
         if (D_800E2B84 == 4) {
-            func_8006B180(0x13);
+            loadColorRow(0x13);
         } else {
-            func_8006B180(1);
+            loadColorRow(1);
         }
         applyValueByMode(getCenteredTextX((s32) D_800D2B68, (s16) (volumeBarActor->x + 0x43)), volumeBarActor->y + 0x87, D_800D2B68);
         break;

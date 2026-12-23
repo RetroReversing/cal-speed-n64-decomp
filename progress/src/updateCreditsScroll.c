@@ -2,7 +2,7 @@ void applyValueByMode(s16, s16, s32);
 s16 getCenteredTextX(s32, s32);
 u8 setActiveEntryIndex(u8);
 s32 strcmp(u8 *, u8 *);
-void func_8006B180(s32);
+void loadColorRow(s32);
 
 typedef struct {
     u8 name[100][50];
@@ -31,7 +31,7 @@ extern s32 gCreditsScrollY;
     }
     lineY = gCreditsScrollY;
     setActiveEntryIndex(2);
-    func_8006B180(1);
+    loadColorRow(1);
     for (row = 0; row < 100; row++) {
         if (strcmp(names.name[row], gCreditsBigBreak) == 0) {
             lineY += 0x3C;

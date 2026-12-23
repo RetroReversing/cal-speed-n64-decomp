@@ -1,5 +1,5 @@
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-void freePoolSlot(s16 *); /* matched callee */
+void releaseWheelSprayEffect(s16 *); /* matched callee */
 extern s16 *gVertexBlockPtrs;
 
 /* Frees the 25 vertex blocks in gVertexBlockPtrs, one pool slot each. */ void freeVertexBlocks(void) {
@@ -13,6 +13,6 @@ extern s16 *gVertexBlockPtrs;
         block = *blockSlot;
         blockSlot += 1;
         i += 1;
-        freePoolSlot(block);
+        releaseWheelSprayEffect(block);
     } while (i < 0x19);
 }

@@ -1,7 +1,7 @@
 u8 setActiveEntryIndex();
 s16 getCenteredTextX();
 s16 getActiveEntryAdvance();
-s32 func_8006B180();
+s32 loadColorRow();
 s32 applyValueByMode();
 extern u8 gDeleteConfirmOpen;
 extern s32 gMenuPage;
@@ -22,7 +22,7 @@ void drawMenuEntries(s32 startY, s32 *labels, s32 *values) {
         centerX = 0xA0;
     }
     setActiveEntryIndex((-(gMenuPage == 3) & 7) | 1);
-    func_8006B180(1);
+    loadColorRow(1);
     if (*label != 0) {
         do {
             labelX = getCenteredTextX(*label, (s32) centerX);

@@ -60,7 +60,7 @@ extern const s32 D_800D87BC;
 extern ClampObj D_800E4FB8[][4];
 extern s32 D_800E5328[];
 extern s32 D_801426FC;
-extern PlayerRec leadPlayerSlot[];
+extern PlayerRec gPlayerTintFades[];
 extern s32 gPlayer1Character[];
 extern s32 gPlayer1PaletteBank[];
 extern s8 gPlayerColorIds[][21];
@@ -83,7 +83,7 @@ void func_800A6F80(void) {
 
     for (player = 0; player < playerCount; player++) {
         D_800AAC70[player] = D_800AAC68[player];
-        if (leadPlayerSlot[player].pressed & 0x4000) {
+        if (gPlayerTintFades[player].pressed & 0x4000) {
             playMenuSound(0x56);
             if (D_800AAE4C[player] != -1) {
                 D_800AAE4C[player] = -1;
@@ -93,15 +93,15 @@ void func_800A6F80(void) {
                 D_801426FC = 1;
                 D_800AAC88 = 1;
             }
-        } else if (leadPlayerSlot[player].pressed & 0x9000) {
+        } else if (gPlayerTintFades[player].pressed & 0x9000) {
             playMenuSound(0x58);
-            leadPlayerSlot[player].obj->e[TINT_ID].id = gPlayerColorIds[player][TINT_ID];
-            leadPlayerSlot[player].obj->e[TINT_ID].colorA = gTintPalette[gPlayerSlotIdsA[player][TINT_ID]];
-            leadPlayerSlot[player].obj->e[TINT_ID].colorB = gTintPalette[gPlayerSlotIdsB[player][TINT_ID]];
+            gPlayerTintFades[player].obj->e[TINT_ID].id = gPlayerColorIds[player][TINT_ID];
+            gPlayerTintFades[player].obj->e[TINT_ID].colorA = gTintPalette[gPlayerSlotIdsA[player][TINT_ID]];
+            gPlayerTintFades[player].obj->e[TINT_ID].colorB = gTintPalette[gPlayerSlotIdsB[player][TINT_ID]];
             D_800AAE4C[player] = TINT_ID;
         }
         if (D_800AAE4C[player] == -1) {
-            if (leadPlayerSlot[player].pressed & 0x800) {
+            if (gPlayerTintFades[player].pressed & 0x800) {
                 playMenuSound(0x52);
                 if (--D_800AAC68[player] < 0) {
                     D_800AAC68[player] = 0;
@@ -121,7 +121,7 @@ void func_800A6F80(void) {
                     }
                 }
             }
-            if (leadPlayerSlot[player].pressed & 0x400) {
+            if (gPlayerTintFades[player].pressed & 0x400) {
                 if (D_800AAC68[player] == 2 && TINT_ID == 6) {
                     return;
                 }
@@ -146,11 +146,11 @@ void func_800A6F80(void) {
                     }
                 }
             }
-            if ((leadPlayerSlot[player].held & 0x200) || (leadPlayerSlot[player].held & 0x100)) {
-                if ((leadPlayerSlot[player].pressed & 0x200) || (leadPlayerSlot[player].pressed & 0x100)) {
+            if ((gPlayerTintFades[player].held & 0x200) || (gPlayerTintFades[player].held & 0x100)) {
+                if ((gPlayerTintFades[player].pressed & 0x200) || (gPlayerTintFades[player].pressed & 0x100)) {
                     playMenuSound(0x5A);
                 }
-                dir = (leadPlayerSlot[player].held & 0x200) ? -1 : 1;
+                dir = (gPlayerTintFades[player].held & 0x200) ? -1 : 1;
                 switch (D_800AAC68[player]) {
                 case 0:
                     if ((dir == -1 && D_800AAC60[player] != -1) || (dir == 1 && D_800AAC60[player] != 1)) {
@@ -188,18 +188,18 @@ void func_800A6F80(void) {
                     }
                     break;
                 case 1:
-                    if (leadPlayerSlot[player].colorFlag != 0 && dir == 1) {
-                        leadPlayerSlot[player].colorFlag = 0;
+                    if (gPlayerTintFades[player].colorFlag != 0 && dir == 1) {
+                        gPlayerTintFades[player].colorFlag = 0;
                     }
-                    if (leadPlayerSlot[player].colorFlag == 0 && dir == -1) {
-                        leadPlayerSlot[player].colorFlag = 1;
+                    if (gPlayerTintFades[player].colorFlag == 0 && dir == -1) {
+                        gPlayerTintFades[player].colorFlag = 1;
                     }
-                    leadPlayerSlot[player].obj->flags =
-                        (leadPlayerSlot[player].obj->flags & ~0x100000) | (leadPlayerSlot[player].colorFlag << 20);
-                    markSaveRange(&leadPlayerSlot[player].obj->flags, 4);
+                    gPlayerTintFades[player].obj->flags =
+                        (gPlayerTintFades[player].obj->flags & ~0x100000) | (gPlayerTintFades[player].colorFlag << 20);
+                    markSaveRange(&gPlayerTintFades[player].obj->flags, 4);
                     break;
                 case 2:
-                    if ((leadPlayerSlot[player].repeat & 0x200) || (leadPlayerSlot[player].repeat & 0x100)) {
+                    if ((gPlayerTintFades[player].repeat & 0x200) || (gPlayerTintFades[player].repeat & 0x100)) {
                         gPlayerColorIds[player][TINT_ID] += dir;
                         if (gPlayerColorIds[player][TINT_ID] < 0) {
                             gPlayerColorIds[player][TINT_ID] = 9;

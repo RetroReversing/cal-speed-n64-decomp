@@ -2,7 +2,7 @@ s16 getCenteredTextX(s32, s16);
 s16 getActiveEntryAdvance(void);
 void applyValueByMode(s16, s16, s32);
 u8 setActiveEntryIndex(u8);
-void func_8006B180(s32);
+void loadColorRow(s32);
 void drawCursorNumber(void);
 extern s32 gMenuPage;
 extern s32 gMenuPageEntries[][7];
@@ -27,7 +27,7 @@ void drawMenuPageCentred(void) {
         rowY = 0x7A;
     }
     setActiveEntryIndex(gMenuPage == 3 ? 7 : 1);
-    func_8006B180(1);
+    loadColorRow(1);
     for (i = 0; gMenuPageEntries[gMenuPage][i] != 0; i++) {
         applyValueByMode(getCenteredTextX(gMenuPageEntries[gMenuPage][i], columnX), rowY, gMenuPageEntries[gMenuPage][i]);
         rowY += getActiveEntryAdvance();

@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void freePoolSlot(s16 *); /* matched callee */
+void releaseWheelSprayEffect(s16 *); /* matched callee */
 extern M2C_UNK *gFreeNodeList;
 extern M2C_UNK *gActiveNodeList;
 
@@ -35,7 +35,7 @@ typedef struct {
     M2C_UNK *prev;
     M2C_UNK *next;
 
-    freePoolSlot((((Rec_func_800BE1B8_arg0 *) node)->mC));
+    releaseWheelSprayEffect((((Rec_func_800BE1B8_arg0 *) node)->mC));
     prev = (((Rec_func_800BE1B8_arg0 *) node)->m0);
     if (prev != NULL) {
         (((Rec_func_800BE1B8_temp_v1 *) prev)->m4) = (M2C_UNK *) (((Rec_func_800BE1B8_arg0 *) node)->m4);

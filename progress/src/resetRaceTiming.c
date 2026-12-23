@@ -3,7 +3,7 @@ u8 setActiveEntryIndex(u8);
 void updateRacerInputs(void);
 s32 osSendMesg(void *, void *, s32);
 s32 updateTimingFraction(void);
-s32 func_8006B180(s32);
+s32 loadColorRow(s32);
 extern s8 D_8001E600;
 extern s8 D_80020078;
 extern s8 gLastTaskTicks;
@@ -40,7 +40,7 @@ void resetRaceTiming(void) {
     D_8016A464 = *(s32 *)(&gRacerReadyBlock + 4);
     D_801410C8 = *(s32 *)(&gLastTaskTicks + 4);
     setActiveEntryIndex((-(gMenuPage == 3) & 6) | 2);
-    func_8006B180(1);
+    loadColorRow(1);
     updateRacerInputs();
     updateTimingFraction();
 }

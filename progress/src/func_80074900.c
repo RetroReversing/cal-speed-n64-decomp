@@ -28,7 +28,7 @@ extern s8 listShown;
 extern u8 D_80141574[][6];
 extern s16 playerCount;
 extern s32 p2Choice;
-extern IndexedRow leadPlayerSlot[];
+extern IndexedRow gPlayerTintFades[];
 extern s8 gDefaultPresets[][6];
 extern u8 gTextWindowPresets[][1500];
 extern u8 gPresetDirtyFlags[];
@@ -79,10 +79,10 @@ s32 func_80074900(s32 arg0) {
         }
         if (i == 5) {
             if (!flag) {
-                playMenuButtonSound(leadPlayerSlot[p2Choice].m2);
-                idx = leadPlayerSlot[p2Choice].m1;
+                playMenuButtonSound(gPlayerTintFades[p2Choice].m2);
+                idx = gPlayerTintFades[p2Choice].m1;
                 if (idx != 5 && compareBytes(gDefaultPresets[idx], gTextWindowPresets[idx], 6) != 0) {
-                    gPresetDirtyFlags[leadPlayerSlot[p2Choice].m1] = 1;
+                    gPresetDirtyFlags[gPlayerTintFades[p2Choice].m1] = 1;
                 }
             }
             if (gPlayMode == 0) {
@@ -95,21 +95,21 @@ s32 func_80074900(s32 arg0) {
         D_8007871C = 0;
         return 0;
     }
-    preset = gDefaultPresets[leadPlayerSlot[p2Choice].m1];
-    if (leadPlayerSlot[p2Choice].m2 & 0x800) {
+    preset = gDefaultPresets[gPlayerTintFades[p2Choice].m1];
+    if (gPlayerTintFades[p2Choice].m2 & 0x800) {
         playMenuSound(0x52);
         if (--D_800F8254[p2Choice] < 0) {
             D_800F8254[p2Choice] = 5;
         }
     }
-    if (leadPlayerSlot[p2Choice].m2 & 0x400) {
+    if (gPlayerTintFades[p2Choice].m2 & 0x400) {
         playMenuSound(0x54);
         if (++D_800F8254[p2Choice] >= 6) {
             D_800F8254[p2Choice] = 0;
         }
     }
-    if (((leadPlayerSlot[p2Choice].m2 & 0x20) && (leadPlayerSlot[p2Choice].m4 & 0x10)) ||
-        ((leadPlayerSlot[p2Choice].m4 & 0x20) && (leadPlayerSlot[p2Choice].m2 & 0x10))) {
+    if (((gPlayerTintFades[p2Choice].m2 & 0x20) && (gPlayerTintFades[p2Choice].m4 & 0x10)) ||
+        ((gPlayerTintFades[p2Choice].m4 & 0x20) && (gPlayerTintFades[p2Choice].m2 & 0x10))) {
         playMenuSound(0xC);
         preset[0] = 0;
         preset[1] = 1;
@@ -121,7 +121,7 @@ s32 func_80074900(s32 arg0) {
     do {
         played = 0;
 retry:
-            if (leadPlayerSlot[p2Choice].m2 & 0x200) {
+            if (gPlayerTintFades[p2Choice].m2 & 0x200) {
                 if (!played) {
                     playMenuSound(0x5A);
                     played = 1;
@@ -129,7 +129,7 @@ retry:
                 if (--preset[D_800F8254[p2Choice]] < 0) {
                     preset[D_800F8254[p2Choice]] = 11;
                 }
-            } else if (leadPlayerSlot[p2Choice].m2 & 0x100) {
+            } else if (gPlayerTintFades[p2Choice].m2 & 0x100) {
                 if (!played) {
                     playMenuSound(0x5A);
                     played = 1;
@@ -156,7 +156,7 @@ retry:
             }
         }
     }
-    if ((leadPlayerSlot[p2Choice].m2 & 0x5000) && !dup) {
+    if ((gPlayerTintFades[p2Choice].m2 & 0x5000) && !dup) {
         freeActor(D_80078728);
         D_80076C2F = 0;
         listShown = 0;

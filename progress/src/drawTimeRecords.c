@@ -26,7 +26,7 @@ typedef struct {
 
 void sprintfFormat(char *dest, char *fmt, ...);
 s16 getCenteredTextX(char *text, s32 centerX);
-void func_8006B180(s32);
+void loadColorRow(s32);
 void applyValueByMode(s16 value, s16 param, char *text);
 void freeActor(void *actor);
 void *spawnActorBatch(s16 x, s16 y, const ActorSpawn *spawn, s16 count);
@@ -63,18 +63,18 @@ s32 drawTimeRecords(s32 show, s32 trackIndex, s32 highlightRowA, s32 highlightRo
         gRecordsActorSpawned = 1;
     }
     sprintfFormat(buf, D_800D780C, gTrackNames[trackIndex]);
-    func_8006B180(8);
+    loadColorRow(8);
     applyValueByMode(getCenteredTextX(buf, 0xCE), 0x7B, buf);
     for (i = 0; i < 5; i++) {
         if (i == highlightRowA || i == highlightRowB) {
-            func_8006B180(0x13);
+            loadColorRow(0x13);
         } else {
-            func_8006B180(1);
+            loadColorRow(1);
         }
         sprintfFormat(buf, D_800D7810, i + 1);
-        func_8006B180(8);
+        loadColorRow(8);
         applyValueByMode(0x82, y, buf);
-        func_8006B180(1);
+        loadColorRow(1);
         applyValueByMode(0xD1, y, gTimeRecords[trackIndex][i].name);
         sprintfFormat(buf, D_800D7814, gTimeRecords[trackIndex][i].time >> 26);
         applyValueByMode(0x91, y, buf);

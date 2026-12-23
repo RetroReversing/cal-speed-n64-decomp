@@ -6,8 +6,8 @@
 - **Compiler:** gcc-2.7.2-kmc
 <!-- decompdecomp:details:end -->
 <!-- decompdecomp:progress:start -->
-- **Progress:** 1270 matching function(s), 58 best attempt(s)
-- **Completion:** 1,270 / 1,298 functions (97.8%). 96 set aside, excluded from completion.
+- **Progress:** 1297 matching function(s), 31 best attempt(s)
+- **Completion:** 1,297 / 1,297 functions (100.0%). 96 set aside, excluded from completion.
 <!-- decompdecomp:progress:end -->
 <!-- decompdecomp:visuals:start -->
 ![Decompilation completion treemap](progress/decompdecomp-progress.svg)
@@ -23,7 +23,7 @@ A native build of the game (Windows, Linux, macOS) needs these steps. The game's
 
 | Step | Status | Detail |
 | :-- | :-- | :-- |
-| The game's code in C | ⬜ in progress | 1,269 of 1,394 functions in C |
+| The game's code in C | ⬜ in progress | 1,296 of 1,393 functions in C |
 | Compiles for a PC | ⬜ in progress | not checked yet |
 | Links for a PC | ⬜ in progress | not checked yet |
 | Assets extracted | ⬜ in progress | not checked yet |
@@ -32,7 +32,7 @@ A native build of the game (Windows, Linux, macOS) needs these steps. The game's
 <!-- decompdecomp:port:end -->
 
 A matching decompilation of CAL SPEED for the Nintendo 64, started with [decompdecomp](https://github.com/RetroReversing/decompdecomp).
-1255 of 1465 functions are C that compiles to exactly the original code; the rest are still assembly.
+1267 of 1466 functions are C that compiles to exactly the original code; the rest are still assembly.
 `build.py` rebuilds the game from this tree and checks it against your original, byte for byte.
 
 Want to start your own decompilation? Follow [RetroReversing's AI-assisted N64 decompilation guide](https://www.retroreversing.com/ai-assisted-n64-decompilation).

@@ -19,7 +19,7 @@ typedef struct {
     u8 pad20[0x10];
 } PlayerRec;
 
-void func_800821E4(void);
+void updateControllerInputs(void);
 void resetGameFlags(void);
 void generateDefaultRecords(void);
 void sprintfFormat(u8 *dest, u8 *fmt, ...);
@@ -50,7 +50,7 @@ void func_80094D00(void) {
     s32 i;
     s32 j;
 
-    func_800821E4();
+    updateControllerInputs();
     gResetPresets.c[0] = 0;
     gResetPresets.c[1] = 1;
     gResetPresets.c[2] = 0xA;

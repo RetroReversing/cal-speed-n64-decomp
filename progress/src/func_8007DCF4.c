@@ -28,7 +28,7 @@ typedef struct {
     char pad86A[0x8B4 - 0x86A];
 } RacerState;
 
-extern LeadSlot leadPlayerSlot[];
+extern LeadSlot gPlayerTintFades[];
 extern RacerState gRacerStates[];
 extern SensorRow gRacerSubEntries[];
 extern volatile f32 gGameTime;
@@ -64,7 +64,7 @@ void func_8007DCF4(s16 arg0) {
     f32 thr;
 
     for (i = 0; i < playerCount; i++) {
-        racer = &gRacerStates[leadPlayerSlot[i].racer];
+        racer = &gRacerStates[gPlayerTintFades[i].racer];
         r = randomFloat(12.0f);
         sndD = (i != 0 ? 0x200 : 0);
         odd = r % 2;

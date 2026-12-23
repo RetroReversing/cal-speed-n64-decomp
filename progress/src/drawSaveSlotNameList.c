@@ -15,7 +15,7 @@ typedef struct {
 
 s16 getCenteredTextX(s32 arg0, s32 centerX);
 s16 getActiveEntryAdvance(void);
-void func_8006B180(s32);
+void loadColorRow(s32);
 void applyValueByMode(s16 value, s16 param, s32 index);
 
 extern u8 saveSlotBuffers[];
@@ -41,7 +41,7 @@ extern s16 gSaveEntryVisibleCount;
     SaveSlot *slotPtr;
 
     labelX = 0xA5;
-    func_8006B180(1);
+    loadColorRow(1);
     
     if (gSaveEntryVisibleCount == 0) {
         rowY = 0x78;
@@ -64,17 +64,17 @@ extern s16 gSaveEntryVisibleCount;
             }
             slotPtr = &((SaveSlot *) (saveSlotBuffers + 0x5A0))[menuCursorIndex];
             record = &slotPtr->records[gSaveEntryIndices[visibleIdx]];
-            func_8006B180(D_800E218E == visibleIdx ? 0x13 : 1);
+            loadColorRow(D_800E218E == visibleIdx ? 0x13 : 1);
             applyValueByMode(getCenteredTextX((s32) record->name, labelX), rowY, (s32) record->name);
             if (D_800E218E == visibleIdx) {
-                func_8006B180(1);
+                loadColorRow(1);
                 applyValueByMode(getCenteredTextX((s32) record->name, labelX), subtitleY, (s32) record->name);
                 subtitleY += 0xA;
             }
             rowY += rowHeight;
         }
         if (D_800B2D40[gMenuPage] != 0) {
-            func_8006B180(1);
+            loadColorRow(1);
             applyValueByMode(getCenteredTextX((s32) D_800B2D40[gMenuPage], 0xA5), subtitleY, (s32) D_800B2D40[gMenuPage]);
         }
     }

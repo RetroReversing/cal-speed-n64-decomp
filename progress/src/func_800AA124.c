@@ -53,7 +53,7 @@ typedef struct {
 s32 acquireSlot(s32, s32);
 void clearSlotTreeFlags(s32, s32, s32);
 void func_800A64EC(s32);
-s32 func_800A9B54(void);
+s32 updatePlayerSetupScreen(void);
 void func_800BB9F0(s16, s16, u8, u8, f32 *, void *, s32);
 void initPlayerColorTables(void);
 void initPlayerSlotRings(void);
@@ -72,7 +72,7 @@ void updatePlayerHudTints(void);
 void updatePlayerPresets(s32);
 void func_800A6F80(void);
 void func_800A7ED8(void);
-void func_800A9488(void);
+void drawPlayerSetupInfo(void);
 
 extern s32 D_800AAC68[];
 extern s32 D_800AAC88;
@@ -88,7 +88,7 @@ extern ClampObj D_800E4F30[];
 extern ClampObj D_800E4FB8[][4];
 extern s32 D_801426FC;
 extern f32 D_8015320C;
-extern PlayerRec leadPlayerSlot[];
+extern PlayerRec gPlayerTintFades[];
 extern s16 gDisplayMode;
 extern HudObj *gHudTintObj;
 extern s32 gPlayMode;
@@ -126,9 +126,9 @@ void func_800AA124(void) {
         gHudTintObj[4].x = 0xC6;
         gHudTintObj[5].x = 0xD5;
     }
-    if ((D_800AAE54 != 0) || (func_800A9488(), D_800AAE54 != 0)) {
+    if ((D_800AAE54 != 0) || (drawPlayerSetupInfo(), D_800AAE54 != 0)) {
         if (((playerCount == 1) && (D_800AAE4C[0] != -1)) || ((playerCount == 2) && (D_800AAE4C[0] != -1) && (D_800AAE4C[1] != -1))) {
-            switch (func_800A9B54()) {
+            switch (updatePlayerSetupScreen()) {
             case 0:
                 break;
             case -1:
@@ -185,12 +185,12 @@ void func_800AA124(void) {
                 break;
             case 1:
                 for (i = 0; i < playerCount; i++) {
-                    gRacerSlotEntries[leadPlayerSlot[i].slot].state = 0xA0;
-                    gRacerSlotEntries[leadPlayerSlot[i].slot].player = D_800AAE4C[i];
-                    gRacerSlotEntries[leadPlayerSlot[i].slot].idA = gPlayerSlotIdsA[i][D_800AAE4C[i]];
-                    gRacerSlotEntries[leadPlayerSlot[i].slot].idB = gPlayerSlotIdsB[i][D_800AAE4C[i]];
-                    leadPlayerSlot[i].obj->flags = (leadPlayerSlot[i].obj->flags & ~0x1F) | D_800AAE4C[i];
-                    markSaveRange(&leadPlayerSlot[i].obj->flags, 4);
+                    gRacerSlotEntries[gPlayerTintFades[i].slot].state = 0xA0;
+                    gRacerSlotEntries[gPlayerTintFades[i].slot].player = D_800AAE4C[i];
+                    gRacerSlotEntries[gPlayerTintFades[i].slot].idA = gPlayerSlotIdsA[i][D_800AAE4C[i]];
+                    gRacerSlotEntries[gPlayerTintFades[i].slot].idB = gPlayerSlotIdsB[i][D_800AAE4C[i]];
+                    gPlayerTintFades[i].obj->flags = (gPlayerTintFades[i].obj->flags & ~0x1F) | D_800AAE4C[i];
+                    markSaveRange(&gPlayerTintFades[i].obj->flags, 4);
                 }
                 gPlayMode = 7;
                 func_800A64EC(0);
@@ -205,9 +205,9 @@ void func_800AA124(void) {
             }
         } else {
             for (i = 0; i < playerCount; i++) {
-                leadPlayerSlot[i].obj->flags = (leadPlayerSlot[i].obj->flags & ~0x1F) | (D_800E4FB8[i][gPlayer1Character[i]].tint % 21);
+                gPlayerTintFades[i].obj->flags = (gPlayerTintFades[i].obj->flags & ~0x1F) | (D_800E4FB8[i][gPlayer1Character[i]].tint % 21);
             }
-            markSaveRange(&leadPlayerSlot[i].obj->flags, 4);
+            markSaveRange(&gPlayerTintFades[i].obj->flags, 4);
             resetSceneState(1);
             acquireSlot(4, 0);
             setupMenuView(1);

@@ -3,7 +3,7 @@ s16 getRightAlignedTextX(s32, s32);
 s16 getActiveEntryAdvance(void);
 void applyValueByMode(s16, s16, s32);
 u8 setActiveEntryIndex(u8);
-void func_8006B180(s32);
+void loadColorRow(s32);
 void drawCursorNumber(void);
 extern s32 gMenuPage;
 extern s32 D_800B2A40[][2];
@@ -33,7 +33,7 @@ void drawCurrentMenuPage(void) {
         textY = 0x7A;
     }
     setActiveEntryIndex(gMenuPage == 3 ? 7 : 1);
-    func_8006B180(1);
+    loadColorRow(1);
     for (i = 0; D_800B2F98[gMenuPage][i] != 0; i++) {
         applyValueByMode(getCenteredTextX(D_800B2F98[gMenuPage][i], textX), textY, D_800B2F98[gMenuPage][i]);
         textY += getActiveEntryAdvance();
@@ -44,9 +44,9 @@ void drawCurrentMenuPage(void) {
             textY += getActiveEntryAdvance();
         }
         setActiveEntryIndex(gMenuPage == 3 ? 6 : 1);
-        func_8006B180(deleteConfirmToggle == 0 ? 0x13 : 1);
+        loadColorRow(deleteConfirmToggle == 0 ? 0x13 : 1);
         applyValueByMode(getRightAlignedTextX(D_800B2A44[gMenuPage][0], textX - 0xA), textY + 0xF, D_800B2A44[gMenuPage][0]);
-        func_8006B180(deleteConfirmToggle != 0 ? 0x13 : 1);
+        loadColorRow(deleteConfirmToggle != 0 ? 0x13 : 1);
         applyValueByMode(textX | 0xA, textY + 0xF, D_800B2A40[gMenuPage][0]);
     } else {
         for (i = 0; gMenuPageSecondaryEntries[gMenuPage][i] != 0; i++) {

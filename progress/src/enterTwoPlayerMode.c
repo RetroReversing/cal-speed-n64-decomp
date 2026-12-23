@@ -6,7 +6,7 @@ s32 updateSteeringAngle();
 s32 setSlotValue();
 extern u8 secondPlayerSlot;
 extern u8 screenMode;
-extern u16 D_80095502;
+extern u16 gButtonsPressed2;
 extern u16 D_80095504;
 extern u16 D_80095506;
 extern u8 D_80095508;
@@ -29,7 +29,7 @@ extern volatile u8 D_8014194D;
 
     if ((screenMode == 5) && (D_80134836 & 0x1000)) {
         racerState = gRacerStates + *slotPtr * 0x8B4;
-        D_80095502 = D_80134836;
+        gButtonsPressed2 = D_80134836;
         screenMode = 1;
 D_80095506 = D_800E3DBE;
 D_80095504 = *(volatile u16 *)&D_80134842;

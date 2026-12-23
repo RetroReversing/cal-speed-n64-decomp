@@ -10,7 +10,7 @@ s32 updateChoiceBoxes(s32);
 s32 updateRacerVisuals(s8);
 void updateWobbleTables(f32);
 extern f32 gFrameDeltaSec;
-extern u8 leadPlayerSlot[][0x30];
+extern u8 gPlayerTintFades[][0x30];
 extern f32 gGameTime;
 extern s8 D_800F85A1;
 typedef struct { s16 id; char pad[0x8B2]; } SlotRec;
@@ -32,7 +32,7 @@ extern s32 gPlayMode;
     }
     updateWobbleTables(gFrameDeltaSec);
     for (playerIdx = 0; playerIdx < playerCount; playerIdx++) {
-        if (D_80151C02[leadPlayerSlot[playerIdx][0]][0] != 1) {
+        if (D_80151C02[gPlayerTintFades[playerIdx][0]][0] != 1) {
             if (gPlayMode != 0) {
                 queueMessage40();
                 resetSlotState();

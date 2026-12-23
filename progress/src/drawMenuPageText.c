@@ -2,7 +2,7 @@ u8 setActiveEntryIndex();
 s16 getCenteredTextX();
 s16 getActiveEntryAdvance();
 void setPackedHalfword();
-s32 func_8006B180();
+s32 loadColorRow();
 s32 applyValueByMode();
 s32 resetRaceTiming();
 s32 drawBorderedRect();
@@ -45,7 +45,7 @@ extern s32 gPlayMode;
         setPackedHalfword(1);
         while (1) {
             setActiveEntryIndex(gMenuPage == 3 ? 7 : 2);
-            func_8006B180(8);
+            loadColorRow(8);
             textY = 100;
             centerX = 0xA0;
             for (i = 0; D_800B33D0[gMenuPage].m0[i] != 0; i++) {
@@ -56,7 +56,7 @@ extern s32 gPlayMode;
         }
     }
     setActiveEntryIndex(gMenuPage == 3 ? 7 : 2);
-    func_8006B180(8);
+    loadColorRow(8);
     switch (arg0) {
     case 0:
         textY = 25;

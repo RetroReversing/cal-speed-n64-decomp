@@ -1,6 +1,6 @@
 s16 measureTextWidth();
 s16 getRightAlignedTextX();
-s32 func_8006B180();
+s32 loadColorRow();
 s32 applyValueByMode();
 extern s16 D_80076C2A;
 extern s16 D_80076C2C;
@@ -20,10 +20,10 @@ extern u16 D_800E3D08[];
     } else {
         style = 0x11;
     }
-    func_8006B180(style);
+    loadColorRow(style);
     applyValueByMode(getRightAlignedTextX(label, (s16) (x - 4)), pos[1], label);
     if (style == 0x13) {
-        func_8006B180(7);
+        loadColorRow(7);
     }
     applyValueByMode((s16) (x + 0xC), pos[1], value);
     *(s32 *)pos += 0xA;

@@ -3,7 +3,7 @@ extern u8 gDeleteConfirmOpen;
 extern s8 deleteConfirmToggle;
 extern s16 menuCursorIndex;
 extern u8 D_800E2456;
-extern u8 D_8012FD81[];
+extern u8 gPlayer1HasRumblePak[];
 extern s8 gSelectedSaveSlot;
 extern s8 saveSlotStatus[];
 extern u16 gPadButtons[];
@@ -21,7 +21,7 @@ void dispatchSaveSlotStatus(s32 slot) {
         if (gDeleteConfirmOpen != 0) {
             menuCursorIndex = slot;
         }
-        D_800E2456 = D_8012FD81[slot];
+        D_800E2456 = gPlayer1HasRumblePak[slot];
         switch (status) {
         case 1: dialog = 0xB; break;
         case 2: dialog = 0xC; break;

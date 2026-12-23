@@ -2,7 +2,7 @@ s32 setActiveEntryIndex(s32 index);
 s16 getRightAlignedTextX(s32 text, s32 rightX);
 void applyValueByMode(s16 value, s16 param, s32 index);
 void sprintfFormat(char *dest, char *fmt, ...);
-void func_8006B180(s32 style);
+void loadColorRow(s32 style);
 void drawSelectableText(s32, s32, s32, s32);
 void applyIndexedValue(s32, s32, s32, s32);
 void applyValueForMode(s32, s32, s32, s32);
@@ -132,11 +132,11 @@ void func_800713F0(void) {
         } else if (D_80076C2F != 0) {
             prev2 = setActiveEntryIndex(2);
             for (i = 0, y = 0x73; i < 6; i++) {
-                func_8006B180((-(D_800F8254[p2Choice] == i) & 0x13) | 1);
+                loadColorRow((-(D_800F8254[p2Choice] == i) & 0x13) | 1);
                 applyValueByMode(getRightAlignedTextX(D_800B2944[gMenuPage][i], 0xB4), y, D_800B2944[gMenuPage][i]);
                 y += 0xF;
             }
-            func_8006B180(7);
+            loadColorRow(7);
             applyValueByMode(0x73, y, D_800B298C[gMenuPage]);
             setActiveEntryIndex(prev2);
         } else {

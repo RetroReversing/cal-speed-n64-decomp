@@ -1,6 +1,0 @@
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-s32 updateRacerPart();
-
-/* Updates racer part 1 by calling updateRacerPart with index 1. */ void updateRacerPart1(s32 racer, s16 enabled) {
-    updateRacerPart(racer, enabled, 1);
-}

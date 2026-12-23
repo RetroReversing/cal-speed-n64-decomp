@@ -45,7 +45,7 @@ s32 osMotorInit(void *, void *, int);
 s32 initSaveSlotDefaults();
 s8 readOrCreatePakSaveSlot();
 s32 updateSaveErrorDialog();
-s32 func_8006B180();
+s32 loadColorRow();
 s32 resetRaceTiming();
 s32 dialogSetMode();
 
@@ -75,7 +75,7 @@ extern s32 pakFileNo;
 extern u8 D_800F8044[];
 extern u8 gSaveNoData;
 extern u8 D_800F9780[];
-extern u8 D_8012FD81[];
+extern u8 gPlayer1HasRumblePak[];
 extern s8 saveSlotStatus[];
 extern u8 menuItemActive[];
 extern u8 D_801410DC[];
@@ -141,8 +141,8 @@ poll:
             if ((D_80061935 >> i) & 1) {
                 D_80061935 &= ~(1 << i);
                 D_800F9780[i] = 0;
-                if (D_8012FD81[i] != 0) {
-                    D_8012FD81[i] = 0;
+                if (gPlayer1HasRumblePak[i] != 0) {
+                    gPlayer1HasRumblePak[i] = 0;
                     gRumbleTimers[i] = 0;
                     gRumbleActiveMask &= ~(1 << i);
                     gRumbleLevel[i] = 0;
@@ -184,8 +184,8 @@ poll:
                 if (osMotorInit(siMesgQueue, &pfs, i) == 0) {
                     D_800F9780[i] = 0;
                     gPakDataBlocks[i] = pfs;
-                    if (D_8012FD81[i] == 0) {
-                        D_8012FD81[i] = 1;
+                    if (gPlayer1HasRumblePak[i] == 0) {
+                        gPlayer1HasRumblePak[i] = 1;
                         gRumbleActiveMask |= 1 << i;
                         saveSlotStatus[i] = 0;
                         if (gPlayMode == 0 && nextMenuState != 12) {
@@ -234,7 +234,7 @@ poll:
                                         }
                                         j += 1;
                                         setActiveEntryIndex(menuFlag);
-                                        func_8006B180(1);
+                                        loadColorRow(1);
                                         applyValueByMode(getCenteredTextX((s32) &kPakRepairedText, 0xA0), 0x78, (s32) &kPakRepairedText);
                                     } while (j < 90);
                             }
@@ -249,7 +249,7 @@ poll:
                 }
             }
             gSaveErrorDialogOpen = 1;
-            D_8012FD81[i] = 0;
+            gPlayer1HasRumblePak[i] = 0;
             gRumbleActiveMask &= ~(1 << i);
             gRumbleTimers[i] = 0;
             gRumbleLevel[i] = 0;

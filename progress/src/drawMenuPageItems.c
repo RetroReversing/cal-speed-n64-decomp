@@ -3,7 +3,7 @@ s16 getRightAlignedTextX(s32, s32);
 s16 getActiveEntryAdvance(void);
 void applyValueByMode(s16, s16, s32);
 u8 setActiveEntryIndex(u8);
-void func_8006B180(s32);
+void loadColorRow(s32);
 extern s32 gMenuPage;
 extern s32 gMenuToggleValues[][2];
 extern s32 gMenuToggleLabels[][2];
@@ -18,7 +18,7 @@ extern u8 deleteConfirmToggle;
 
     labelX = 0xA5;
     setActiveEntryIndex(gMenuPage == 3 ? 7 : 1);
-    func_8006B180(1);
+    loadColorRow(1);
     rowY = 0x6B;
     for (i = 0; gMenuPageItemsA[gMenuPage][i] != 0; i++) {
         applyValueByMode(getCenteredTextX(gMenuPageItemsA[gMenuPage][i], labelX), rowY, gMenuPageItemsA[gMenuPage][i]);
@@ -31,8 +31,8 @@ extern u8 deleteConfirmToggle;
     }
     setActiveEntryIndex(gMenuPage == 3 ? 6 : 1);
     rowY += 0xF;
-    func_8006B180(deleteConfirmToggle == 0 ? 0x13 : 1);
+    loadColorRow(deleteConfirmToggle == 0 ? 0x13 : 1);
     applyValueByMode(getRightAlignedTextX(gMenuToggleLabels[gMenuPage][0], labelX - 0xA), rowY, gMenuToggleLabels[gMenuPage][0]);
-    func_8006B180(deleteConfirmToggle != 0 ? 0x13 : 1);
+    loadColorRow(deleteConfirmToggle != 0 ? 0x13 : 1);
     applyValueByMode(labelX | 0xA, rowY, gMenuToggleValues[gMenuPage][0]);
 }

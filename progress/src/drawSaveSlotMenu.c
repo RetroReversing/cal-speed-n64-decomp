@@ -8,7 +8,7 @@ s16 getCenteredTextX(s32 arg0, s32 centerX);
 s16 getActiveEntryAdvance(void);
 void applyValueByMode(s16 value, s16 param, s32 index);
 void sprintfFormat(s32 dest, s32 fmt, ...);
-s32 func_8006B180();
+s32 loadColorRow();
 typedef struct { s32 p[6]; } MenuPage;
 extern char saveSlotBuffers[];
 extern s32 gMenuPage;
@@ -37,14 +37,14 @@ void drawSaveSlotMenu(void) {
             slotIdx -= slotCount;
         }
         sprintfFormat((s32)nameBuf, (s32)fmtSlotName, (s32)(menuCursorIndex * 0x2300 + saveSlotBuffers + 0x5A0 + slotOrder[slotIdx] * 0x5DC + 2));
-        func_8006B180((-(slotIdx == selectedSlot) & 0x13) | 1);
+        loadColorRow((-(slotIdx == selectedSlot) & 0x13) | 1);
         applyValueByMode(getCenteredTextX((s32)nameBuf, textX), rowY, (s32)nameBuf);
         row++;
         rowY += rowHeight;
     } while (row < visibleRowCount);
     }
     if (slotCount == 0) {
-        func_8006B180(1);
+        loadColorRow(1);
         rowY = 0x78;
         for (row = 0; menuPages[gMenuPage].p[row] != 0; row++) {
             applyValueByMode(getCenteredTextX(menuPages[gMenuPage].p[row], (s16)textX), rowY, menuPages[gMenuPage].p[row]);

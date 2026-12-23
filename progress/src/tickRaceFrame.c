@@ -17,14 +17,14 @@ extern f32 m2c_fbits;
 #endif
 
 void updateRaceFrame(f32); /* matched callee */
-M2C_UNK func_800821E4();                            /* extern */
+M2C_UNK updateControllerInputs();                            /* extern */
 extern s32 osTvType;
 extern M2C_UNK gRacerReadyBlock;
 
 /* Ticks the race once the racer is ready, using a 1/50 s step on PAL and 1/60 s otherwise. */ void tickRaceFrame(void) {
     f32 frameSeconds;
 
-    func_800821E4();
+    updateControllerInputs();
     if (M2C_FIELD(&gRacerReadyBlock, u16 *, 8) != 0) {
         frameSeconds = 0.02f;
         if (osTvType != 0) {

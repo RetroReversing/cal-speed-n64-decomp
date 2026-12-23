@@ -8,7 +8,7 @@ typedef struct {
 
 s16 getCenteredTextX(s32, s16);
 void applyValueByMode(s16, s16, s32);
-void func_8006B180(s32);
+void loadColorRow(s32);
 void sprintfFormat(u8 *, u8 *, ...);
 void encodeMenuText(u8 *dst, u8 *src, u8 n);
 void fitMenuText(u8 *, u8 *, s16);
@@ -54,7 +54,7 @@ extern s32 nextMenuState;
     Record *fileState;
 
     x = D_800E2455 != 0 ? 0xA5 : 0xA0;
-    func_8006B180(1);
+    loadColorRow(1);
     y2 = 0x37;
     if (nextMenuState == 0xE) {
         if (gPakFileStates[gPakFileIndices[gMenuCursor]].value != 0) {
@@ -87,7 +87,7 @@ extern s32 nextMenuState;
             n -= gMenuItemCount;
         }
         fileState = &gPakFileStates[gPakFileIndices[n]];
-        func_8006B180(gMenuCursor == n ? 0x13 : 1);
+        loadColorRow(gMenuCursor == n ? 0x13 : 1);
         if (nextMenuState == 0xE) {
             sprintfFormat(buf, D_800D2934, n);
             applyValueByMode(getCenteredTextX((s32) buf, 0x23), y, (s32) buf);
@@ -117,13 +117,13 @@ extern s32 nextMenuState;
             if (nextMenuState != 0xE) {
                 fitMenuText(buf, buf, 0x82);
             }
-            func_8006B180(1);
+            loadColorRow(1);
             applyValueByMode(getCenteredTextX((s32) buf, x), y2, (s32) buf);
             y2 += 0xA;
         }
         y += rowHeight;
     }
-    func_8006B180(1);
+    loadColorRow(1);
     if (nextMenuState != 0xE || gPakFileStates[gPakFileIndices[gMenuCursor]].value != 0) {
         if (D_800B2D40[gMenuPage] != 0) {
             applyValueByMode(getCenteredTextX(D_800B2D40[gMenuPage], x), y2, D_800B2D40[gMenuPage]);

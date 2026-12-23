@@ -4,7 +4,7 @@ extern s32 setSinglePlayerSoundLevel(s16, s16);
 extern void setSoundSlotLevel(s16, s16, s32);
 extern void setSinglePlayerSoundLevelAlt(s16, s16);
 extern void setSoundSlotLevelAlt(s16, s16, s32);
-extern u8 leadPlayerSlot;
+extern u8 gPlayerTintFades;
 extern u8 secondPlayerSlot;
 extern s32 gLeadSoundSlot;
 extern s32 gSecondSoundSlot;
@@ -13,7 +13,7 @@ extern s32 D_80142A48;
 
 /* Stops the sounds of one player: the lead and second player also get their sound channels cleared. */
 void stopPlayerSounds(s16 player) {
-    if (player == leadPlayerSlot) {
+    if (player == gPlayerTintFades) {
         clearSoundSlot(&gLeadSoundSlot);
         setSoundSlotLevel(0, 0, 0);
         setSinglePlayerSoundLevel(0, 0);
@@ -24,7 +24,7 @@ void stopPlayerSounds(s16 player) {
         setSoundSlotLevelAlt(0, 0, 1);
     }
     clearSoundSlot(&D_80142A48);
-    if (player == leadPlayerSlot) {
+    if (player == gPlayerTintFades) {
         setSinglePlayerSoundLevelAlt(0, 0);
     }
     clearPlayerSoundSlots(player);

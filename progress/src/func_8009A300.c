@@ -102,7 +102,7 @@ extern s8 D_8007D2AC[];
 extern u8 D_8007D2C4[];
 extern u8 D_8007D3BC[][21];
 extern s32 D_800D5000;
-extern f32 D_800D60E0[][4];
+extern f32 gRacerExtents[][4];
 extern f32 D_800F802C;
 
 void func_8009A300(Racer *p) {
@@ -132,7 +132,7 @@ void func_8009A300(Racer *p) {
     p->unk608 = getCarSetupValue(stage, p->unk842);
     p->unk604 = getCarClassValue(stage, p->unk842);
     p->unk61C = model->v[0][0] - model->v[2][0];
-    box = D_800D60E0[p->unk842];
+    box = gRacerExtents[p->unk842];
     p->arr2E4[0][2] = p->arr2E4[1][2] = p->arr2E4[2][2] = p->arr2E4[3][2] = p->arr2E4[0][0] = p->arr2E4[2][0] = p->arr2E4[1][0] = p->arr2E4[3][0] = 0.0f;
     p->basis[0][0] = p->basis[2][0] = box[2];
     p->basis[1][0] = p->basis[3][0] = -box[2];

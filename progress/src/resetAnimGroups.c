@@ -1,4 +1,4 @@
-void freePoolSlot(s16 *);
+void releaseWheelSprayEffect(s16 *);
 extern s16 gAnimGroupCount;
 
 typedef struct {
@@ -16,7 +16,7 @@ extern s32 racerAttachObjs[];
         racerAttachObjs[group] = 0;
         if (effectGroupSets[group].m[0] != NULL) {
             for (slot = 0; slot < 0x18; slot++) {
-                freePoolSlot(effectGroupSets[group].m[slot]);
+                releaseWheelSprayEffect(effectGroupSets[group].m[slot]);
             }
             effectGroupSets[group].m[0] = NULL;
         }

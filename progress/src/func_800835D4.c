@@ -92,7 +92,7 @@ void fillSaveRoster(Save *, s32);
 void resetTextBuffer(Save *, u32);
 void updateColorIndexFromLookup(void);
 u8 setActiveEntryIndex(u8);
-void func_8006B180(s32);
+void loadColorRow(s32);
 void applyValueByMode(s16, s16, void *);
 s32 pauseConfirmUpdate(s32);
 void initAnimGroups(void);
@@ -1033,7 +1033,7 @@ void func_800835D4(s32 arg0) {
         if (gDisplayMode == 4) {
             y = 0x82;
             setActiveEntryIndex(2);
-            func_8006B180(1);
+            loadColorRow(1);
             for (i = 0; i < 3; i++) {
                 applyValueByMode(i * 0x3D + 0x34, y, &D_800E3F48[0][i]);
             }
@@ -1041,7 +1041,7 @@ void func_800835D4(s32 arg0) {
             x = 0x1B;
             y = 0x82;
             setActiveEntryIndex(2);
-            func_8006B180(1);
+            loadColorRow(1);
             for (i = 0; i < 5; i++) {
                 applyValueByMode(x, y, &D_800E3F48[0][i]);
                 x += 0x29;

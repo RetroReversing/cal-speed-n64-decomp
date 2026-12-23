@@ -6,7 +6,7 @@ void resetSlotFlags(void);
 void runZoneObjectCallbacks(s16 racerIdx);
 void func_800B989C(s32);
 void updateRacerVisuals(s16);
-void func_800C4F34(u8);
+void updatePlayerTint(u8);
 void emitWheelSpray(s32 playerIdx);
 void updateBankEntryMotion(f32);
 void updateWobbleTables(f32 speed);
@@ -28,7 +28,7 @@ extern s32 gPlayMode;
     func_8007F7F8();
     for (idx = 0; idx < playerCount; idx++) {
         emitWheelSpray(idx);
-        func_800C4F34(idx);
+        updatePlayerTint(idx);
     }
     for (idx = 0; idx < gSceneSlotCount; idx++) {
         slotIdx = gSceneSlots[idx].f0;

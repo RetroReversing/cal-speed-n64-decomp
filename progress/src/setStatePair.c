@@ -9,10 +9,10 @@
 /* identical to func_8002DC38 in V-RALLY (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_801A1470 in DAIKATANA (local match library) (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-extern s32 D_8006BD94;
-extern s32 D_8006BD90;
+extern s32 gColorRowIndexB;
+extern s32 gColorRowIndexA;
 
-/* Stores the two values into the adjacent words D_8006BD90 and D_8006BD94. */ void setStatePair(s32 first, s32 second) {
-    D_8006BD90 = first;
-    D_8006BD94 = second;
+/* Stores the two values into the adjacent words gColorRowIndexA and gColorRowIndexB. */ void setStatePair(s32 first, s32 second) {
+    gColorRowIndexA = first;
+    gColorRowIndexB = second;
 }

@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 s16 getCenteredTextX(s32, s32); /* matched callee */
 M2C_UNK sprintfFormat(M2C_UNK *, M2C_UNK *, s32);   /* extern */
-M2C_UNK func_8006B180(M2C_UNK);                     /* extern */
+M2C_UNK loadColorRow(M2C_UNK);                     /* extern */
 M2C_UNK applyValueByMode(s16, M2C_UNK, M2C_UNK *);     /* extern */
 extern u8 gDeleteConfirmOpen;
 extern M2C_UNK sControllerLabelFormat;
@@ -32,7 +32,7 @@ extern u8 D_800E2455;
     s32 centerX;
 
     sprintfFormat(label, &sControllerLabelFormat, menuCursorIndex + 1);
-    func_8006B180(1);
+    loadColorRow(1);
     if ((D_800E2455 == 0) || (gDeleteConfirmOpen != 0)) {
         centerX = 0xA0;
     } else {

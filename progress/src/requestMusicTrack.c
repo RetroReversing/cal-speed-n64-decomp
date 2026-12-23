@@ -9,7 +9,7 @@ extern u8 D_800F82C8;
 extern u8 D_800F85A0;
 extern s32 gCurMusicTrack;
 extern s32 D_800F9598;
-extern void *D_8012FD8C;
+extern void *gSeqFile;
 extern u8 D_80141DDC;
 extern void *gMusicSeqp;
 typedef struct {
@@ -37,9 +37,9 @@ extern Rec_D_80022B20 gMainThread;
                     return 0;
                 }
             }
-            trackId = trackId & -((u32)((s16 *)D_8012FD8C)[1] >= trackId);
+            trackId = trackId & -((u32)((s16 *)gSeqFile)[1] >= trackId);
             if (((D_80141DDC != trackId) && (D_800F82C8 != trackId)) || (D_80141DDC == D_800F85A0)) {
-                entry = (u8 *)D_8012FD8C + trackId * 8;
+                entry = (u8 *)gSeqFile + trackId * 8;
                 trackLen = ((s32 *)entry)[2];
                 temp_a0 = ((s32 *)entry)[1];
                 D_800F85A0 = 0xFF;

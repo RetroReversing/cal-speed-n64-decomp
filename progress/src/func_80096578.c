@@ -2,7 +2,7 @@ s16 getCenteredTextX(s32, s16);
 s16 getActiveEntryAdvance(void);
 void applyValueByMode(s16, s16, s32);
 u8 setActiveEntryIndex(u8);
-void func_8006B180(s32);
+void loadColorRow(s32);
 s32 updateVolumeBar(s32);
 void func_8005D1C8(s32);
 void flushSaveSlots(s8);
@@ -30,8 +30,8 @@ extern u8 D_800E482A[];
 extern u8 D_800E482B;
 extern s8 gColorIndex;
 extern u8 D_800F9780[];
-extern u8 D_8012FD81;
-extern u8 D_8012FD82;
+extern u8 gPlayer1HasRumblePak;
+extern u8 gPlayer2HasRumblePak;
 extern s16 playerCount;
 extern s32 gRandomRacerIds;
 extern s16 gDisplayMode;
@@ -84,7 +84,7 @@ s32 func_80096578(void) {
     }
     func_8005D1C8(0);
     setActiveEntryIndex(1);
-    func_8006B180(1);
+    loadColorRow(1);
     locked = 0;
     rowY = 0x6B;
     labelX = 0xA5;
@@ -97,33 +97,33 @@ s32 func_80096578(void) {
     rowY += 0xA;
     if (gPendingSaveSlots[0] == -1) {
         applyValueByMode(getCenteredTextX((s32) D_800D7850, labelX), rowY, (s32) D_800D7850);
-    } else if (D_8012FD81 != 0) {
+    } else if (gPlayer1HasRumblePak != 0) {
         applyValueByMode(getCenteredTextX((s32) D_800D7864, labelX), rowY, (s32) D_800D7864);
     } else if (D_800F9780[gPendingSaveSlots[0]] != 0) {
         applyValueByMode(getCenteredTextX((s32) D_800D7870, labelX), rowY, (s32) D_800D7870);
     } else {
-        func_8006B180(D_800E4798 != 0 ? 0x13 : 1);
+        loadColorRow(D_800E4798 != 0 ? 0x13 : 1);
         locked = 1;
         applyValueByMode(getCenteredTextX(D_800B35B0[gMenuPage], labelX), rowY, D_800B35B0[gMenuPage]);
     }
-    func_8006B180(1);
+    loadColorRow(1);
     if (playerCount >= 2) {
         applyValueByMode(getCenteredTextX((s32) D_800D7888, labelX), 0xA2, (s32) D_800D7888);
         if (D_8016D174 == -1) {
             applyValueByMode(getCenteredTextX((s32) D_800D7850, labelX), 0xAC, (s32) D_800D7850);
-        } else if (D_8012FD82 != 0) {
+        } else if (gPlayer2HasRumblePak != 0) {
             applyValueByMode(getCenteredTextX((s32) D_800D7864, labelX), 0xAC, (s32) D_800D7864);
         } else if (D_800F9780[D_8016D174] != 0) {
             applyValueByMode(getCenteredTextX((s32) D_800D7870, labelX), 0xAC, (s32) D_800D7870);
         } else {
-            func_8006B180(D_800E4798 != 0 ? 0x13 : 1);
+            loadColorRow(D_800E4798 != 0 ? 0x13 : 1);
             locked = 1;
             applyValueByMode(getCenteredTextX(D_800B35B0[gMenuPage], labelX), 0xAC, D_800B35B0[gMenuPage]);
         }
     }
-    func_8006B180(D_800E4794 == 0 ? 0x13 : 1);
+    loadColorRow(D_800E4794 == 0 ? 0x13 : 1);
     applyValueByMode(0x7B, 0xC3, (s32) D_800D7894);
-    func_8006B180(D_800E4794 != 0 ? 0x13 : 1);
+    loadColorRow(D_800E4794 != 0 ? 0x13 : 1);
     applyValueByMode(0xA6, 0xBE, (s32) D_800D789C);
     applyValueByMode(0x97, 0xC8, (s32) D_800D78A8);
     if ((buttonsPressed & 0x200) && (D_800E4794 != 0)) {

@@ -5,7 +5,7 @@ extern SaveSlot saveSlotBuffers[];
 typedef struct { u8 a; u8 b; u8 c; u8 d; s16 n; } MenuItem;
 extern MenuItem gSaveSlotMenu[];
 extern u8 D_800F8044[];
-extern u8 D_8012FD81[];
+extern u8 gPlayer1HasRumblePak[];
 extern u8 D_801410DC[];
 extern u8 saveSlotLoaded[];
 
@@ -21,7 +21,7 @@ void refreshSaveSlotMenu(void) {
             if (!(saveSlotBuffers[slot].e[entry].flags & 1) && !(saveSlotBuffers[slot].e[entry].flags & 2)) freeEntries++;
         }
         gSaveSlotMenu[slot].a = D_800F8044[slot];
-        gSaveSlotMenu[slot].b = D_8012FD81[slot];
+        gSaveSlotMenu[slot].b = gPlayer1HasRumblePak[slot];
         gSaveSlotMenu[slot].c = saveSlotLoaded[slot];
         gSaveSlotMenu[slot].d = D_801410DC[slot] == 0;
         gSaveSlotMenu[slot].n = freeEntries;

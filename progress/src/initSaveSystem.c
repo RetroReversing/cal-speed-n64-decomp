@@ -4,7 +4,7 @@ extern s8 gSaveErrorDialogOpen;
 extern s8 gSaveSlotMask;
 extern s8 gSaveNoData;
 extern u8 D_800F9780[];
-extern u8 D_8012FD81[];
+extern u8 gPlayer1HasRumblePak[];
 extern u8 gSavePadStartMask;
 extern u8 D_801410DC[];
 extern u8 menuItemChosen[];
@@ -29,7 +29,7 @@ void initSaveSystem(void) {
     for (; slot < 4; slot++) {
         resetSaveSlot(slot);
         D_801410DC[slot] = 0;
-        D_8012FD81[slot] = 0;
+        gPlayer1HasRumblePak[slot] = 0;
         menuItemChosen[slot] = 0;
         D_800F9780[slot] = 0;
         if (!((gMainThread + 0x20B)[slot << 2] & 8)) {

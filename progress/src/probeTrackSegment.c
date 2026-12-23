@@ -15,7 +15,10 @@ extern PackedVtx *gPackedVerts;
 #define VTX_Y(v) (((v)->y << 5) + (((v)->lo & 0x3E0) >> 5))
 #define VTX_Z(v) (((v)->z << 5) + ((v)->lo & 0x1F))
 
-s32 probeTrackSegment(u16 *seg, f32 *probePos, f32 *probePos2, f32 *local, f32 *dist, u16 *subIdx, f32 *frame, f32 minDist) {
+/* Tests whether the probe point lies over a track segment's convex polygon.
+ * Returns 1 and updates *dist when it does, and 0 otherwise. probePos2, when
+ * given, is a second point that must also be above the surface. */
+s32 probeTrackSegment(u16 *segment, f32 *probePos, f32 *probePos2, f32 *localPos, f32 *dist, u16 *subIdx, f32 *frame, f32 minDist) {
     f32 delta[3];
     f32 pos[3];
     u16 runSegs[16];
@@ -27,8 +30,8 @@ s32 probeTrackSegment(u16 *seg, f32 *probePos, f32 *probePos2, f32 *local, f32 *
     s32 type;
     u16 typeU;
 
-    count = seg[1] & 0xF;
-    *subIdx = unpackRunTable(gVtxRunData + seg[0xB], count, runSegs);
+    count = segment[1] & 0xF;
+    *subIdx = unpackRunTable(gVtxRunData + segment[0xB], count, runSegs);
     v = &gPackedVerts[runSegs[0]];
     pos[0] = VTX_X(v) * 0.03125;
     pos[1] = VTX_Y(v) * 0.03125;
@@ -36,19 +39,19 @@ s32 probeTrackSegment(u16 *seg, f32 *probePos, f32 *probePos2, f32 *local, f32 *
     delta[0] = probePos[0] - pos[0];
     delta[1] = probePos[1] - pos[1];
     delta[2] = probePos[2] - pos[2];
-    unpackS16Matrix(seg + 2, frame);
-    mulMat3Vec3(delta, local, frame);
-    if (local[1] <= minDist) {
+    unpackS16Matrix(segment + 2, frame);
+    mulMat3Vec3(delta, localPos, frame);
+    if (localPos[1] <= minDist) {
         return 0;
     }
-    if (*dist < local[1]) {
+    if (*dist < localPos[1]) {
         return 0;
     }
     v = &gPackedVerts[runSegs[count - 1]];
     pos[0] = VTX_X(v) * 0.03125;
     pos[1] = VTX_Y(v) * 0.03125;
     pos[2] = VTX_Z(v) * 0.03125;
-    if (local[2] * pos[0] - local[0] * pos[2] > 0.0f) {
+    if (localPos[2] * pos[0] - localPos[0] * pos[2] > 0.0f) {
         return 0;
     }
     v = &gPackedVerts[runSegs[1]];
@@ -57,7 +60,7 @@ s32 probeTrackSegment(u16 *seg, f32 *probePos, f32 *probePos2, f32 *local, f32 *
     pos[2] = VTX_Z(v) * 0.03125;
     prevX = pos[0];
     prevZ = pos[2];
-    if (local[2] * prevX - local[0] * prevZ < 0.0f) {
+    if (localPos[2] * prevX - localPos[0] * prevZ < 0.0f) {
         return 0;
     }
     for (i = 2; i < count; i++) {
@@ -65,17 +68,17 @@ s32 probeTrackSegment(u16 *seg, f32 *probePos, f32 *probePos2, f32 *local, f32 *
         pos[0] = VTX_X(v) * 0.03125;
         pos[1] = VTX_Y(v) * 0.03125;
         pos[2] = VTX_Z(v) * 0.03125;
-        if ((local[2] - prevZ) * (pos[0] - prevX) - (local[0] - prevX) * (pos[2] - prevZ) < 0.0f) {
+        if ((localPos[2] - prevZ) * (pos[0] - prevX) - (localPos[0] - prevX) * (pos[2] - prevZ) < 0.0f) {
             return 0;
         }
         prevZ = pos[2];
         prevX = pos[0];
     }
-    *dist = local[1];
+    *dist = localPos[1];
     if (probePos2 == NULL) {
         return 1;
     }
-    type = seg[0] & 0xF;
+    type = segment[0] & 0xF;
     typeU = type;
     if (type == 5 || type == 6 || ((typeU == 7) | (typeU == 9)) || type == 8) {
         v = &gPackedVerts[runSegs[0]];

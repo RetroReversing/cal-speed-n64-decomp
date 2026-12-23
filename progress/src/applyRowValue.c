@@ -12,10 +12,10 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8006B180(M2C_UNK);                     /* extern */
+M2C_UNK loadColorRow(M2C_UNK);                     /* extern */
 M2C_UNK applyValueByMode(s16, s16, M2C_UNK);           /* extern */
 
 /* Selects the table row, then applies the value with applyValueByMode. */ void applyRowValue(s16 value, s16 param, M2C_UNK row, M2C_UNK index) {
-    func_8006B180(row);
+    loadColorRow(row);
     applyValueByMode(value, param, index);
 }

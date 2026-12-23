@@ -16,11 +16,11 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8006B180(s32);                         /* extern */
+M2C_UNK loadColorRow(s32);                         /* extern */
 M2C_UNK applyValueByMode(s16, s16, M2C_UNK);           /* extern */
 extern s16 D_80076C28;
 
 /* Selects the display preset for the current mode (0x13 when mode matches D_80076C28, otherwise 1), then applies the value. */ void applyValueForMode(s16 index, s16 subIndex, s32 mode, M2C_UNK value) {
-    func_8006B180((-(D_80076C28 == mode) & 0x13) | 1);
+    loadColorRow((-(D_80076C28 == mode) & 0x13) | 1);
     applyValueByMode(index, subIndex, value);
 }
