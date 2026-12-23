@@ -24,7 +24,7 @@ void computeTrackSegmentTimes(void);
 
 extern char *gTrackDataDefaults;
 extern TrackSlot *gTrackSlotTable;
-extern TrackHeader gTrackPointCount;
+extern TrackHeader gTrackHeader;
 extern u16 gBoundsVertCount;
 extern s16 *gBoundsVerts;
 extern TrackPath gTrackPathHeaders[4];
@@ -41,28 +41,28 @@ extern void *D_8012B7A8[2];
     s16 component;
 
     cursor = gTrackDataDefaults + 0x32C;
-    memcpy(&gTrackPointCount, cursor, sizeof(TrackHeader));
+    memcpy(&gTrackHeader, cursor, sizeof(TrackHeader));
     cursor += sizeof(TrackHeader);
     gTrackSlotTable = (TrackSlot *) cursor;
-    cursor += gTrackPointCount.slotCount * sizeof(TrackSlot);
-    for (entry = 0; entry < gTrackPointCount.slotCount; entry++) {
+    cursor += gTrackHeader.slotCount * sizeof(TrackSlot);
+    for (entry = 0; entry < gTrackHeader.slotCount; entry++) {
     }
     memcpy(&gBoundsVertCount, cursor, sizeof(gBoundsVertCount));
     cursor += sizeof(gBoundsVertCount);
     gBoundsVerts = (s16 *) cursor;
-    cursor += gTrackPointCount.pointCount * 6;
+    cursor += gTrackHeader.pointCount * 6;
     for (entry = 0; entry < gBoundsVertCount; entry++) {
         for (component = 0; component < 3; component++) {
         }
     }
-    gTrackPointCount.rawPoints = gBoundsVerts;
-    if (gTrackPointCount.slotCount != 0) {
-        gTrackPointCount.slots = gTrackSlotTable;
+    gTrackHeader.rawPoints = gBoundsVerts;
+    if (gTrackHeader.slotCount != 0) {
+        gTrackHeader.slots = gTrackSlotTable;
     } else {
         gTrackSlotTable = NULL;
-        gTrackPointCount.slots = NULL;
+        gTrackHeader.slots = NULL;
     }
-    for (entry = 0; entry < gTrackPointCount.slotCount; entry++) {
+    for (entry = 0; entry < gTrackHeader.slotCount; entry++) {
         gTrackSlotTable[entry].verts = (s16 *) cursor;
         cursor += gTrackSlotTable[entry].count * 6;
     }

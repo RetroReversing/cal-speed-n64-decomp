@@ -49,11 +49,11 @@ extern RacerState gRacerStates[];
 extern s16 playerCount;
 extern Xform gTransformMatrix[];
 
-void updateRacerTransform(Racer *r) {
+/* Updates the on-screen transform (gTransformMatrix) of one racer's model for its current mode, easing between modes, then submits it for drawing. */ void updateRacerTransform(Racer *racer) {
     f32 v[3];
     f32 t[3];
     f32 d[3];
-    RacerState *st;
+    RacerState *raceState;
     Xform *x;
     s32 slot;
     f32 lift;
@@ -66,49 +66,49 @@ void updateRacerTransform(Racer *r) {
     f32 a;
     f32 off;
 
-    slot = r->slot;
-    st = &gRacerStates[r->stateIdx];
+    slot = racer->slot;
+    raceState = &gRacerStates[racer->stateIdx];
     if ((slot >= 0) && (slot < gAnimGroupCount)) {
         x = &gTransformMatrix[slot];
-        if ((st->grip[0] < -0.5f) && (st->grip[1] < -0.5f) && (st->grip[2] < -0.5f) && (st->grip[3] < -0.5f)) {
+        if ((raceState->grip[0] < -0.5f) && (raceState->grip[1] < -0.5f) && (raceState->grip[2] < -0.5f) && (raceState->grip[3] < -0.5f)) {
             if (D_8007CB8C[slot] != 2) {
                 D_8007CB8C[slot] = 1;
             }
         } else if (D_8007CB8C[slot] < 3) {
             D_8007CB8C[slot] = 3;
         }
-        switch (r->mode) {
+        switch (racer->mode) {
         case 4:
-            x->pos[0] = r->pos[0] - r->m[2][0] * 10.0f;
-            x->pos[1] = r->pos[1];
-            x->pos[2] = r->pos[2] - r->m[2][2] * 10.0f;
-            aimTransformAt((f32 *) x, (f32 *) r);
-            r->prevMode = r->mode;
+            x->pos[0] = racer->pos[0] - racer->m[2][0] * 10.0f;
+            x->pos[1] = racer->pos[1];
+            x->pos[2] = racer->pos[2] - racer->m[2][2] * 10.0f;
+            aimTransformAt((f32 *) x, (f32 *) racer);
+            racer->prevMode = racer->mode;
             if (playerCount == 1) {
-                r->mode = 1;
+                racer->mode = 1;
             } else {
-                r->mode = 2;
+                racer->mode = 2;
             }
-            r->time = -1.0f;
+            racer->time = -1.0f;
             break;
         case 0:
             v[0] = 0.0f;
             v[1] = 4.0f;
             v[2] = 2.0f;
-            if (r->prevMode != r->mode) {
-                if (r->time < 0.0f) {
-                    r->time = gGameTime;
+            if (racer->prevMode != racer->mode) {
+                if (racer->time < 0.0f) {
+                    racer->time = gGameTime;
                     D_800E3D70[slot].x = D_800E3D88[slot].x;
                     D_800E3D70[slot].y = D_800E3D88[slot].y;
                     D_800E3D70[slot].z = D_800E3D88[slot].z;
                 }
-                multiplyVec3ByMat3(v, x->pos, (f32 *) r->m);
-                dt = gGameTime - r->time;
+                multiplyVec3ByMat3(v, x->pos, (f32 *) racer->m);
+                dt = gGameTime - racer->time;
                 x->m[1][2] = 0.0f;
                 x->m[1][0] = 0.0f;
                 x->m[1][1] = 1.0f;
                 if (dt > 1.0f) {
-                    r->prevMode = r->mode;
+                    racer->prevMode = racer->mode;
                 } else {
                     d[0] = x->pos[0] - D_800E3D70[slot].x;
                     d[1] = x->pos[1] - D_800E3D70[slot].y;
@@ -117,35 +117,35 @@ void updateRacerTransform(Racer *r) {
                     x->pos[1] = dt * d[1] + D_800E3D70[slot].y;
                     x->pos[2] = dt * d[2] + D_800E3D70[slot].z;
                     v[2] += 2.0f;
-                    multiplyVec3ByMat3(v, t, (f32 *) r->m);
+                    multiplyVec3ByMat3(v, t, (f32 *) racer->m);
                     aimTransformAt((f32 *) x, t);
                 }
             } else {
-                copyMatrix3x3((f32 *) r->m, (f32 *) x->m);
+                copyMatrix3x3((f32 *) racer->m, (f32 *) x->m);
                 x->m[0][0] = -x->m[0][0];
                 x->m[0][1] = -x->m[0][1];
                 x->m[0][2] = -x->m[0][2];
-                multiplyVec3ByMat3(v, x->pos, (f32 *) r->m);
+                multiplyVec3ByMat3(v, x->pos, (f32 *) racer->m);
             }
-            x->pos[0] += r->pos[0];
-            x->pos[1] += r->pos[1];
-            x->pos[2] += r->pos[2];
+            x->pos[0] += racer->pos[0];
+            x->pos[1] += racer->pos[1];
+            x->pos[2] += racer->pos[2];
             break;
         case 1:
         case 2:
         default:
-            if (r->mode == 1) {
+            if (racer->mode == 1) {
                 lift = 2.1f;
                 dist = 14.0f;
                 back = 5.0f;
                 height = 6.5f;
                 drop = 6.0f;
                 if (playerCount >= 2) {
-                    if (st->track == 0x13) {
+                    if (raceState->track == 0x13) {
                         height = 6.75f;
                         dist = 13.5f;
                     }
-                    if (st->track == 0x12) {
+                    if (raceState->track == 0x12) {
                         height += 0.75f;
                         dist -= 0.5f;
                     } else {
@@ -162,10 +162,10 @@ void updateRacerTransform(Racer *r) {
                 height = 11.25f;
                 drop = 5.0f;
                 if (playerCount >= 2) {
-                    if (st->track == 0x13) {
+                    if (raceState->track == 0x13) {
                         height = 8.5f;
                         lift = 2.6f;
-                    } else if (st->track == 0x12) {
+                    } else if (raceState->track == 0x12) {
                         height = 8.5f;
                         lift = 3.6f;
                     } else {
@@ -188,12 +188,12 @@ void updateRacerTransform(Racer *r) {
                     D_8007CB90[slot] = 0.0f;
                 }
             }
-            a = (x->m[2][0] * x->m[2][0] + x->m[2][2] * x->m[2][2]) * (r->m[2][0] * r->m[2][0] + r->m[2][2] * r->m[2][2]);
+            a = (x->m[2][0] * x->m[2][0] + x->m[2][2] * x->m[2][2]) * (racer->m[2][0] * racer->m[2][0] + racer->m[2][2] * racer->m[2][2]);
             off = D_8007CB90[slot];
-            t[1] = back * r->m[2][1];
-            dot = x->m[2][0] * r->m[2][0] + x->m[2][2] * r->m[2][2];
+            t[1] = back * racer->m[2][1];
+            dot = x->m[2][0] * racer->m[2][0] + x->m[2][2] * racer->m[2][2];
             height += off * 0.5f;
-            drop *= dot * (dot / a) * t[1] * r->m[2][1];
+            drop *= dot * (dot / a) * t[1] * racer->m[2][1];
             dist -= off;
             dist -= drop * ((playerCount >= 2) ? 0.1f : 0.4f);
             if (t[1] > 0.0f) {
@@ -203,7 +203,7 @@ void updateRacerTransform(Racer *r) {
                     drop = -drop * 0.84f;
                 }
             }
-            dt = vec3Length(&r->vel) * 0.002f + 0.88f;
+            dt = vec3Length(&racer->vel) * 0.002f + 0.88f;
             if (playerCount >= 2) {
                 if (dt > 0.99f) {
                     dt = 0.99f;
@@ -212,36 +212,36 @@ void updateRacerTransform(Racer *r) {
                 dt = 1.1f;
             }
             dist *= dt;
-            if (r->prevMode != r->mode) {
-                if (r->time < 0.0f) {
-                    r->time = gGameTime;
+            if (racer->prevMode != racer->mode) {
+                if (racer->time < 0.0f) {
+                    racer->time = gGameTime;
                     D_800E3D70[slot].x = D_800E3D88[slot].x;
                     D_800E3D70[slot].y = D_800E3D88[slot].y;
                     D_800E3D70[slot].z = D_800E3D88[slot].z;
                 }
-                dt = gGameTime - r->time;
-                a = sqrtf(r->m[2][0] * r->m[2][0] + r->m[2][2] * r->m[2][2]);
+                dt = gGameTime - racer->time;
+                a = sqrtf(racer->m[2][0] * racer->m[2][0] + racer->m[2][2] * racer->m[2][2]);
                 if (a > 0.00005f) {
                     dist /= a;
                 }
                 if (dt > 1.0f) {
-                    r->prevMode = r->mode;
-                    x->pos[0] = -dist * r->m[2][0] + r->pos[0];
-                    x->pos[1] = drop + height + r->pos[1];
-                    x->pos[2] = -dist * r->m[2][2] + r->pos[2];
+                    racer->prevMode = racer->mode;
+                    x->pos[0] = -dist * racer->m[2][0] + racer->pos[0];
+                    x->pos[1] = drop + height + racer->pos[1];
+                    x->pos[2] = -dist * racer->m[2][2] + racer->pos[2];
                 } else {
-                    d[0] = -dist * r->m[2][0] - D_800E3D70[slot].x;
+                    d[0] = -dist * racer->m[2][0] - D_800E3D70[slot].x;
                     d[1] = (drop + height) - D_800E3D70[slot].y;
-                    d[2] = -dist * r->m[2][2] - D_800E3D70[slot].z;
-                    x->pos[0] = dt * d[0] + r->pos[0] + D_800E3D70[slot].x;
-                    x->pos[1] = dt * d[1] + r->pos[1] + D_800E3D70[slot].y;
-                    x->pos[2] = dt * d[2] + r->pos[2] + D_800E3D70[slot].z;
+                    d[2] = -dist * racer->m[2][2] - D_800E3D70[slot].z;
+                    x->pos[0] = dt * d[0] + racer->pos[0] + D_800E3D70[slot].x;
+                    x->pos[1] = dt * d[1] + racer->pos[1] + D_800E3D70[slot].y;
+                    x->pos[2] = dt * d[2] + racer->pos[2] + D_800E3D70[slot].z;
                 }
             } else {
                 v[0] = x->pos[0];
                 v[2] = x->pos[2];
-                t[0] = r->pos[0] - v[0];
-                t[2] = r->pos[2] - v[2];
+                t[0] = racer->pos[0] - v[0];
+                t[2] = racer->pos[2] - v[2];
                 a = sqrtf(t[0] * t[0] + t[2] * t[2]);
                 if (a > 0.00005f) {
                     a = (a - dist) / a;
@@ -249,18 +249,18 @@ void updateRacerTransform(Racer *r) {
                 v[0] += t[0] * a;
                 v[2] += t[2] * a;
                 x->pos[0] = v[0];
-                x->pos[1] = r->pos[1] + drop + height;
+                x->pos[1] = racer->pos[1] + drop + height;
                 x->pos[2] = v[2];
             }
-            t[0] = r->pos[0] + back * r->m[2][0];
-            t[1] = t[1] + r->pos[1] + lift + vec3Length(&r->vel) * 0.002f;
-            t[2] = r->pos[2] + back * r->m[2][2];
+            t[0] = racer->pos[0] + back * racer->m[2][0];
+            t[1] = t[1] + racer->pos[1] + lift + vec3Length(&racer->vel) * 0.002f;
+            t[2] = racer->pos[2] + back * racer->m[2][2];
             aimTransformAt((f32 *) x, t);
             break;
         }
-        D_800E3D88[slot].x = x->pos[0] - r->pos[0];
-        D_800E3D88[slot].y = x->pos[1] - r->pos[1];
-        D_800E3D88[slot].z = x->pos[2] - r->pos[2];
-        submitObjectDraw(r);
+        D_800E3D88[slot].x = x->pos[0] - racer->pos[0];
+        D_800E3D88[slot].y = x->pos[1] - racer->pos[1];
+        D_800E3D88[slot].z = x->pos[2] - racer->pos[2];
+        submitObjectDraw(racer);
     }
 }

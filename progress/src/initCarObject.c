@@ -64,7 +64,7 @@ void *memcpy(void *, const void *, u32);
 
 extern f32 gRacerFrontScales[];
 extern f32 gRacerRearScales[];
-extern ColorRow *gColorLookupTable;
+extern ColorRow *gSaveSlots;
 extern f32 gIdentityBasis[];
 extern const Row3 D_800D5194[];
 extern const Row3 D_800D5274[];
@@ -346,7 +346,7 @@ extern u8 gSoundBankBlock[];
     setSlotEntryValue(obj->slots[1], gCarSoundState.entry = (s32) (gSlotItemTable[assetId >> 10].items + ((assetId & 0x3FF) << 5)), -1);
     memcpy((void *) gCarSoundState.buf, gSoundBankBlock, 0x200);
     initLookupTables(1);
-    buildChannelCurveTable((s16 *) gCarSoundState.buf, gColorLookupTable->levels[carIndex].levelA,
-                           gColorLookupTable->levels[carIndex].levelB);
+    buildChannelCurveTable((s16 *) gCarSoundState.buf, gSaveSlots->levels[carIndex].levelA,
+                           gSaveSlots->levels[carIndex].levelB);
     setSlotRecordWord(obj->slots[0], &gCarSoundState);
 }

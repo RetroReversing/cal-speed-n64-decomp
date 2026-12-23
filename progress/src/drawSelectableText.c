@@ -16,9 +16,9 @@ typedef s32 M2C_UNK32;
 s16 getCenteredTextX(M2C_UNK, s16);                    /* extern */
 M2C_UNK loadColorRow(s32);                         /* extern */
 M2C_UNK applyValueByMode(s16, s16, M2C_UNK);           /* extern */
-extern s16 D_80076C28;
+extern s16 gMenuCardCursor;
 
 /* Draws one text item at x, y; the item is highlighted when itemIndex matches the current selection. */ void drawSelectableText(s16 x, s16 y, s32 selectedIndex, M2C_UNK itemIndex) {
-    loadColorRow((-(D_80076C28 == selectedIndex) & 0x13) | 1);
+    loadColorRow((-(gMenuCardCursor == selectedIndex) & 0x13) | 1);
     applyValueByMode(getCenteredTextX(itemIndex, x), y, itemIndex);
 }

@@ -1901,7 +1901,7 @@
 <g><title>rotateVec3AroundZ: {&#x27;matched&#x27;: 1}</title>
 <rect x="690.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8006C490: {&#x27;matched&#x27;: 1}</title>
+<g><title>matrixAdjugate4x4: {&#x27;matched&#x27;: 1}</title>
 <rect x="700.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>matrixDeterminant4x4: {&#x27;matched&#x27;: 1}</title>
@@ -2051,7 +2051,7 @@
 <g><title>drawMenuLabelGlyphs: {&#x27;matched&#x27;: 1}</title>
 <rect x="390.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800724D8: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateMenuCarousel: {&#x27;matched&#x27;: 1}</title>
 <rect x="400.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>menuUpdatePlayerSelect: {&#x27;matched&#x27;: 1}</title>
@@ -2252,7 +2252,7 @@
 <g><title>clearRaceStartFlags: {&#x27;matched&#x27;: 1}</title>
 <rect x="260.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8007F7F8: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateRacePlacements: {&#x27;matched&#x27;: 1}</title>
 <rect x="270.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>updateRacerCheckpoint: {&#x27;matched&#x27;: 1}</title>
@@ -2357,13 +2357,13 @@
 <g><title>updateTrackPreviewScreen: {&#x27;matched&#x27;: 1}</title>
 <rect x="610.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80087F2C: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateRewardShowcase: {&#x27;matched&#x27;: 1}</title>
 <rect x="620.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80088ABC: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateCareerProgression: {&#x27;matched&#x27;: 1}</title>
 <rect x="630.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800898DC: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateCareerMenu: {&#x27;matched&#x27;: 1}</title>
 <rect x="640.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>dmaEntryIfIndexChanged: {&#x27;matched&#x27;: 1}</title>
@@ -2678,7 +2678,7 @@
 <g><title>setColorTableEntry: {&#x27;matched&#x27;: 1}</title>
 <rect x="80.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80093678: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateRaceStartState: {&#x27;matched&#x27;: 1}</title>
 <rect x="90.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>updateRaceSceneFrame: {&#x27;matched&#x27;: 1}</title>
@@ -2882,7 +2882,7 @@
 <g><title>computeTrackPosition: {&#x27;matched&#x27;: 1}</title>
 <rect x="760.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8009B1A4: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateRacerTrackLateral: {&#x27;matched&#x27;: 1}</title>
 <rect x="770.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>updateRacerTrackProgress: {&#x27;matched&#x27;: 1}</title>
@@ -2900,7 +2900,7 @@
 <g><title>updateRacerSlipFactor: {&#x27;matched&#x27;: 1}</title>
 <rect x="20.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8009CF00: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateAiSteering: {&#x27;matched&#x27;: 1}</title>
 <rect x="30.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>setRacerTargetFromPoint: {&#x27;matched&#x27;: 1}</title>
@@ -4073,7 +4073,7 @@
 <g><title>emitPaletteLoad: {&#x27;matched&#x27;: 1}</title>
 <rect x="730.000" y="320" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800CBC6C: {&#x27;matched&#x27;: 1}</title>
+<g><title>loadTextureTiles: {&#x27;matched&#x27;: 1}</title>
 <rect x="740.000" y="320" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>emitObjectLodDisplayList: {&#x27;matched&#x27;: 1}</title>
@@ -4085,13 +4085,13 @@
 <g><title>emitSlotDisplayList: {&#x27;matched&#x27;: 1}</title>
 <rect x="770.000" y="320" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800CF0B4: {&#x27;matched&#x27;: 1}</title>
+<g><title>emitViewDisplayList: {&#x27;matched&#x27;: 1}</title>
 <rect x="780.000" y="320" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>drawSpriteTiles: {&#x27;matched&#x27;: 1}</title>
 <rect x="790.000" y="320" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800D00A8: {&#x27;matched&#x27;: 1}</title>
+<g><title>emitSceneDisplayList: {&#x27;matched&#x27;: 1}</title>
 <rect x="800.000" y="320" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>initConeRecord: {&#x27;matched&#x27;: 1}</title>

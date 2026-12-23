@@ -17,7 +17,7 @@ extern s32 D_800786F8;
 extern s32 D_800786FC;
 extern u8 D_800954D1;
 extern u8 buttonsPressed[];
-extern s32 gColorLookupTable;
+extern s32 gSaveSlots;
 extern u8 screenMode;
 extern u16 gButtonsPressed2;
 extern s32 gLookupTableB;
@@ -93,7 +93,7 @@ extern IndexedRow D_800B2DAC[];
                 applyValueByMode(getCenteredTextX(D_800B2DAC[gMenuPage].m0[index], 0xA5), rowY, D_800B2DAC[gMenuPage].m0[index]);
             }
     } else {
-        applyValueByMode(getCenteredTextX(gColorLookupTable + 2, 0xA5), 0x75, gColorLookupTable + 2);
+        applyValueByMode(getCenteredTextX(gSaveSlots + 2, 0xA5), 0x75, gSaveSlots + 2);
     }
     if (playerCount >= 2) {
         applyValueByMode(getCenteredTextX(D_800D439C, 0xA5), 0xA7, D_800D439C);

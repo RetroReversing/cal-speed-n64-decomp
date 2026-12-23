@@ -26,7 +26,7 @@ s32 stepSlotRing(s32, s32, s32, s32);
 extern s32 gRacerModelBytes[];
 extern s32 gDefaultRacerBytes;
 extern s16 gForcedRacerModel;
-extern SaveRow *gColorLookupTable;
+extern SaveRow *gSaveSlots;
 extern LoadSlot gLoadSlots[];
 extern LoadEntry gLoadEntries[];
 extern u8 gRacerPaletteDisabled;
@@ -93,7 +93,7 @@ void setupRacerLoadBanks(s32 arg0) {
             if (gSplitTimingOff != 0 || gRacerModes[i].kind == 1) {
                 if (gRacerPaletteDisabled == 0) {
                     if (gSplitTimingOff == 0 && gRandomRacerIds == 1) {
-                        gRacerSlotEntries[i].b1 = gColorLookupTable->rows[gDisplayMode][i].b[0x47];
+                        gRacerSlotEntries[i].b1 = gSaveSlots->rows[gDisplayMode][i].b[0x47];
                     } else {
                     retry:
                         gRacerSlotEntries[i].b1 = stepSlotRing(0, 0, 1, (s32) randomFloat(21.0f));

@@ -39,13 +39,13 @@ void *func_80002A60(void *, s32, s32);
 #define SARG() (flags & LONGINT ? va_arg(ap, s32) : flags & SHORTINT ? (s32) (s16) va_arg(ap, s32) : (s32) va_arg(ap, s32))
 #define UARG() (flags & LONGINT ? va_arg(ap, u32) : flags & SHORTINT ? (u32) (u16) va_arg(ap, s32) : (u32) va_arg(ap, u32))
 
-s32 vsprintfCore(u8 *str, u8 *fmt0, va_list ap) {
+/* Core of the printf family: walks fmt, expands each conversion into buf and copies the result to str; returns the length of the resulting string. */ /* Core of the printf family: walks fmt, expands each conversion into buf and copies the result to str; returns the length written. */ s32 vsprintfCore(u8 *str, u8 *fmt0, va_list ap) {
     u8 *fmt;
     s32 ch;
     s32 n;
     u8 *cp;
     s32 flags;
-    s32 ret;
+    s32 written;
     s32 width;
     s32 prec;
     s32 fpprec;
@@ -55,8 +55,8 @@ s32 vsprintfCore(u8 *str, u8 *fmt0, va_list ap) {
     u32 value;
     enum { OCT, DEC, HEX, BIN } base;
     s32 dprec;
-    s32 fieldsz;
-    s32 realsz;
+    s32 fieldSize;
+    s32 totalSize;
     s32 size;
     u8 *xdigs = NULL;
     u8 *start = str;
@@ -66,12 +66,12 @@ s32 vsprintfCore(u8 *str, u8 *fmt0, va_list ap) {
     u8 zeroes[PADSIZE] = { '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0' };
 
     fmt = fmt0;
-    ret = 0;
+    written = 0;
     for (;;) {
         for (cp = fmt; (ch = *fmt) != '\0' && ch != '%'; fmt++);
         if ((n = fmt - cp) != 0) {
             PRINT(cp, n);
-            ret += n;
+            written += n;
         }
         if (ch == '\0') {
             goto done;
@@ -197,11 +197,11 @@ reswitch:
             break;
         case 'n':
             if (flags & LONGINT) {
-                *va_arg(ap, s32 *) = ret;
+                *va_arg(ap, s32 *) = written;
             } else if (flags & SHORTINT) {
-                *va_arg(ap, s16 *) = ret;
+                *va_arg(ap, s16 *) = written;
             } else {
-                *va_arg(ap, s32 *) = ret;
+                *va_arg(ap, s32 *) = written;
             }
             continue;
         case 'O':
@@ -316,16 +316,16 @@ skipsize:
             break;
         }
 
-        fieldsz = size + fpprec;
+        fieldSize = size + fpprec;
         if (sign) {
-            fieldsz++;
+            fieldSize++;
         } else if (flags & HEXPREFIX) {
-            fieldsz += 2;
+            fieldSize += 2;
         }
-        realsz = dprec > fieldsz ? dprec : fieldsz;
+        totalSize = dprec > fieldSize ? dprec : fieldSize;
 
         if ((flags & (LADJUST | ZEROPAD)) == 0) {
-            PAD(width - realsz, blanks);
+            PAD(width - totalSize, blanks);
         }
         if (sign) {
             PRINTN(&sign, 1);
@@ -335,15 +335,15 @@ skipsize:
             PRINTN(ox, 2);
         }
         if ((flags & (LADJUST | ZEROPAD)) == ZEROPAD) {
-            PAD(width - realsz, zeroes);
+            PAD(width - totalSize, zeroes);
         }
-        PAD(dprec - fieldsz, zeroes);
+        PAD(dprec - fieldSize, zeroes);
         PRINT(cp, size);
         PAD(fpprec, zeroes);
         if (flags & LADJUST) {
-            PAD(width - realsz, blanks);
+            PAD(width - totalSize, blanks);
         }
-        ret += width > realsz ? width : realsz;
+        written += width > totalSize ? width : totalSize;
         *str = '\0';
     }
 done:

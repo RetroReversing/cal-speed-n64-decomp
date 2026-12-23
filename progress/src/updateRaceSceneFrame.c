@@ -1,5 +1,5 @@
 extern float gFrameDeltaSec;
-void func_8007F7F8(void);
+void updateRacePlacements(void);
 void updateSlots(void);
 void spawnSceneActors(void);
 void resetSlotFlags(void);
@@ -25,7 +25,7 @@ extern s32 gPlayMode;
 
     resetSlotFlags();
     updateSlots();
-    func_8007F7F8();
+    updateRacePlacements();
     for (idx = 0; idx < playerCount; idx++) {
         emitWheelSpray(idx);
         updatePlayerTint(idx);

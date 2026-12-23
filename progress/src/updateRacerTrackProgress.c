@@ -66,11 +66,11 @@ f32 normalizeVec3Dir(f32 *v);
 f32 getTrackDistance(s32 fromPt, s32 toPt);
 void getNextTrackEntry(s32 slot, s32 index, s32 *outSlot, s32 *outIndex);
 s32 resolveTrackPosition(s32 slot, s32 offset, s32 *outSlot, s32 *outOffset, u8 skipWalk);
-void func_8009B1A4(s16 racer);
+void updateRacerTrackLateral(s16 racer);
 extern Racer gRacerStates[];
 extern RacerRecord gRacerRecords[];
 extern s8 gSceneSlotCount;
-extern TrackHeader gTrackPointCount;
+extern TrackHeader gTrackHeader;
 extern s16 gTrackFirstSegment;
 extern f32 gTrackLengthBeforeMarker;
 extern f32 gTrackLengthTail;
@@ -125,9 +125,9 @@ extern f32 gTrackLengthTail;
                 if (slot < 0) {
                     goto wrap;
                 }
-                if (index + 1 == gTrackPointCount.slots[slot].count) {
-                    index = gTrackPointCount.slots[slot].nextIndex;
-                    slot = gTrackPointCount.slots[slot].nextSlot;
+                if (index + 1 == gTrackHeader.slots[slot].count) {
+                    index = gTrackHeader.slots[slot].nextIndex;
+                    slot = gTrackHeader.slots[slot].nextSlot;
                     if (slot < 0) {
                         goto wrap;
                     }
@@ -135,17 +135,17 @@ extern f32 gTrackLengthTail;
             }
             goto slotted;
 wrap:
-            if (index >= gTrackPointCount.pointCount) {
-                index %= gTrackPointCount.pointCount;
+            if (index >= gTrackHeader.pointCount) {
+                index %= gTrackHeader.pointCount;
             }
-            dx = gTrackPointCount.points[index].x - pos[0];
-            dy = gTrackPointCount.points[index].y - pos[1];
-            dz = gTrackPointCount.points[index].z - pos[2];
+            dx = gTrackHeader.points[index].x - pos[0];
+            dy = gTrackHeader.points[index].y - pos[1];
+            dz = gTrackHeader.points[index].z - pos[2];
             goto measure;
 slotted:
-            dx = gTrackPointCount.slots[slot].points[index].x - pos[0];
-            dy = gTrackPointCount.slots[slot].points[index].y - pos[1];
-            dz = gTrackPointCount.slots[slot].points[index].z - pos[2];
+            dx = gTrackHeader.slots[slot].points[index].x - pos[0];
+            dy = gTrackHeader.slots[slot].points[index].y - pos[1];
+            dz = gTrackHeader.slots[slot].points[index].z - pos[2];
 measure:
             d = dx * dx + dz * dz + dy * dy;
             if (d < best) {
@@ -174,23 +174,23 @@ measure:
                 rec->flag140 = 0;
             }
         } else {
-            for (k = 0; k < gTrackPointCount.slotCount; k++) {
-                if (gTrackPointCount.slots[k].slot == rec->slot && gTrackPointCount.slots[k].index == rec->index) {
+            for (k = 0; k < gTrackHeader.slotCount; k++) {
+                if (gTrackHeader.slots[k].slot == rec->slot && gTrackHeader.slots[k].index == rec->index) {
                     rec->flag112 = 1;
                     rec->unk113 = k;
                     rec->unk13D = rec->slot;
                     rec->unk13E = rec->index;
                     break;
                 }
-                if (gTrackPointCount.slots[k].count == rec->index + 3 && rec->slot == k) {
+                if (gTrackHeader.slots[k].count == rec->index + 3 && rec->slot == k) {
                     rec->flag140 = 1;
-                    rec->unk141 = gTrackPointCount.slots[k].nextSlot;
-                    rec->unk142 = gTrackPointCount.slots[k].nextIndex;
+                    rec->unk141 = gTrackHeader.slots[k].nextSlot;
+                    rec->unk142 = gTrackHeader.slots[k].nextIndex;
                     break;
                 }
             }
         }
-        func_8009B1A4(i);
+        updateRacerTrackLateral(i);
         if (d > 40000.0f) {
             continue;
         }
@@ -200,21 +200,21 @@ measure:
         if (index < gTrackMarkerSegment.segs[st->unk84E].start) {
             continue;
         }
-        if (!(st->unk850 < st->unk84E ? index < gTrackPointCount.pointCount : index < gTrackMarkerSegment.segs[st->unk850].start)) {
+        if (!(st->unk850 < st->unk84E ? index < gTrackHeader.pointCount : index < gTrackMarkerSegment.segs[st->unk850].start)) {
             continue;
         }
         if (rec->slot >= 0) {
             proj = 0.0f;
         } else {
             getNextTrackEntry(-1, index, NULL, &bestIndex);
-            dir[0] = gTrackPointCount.points[bestIndex].x - gTrackPointCount.points[index].x;
-            dir[1] = gTrackPointCount.points[bestIndex].y - gTrackPointCount.points[index].y;
-            dir[2] = gTrackPointCount.points[bestIndex].z - gTrackPointCount.points[index].z;
+            dir[0] = gTrackHeader.points[bestIndex].x - gTrackHeader.points[index].x;
+            dir[1] = gTrackHeader.points[bestIndex].y - gTrackHeader.points[index].y;
+            dir[2] = gTrackHeader.points[bestIndex].z - gTrackHeader.points[index].z;
             dir[1] = 0.0f;
             normalizeVec3Dir(dir);
-            off[0] = st->pos.x - gTrackPointCount.points[index].x;
-            off[1] = st->pos.y - gTrackPointCount.points[index].y;
-            off[2] = st->pos.z - gTrackPointCount.points[index].z;
+            off[0] = st->pos.x - gTrackHeader.points[index].x;
+            off[1] = st->pos.y - gTrackHeader.points[index].y;
+            off[2] = st->pos.z - gTrackHeader.points[index].z;
             proj = off[0] * dir[0] + off[2] * dir[2];
         }
         rec->unk144 = 0.0f;

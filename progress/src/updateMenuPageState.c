@@ -21,8 +21,8 @@ s16 getCenteredTextX(s32, s32); /* matched callee */
 void applyValueByMode(s16, s16, s32); /* matched callee */
 void updatePakSaveSlots(s32);
 M2C_UNK loadColorRow(M2C_UNK);                     /* extern */
-s32 func_800724D8(M2C_UNK, M2C_UNK, M2C_UNK, s32 *); /* extern */
-extern s16 D_80076C28;
+s32 updateMenuCarousel(M2C_UNK, M2C_UNK, M2C_UNK, s32 *); /* extern */
+extern s16 gMenuCardCursor;
 extern s32 gMenuInitDone;
 extern s32 gMenuBackFlag;
 extern s32 gMenuPage;
@@ -49,9 +49,9 @@ extern s8 gMenuResetPending;
     }
     if (gMenuInitDone == 0) {
         gMenuPage = 3;
-        func_800724D8(1, 0, 3, navParams);
+        updateMenuCarousel(1, 0, 3, navParams);
         gMenuPage = 0;
-        D_80076C28 = 0;
+        gMenuCardCursor = 0;
         gMenuInitDone = 1;
         return;
     }
@@ -59,7 +59,7 @@ extern s8 gMenuResetPending;
     setActiveEntryIndex(2U);
     loadColorRow(1);
     applyValueByMode(getCenteredTextX(gMenuPageLabels[gMenuPage], 0xEE), 0x64, gMenuPageLabels[gMenuPage]);
-    navInput = func_800724D8(0, 0, 3, navParams);
+    navInput = updateMenuCarousel(0, 0, 3, navParams);
     switch (navInput) {
     case 6:
         prevPage = gMenuPage - 1;

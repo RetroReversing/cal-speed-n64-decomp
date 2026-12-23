@@ -4,7 +4,7 @@ typedef struct { Entry e[8]; } Block;
 typedef struct { u8 pad0[0x3C]; Block blocks[5]; } Save;
 typedef struct { f32 time; u8 pad[0x2C4]; } RaceTime;
 extern SortBuf standingsSortBuf;
-extern s8 *gColorLookupTable;
+extern s8 *gSaveSlots;
 extern s16 gDisplayMode;
 extern s16 playerCount;
 extern u8 D_80061918[];
@@ -58,7 +58,7 @@ void noopSaveHook(void);
             h = (w & 0x3FFF) + hun;
             standingsSortBuf.key[i] = (m << 26) | (sc << 14) | h;
         } else {
-            tbl = gColorLookupTable;
+            tbl = gSaveSlots;
             standingsSortBuf.key[i] = (tbl + (displayMode * 0xC0 + i * 0x18))[0x50];
         }
     }

@@ -128,15 +128,15 @@ extern void *D_8008A88C;
 extern void *D_8008A890;
 extern void *D_8008A894;
 extern u16 buttonsPressed;
-extern SaveRef gColorLookupTable[];
+extern SaveRef gSaveSlots[];
 extern f32 gIdentityBasis[];
 extern CupInfo D_800D2630[];
 extern Vec D_800D6950;
-extern char D_800D695C[];
-extern char D_800D6964[];
-extern char D_800D696C[];
-extern char D_800D6974[];
-extern char D_800D697C[];
+extern char sCareerLabelLight[];
+extern char sCareerLabelSport[];
+extern char sCareerLabelHeavy[];
+extern char sCareerLabelDostate[];
+extern char sCareerLabelCup[];
 extern char D_800D6990[];
 extern char D_800D6998[];
 extern char D_800D69A0[];
@@ -188,7 +188,7 @@ extern s16 playerCount;
 extern s32 nextMenuState;
 extern s8 gSplitTimingOff;
 extern s16 gDisplayMode;
-extern void *D_80153140;
+extern void *gCareerSelectActor;
 extern Transform gTransformMatrix[];
 extern s8 D_8016D186;
 
@@ -219,8 +219,8 @@ void func_800835D4(s32 arg0) {
                 }
             }
         }
-        freeActor(D_80153140);
-        D_80153140 = NULL;
+        freeActor(gCareerSelectActor);
+        gCareerSelectActor = NULL;
         freeActor(D_800E3E30);
         D_8008A884 = 0;
         D_8008A880 = 0;
@@ -237,32 +237,32 @@ void func_800835D4(s32 arg0) {
         updateAnimGroups();
         setMenuSlotsForState(nextMenuState);
         D_8008A884 = 1;
-        if (D_80153140 == NULL) {
+        if (gCareerSelectActor == NULL) {
             switch (gDisplayMode) {
             case 0:
                 setBankSlotWord(0, 0x301);
                 setBankSlotWord(1, 0x241);
-                D_80153140 = spawnActor(D_800D695C, 0xE6, 0x14);
+                gCareerSelectActor = spawnActor(sCareerLabelLight, 0xE6, 0x14);
                 break;
             case 1:
                 setBankSlotWord(0, 0x6001);
                 setBankSlotWord(1, 0x4801);
-                D_80153140 = spawnActor(D_800D6964, 0xE6, 0x14);
+                gCareerSelectActor = spawnActor(sCareerLabelSport, 0xE6, 0x14);
                 break;
             case 2:
                 setBankSlotWord(0, 0x19);
                 setBankSlotWord(1, 0x13);
-                D_80153140 = spawnActor(D_800D696C, 0xE6, 0x14);
+                gCareerSelectActor = spawnActor(sCareerLabelHeavy, 0xE6, 0x14);
                 break;
             case 3:
                 setBankSlotWord(0, 0x6319);
                 setBankSlotWord(1, 0x4a53);
-                D_80153140 = spawnActor(D_800D6974, 0xE6, 0x14);
+                gCareerSelectActor = spawnActor(sCareerLabelDostate, 0xE6, 0x14);
                 break;
             case 4:
                 setBankSlotWord(0, 0x6241);
                 setBankSlotWord(1, 0x4981);
-                D_80153140 = spawnActor(D_800D697C, 0xE6, 0x14);
+                gCareerSelectActor = spawnActor(sCareerLabelCup, 0xE6, 0x14);
                 break;
             }
         }
@@ -277,7 +277,7 @@ void func_800835D4(s32 arg0) {
         case 0:
             for (j = 0; j < playerCount; j++) {
                 for (i = 0; i < 5; i++) {
-                    switch (gColorLookupTable[j].p->state[0].unkE[i]) {
+                    switch (gSaveSlots[j].p->state[0].unkE[i]) {
                     case 0:
                         strcpy(D_800E3F48[j][i].c, "---");
                         break;
@@ -296,14 +296,14 @@ void func_800835D4(s32 arg0) {
                     case 7:
                     case 8:
                     case 9:
-                        sprintfFormat(D_800E3F48[j][i].c, D_800D6990, gColorLookupTable[0].p->state[0].unkE[i]);
+                        sprintfFormat(D_800E3F48[j][i].c, D_800D6990, gSaveSlots[0].p->state[0].unkE[i]);
                         break;
                     }
                 }
             }
             D_8008A890 = spawnActor(D_800D6998, 0x2D, 0x1E);
             D_8008A894 = spawnActor(D_800D69A0, 0x73, 0x1F);
-            setActorFrameRect(D_8008A894, gColorLookupTable[0].p->state[0].unk3 + 1, 0xB, 0x11);
+            setActorFrameRect(D_8008A894, gSaveSlots[0].p->state[0].unk3 + 1, 0xB, 0x11);
             pool = allocPoolSlot();
             assetId = findAssetIndexByName(D_800D69A8, 0, (s8) (gBankCount - 1), 1);
             D_800E3E38[0].id = spawnSlot(assetId, pool, 1, -1, 0x40);
@@ -357,12 +357,12 @@ void func_800835D4(s32 arg0) {
             rotateMatrixZ(1.5707964f, D_800E3E38[4].mtx);
             scaleMatrix3x3(D_800E3E38[4].mtx, D_800E3E38[4].mtx, 0.75f);
             setObjectPosAndGetMatrix(D_800E3E38[4].id, &D_800E3E38[4].x, D_800E3E38[4].mtx);
-            D_800E3F3C = gColorLookupTable[0].p->state[0].unk2;
+            D_800E3F3C = gSaveSlots[0].p->state[0].unk2;
             break;
         case 1:
             for (j = 0; j < playerCount; j++) {
                 for (i = 0; i < 5; i++) {
-                    switch (gColorLookupTable[j].p->state[1].unkE[i]) {
+                    switch (gSaveSlots[j].p->state[1].unkE[i]) {
                     case 0:
                         strcpy(D_800E3F48[j][i].c, "---");
                         break;
@@ -381,14 +381,14 @@ void func_800835D4(s32 arg0) {
                     case 7:
                     case 8:
                     case 9:
-                        sprintfFormat(D_800E3F48[j][i].c, D_800D6990, gColorLookupTable[0].p->state[1].unkE[i]);
+                        sprintfFormat(D_800E3F48[j][i].c, D_800D6990, gSaveSlots[0].p->state[1].unkE[i]);
                         break;
                     }
                 }
             }
             D_8008A890 = spawnActor(D_800D6998, 0x2D, 0x1E);
             D_8008A894 = spawnActor(D_800D69A0, 0x73, 0x1F);
-            setActorFrameRect(D_8008A894, gColorLookupTable[0].p->state[1].unk3 + 1, 0xB, 0x11);
+            setActorFrameRect(D_8008A894, gSaveSlots[0].p->state[1].unk3 + 1, 0xB, 0x11);
             pool = allocPoolSlot();
             assetId = findAssetIndexByName(D_800D69F8, 0, (s8) (gBankCount - 1), 1);
             D_800E3E38[0].id = spawnSlot(assetId, pool, 1, -1, 0x40);
@@ -427,7 +427,7 @@ void func_800835D4(s32 arg0) {
             D_800E3E38[3].x = 0.0f;
             D_800E3E38[3].y = 3.0f;
             D_800E3E38[3].z = 110.0f;
-            if (gColorLookupTable[0].p->state[1].unk3 == 2) {
+            if (gSaveSlots[0].p->state[1].unk3 == 2) {
                 assetId = findAssetIndexByName(D_800D6A24, 0, (s8) (gBankCount - 1), 1);
                 D_800E3E38[3].id = spawnSlot(assetId, pool, 1, -1, 0x40);
                 rotateVectorPair(-0.78539816f, D_800E3E38[3].mtx);
@@ -444,7 +444,7 @@ void func_800835D4(s32 arg0) {
             D_800E3E38[4].x = -7.0f;
             D_800E3E38[4].y = 3.0f;
             D_800E3E38[4].z = 110.0f;
-            switch (gColorLookupTable[0].p->state[1].unk3) {
+            switch (gSaveSlots[0].p->state[1].unk3) {
             case 0:
                 assetId = findAssetIndexByName(D_800D6A44, 0, (s8) (gBankCount - 1), 1);
                 D_800E3E38[4].id = spawnSlot(assetId, pool, 1, -1, 0x40);
@@ -452,7 +452,7 @@ void func_800835D4(s32 arg0) {
                 rotateMatrixZ(1.5707964f, D_800E3E38[4].mtx);
                 break;
             case 1:
-                if (gColorLookupTable[0].p->rewards & 0x1000) {
+                if (gSaveSlots[0].p->rewards & 0x1000) {
                     assetId = findAssetIndexByName(D_800D6A24, 0, (s8) (gBankCount - 1), 1);
                     D_800E3E38[4].id = spawnSlot(assetId, pool, 1, -1, 0x40);
                     rotateVectorPair(-0.78539816f, D_800E3E38[4].mtx);
@@ -465,7 +465,7 @@ void func_800835D4(s32 arg0) {
                 }
                 break;
             case 2:
-                if (gColorLookupTable[0].p->rewards & 0x80) {
+                if (gSaveSlots[0].p->rewards & 0x80) {
                     assetId = findAssetIndexByName(D_800D6A64, 0, (s8) (gBankCount - 1), 1);
                     D_800E3E38[4].id = spawnSlot(assetId, pool, 1, -1, 0x40);
                     rotateVectorPair(-0.78539816f, D_800E3E38[4].mtx);
@@ -480,12 +480,12 @@ void func_800835D4(s32 arg0) {
                 break;
             }
             setObjectPosAndGetMatrix(D_800E3E38[4].id, &D_800E3E38[4].x, D_800E3E38[4].mtx);
-            D_800E3F3C = gColorLookupTable[0].p->state[1].unk2;
+            D_800E3F3C = gSaveSlots[0].p->state[1].unk2;
             break;
         case 2:
             for (j = 0; j < playerCount; j++) {
                 for (i = 0; i < 5; i++) {
-                    switch (gColorLookupTable[j].p->state[2].unkE[i]) {
+                    switch (gSaveSlots[j].p->state[2].unkE[i]) {
                     case 0:
                         strcpy(D_800E3F48[j][i].c, "---");
                         break;
@@ -504,14 +504,14 @@ void func_800835D4(s32 arg0) {
                     case 7:
                     case 8:
                     case 9:
-                        sprintfFormat(D_800E3F48[j][i].c, D_800D6990, gColorLookupTable[0].p->state[2].unkE[i]);
+                        sprintfFormat(D_800E3F48[j][i].c, D_800D6990, gSaveSlots[0].p->state[2].unkE[i]);
                         break;
                     }
                 }
             }
             D_8008A890 = spawnActor(D_800D6998, 0x2D, 0x1E);
             D_8008A894 = spawnActor(D_800D69A0, 0x73, 0x1F);
-            setActorFrameRect(D_8008A894, gColorLookupTable[0].p->state[2].unk3 + 1, 0xB, 0x11);
+            setActorFrameRect(D_8008A894, gSaveSlots[0].p->state[2].unk3 + 1, 0xB, 0x11);
             pool = allocPoolSlot();
             assetId = findAssetIndexByName(D_800D6A44, 0, (s8) (gBankCount - 1), 1);
             D_800E3E38[0].id = spawnSlot(assetId, pool, 1, -1, 0x40);
@@ -560,7 +560,7 @@ void func_800835D4(s32 arg0) {
             D_800E3E38[4].x = -7.0f;
             D_800E3E38[4].y = 3.0f;
             D_800E3E38[4].z = 110.0f;
-            switch (gColorLookupTable[0].p->state[2].unk3) {
+            switch (gSaveSlots[0].p->state[2].unk3) {
             case 0:
                 assetId = findAssetIndexByName(D_800D6A34, 0, (s8) (gBankCount - 1), 1);
                 D_800E3E38[4].id = spawnSlot(assetId, pool, 1, -1, 0x40);
@@ -568,7 +568,7 @@ void func_800835D4(s32 arg0) {
                 rotateMatrixZ(1.5707964f, D_800E3E38[4].mtx);
                 break;
             case 1:
-                if (gColorLookupTable[0].p->rewards & 0x2000) {
+                if (gSaveSlots[0].p->rewards & 0x2000) {
                     assetId = findAssetIndexByName(D_800D6A84, 0, (s8) (gBankCount - 1), 1);
                     D_800E3E38[4].id = spawnSlot(assetId, pool, 1, -1, 0x40);
                     rotateVectorPair(-0.78539816f, D_800E3E38[4].mtx);
@@ -581,7 +581,7 @@ void func_800835D4(s32 arg0) {
                 }
                 break;
             case 2:
-                if (gColorLookupTable[0].p->rewards & 0x8000) {
+                if (gSaveSlots[0].p->rewards & 0x8000) {
                     assetId = findAssetIndexByName(D_800D6A94, 0, (s8) (gBankCount - 1), 1);
                     D_800E3E38[4].id = spawnSlot(assetId, pool, 1, -1, 0x40);
                     rotateVectorPair(-0.78539816f, D_800E3E38[4].mtx);
@@ -596,7 +596,7 @@ void func_800835D4(s32 arg0) {
                 break;
             }
             setObjectPosAndGetMatrix(D_800E3E38[4].id, &D_800E3E38[4].x, D_800E3E38[4].mtx);
-            D_800E3F3C = gColorLookupTable[0].p->state[2].unk2;
+            D_800E3F3C = gSaveSlots[0].p->state[2].unk2;
             break;
         case 3:
             pool = allocPoolSlot();
@@ -688,8 +688,8 @@ void func_800835D4(s32 arg0) {
             break;
         case 4:
             for (j = 0; j < playerCount; j++) {
-                for (i = 0; i < D_800D2630[gColorLookupTable[0].p->cup.unk4].count; i++) {
-                    switch (gColorLookupTable[j].p->cup.unkF[i]) {
+                for (i = 0; i < D_800D2630[gSaveSlots[0].p->cup.unk4].count; i++) {
+                    switch (gSaveSlots[j].p->cup.unkF[i]) {
                     case 0:
                         strcpy(D_800E3F48[j][i].c, "---");
                         break;
@@ -708,15 +708,15 @@ void func_800835D4(s32 arg0) {
                     case 7:
                     case 8:
                     case 9:
-                        sprintfFormat(D_800E3F48[j][i].c, D_800D6990, gColorLookupTable[0].p->cup.unkF[i]);
+                        sprintfFormat(D_800E3F48[j][i].c, D_800D6990, gSaveSlots[0].p->cup.unkF[i]);
                         break;
                     }
                 }
             }
             D_8008A890 = spawnActor(D_800D6998, 0x2D, 0x1E);
             D_8008A894 = spawnActor(D_800D69A0, 0x73, 0x1F);
-            setActorFrameRect(D_8008A894, gColorLookupTable[0].p->cup.unk4 + 1, 0xB, 0x11);
-            switch (gColorLookupTable[0].p->cup.unk4) {
+            setActorFrameRect(D_8008A894, gSaveSlots[0].p->cup.unk4 + 1, 0xB, 0x11);
+            switch (gSaveSlots[0].p->cup.unk4) {
             case 0:
                 pool = allocPoolSlot();
                 assetId = findAssetIndexByName(D_800D69A8, 0, (s8) (gBankCount - 1), 1);
@@ -915,7 +915,7 @@ void func_800835D4(s32 arg0) {
                 D_800E3E38[2].y = 3.0f;
                 D_800E3E38[2].z = 110.0f;
                 copyMatrix3x3(gIdentityBasis, D_800E3E38[2].mtx);
-                if (gColorLookupTable[0].p->rewards & 0x4000) {
+                if (gSaveSlots[0].p->rewards & 0x4000) {
                     assetId = findAssetIndexByName(D_800D6AB4, 0, (s8) (gBankCount - 1), 1);
                     D_800E3E38[2].id = spawnSlot(assetId, pool, 1, -1, 0x40);
                     rotateVectorPair(0.78539816f, D_800E3E38[2].mtx);
@@ -930,7 +930,7 @@ void func_800835D4(s32 arg0) {
                 setObjectPosAndGetMatrix(D_800E3E38[2].id, &D_800E3E38[2].x, D_800E3E38[2].mtx);
                 break;
             }
-            D_800E3F3C = gColorLookupTable[0].p->cup.unk3;
+            D_800E3F3C = gSaveSlots[0].p->cup.unk3;
             break;
         }
         D_8008A888 = 0;
@@ -999,8 +999,8 @@ void func_800835D4(s32 arg0) {
             return;
         case 1:
             setMenuItemHighlight(D_800E3E10, 0);
-            fillSaveRoster(gColorLookupTable[0].p, gDisplayMode);
-            resetTextBuffer(gColorLookupTable[0].p, gDisplayMode);
+            fillSaveRoster(gSaveSlots[0].p, gDisplayMode);
+            resetTextBuffer(gSaveSlots[0].p, gDisplayMode);
             nextMenuState = 0xC;
             D_800E3F40 = 0;
             D_8008A884 = 0;
@@ -1058,25 +1058,25 @@ void func_800835D4(s32 arg0) {
         setMenuItemHighlight(D_800E3E10, 0);
         switch (gDisplayMode) {
         case 0:
-            if (gColorLookupTable[0].p->state[0].unk3 == 0) {
-                gColorLookupTable[0].p->state[0].unk1 = 2;
+            if (gSaveSlots[0].p->state[0].unk3 == 0) {
+                gSaveSlots[0].p->state[0].unk1 = 2;
             }
             break;
         case 1:
-            if (gColorLookupTable[0].p->state[1].unk3 == 0) {
-                gColorLookupTable[0].p->state[1].unk1 = 2;
+            if (gSaveSlots[0].p->state[1].unk3 == 0) {
+                gSaveSlots[0].p->state[1].unk1 = 2;
             }
             break;
         case 2:
-            if (gColorLookupTable[0].p->state[2].unk3 == 0) {
-                gColorLookupTable[0].p->state[2].unk1 = 2;
+            if (gSaveSlots[0].p->state[2].unk3 == 0) {
+                gSaveSlots[0].p->state[2].unk1 = 2;
             }
             break;
         case 3:
             break;
         case 4:
-            if (gColorLookupTable[0].p->cup.unk4 == 0) {
-                gColorLookupTable[0].p->cup.unk1 = 2;
+            if (gSaveSlots[0].p->cup.unk4 == 0) {
+                gSaveSlots[0].p->cup.unk1 = 2;
             }
             break;
         }

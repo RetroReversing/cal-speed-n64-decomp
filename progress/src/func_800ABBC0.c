@@ -59,7 +59,7 @@ void copyRecordWord(s16, void *);
 
 typedef struct { s8 stickX, stickY; u16 pressed; u16 held; u16 released; s32 unk8; } Pad;
 extern Pad func_800954D0;
-extern ColorHead *gColorLookupTable;
+extern ColorHead *gSaveSlots;
 extern Rgb func_800AD578;
 extern s32 D_800AD584;
 typedef struct { s32 unk0, unk4, unk8, unkC, unk10; } Options;
@@ -157,7 +157,7 @@ void func_800ABBC0(void) {
         D_800E59FC = 0;
         highlightMenuPage = 0;
         highlightRow = 1;
-        gColorIndex = gColorLookupTable->color & 0xF;
+        gColorIndex = gSaveSlots->color & 0xF;
         D_800E5A0E = gColorIndex;
         resolveTrackAssets(0);
         D_800ADAF0 = 1;
@@ -271,8 +271,8 @@ void func_800ABBC0(void) {
         releaseLoadSlotsOfType(6);
         D_800ADAF0 = 0;
         if (D_800E5A0E != gColorIndex) {
-            gColorLookupTable->color = (gColorLookupTable->color & 0xF0) | gColorIndex;
-            markSaveRange((s32) &gColorLookupTable->color, 1);
+            gSaveSlots->color = (gSaveSlots->color & 0xF0) | gColorIndex;
+            markSaveRange((s32) &gSaveSlots->color, 1);
         }
         for (i = 0; i < 17; i++) {
             releaseRecordKeepLink(D_800E5330[i].slot);

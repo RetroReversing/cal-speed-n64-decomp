@@ -33,14 +33,14 @@ extern Gfx *gSubGfxCursor;
 extern Vtx D_800D22E8[];
 extern Vtx D_800D2368[];
 extern f32 D_800EC400[4][4];
-extern f32 D_800EC440[4][4];
-extern f32 D_800EC480[4][4];
+extern f32 gConeDirMtx[4][4];
+extern f32 gConeYawMtx[4][4];
 extern s16 D_800F93DC;
 extern Vtx D_80130350[];
 extern s16 D_8013439C;
 extern f32 D_80142764;
 extern void *gLastTlut;
-extern s32 D_80150B38;
+extern s32 gLastTexInfo;
 extern IndexedRow racerBodies[];
 extern Node gSlotTable[];
 
@@ -87,19 +87,19 @@ s32 emitNodeTreeGfx(Gfx **gfxOut, Node *node, s32 racerIdx, s32 depth, s32 paren
                         if (node->scale != 1.0f) {
                             for (i = 0; i < 3; i++) {
                                 for (j = 0; j < 3; j++) {
-                                    D_800EC400[i][j] = D_800EC440[i][j] * node->scale;
+                                    D_800EC400[i][j] = gConeDirMtx[i][j] * node->scale;
                                 }
                             }
                             for (j = 0; j < 3; j++) {
-                                D_800EC400[3][j] = D_800EC440[3][j];
-                                D_800EC400[j][3] = D_800EC440[j][3];
+                                D_800EC400[3][j] = gConeDirMtx[3][j];
+                                D_800EC400[j][3] = gConeDirMtx[j][3];
                             }
                             if (!packRacerMatrix(racerIdx, D_800EC400, &node->body->pos, gMtxCursor, depth)) goto next;
                         } else {
-                            if (!packRacerMatrix(racerIdx, D_800EC440, &node->body->pos, gMtxCursor, depth)) goto next;
+                            if (!packRacerMatrix(racerIdx, gConeDirMtx, &node->body->pos, gMtxCursor, depth)) goto next;
                         }
                     } else if (node->flags & 0x8000) {
-                        if (!packRacerMatrix(racerIdx, D_800EC480, &node->body->pos, gMtxCursor, depth)) goto next;
+                        if (!packRacerMatrix(racerIdx, gConeYawMtx, &node->body->pos, gMtxCursor, depth)) goto next;
                     } else {
                         if (!packRacerTransform(racerIdx, node->body, gMtxCursor, depth)) goto next;
                     }
@@ -155,7 +155,7 @@ s32 emitNodeTreeGfx(Gfx **gfxOut, Node *node, s32 racerIdx, s32 depth, s32 paren
                     subBuf = gSubGfxCursor;
                     gfx = subBuf;
                     gLastTlut = NULL;
-                    D_80150B38 = 0;
+                    gLastTexInfo = 0;
                     {
                         Gfx *g = gfx++;
                         g->w0 = 0x01000000 | ((n + 1) << 12) | ((n + 1) * 2);

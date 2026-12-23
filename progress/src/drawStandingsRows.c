@@ -9,7 +9,7 @@ extern s32 D_8008A87C;
 extern s16 D_8008A87E;
 typedef struct { u8 pad0; char name[10]; u8 car; u8 pad0C[8]; s8 points; u8 pad15[3]; } Rec;
 typedef struct { u8 hdr[0x3C]; Rec rec[6][8]; u8 pad[0x500 - 0x3C - 6 * 0xC0]; u32 time[8]; } Table;
-extern Table *gColorLookupTable;
+extern Table *gSaveSlots;
 extern char D_800D6930[];
 extern char D_800D693C[];
 extern char D_800D6940[];
@@ -38,12 +38,12 @@ extern SortBuf standingsSortBuf;
         applyValueByMode(D_8008A87A, rowY, (s32)buf);
         loadColorRow(1);
         if (standingsSortBuf.idx[i] == 0 || (playerCount >= 2 && standingsSortBuf.idx[i] == 1)) {
-            applyValueByMode(D_8008A878 + 8, rowY, (s32)gColorLookupTable->rec[gDisplayMode][standingsSortBuf.idx[i]].name);
+            applyValueByMode(D_8008A878 + 8, rowY, (s32)gSaveSlots->rec[gDisplayMode][standingsSortBuf.idx[i]].name);
         } else {
-            applyValueByMode(D_8008A878 + 8, rowY, (s32)D_8008A6D4[gColorLookupTable->rec[gDisplayMode][standingsSortBuf.idx[i]].car]);
+            applyValueByMode(D_8008A878 + 8, rowY, (s32)D_8008A6D4[gSaveSlots->rec[gDisplayMode][standingsSortBuf.idx[i]].car]);
         }
         if (gDisplayMode == 3) {
-            timeRaw = gColorLookupTable->time[standingsSortBuf.idx[i]];
+            timeRaw = gSaveSlots->time[standingsSortBuf.idx[i]];
             minutes = timeRaw >> 26;
             seconds = (timeRaw << 6) >> 20;
             if (seconds < 10) {
@@ -53,7 +53,7 @@ extern SortBuf standingsSortBuf;
             }
             applyValueByMode(D_8008A878 + 0x3C, rowY, (s32)buf);
         } else {
-            sprintfFormat(buf, D_800D693C, gColorLookupTable->rec[gDisplayMode][standingsSortBuf.idx[i]].points);
+            sprintfFormat(buf, D_800D693C, gSaveSlots->rec[gDisplayMode][standingsSortBuf.idx[i]].points);
             applyValueByMode(D_8008A878 + 0x41, rowY, (s32)buf);
         }
         rowY += 10;
@@ -65,12 +65,12 @@ extern SortBuf standingsSortBuf;
         applyValueByMode(D_8008A878 + 0x61, rowY, (s32)buf);
         loadColorRow(1);
         if (standingsSortBuf.idx[i] == 0 || (playerCount >= 2 && standingsSortBuf.idx[i] == 1)) {
-            applyValueByMode(D_8008A878 + 0x69, rowY, (s32)gColorLookupTable->rec[gDisplayMode][standingsSortBuf.idx[i]].name);
+            applyValueByMode(D_8008A878 + 0x69, rowY, (s32)gSaveSlots->rec[gDisplayMode][standingsSortBuf.idx[i]].name);
         } else {
-            applyValueByMode(D_8008A878 + 0x69, rowY, (s32)D_8008A6D4[gColorLookupTable->rec[gDisplayMode][standingsSortBuf.idx[i]].car]);
+            applyValueByMode(D_8008A878 + 0x69, rowY, (s32)D_8008A6D4[gSaveSlots->rec[gDisplayMode][standingsSortBuf.idx[i]].car]);
         }
         if (gDisplayMode == 3) {
-            timeRaw = gColorLookupTable->time[standingsSortBuf.idx[i]];
+            timeRaw = gSaveSlots->time[standingsSortBuf.idx[i]];
             minutes = timeRaw >> 26;
             seconds = (timeRaw << 6) >> 20;
             if (seconds < 10) {
@@ -80,7 +80,7 @@ extern SortBuf standingsSortBuf;
             }
             applyValueByMode(D_8008A878 + 0x99, rowY, (s32)buf);
         } else {
-            sprintfFormat(buf, D_800D693C, gColorLookupTable->rec[gDisplayMode][standingsSortBuf.idx[i]].points);
+            sprintfFormat(buf, D_800D693C, gSaveSlots->rec[gDisplayMode][standingsSortBuf.idx[i]].points);
             applyValueByMode(D_8008A878 + 0xA2, rowY, (s32)buf);
         }
         rowY += 10;

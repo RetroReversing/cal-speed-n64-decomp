@@ -63,12 +63,12 @@ void setupMenuView(s32);
 void releaseHeldActorAndSlot(void);
 void *spawnActorBatch(s16, s16, void *, s16);
 
-extern void *D_8008A534;
-extern s32 D_8008A538[];
+extern void *gCareerActorBatch;
+extern s32 gCareerSpawnDesc[];
 extern u8 D_8008A8B8;
 extern s32 D_8008A8C0;
 extern u16 buttonsPressed;
-extern SaveRow *gColorLookupTable;
+extern SaveRow *gSaveSlots;
 extern char D_800D6F04[];
 extern char D_800D6F10[];
 extern char D_800D6F20[];
@@ -130,14 +130,14 @@ extern f32 D_80153204[];
         updateAnimGroups();
         setVertexAnimPlaying(0);
         refreshSlotTrees(1);
-        freeActor(D_8008A534);
+        freeActor(gCareerActorBatch);
         poolSlot = allocPoolSlot();
         D_800E3F9C = spawnSlot(findAssetIndexByName(D_800D6F04, 0, (s8) (gBankCount - 1), 1), poolSlot, 1, -1, 0x40);
         poolSlot = allocPoolSlot();
         D_800E3F9E = spawnSlot(findAssetIndexByName(D_800D6F10, 0, (s8) (gBankCount - 1), 1), poolSlot, 1, -1, 0x40);
         poolSlot = allocPoolSlot();
         D_800E3FA0 = spawnSlot(findAssetIndexByName(D_800D6F20, 0, (s8) (gBankCount - 1), 1), poolSlot, 1, -1, 0x40);
-        initCarObject(&D_800E3FD0[0], gColorLookupTable->flags & 0x1F);
+        initCarObject(&D_800E3FD0[0], gSaveSlots->flags & 0x1F);
         D_8008A8C0++;
         rotateMatrixY(1.5707964f, D_800E3FD0[0].mtx);
         D_800E3FD0[0].pos[0] = 115.0f;
@@ -167,7 +167,7 @@ extern f32 D_80153204[];
         }
         D_800E3F98 = (s32) (gSlotItemTable[id >> 10].items + ((id & 0x3FF) << 5));
         setSlotEntryValue(D_800E3FA0, D_800E3F98, -1);
-        kindRow = &gColorLookupTable[gDisplayMode];
+        kindRow = &gSaveSlots[gDisplayMode];
         switch (kindRow->kind) {
         case 1:
             findAssetByName(D_800D6F54, &id, 0, (s8) (gBankCount - 1), 1);
@@ -226,13 +226,13 @@ extern f32 D_80153204[];
         if (previewIdx >= 0) {
             releaseLoadSlotsOfType(previewIdx + 0x29);
         }
-        releaseLoadSlotsOfType((gColorLookupTable->flags & 0x1F) + 0x29);
+        releaseLoadSlotsOfType((gSaveSlots->flags & 0x1F) + 0x29);
         releaseRecordKeepLink(D_800E3F9C);
         releaseRecordKeepLink(D_800E3F9E);
         releaseRecordKeepLink(D_800E3FA0);
         setupMenuView(1);
         releaseHeldActorAndSlot();
-        D_8008A534 = spawnActorBatch(0, 0, D_8008A538, 2);
+        gCareerActorBatch = spawnActorBatch(0, 0, gCareerSpawnDesc, 2);
         refreshSlotTrees(0);
         updateCreditsScroll(0);
         D_8008A8B8 = 0;

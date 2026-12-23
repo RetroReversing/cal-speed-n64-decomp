@@ -27,7 +27,7 @@ s32 updateAnimGroups();
 f32 computeRaceTimeLimit();
 s32 updateRacerInputState();
 s32 assignRacerSlots();
-s32 func_80093678();
+s32 updateRaceStartState();
 s32 updateRaceSceneFrame();
 s32 resetRaceState();
 s32 activateEnabledRows();
@@ -52,7 +52,7 @@ s32 updatePlayerTint();
 s32 freeFinishedActors();
 f32 randomFloat(f32);
 s32 resetFrameTiming();
-s32 func_800D00A8();
+s32 emitSceneDisplayList();
 extern s32 osTvType;
 extern u8 gMenuFrameHold;
 extern s8 D_8007B87C;
@@ -117,7 +117,7 @@ extern u32 gPlayMode;
         D_8013482D = D_8012FD80;
         /* fallthrough */
     case 8:
-        if (func_80093678(1, 0) & 0xFF) {
+        if (updateRaceStartState(1, 0) & 0xFF) {
             D_80141580 = 1;
             updateAmbientMix(0);
             gPlayMode = 0xA;
@@ -222,7 +222,7 @@ loop_13:
         if ((((gPlayMode == 0xA) | (gPlayMode == 3)) != 0) || (gPlayMode == 4) || ((gPlayMode == 0) && (nextMenuState == 0x13))) {
             updateSlotObjArc(gPlayMode);
         }
-        func_800D00A8();
+        emitSceneDisplayList();
         updateMenuFrame();
     }
 }
