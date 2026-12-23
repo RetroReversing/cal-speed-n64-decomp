@@ -77,8 +77,8 @@ extern s8 D_80134370;
 extern s32 *D_80134374;
 extern s32 *D_80134378;
 extern s8 D_8013437C;
-extern s32 D_800E3D48;
-extern s32 D_800E3D4C;
+extern s32 gColorZoneFwdIndex;
+extern s32 gColorZoneBackIndex;
 extern u16 D_800EC910;
 extern s32 gColorKeyCount;
 extern const s32 D_800D4C98[];
@@ -138,8 +138,8 @@ extern f32 D_8007D278;
             D_80134370 = 10;
             D_8007B87C = 0;
         }
-        D_800E3D48 = 0;
-        D_800E3D4C = D_800EC910 - 1;
+        gColorZoneFwdIndex = 0;
+        gColorZoneBackIndex = D_800EC910 - 1;
         gColorKeyCount = D_800D4C98[gColorIndex];
         for (i = 0; i < 4; i++) {
             gRacerColorZones[i].flags = 0;

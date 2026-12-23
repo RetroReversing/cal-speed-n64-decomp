@@ -30,7 +30,7 @@ extern s16 *gBoundsVerts;
 extern TrackPath gTrackPathHeaders[4];
 extern s16 gTrackPathCounts[4];
 extern void *gTrackPathPoints[4];
-extern TrackPath D_800EC908[2];
+extern TrackPath gColorZonePaths[2];
 extern s16 D_800F8E00[2];
 extern void *D_8012B7A8[2];
 
@@ -79,13 +79,13 @@ extern void *D_8012B7A8[2];
         }
     }
     for (pathIndex = 0; pathIndex < 2; pathIndex++) {
-        memcpy(&D_800EC908[pathIndex], cursor, sizeof(TrackPath));
+        memcpy(&gColorZonePaths[pathIndex], cursor, sizeof(TrackPath));
         cursor += sizeof(TrackPath);
-        D_800F8E00[pathIndex] = D_800EC908[pathIndex].count;
+        D_800F8E00[pathIndex] = gColorZonePaths[pathIndex].count;
         D_8012B7A8[pathIndex] = cursor;
-        D_800EC908[pathIndex].points = cursor;
-        cursor += D_800EC908[pathIndex].count * 6;
-        for (entry = 0; entry < D_800EC908[pathIndex].count; entry++) {
+        gColorZonePaths[pathIndex].points = cursor;
+        cursor += gColorZonePaths[pathIndex].count * 6;
+        for (entry = 0; entry < gColorZonePaths[pathIndex].count; entry++) {
             for (component = 0; component < 3; component++) {
             }
         }

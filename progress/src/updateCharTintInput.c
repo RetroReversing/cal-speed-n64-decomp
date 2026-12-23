@@ -52,15 +52,15 @@ void tintArrowPalette(s32, s32);
 
 extern s32 gCarouselSpinState[];
 extern s32 gPlayerTintModes[];
-extern s32 D_800AAC70[];
+extern s32 gPrevTintModes[];
 extern s32 gCarouselSpinFrames[];
-extern s32 D_800AAC88;
+extern s32 gCharSelectExitRequest;
 extern s32 gCarouselInputDir[];
 extern const s32 D_800D87BC;
 extern ClampObj gPlayerClampObjs[][4];
 extern s32 gCarouselHomeDir[];
-extern s32 D_801426FC;
-extern PlayerRec gPlayerTintFades[];
+extern s32 gCharSelectBackRequest;
+extern PlayerRec gPlayerInputs[];
 extern s32 gPlayer1Character[];
 extern s32 gPlayer1PaletteBank[];
 extern s8 gPlayerColorIds[][21];
@@ -75,33 +75,33 @@ extern s16 playerCount;
     ((id) == 2 || (id) == 3 || (id) == 4 || (id) == 6 || (id) == 7 || (id) == 12 || (id) == 13 || (id) == 17 || \
      (id) == 19 || (id) == 20)
 
-void func_800A6F80(void) {
+/* Handles one frame of character select input for each player: B backs out or sets the exit request, A confirms the tint choice, up/down change the tint mode, and left/right either spin the character carousel or adjust the current tint setting. */ void updateCharTintInput(void) {
     s32 player;
     s32 dir;
     s32 pos;
     s32 slot;
 
     for (player = 0; player < playerCount; player++) {
-        D_800AAC70[player] = gPlayerTintModes[player];
-        if (gPlayerTintFades[player].pressed & 0x4000) {
+        gPrevTintModes[player] = gPlayerTintModes[player];
+        if (gPlayerInputs[player].pressed & 0x4000) {
             playMenuSound(0x56);
             if (gCarouselInputDir[player] != -1) {
                 gCarouselInputDir[player] = -1;
                 gPlayerClampObjs[player][gPlayer1Character[player]].timer += D_800D87BC * 8;
                 gPlayerClampObjs[player][gPlayer1Character[player]].timer %= D_800D87BC * 8;
             } else if (gCarouselSpinState[0] == 0 && gCarouselSpinState[1] == 0) {
-                D_801426FC = 1;
-                D_800AAC88 = 1;
+                gCharSelectBackRequest = 1;
+                gCharSelectExitRequest = 1;
             }
-        } else if (gPlayerTintFades[player].pressed & 0x9000) {
+        } else if (gPlayerInputs[player].pressed & 0x9000) {
             playMenuSound(0x58);
-            gPlayerTintFades[player].obj->e[TINT_ID].id = gPlayerColorIds[player][TINT_ID];
-            gPlayerTintFades[player].obj->e[TINT_ID].colorA = gTintPalette[gPlayerSlotIdsA[player][TINT_ID]];
-            gPlayerTintFades[player].obj->e[TINT_ID].colorB = gTintPalette[gPlayerSlotIdsB[player][TINT_ID]];
+            gPlayerInputs[player].obj->e[TINT_ID].id = gPlayerColorIds[player][TINT_ID];
+            gPlayerInputs[player].obj->e[TINT_ID].colorA = gTintPalette[gPlayerSlotIdsA[player][TINT_ID]];
+            gPlayerInputs[player].obj->e[TINT_ID].colorB = gTintPalette[gPlayerSlotIdsB[player][TINT_ID]];
             gCarouselInputDir[player] = TINT_ID;
         }
         if (gCarouselInputDir[player] == -1) {
-            if (gPlayerTintFades[player].pressed & 0x800) {
+            if (gPlayerInputs[player].pressed & 0x800) {
                 playMenuSound(0x52);
                 if (--gPlayerTintModes[player] < 0) {
                     gPlayerTintModes[player] = 0;
@@ -121,7 +121,7 @@ void func_800A6F80(void) {
                     }
                 }
             }
-            if (gPlayerTintFades[player].pressed & 0x400) {
+            if (gPlayerInputs[player].pressed & 0x400) {
                 if (gPlayerTintModes[player] == 2 && TINT_ID == 6) {
                     return;
                 }
@@ -146,11 +146,11 @@ void func_800A6F80(void) {
                     }
                 }
             }
-            if ((gPlayerTintFades[player].held & 0x200) || (gPlayerTintFades[player].held & 0x100)) {
-                if ((gPlayerTintFades[player].pressed & 0x200) || (gPlayerTintFades[player].pressed & 0x100)) {
+            if ((gPlayerInputs[player].held & 0x200) || (gPlayerInputs[player].held & 0x100)) {
+                if ((gPlayerInputs[player].pressed & 0x200) || (gPlayerInputs[player].pressed & 0x100)) {
                     playMenuSound(0x5A);
                 }
-                dir = (gPlayerTintFades[player].held & 0x200) ? -1 : 1;
+                dir = (gPlayerInputs[player].held & 0x200) ? -1 : 1;
                 switch (gPlayerTintModes[player]) {
                 case 0:
                     if ((dir == -1 && gCarouselSpinState[player] != -1) || (dir == 1 && gCarouselSpinState[player] != 1)) {
@@ -188,18 +188,18 @@ void func_800A6F80(void) {
                     }
                     break;
                 case 1:
-                    if (gPlayerTintFades[player].colorFlag != 0 && dir == 1) {
-                        gPlayerTintFades[player].colorFlag = 0;
+                    if (gPlayerInputs[player].colorFlag != 0 && dir == 1) {
+                        gPlayerInputs[player].colorFlag = 0;
                     }
-                    if (gPlayerTintFades[player].colorFlag == 0 && dir == -1) {
-                        gPlayerTintFades[player].colorFlag = 1;
+                    if (gPlayerInputs[player].colorFlag == 0 && dir == -1) {
+                        gPlayerInputs[player].colorFlag = 1;
                     }
-                    gPlayerTintFades[player].obj->flags =
-                        (gPlayerTintFades[player].obj->flags & ~0x100000) | (gPlayerTintFades[player].colorFlag << 20);
-                    markSaveRange(&gPlayerTintFades[player].obj->flags, 4);
+                    gPlayerInputs[player].obj->flags =
+                        (gPlayerInputs[player].obj->flags & ~0x100000) | (gPlayerInputs[player].colorFlag << 20);
+                    markSaveRange(&gPlayerInputs[player].obj->flags, 4);
                     break;
                 case 2:
-                    if ((gPlayerTintFades[player].repeat & 0x200) || (gPlayerTintFades[player].repeat & 0x100)) {
+                    if ((gPlayerInputs[player].repeat & 0x200) || (gPlayerInputs[player].repeat & 0x100)) {
                         gPlayerColorIds[player][TINT_ID] += dir;
                         if (gPlayerColorIds[player][TINT_ID] < 0) {
                             gPlayerColorIds[player][TINT_ID] = 9;

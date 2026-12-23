@@ -36,7 +36,7 @@ typedef struct {
 
 void updateRacerCheckpoint(void *racer);
 void updateRacerTrackProgress(void);
-extern u8 gPlayerTintFades;
+extern u8 gPlayerInputs;
 extern f32 D_800E3DA4;
 extern u8 D_800E3DA8;
 extern volatile f32 gGameTime;
@@ -213,7 +213,7 @@ void updateRacePlacements(void) {
     if (D_800E3DA4 != 0.0f && gGameTime - D_800E3DA4 > 3.0f) {
         D_800E3DA4 = 0.0f;
     }
-    if ((s16) gKind2SlotCount == 1 && gRacerRecords[gPlayerTintFades].place == 0
+    if ((s16) gKind2SlotCount == 1 && gRacerRecords[gPlayerInputs].place == 0
         && (gSplitTimingOff == 0 || D_800F93D3 != 0)) {
         if (D_800E3DA8 == 0 && D_800E3DA4 == 0.0f) {
             D_800E3DA8 = 1;

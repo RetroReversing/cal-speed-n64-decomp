@@ -28,7 +28,7 @@ extern s8 listShown;
 extern u8 gPresetDupFlags[][6];
 extern s16 playerCount;
 extern s32 p2Choice;
-extern IndexedRow gPlayerTintFades[];
+extern IndexedRow gPlayerInputs[];
 extern s8 gDefaultPresets[][6];
 extern u8 gTextWindowPresets[][1500];
 extern u8 gPresetDirtyFlags[];
@@ -79,10 +79,10 @@ extern s16 gPresetCursor[];
         }
         if (i == 5) {
             if (!flag) {
-                playMenuButtonSound(gPlayerTintFades[p2Choice].m2);
-                presetIndex = gPlayerTintFades[p2Choice].m1;
+                playMenuButtonSound(gPlayerInputs[p2Choice].m2);
+                presetIndex = gPlayerInputs[p2Choice].m1;
                 if (presetIndex != 5 && compareBytes(gDefaultPresets[presetIndex], gTextWindowPresets[presetIndex], 6) != 0) {
-                    gPresetDirtyFlags[gPlayerTintFades[p2Choice].m1] = 1;
+                    gPresetDirtyFlags[gPlayerInputs[p2Choice].m1] = 1;
                 }
             }
             if (gPlayMode == 0) {
@@ -95,21 +95,21 @@ extern s16 gPresetCursor[];
         gPresetScreenClosing = 0;
         return 0;
     }
-    presetRow = gDefaultPresets[gPlayerTintFades[p2Choice].m1];
-    if (gPlayerTintFades[p2Choice].m2 & 0x800) {
+    presetRow = gDefaultPresets[gPlayerInputs[p2Choice].m1];
+    if (gPlayerInputs[p2Choice].m2 & 0x800) {
         playMenuSound(0x52);
         if (--gPresetCursor[p2Choice] < 0) {
             gPresetCursor[p2Choice] = 5;
         }
     }
-    if (gPlayerTintFades[p2Choice].m2 & 0x400) {
+    if (gPlayerInputs[p2Choice].m2 & 0x400) {
         playMenuSound(0x54);
         if (++gPresetCursor[p2Choice] >= 6) {
             gPresetCursor[p2Choice] = 0;
         }
     }
-    if (((gPlayerTintFades[p2Choice].m2 & 0x20) && (gPlayerTintFades[p2Choice].m4 & 0x10)) ||
-        ((gPlayerTintFades[p2Choice].m4 & 0x20) && (gPlayerTintFades[p2Choice].m2 & 0x10))) {
+    if (((gPlayerInputs[p2Choice].m2 & 0x20) && (gPlayerInputs[p2Choice].m4 & 0x10)) ||
+        ((gPlayerInputs[p2Choice].m4 & 0x20) && (gPlayerInputs[p2Choice].m2 & 0x10))) {
         playMenuSound(0xC);
         presetRow[0] = 0;
         presetRow[1] = 1;
@@ -121,7 +121,7 @@ extern s16 gPresetCursor[];
     do {
         soundPlayed = 0;
 retry:
-            if (gPlayerTintFades[p2Choice].m2 & 0x200) {
+            if (gPlayerInputs[p2Choice].m2 & 0x200) {
                 if (!soundPlayed) {
                     playMenuSound(0x5A);
                     soundPlayed = 1;
@@ -129,7 +129,7 @@ retry:
                 if (--presetRow[gPresetCursor[p2Choice]] < 0) {
                     presetRow[gPresetCursor[p2Choice]] = 11;
                 }
-            } else if (gPlayerTintFades[p2Choice].m2 & 0x100) {
+            } else if (gPlayerInputs[p2Choice].m2 & 0x100) {
                 if (!soundPlayed) {
                     playMenuSound(0x5A);
                     soundPlayed = 1;
@@ -156,7 +156,7 @@ retry:
             }
         }
     }
-    if ((gPlayerTintFades[p2Choice].m2 & 0x5000) && !hasDuplicate) {
+    if ((gPlayerInputs[p2Choice].m2 & 0x5000) && !hasDuplicate) {
         freeActor(gPresetScreenActor);
         gColorPageActive = 0;
         listShown = 0;

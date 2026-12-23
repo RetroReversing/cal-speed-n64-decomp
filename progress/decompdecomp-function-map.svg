@@ -1370,7 +1370,7 @@
 <g><title>emitPaletteCmds: {&#x27;matched&#x27;: 1}</title>
 <rect x="520.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8005ACA4: {&#x27;matched&#x27;: 1}</title>
+<g><title>loadSpriteTexture: {&#x27;matched&#x27;: 1}</title>
 <rect x="530.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>drawClippedTextureRect: {&#x27;matched&#x27;: 1}</title>
@@ -2141,7 +2141,7 @@
 <g><title>lookupRacerColorValue: {&#x27;matched&#x27;: 1}</title>
 <rect x="690.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80079368: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateRacerColorZones: {&#x27;matched&#x27;: 1}</title>
 <rect x="700.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>updateProximityScale: {&#x27;matched&#x27;: 1}</title>
@@ -3176,7 +3176,7 @@
 <g><title>tintArrowPalette: {&#x27;matched&#x27;: 1}</title>
 <rect x="140.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800A6F80: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateCharTintInput: {&#x27;matched&#x27;: 1}</title>
 <rect x="150.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>updateCharSelectCarousel: {&#x27;matched&#x27;: 1}</title>
@@ -3218,7 +3218,7 @@
 <g><title>stepColorIndex: {&#x27;matched&#x27;: 1}</title>
 <rect x="280.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800ABBC0: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateColorSelectScreen: {&#x27;matched&#x27;: 1}</title>
 <rect x="290.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>updateMenuCursorSound: {&#x27;matched&#x27;: 1}</title>

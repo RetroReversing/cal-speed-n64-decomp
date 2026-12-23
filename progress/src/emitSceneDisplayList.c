@@ -62,17 +62,17 @@ extern SceneLight gSceneLights[];
 extern ConeRecord gConeRecords[];
 extern s32 gActorSlotCount;
 extern Sprite gDisplayEntries[];
-extern GfxState D_800DD5B0;
+extern GfxState gDefaultGfxState;
 extern volatile s8 gGfxTaskIndex;
 extern u8 gDialogMode;
 extern IndexedRow gTransformMatrix[];
-extern ScissorRect D_800F9778;
+extern ScissorRect gScissorRect;
 
 #define PKT(a, b) { Gfx *g = gGfxWritePtr++; g->w0 = (a); g->w1 = (b); }
 
-void emitSceneDisplayList(void) {
+/* Builds the scene's display list for one frame: sets up the RSP lights from the scene light table, draws the sprites that sit behind the scene, emits each view and the scissor rectangle, then draws the remaining sprites. */ void emitSceneDisplayList(void) {
     ConeRecord *cone;
-    SceneLight *src;
+    SceneLight *lightSrc;
     s32 n;
     s32 i;
 
@@ -80,7 +80,7 @@ void emitSceneDisplayList(void) {
     gLastTlut = 0;
     gLastTexInfo = 0;
     cone = gConeRecords;
-    src = gSceneLights;
+    lightSrc = gSceneLights;
     n = gNextEntryIndex + 1;
     if (n > D_80020AC0[1]) {
         n = D_80020AC0[1];
@@ -107,12 +107,12 @@ void emitSceneDisplayList(void) {
         gRspLights.a.col[0] = gRspLights.a.colc[0] = cone->level * 255.0f * cone->r;
         gRspLights.a.col[1] = gRspLights.a.colc[1] = cone->level * 255.0f * cone->g;
         gRspLights.a.col[2] = gRspLights.a.colc[2] = cone->level * 255.0f * cone->b;
-        gRspLights.l[0].dir[0] = src->dir[0] * 100.0f;
-        gRspLights.l[0].dir[1] = src->dir[1] * 100.0f;
-        gRspLights.l[0].dir[2] = src->dir[2] * 100.0f;
-        gRspLights.l[0].col[0] = gRspLights.l[0].colc[0] = src->col[0] * 255.0f;
-        gRspLights.l[0].col[1] = gRspLights.l[0].colc[1] = src->col[1] * 255.0f;
-        gRspLights.l[0].col[2] = gRspLights.l[0].colc[2] = src->col[2] * 255.0f;
+        gRspLights.l[0].dir[0] = lightSrc->dir[0] * 100.0f;
+        gRspLights.l[0].dir[1] = lightSrc->dir[1] * 100.0f;
+        gRspLights.l[0].dir[2] = lightSrc->dir[2] * 100.0f;
+        gRspLights.l[0].col[0] = gRspLights.l[0].colc[0] = lightSrc->col[0] * 255.0f;
+        gRspLights.l[0].col[1] = gRspLights.l[0].colc[1] = lightSrc->col[1] * 255.0f;
+        gRspLights.l[0].col[2] = gRspLights.l[0].colc[2] = lightSrc->col[2] * 255.0f;
         gfxGeometryModeSet = 1;
         PKT(0xD9FFFFFF, 0x20000);
         PKT(0xDB020000, 0x18);
@@ -123,19 +123,19 @@ void emitSceneDisplayList(void) {
         gRspLights.a.col[0] = gRspLights.a.colc[0] = cone->level * 255.0f * cone->r;
         gRspLights.a.col[1] = gRspLights.a.colc[1] = cone->level * 255.0f * cone->g;
         gRspLights.a.col[2] = gRspLights.a.colc[2] = cone->level * 255.0f * cone->b;
-        gRspLights.l[0].dir[0] = src->dir[0] * 100.0f;
-        gRspLights.l[0].dir[1] = src->dir[1] * 100.0f;
-        gRspLights.l[0].dir[2] = src->dir[2] * 100.0f;
-        gRspLights.l[0].col[0] = gRspLights.l[0].colc[0] = src->col[0] * 255.0f;
-        gRspLights.l[0].col[1] = gRspLights.l[0].colc[1] = src->col[1] * 255.0f;
-        gRspLights.l[0].col[2] = gRspLights.l[0].colc[2] = src->col[2] * 255.0f;
-        src = &gSceneLights[1];
-        gRspLights.l[1].dir[0] = src->dir[0] * 100.0f;
-        gRspLights.l[1].dir[1] = src->dir[1] * 100.0f;
-        gRspLights.l[1].dir[2] = src->dir[2] * 100.0f;
-        gRspLights.l[1].col[0] = gRspLights.l[1].colc[0] = src->col[0] * 255.0f;
-        gRspLights.l[1].col[1] = gRspLights.l[1].colc[1] = src->col[1] * 255.0f;
-        gRspLights.l[1].col[2] = gRspLights.l[1].colc[2] = src->col[2] * 255.0f;
+        gRspLights.l[0].dir[0] = lightSrc->dir[0] * 100.0f;
+        gRspLights.l[0].dir[1] = lightSrc->dir[1] * 100.0f;
+        gRspLights.l[0].dir[2] = lightSrc->dir[2] * 100.0f;
+        gRspLights.l[0].col[0] = gRspLights.l[0].colc[0] = lightSrc->col[0] * 255.0f;
+        gRspLights.l[0].col[1] = gRspLights.l[0].colc[1] = lightSrc->col[1] * 255.0f;
+        gRspLights.l[0].col[2] = gRspLights.l[0].colc[2] = lightSrc->col[2] * 255.0f;
+        lightSrc = &gSceneLights[1];
+        gRspLights.l[1].dir[0] = lightSrc->dir[0] * 100.0f;
+        gRspLights.l[1].dir[1] = lightSrc->dir[1] * 100.0f;
+        gRspLights.l[1].dir[2] = lightSrc->dir[2] * 100.0f;
+        gRspLights.l[1].col[0] = gRspLights.l[1].colc[0] = lightSrc->col[0] * 255.0f;
+        gRspLights.l[1].col[1] = gRspLights.l[1].colc[1] = lightSrc->col[1] * 255.0f;
+        gRspLights.l[1].col[2] = gRspLights.l[1].colc[2] = lightSrc->col[2] * 255.0f;
         gfxGeometryModeSet = 1;
         PKT(0xD9FFFFFF, 0x20000);
         PKT(0xDB020000, 0x30);
@@ -150,11 +150,11 @@ void emitSceneDisplayList(void) {
             i++;
         }
         if (i < gActorSlotCount && gDisplayEntries[i].depth > 0xFF00) {
-            GfxState state = D_800DD5B0;
+            GfxState savedGfx = gDefaultGfxState;
 
             PKT(0xE3000C00, 0);
-            state.dlPtr = gGfxWritePtr;
-            swapGfxState(&state);
+            savedGfx.dlPtr = gGfxWritePtr;
+            swapGfxState(&savedGfx);
             for (; i < gActorSlotCount; i++) {
                 Sprite *sp = &gDisplayEntries[i];
 
@@ -163,8 +163,8 @@ void emitSceneDisplayList(void) {
                 }
                 drawSpriteTiles(sp);
             }
-            swapGfxState(&state);
-            gGfxWritePtr = state.dlPtr;
+            swapGfxState(&savedGfx);
+            gGfxWritePtr = savedGfx.dlPtr;
             PKT(0xE7000000, 0);
             PKT(0xE3000C00, 0x80000);
         }
@@ -176,8 +176,8 @@ void emitSceneDisplayList(void) {
     }
     PKT(0xD9FEFFFF, 0);
     PKT(0xE7000000, 0);
-    PKT(0xED000000 | (((s32) ((f32) (D_800F9778.x0 + gStickTrimX) * 4.0f) & 0xFFF) << 12) | ((s32) ((f32) (D_800F9778.y0 + gStickTrimY) * 4.0f) & 0xFFF),
-        (((s32) ((f32) (D_800F9778.x1 + gStickTrimX) * 4.0f) & 0xFFF) << 12) | ((s32) ((f32) (D_800F9778.y1 + gStickTrimY) * 4.0f) & 0xFFF));
+    PKT(0xED000000 | (((s32) ((f32) (gScissorRect.x0 + gStickTrimX) * 4.0f) & 0xFFF) << 12) | ((s32) ((f32) (gScissorRect.y0 + gStickTrimY) * 4.0f) & 0xFFF),
+        (((s32) ((f32) (gScissorRect.x1 + gStickTrimX) * 4.0f) & 0xFFF) << 12) | ((s32) ((f32) (gScissorRect.y1 + gStickTrimY) * 4.0f) & 0xFFF));
     PKT(0xE2001D00, 0);
     PKT(0xE3000A01, 0);
     for (; i < gActorSlotCount; i++) {

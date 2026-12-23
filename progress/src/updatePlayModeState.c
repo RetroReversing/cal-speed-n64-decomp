@@ -40,7 +40,7 @@ s32 resetSlotFlags();
 s32 racersAreSlow();
 s32 updateAmbientMix();
 s32 updateCharSelectScreen();
-s32 func_800ABBC0();
+s32 updateColorSelectScreen();
 s32 updateRaceCountdown();
 f32 getTimeSinceMark();
 s32 startCountdown(f32);
@@ -56,7 +56,7 @@ s32 emitSceneDisplayList();
 extern s32 osTvType;
 extern u8 gMenuFrameHold;
 extern s8 D_8007B87C;
-extern u8 gPlayerTintFades;
+extern u8 gPlayerInputs;
 extern u8 secondPlayerSlot;
 extern char D_800D7370[];
 extern char D_800D7378[];
@@ -101,8 +101,8 @@ extern u32 gPlayMode;
         updateMenuFlow();
         break;
     case 1:
-        gPlayerTintFades = 0;
-        func_800ABBC0();
+        gPlayerInputs = 0;
+        updateColorSelectScreen();
         break;
     case 2:
         D_8007B87C = 1;
@@ -182,7 +182,7 @@ loop_13:
                 playMenuSound(0x401F);
             }
         } else if (isCountdownNearEnd() & 0xFF) {
-            if ((D_80141DD0 != 0) && ((D_80151C02[gPlayerTintFades].f0 == 0) || ((playerCount >= 2) && (D_80151C02[secondPlayerSlot].f0 == 0)))) {
+            if ((D_80141DD0 != 0) && ((D_80151C02[gPlayerInputs].f0 == 0) || ((playerCount >= 2) && (D_80151C02[secondPlayerSlot].f0 == 0)))) {
                 timer = gGameTime;
                 threshold = 0.08f;
                 if (osTvType != 0) {
@@ -195,7 +195,7 @@ loop_13:
             gSpeedLockActive = 1;
             playMenuSound(0x1F);
         }
-        if ((D_80151C02[gPlayerTintFades].f0 != 0) || ((playerCount >= 2) && (D_80151C02[secondPlayerSlot].f0 != 0))) {
+        if ((D_80151C02[gPlayerInputs].f0 != 0) || ((playerCount >= 2) && (D_80151C02[secondPlayerSlot].f0 != 0))) {
             updateChoiceBoxes(1);
         }
         break;

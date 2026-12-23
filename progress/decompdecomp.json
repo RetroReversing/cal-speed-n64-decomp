@@ -1,7 +1,7 @@
 {
  "format": 3,
- "saved_at": 1798050172.519319,
- "revision": 3416,
+ "saved_at": 1798050613.477486,
+ "revision": 3420,
  "title": "CAL SPEED",
  "platform": "n64",
  "game": {
@@ -627,19 +627,6 @@
     "-fschedule-insns",
     "-fschedule-insns2"
    ]
-  },
-  "621676:2148328988": {
-   "toolchain": "gcc-2.7.2-kmc",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-mgp32",
-    "-mfp32",
-    "-O2"
-   ],
-   "timeout": 20,
-   "function": "emitSlotDisplayList",
-   "vram": 2148328988
   }
  },
  "instructions": "",
@@ -686,8 +673,7 @@
   "local_source_206158431422": "common_local_source_206158431422.h",
   "local_source_206158431485": "common_local_source_206158431485.h",
   "local_source_206158431570": "common_local_source_206158431570.h",
-  "local_source_206158431587": "common_local_source_206158431587.h",
-  "code_800CD8E4": "common_code_800CD8E4.h"
+  "local_source_206158431587": "common_local_source_206158431587.h"
  },
  "functions": {
   "main": {
@@ -2703,8 +2689,7 @@
   "gfxStartFrame": {
    "vram": 2147852504,
    "matched_by": "",
-   "readable": true,
-   "build": "src/gfx/gfxStartFrame.c"
+   "readable": true
   },
   "endGfxDisplayList": {
    "vram": 2147852840,
@@ -2760,11 +2745,10 @@
    "readable": true,
    "build": "src/gfx/dl/emitPaletteCmds.c"
   },
-  "func_8005ACA4": {
+  "loadSpriteTexture": {
    "vram": 2147855524,
    "matched_by": "manual-f3e5347306024ea8",
-   "readable": false,
-   "build": "src/code_80053710/func_8005ACA4.c"
+   "readable": true
   },
   "drawClippedTextureRect": {
    "vram": 2147862296,
@@ -2780,8 +2764,7 @@
   "swapGfxState": {
    "vram": 2147864188,
    "matched_by": "manual-0a7996aa461942be",
-   "readable": true,
-   "build": "src/gfx/swapGfxState.c"
+   "readable": true
   },
   "func_8005D000": {
    "vram": 2147864576,
@@ -3635,8 +3618,7 @@
   "drawOverrideText": {
    "vram": 2147920576,
    "matched_by": "manual-464fac10bd7b486e",
-   "readable": true,
-   "build": "src/ui/drawOverrideText.c"
+   "readable": true
   },
   "setOverrideDefaults": {
    "vram": 2147921476,
@@ -4256,8 +4238,7 @@
   "loadVehicleFrames": {
    "vram": 2147977564,
    "matched_by": "claude-haiku-72",
-   "readable": true,
-   "build": "src/ui/loadVehicleFrames.c"
+   "readable": true
   },
   "initRacerColorZones": {
    "vram": 2147977960,
@@ -4276,11 +4257,10 @@
    "readable": true,
    "build": "src/ui/lookupRacerColorValue.c"
   },
-  "func_80079368": {
+  "updateRacerColorZones": {
    "vram": 2147980136,
    "matched_by": "manual-82a67cf72f4649eb",
-   "readable": false,
-   "build": "src/code_80078860/func_80079368.c"
+   "readable": true
   },
   "updateProximityScale": {
    "vram": 2147986972,
@@ -4331,8 +4311,7 @@
   "updateRacerSlots": {
    "vram": 2147993108,
    "matched_by": "manual-21b5279bc8d34f7d",
-   "readable": true,
-   "build": "src/ui/updateRacerSlots.c"
+   "readable": true
   },
   "refreshRacerSlots": {
    "vram": 2147993500,
@@ -4391,8 +4370,7 @@
   "stopPlayerSounds": {
    "vram": 2147996852,
    "matched_by": "manual-b57ae8bd709c410b",
-   "readable": true,
-   "build": "src/audio/sfx/stopPlayerSounds.c"
+   "readable": true
   },
   "resetRacerSlot": {
    "vram": 2147997096,
@@ -4466,8 +4444,7 @@
   "clearPlayerSoundSlots": {
    "vram": 2148005328,
    "matched_by": "manual-0f4832a2ef084016",
-   "readable": true,
-   "build": "src/audio/sfx/clearPlayerSoundSlots.c"
+   "readable": true
   },
   "sendSceneIndexMessage": {
    "vram": 2148005644,
@@ -4579,8 +4556,7 @@
   "updateRacerInputState": {
    "vram": 2148015736,
    "matched_by": "manual-dc9672ee9114426e",
-   "readable": true,
-   "build": "src/input/updateRacerInputState.c"
+   "readable": true
   },
   "updateControllerInputs": {
    "vram": 2148016612,
@@ -5269,8 +5245,7 @@
   "updateSlotTargets": {
    "vram": 2148077380,
    "matched_by": "manual-24c58318eb484d6b",
-   "readable": false,
-   "build": "src/code_80086C40_05A594/updateSlotTargets.c"
+   "readable": true
   },
   "lerpClamped": {
    "vram": 2148082540,
@@ -5350,8 +5325,7 @@
   "resetRaceState": {
    "vram": 2148091072,
    "matched_by": "manual-fe6f8f8771104e33",
-   "readable": true,
-   "build": "src/game/race/resetRaceState.c"
+   "readable": true
   },
   "updatePakCheckState": {
    "vram": 2148091572,
@@ -5842,8 +5816,7 @@
   "setRacerColorAndReset": {
    "vram": 2148135064,
    "matched_by": "manual-aa33f236920843a9",
-   "readable": true,
-   "build": "src/game/race/setRacerColorAndReset.c"
+   "readable": true
   },
   "resetRacer": {
    "vram": 2148135316,
@@ -5872,8 +5845,7 @@
   "updateRaceFrame": {
    "vram": 2148135860,
    "matched_by": "autopilot",
-   "readable": true,
-   "build": "src/game/race/updateRaceFrame.c"
+   "readable": true
   },
   "updateAllRacerFrames": {
    "vram": 2148136100,
@@ -6293,10 +6265,10 @@
    "readable": true,
    "build": "src/game/race/tintArrowPalette.c"
   },
-  "func_800A6F80": {
+  "updateCharTintInput": {
    "vram": 2148167552,
    "matched_by": "manual-d83937584ab84f51",
-   "readable": false
+   "readable": true
   },
   "updateCharSelectCarousel": {
    "vram": 2148171480,
@@ -6338,14 +6310,12 @@
   "layoutThreeDisplayItems": {
    "vram": 2148183976,
    "matched_by": "autopilot",
-   "readable": true,
-   "build": "src/ui/layoutThreeDisplayItems.c"
+   "readable": true
   },
   "updateMenuHighlightPalette": {
    "vram": 2148184196,
    "matched_by": "manual-47af77e8bd3f4e24",
-   "readable": true,
-   "build": "src/ui/updateMenuHighlightPalette.c"
+   "readable": true
   },
   "tintArrowPaletteEntries": {
    "vram": 2148185384,
@@ -6356,8 +6326,7 @@
   "updateOptionsRowValues": {
    "vram": 2148185616,
    "matched_by": "manual-0a5ffd7779594619",
-   "readable": true,
-   "build": "src/ui/updateOptionsRowValues.c"
+   "readable": true
   },
   "copyFloatTableToStackStub": {
    "vram": 2148186880,
@@ -6370,10 +6339,10 @@
    "matched_by": "manual-0ebf9a6b948843aa",
    "readable": true
   },
-  "func_800ABBC0": {
+  "updateColorSelectScreen": {
    "vram": 2148187072,
    "matched_by": "manual-1d7115f6784a40a5",
-   "readable": false
+   "readable": true
   },
   "updateMenuCursorSound": {
    "vram": 2148195072,
@@ -6414,8 +6383,7 @@
   "refreshSoundChannels": {
    "vram": 2148195696,
    "matched_by": "autopilot",
-   "readable": true,
-   "build": "src/audio/refreshSoundChannels.c"
+   "readable": true
   },
   "soundIdOrDefault": {
    "vram": 2148195824,
@@ -7911,8 +7879,7 @@
   "dialogInit": {
    "vram": 2148315072,
    "matched_by": "",
-   "readable": true,
-   "build": "src/ui/dialogInit.c"
+   "readable": true
   },
   "resetDialog": {
    "vram": 2148315460,
@@ -8081,13 +8048,12 @@
   "drawSpriteTiles": {
    "vram": 2148334456,
    "matched_by": "manual-62e76897ba284972",
-   "readable": true,
-   "build": "src/gfx/dl/drawSpriteTiles.c"
+   "readable": true
   },
   "emitSceneDisplayList": {
    "vram": 2148335784,
    "matched_by": "manual-23dee1f993d4423e",
-   "readable": false
+   "readable": true
   },
   "initConeRecord": {
    "vram": 2148339672,
@@ -8134,8 +8100,7 @@
   "dialogSetMode": {
    "vram": 2148340656,
    "matched_by": "claude-haiku-72",
-   "readable": true,
-   "build": "src/ui/dialogSetMode.c"
+   "readable": true
   },
   "projectPointToScreen": {
    "vram": 2148341212,
@@ -11037,7 +11002,7 @@
    "status": "open"
   },
   {
-   "name": "func_8005ACA4",
+   "name": "loadSpriteTexture",
    "vram": 2147855524,
    "size": 6772,
    "status": "open"
@@ -12593,7 +12558,7 @@
    "status": "open"
   },
   {
-   "name": "func_80079368",
+   "name": "updateRacerColorZones",
    "vram": 2147980136,
    "size": 6836,
    "status": "open"
@@ -14663,7 +14628,7 @@
    "status": "open"
   },
   {
-   "name": "func_800A6F80",
+   "name": "updateCharTintInput",
    "vram": 2148167552,
    "size": 3928,
    "status": "open"
@@ -14747,7 +14712,7 @@
    "status": "open"
   },
   {
-   "name": "func_800ABBC0",
+   "name": "updateColorSelectScreen",
    "vram": 2148187072,
    "size": 6584,
    "status": "open"
@@ -19789,6 +19754,12 @@
    "kind": "func"
   },
   {
+   "name": "loadSpriteTexture",
+   "address": 2147855524,
+   "size": 6772,
+   "kind": "func"
+  },
+  {
    "name": "drawClippedTextureRect",
    "address": 2147862296,
    "size": 1452,
@@ -21775,6 +21746,12 @@
    "kind": "func"
   },
   {
+   "name": "updateRacerColorZones",
+   "address": 2147980136,
+   "size": 6836,
+   "kind": "func"
+  },
+  {
    "name": "updateProximityScale",
    "address": 2147986972,
    "size": 416,
@@ -22987,6 +22964,12 @@
    "kind": "func"
   },
   {
+   "name": "gEaseMultiplier",
+   "address": 2148082748,
+   "size": 0,
+   "kind": "data"
+  },
+  {
    "name": "updateEffectGroupBlink",
    "address": 2148082816,
    "size": 360,
@@ -23143,7 +23126,7 @@
    "kind": "func"
   },
   {
-   "name": "gPlayerTintFades",
+   "name": "gPlayerInputs",
    "address": 2148095184,
    "size": 1,
    "kind": "data"
@@ -24271,6 +24254,12 @@
    "kind": "func"
   },
   {
+   "name": "updateCharTintInput",
+   "address": 2148167552,
+   "size": 3928,
+   "kind": "func"
+  },
+  {
    "name": "updateCharSelectCarousel",
    "address": 2148171480,
    "size": 2232,
@@ -24331,6 +24320,12 @@
    "kind": "data"
   },
   {
+   "name": "gPrevTintModes",
+   "address": 2148183152,
+   "size": 0,
+   "kind": "data"
+  },
+  {
    "name": "gCarouselSpinFrames",
    "address": 2148183160,
    "size": 0,
@@ -24345,6 +24340,12 @@
   {
    "name": "gPlayer2Character",
    "address": 2148183172,
+   "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "gCharSelectExitRequest",
+   "address": 2148183176,
    "size": 4,
    "kind": "data"
   },
@@ -24445,9 +24446,45 @@
    "kind": "func"
   },
   {
+   "name": "updateColorSelectScreen",
+   "address": 2148187072,
+   "size": 6584,
+   "kind": "func"
+  },
+  {
+   "name": "gPaintColor",
+   "address": 2148193656,
+   "size": 0,
+   "kind": "data"
+  },
+  {
+   "name": "gColorUnlockFlag",
+   "address": 2148193668,
+   "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "colorOptions",
+   "address": 2148193800,
+   "size": 0,
+   "kind": "data"
+  },
+  {
    "name": "highlightMenuPage",
    "address": 2148193828,
    "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "colorActorBatch",
+   "address": 2148194072,
+   "size": 0,
+   "kind": "data"
+  },
+  {
+   "name": "colorItemSetup",
+   "address": 2148194076,
+   "size": 0,
    "kind": "data"
   },
   {
@@ -24465,6 +24502,12 @@
   {
    "name": "highlightPulse",
    "address": 2148195040,
+   "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "colorScreenActive",
+   "address": 2148195056,
    "size": 4,
    "kind": "data"
   },
@@ -27229,6 +27272,12 @@
    "kind": "data"
   },
   {
+   "name": "gDefaultGfxState",
+   "address": 2148390320,
+   "size": 0,
+   "kind": "data"
+  },
+  {
    "name": "gPakMutexQueue",
    "address": 2148390432,
    "size": 0,
@@ -27859,6 +27908,18 @@
    "kind": "data"
   },
   {
+   "name": "gColorZoneFwdIndex",
+   "address": 2148416840,
+   "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "gColorZoneBackIndex",
+   "address": 2148416844,
+   "size": 4,
+   "kind": "data"
+  },
+  {
    "name": "gRacerColorValues",
    "address": 2148416856,
    "size": 0,
@@ -28261,6 +28322,30 @@
    "kind": "data"
   },
   {
+   "name": "colorItems",
+   "address": 2148422448,
+   "size": 0,
+   "kind": "data"
+  },
+  {
+   "name": "colorBasis",
+   "address": 2148424152,
+   "size": 36,
+   "kind": "data"
+  },
+  {
+   "name": "colorExitReady",
+   "address": 2148424188,
+   "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "savedColorIndex",
+   "address": 2148424206,
+   "size": 2,
+   "kind": "data"
+  },
+  {
    "name": "gMenuCursorShown",
    "address": 2148424208,
    "size": 2,
@@ -28579,6 +28664,24 @@
    "kind": "data"
   },
   {
+   "name": "gColorZonePaths",
+   "address": 2148452616,
+   "size": 0,
+   "kind": "data"
+  },
+  {
+   "name": "gColorZoneFwdPoints",
+   "address": 2148452620,
+   "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "gColorZoneBackPoints",
+   "address": 2148452628,
+   "size": 4,
+   "kind": "data"
+  },
+  {
    "name": "gChannelLevels",
    "address": 2148452644,
    "size": 0,
@@ -28672,6 +28775,12 @@
    "name": "gPlate4Block",
    "address": 2148497440,
    "size": 0,
+   "kind": "data"
+  },
+  {
+   "name": "gTextureLutMode",
+   "address": 2148499492,
+   "size": 4,
    "kind": "data"
   },
   {
@@ -28873,6 +28982,12 @@
    "kind": "data"
   },
   {
+   "name": "gLastTextureRectKey",
+   "address": 2148504736,
+   "size": 8,
+   "kind": "data"
+  },
+  {
    "name": "gRacerSubEntries",
    "address": 2148504744,
    "size": 0,
@@ -28899,6 +29014,12 @@
   {
    "name": "gSaveThread",
    "address": 2148505032,
+   "size": 0,
+   "kind": "data"
+  },
+  {
+   "name": "gScissorRect",
+   "address": 2148505464,
    "size": 0,
    "kind": "data"
   },
@@ -29080,6 +29201,12 @@
    "name": "gLoadValues",
    "address": 2148746168,
    "size": 2,
+   "kind": "data"
+  },
+  {
+   "name": "gColorZoneSearchIndex",
+   "address": 2148746252,
+   "size": 4,
    "kind": "data"
   },
   {
@@ -29443,6 +29570,12 @@
    "kind": "data"
   },
   {
+   "name": "gCharSelectBackRequest",
+   "address": 2148804348,
+   "size": 4,
+   "kind": "data"
+  },
+  {
    "name": "gTrackHeader",
    "address": 2148804352,
    "size": 2,
@@ -29517,6 +29650,12 @@
   {
    "name": "gCountdownTotal",
    "address": 2148804468,
+   "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "gLastTextureAddr",
+   "address": 2148804472,
    "size": 4,
    "kind": "data"
   },
@@ -29662,6 +29801,12 @@
    "name": "gDmaCacheAgeLimit",
    "address": 2148841188,
    "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "gColorZoneSkins",
+   "address": 2148841192,
+   "size": 0,
    "kind": "data"
   },
   {
@@ -29853,7 +29998,7 @@
   {
    "name": "gLastTexInfo",
    "address": 2148862776,
-   "size": 0,
+   "size": 4,
    "kind": "data"
   },
   {
@@ -30584,12 +30729,12 @@
   },
   {
    "address": 2147614810,
-   "type": "u16",
+   "type": "s16",
    "source": "match"
   },
   {
    "address": 2147614812,
-   "type": "u16",
+   "type": "s16",
    "source": "match"
   },
   {
@@ -30674,7 +30819,7 @@
   },
   {
    "address": 2147617472,
-   "type": "s32",
+   "type": "s32[]",
    "source": "match"
   },
   {
@@ -31413,6 +31558,11 @@
    "source": "match"
   },
   {
+   "address": 2148082748,
+   "type": "f32[]",
+   "source": "match"
+  },
+  {
    "address": 2148092848,
    "type": "u8[]",
    "source": "match"
@@ -31444,7 +31594,7 @@
   },
   {
    "address": 2148095184,
-   "type": "u8",
+   "type": "Pad",
    "source": "match"
   },
   {
@@ -31459,7 +31609,7 @@
   },
   {
    "address": 2148095212,
-   "type": "SaveRef[]",
+   "type": "ColorHead *",
    "source": "match"
   },
   {
@@ -31624,7 +31774,12 @@
   },
   {
    "address": 2148183144,
-   "type": "s32[2]",
+   "type": "s32[]",
+   "source": "match"
+  },
+  {
+   "address": 2148183152,
+   "type": "s32[]",
    "source": "match"
   },
   {
@@ -31639,6 +31794,11 @@
   },
   {
    "address": 2148183172,
+   "type": "s32",
+   "source": "match"
+  },
+  {
+   "address": 2148183176,
    "type": "s32",
    "source": "match"
   },
@@ -31688,8 +31848,28 @@
    "source": "match"
   },
   {
+   "address": 2148193656,
+   "type": "Rgb",
+   "source": "match"
+  },
+  {
+   "address": 2148193668,
+   "type": "s32",
+   "source": "match"
+  },
+  {
+   "address": 2148193800,
+   "type": "Options",
+   "source": "match"
+  },
+  {
    "address": 2148193828,
    "type": "s32",
+   "source": "match"
+  },
+  {
+   "address": 2148194076,
+   "type": "ItemSetup[]",
    "source": "match"
   },
   {
@@ -31704,6 +31884,11 @@
   },
   {
    "address": 2148195040,
+   "type": "s32",
+   "source": "match"
+  },
+  {
+   "address": 2148195056,
    "type": "s32",
    "source": "match"
   },
@@ -31884,7 +32069,7 @@
   },
   {
    "address": 2148308352,
-   "type": "f32[]",
+   "type": "Mat",
    "source": "match"
   },
   {
@@ -32315,6 +32500,11 @@
   {
    "address": 2148390268,
    "type": "f32[]",
+   "source": "match"
+  },
+  {
+   "address": 2148390320,
+   "type": "GfxState",
    "source": "match"
   },
   {
@@ -32803,6 +32993,16 @@
    "source": "match"
   },
   {
+   "address": 2148416840,
+   "type": "s32",
+   "source": "match"
+  },
+  {
+   "address": 2148416844,
+   "type": "s32",
+   "source": "match"
+  },
+  {
    "address": 2148416856,
    "type": "s32[]",
    "source": "match"
@@ -33123,6 +33323,26 @@
    "source": "match"
   },
   {
+   "address": 2148422448,
+   "type": "Item[17]",
+   "source": "match"
+  },
+  {
+   "address": 2148424152,
+   "type": "f32[9]",
+   "source": "match"
+  },
+  {
+   "address": 2148424188,
+   "type": "s32",
+   "source": "match"
+  },
+  {
+   "address": 2148424206,
+   "type": "s16",
+   "source": "match"
+  },
+  {
    "address": 2148424208,
    "type": "s16",
    "source": "match"
@@ -33379,12 +33599,27 @@
   },
   {
    "address": 2148452600,
-   "type": "volatile f32",
+   "type": "f32",
    "source": "match"
   },
   {
    "address": 2148452604,
    "type": "s16[4]",
+   "source": "match"
+  },
+  {
+   "address": 2148452616,
+   "type": "Path[]",
+   "source": "match"
+  },
+  {
+   "address": 2148452620,
+   "type": "PathPoint *",
+   "source": "match"
+  },
+  {
+   "address": 2148452628,
+   "type": "PathPoint *",
    "source": "match"
   },
   {
@@ -33465,6 +33700,11 @@
   {
    "address": 2148497440,
    "type": "Blk800",
+   "source": "match"
+  },
+  {
+   "address": 2148499492,
+   "type": "s32",
    "source": "match"
   },
   {
@@ -33604,7 +33844,7 @@
   },
   {
    "address": 2148504560,
-   "type": "Camera[]",
+   "type": "ConeRecord[]",
    "source": "match"
   },
   {
@@ -33625,6 +33865,11 @@
   {
    "address": 2148504732,
    "type": "s32",
+   "source": "match"
+  },
+  {
+   "address": 2148504736,
+   "type": "s64",
    "source": "match"
   },
   {
@@ -33650,6 +33895,11 @@
   {
    "address": 2148505032,
    "type": "u8[]",
+   "source": "match"
+  },
+  {
+   "address": 2148505464,
+   "type": "ScissorRect",
    "source": "match"
   },
   {
@@ -33798,6 +34048,16 @@
    "source": "match"
   },
   {
+   "address": 2148746252,
+   "type": "s32",
+   "source": "match"
+  },
+  {
+   "address": 2148746256,
+   "type": "Lights2",
+   "source": "match"
+  },
+  {
    "address": 2148746320,
    "type": "s8[]",
    "source": "match"
@@ -33824,7 +34084,7 @@
   },
   {
    "address": 2148747162,
-   "type": "volatile u8",
+   "type": "u8",
    "source": "match"
   },
   {
@@ -33999,7 +34259,7 @@
   },
   {
    "address": 2148800836,
-   "type": "s32",
+   "type": "volatile s32",
    "source": "match"
   },
   {
@@ -34073,6 +34333,11 @@
    "source": "match"
   },
   {
+   "address": 2148804348,
+   "type": "s32",
+   "source": "match"
+  },
+  {
    "address": 2148804352,
    "type": "TrackHeader",
    "source": "match"
@@ -34133,6 +34398,11 @@
    "source": "match"
   },
   {
+   "address": 2148804472,
+   "type": "s32",
+   "source": "match"
+  },
+  {
    "address": 2148804480,
    "type": "s32",
    "source": "match"
@@ -34179,7 +34449,7 @@
   },
   {
    "address": 2148837640,
-   "type": "s32[]",
+   "type": "s32[2][21]",
    "source": "match"
   },
   {
@@ -34233,6 +34503,11 @@
    "source": "match"
   },
   {
+   "address": 2148841120,
+   "type": "SceneLight[]",
+   "source": "match"
+  },
+  {
    "address": 2148841180,
    "type": "f32",
    "source": "match"
@@ -34240,6 +34515,11 @@
   {
    "address": 2148841188,
    "type": "u32",
+   "source": "match"
+  },
+  {
+   "address": 2148841192,
+   "type": "SkinRecord[]",
    "source": "match"
   },
   {
@@ -34398,6 +34678,11 @@
    "source": "match"
   },
   {
+   "address": 2148862776,
+   "type": "s32",
+   "source": "match"
+  },
+  {
    "address": 2148866792,
    "type": "s16[]",
    "source": "match"
@@ -34409,7 +34694,7 @@
   },
   {
    "address": 2148866816,
-   "type": "RacerRecord[]",
+   "type": "Racer[]",
    "source": "match"
   },
   {
@@ -34464,12 +34749,12 @@
   },
   {
    "address": 2148872624,
-   "type": "Xform[]",
+   "type": "IndexedRow[]",
    "source": "match"
   },
   {
    "address": 2148872660,
-   "type": "f32[]",
+   "type": "Vec3",
    "source": "match"
   },
   {

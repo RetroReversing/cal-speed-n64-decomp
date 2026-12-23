@@ -7799,6 +7799,14 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:74b6b7d6d2f64d8714e526c39afc4cc6aa83742d59019958b83f72cde731e400"
  },
  {
+  "function": "emitSlotDisplayList",
+  "text": "[Released without compiling it once; notes not checked by a compile.] No compile attempts this session. Inherited m2c-draft candidate (da29dce0d7ffee1294e9, score 36359) is far from match. Target is a 678-instruction display-list builder (2712 bytes): outer loop over D_801347F4 entries (stride 44) with flag-gated emission blocks, plus a tail block gated on D_8012FD88/var_s4. Draft is dense with M2C_FIELD casts and goto merges. Next step: rewrite outer loop cleanly as a for-loop and verify the emission branches one at a time rather than running local repairs on the draft.",
+  "by": "claude-haiku-73",
+  "created_at": 1797214177.1211672,
+  "score_before": 36359,
+  "score_after": 36359
+ },
+ {
   "function": "emitViewDisplayList",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Inherited candidate e880ae6e9d83f29e1e4d scores 35888 under the function's profile (35128 under -G8, recorded only). try_local_repairs(compare=true) gave no improvement: loop_address_hoist made it worse (36730); signedness and declaration-order variants tie at 35888. Mismatch is structural, not register-level: target frame is addiu $sp,-0x70 with sw $s1 at 0x5c, candidate frame is -0x68 with $s2 at 0x58, and about 519 rows differ. The draft is an m2c output with many do{}while(0) artifacts and a repaired loop, so the C needs a clean rewrite from the target assembly, starting with the prologue and the local frame (sp28 u16, sp30, sp3C[6]). Next step: rewrite the function from get_assembly, fixing the frame size first, then the four guLookAtF call sites, before touching any repairs.",
   "by": "claude-haiku-73",
@@ -7959,7 +7967,7 @@
   "score_after": 62639
  },
  {
-  "function": "func_800A6F80",
+  "function": "updateCharTintInput",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not measured this session. Saved candidate dbbee3689965bad9824d fails to parse (func.c:271). Brief's near-match C (score 41680 under -fno-cse-skip-blocks) splits sp64/sp6C into separate locals. Function is 982 insns with heavy goto/block labels; needs structured rewrite.",
   "by": "claude-haiku-72",
   "created_at": 1797215781.841129,
@@ -7967,7 +7975,7 @@
   "score_after": 43444
  },
  {
-  "function": "func_800ABBC0",
+  "function": "updateColorSelectScreen",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session. The saved m2c draft (874c3e8e9b123b5fcfd3) is 6584 bytes with many goto labels that jump into and out of nested switch and if blocks (block_98, block_163, block_233, block_238), plus unresolved temporaries. It needs a full structured rewrite before any compile can be measured. Recorded near-match: score 83794 under -O1 -fschedule-insns -fschedule-insns2; best under own profile: 97723.",
   "by": "claude-haiku-72",
   "created_at": 1797215812.909816,
@@ -7975,7 +7983,7 @@
   "score_after": 97723
  },
  {
-  "function": "func_80079368",
+  "function": "updateRacerColorZones",
   "text": "Draft compiles except link symbol M2C_UNALIGNED32 (4 uses in the D_80141BC8 copy loop). Frame is 0x30 too big (target addiu -0x120, candidate -0x150). Slot state is accessed via loose globals D_8016D190..D_8016D2EA with stride 0x174; a struct for the slot would be the structural fix. Callees func_800C91FC, func_800C88EC, func_800C90CC, func_800CBAD0, func_800D17F8/17D4, func_800AF57C are matched. Large function; needs a clean rewrite rather than patches.\nFixed sqrtf arity so draft compiles\nScore 147512 (13.6%), saved best 146536; only link error left is M2C_UNALIGNED32",
   "by": "claude-haiku-72",
   "created_at": 1797215948.046676,
@@ -8604,6 +8612,15 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:f19645a6f6c5ff157cc44f90095953afbdd4828a5dd462acbb8c755bc4c99884"
  },
  {
+  "function": "emitSlotDisplayList",
+  "text": "Measured this session: score 36359 (46.3%), target 678 insns vs draft 655. First mismatch is the prologue: target frame 0x60 with sw $s6 at 0x50 and move $t5,$a0 / move $s6,$a2 at entry; candidate has move $t6,$a0 and sw $fp at 0x58 with move $fp,$a1. So the values carried across the outer loop land in the wrong saved registers. A loop_address_hoist of &D_80022DC4 scored 39609 (worse); do not take it. Target also uses lui $s3,%hi(D_8014B880) 42 times, which suggests the candidate's var_s3/var_s1 base pointers should be recomputed per iteration instead of carried. Next step: keep arg2 in a local live across the outer loop and recompute &D_8014B880 per entry, then re-check the prologue before editing the emission blocks.\nloop_address_hoist of &D_80022DC4 (variant 1, worse at 39609); no-op comment patch to get a measured baseline\nbaseline 36359 unchanged; first mismatch is prologue register/stack assignment for arg0/arg2",
+  "by": "claude-haiku-72",
+  "created_at": 1797223829.430241,
+  "score_before": 40584,
+  "score_after": 36359,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:39f010854d497fced6327d565eb01aeddd085e990e395a49fa587afdba357419"
+ },
+ {
   "function": "formatFloatForPrintf",
   "text": "Compiled once at revision ccce4787becf191d8ccb: COMPILE ERROR, not scored. My hand-restructured rewrite still fails: parse errors at lines 104/146/170/189/258 ('before u8', C89 declarations after statements; M2C_FIELD macro undefined because the defines block was dropped), and 'label block_32 used but not defined' at line 335. Also 'assignment makes pointer from integer' at lines 71/87 (f64 temps stored into s32/out-args). Next step: restart from a compiling skeleton: include the M2C_FIELD define, declare all locals at block tops, fix labels, and compile for a baseline score before touching the float-to-string logic.\nHand-restructured the m2c control flow (removed goto block_32, dropped bogus var_v1_2 logic), kept the f64 helper prototypes.\nDoes not compile; no score.",
   "by": "claude-haiku-73",
@@ -8709,7 +8726,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:e1d77338cece070da92d991c01a1542b61679ec6e6bdd1fb991fe28dd2642f7a"
  },
  {
-  "function": "func_800A6F80",
+  "function": "updateCharTintInput",
   "text": "Releasing now: this can't get closer with local repairs. Best measured score 43144 (revision dbbee3689965bad9824d; saved historical 43444). 708 rows differ, and the stack frame is wrong (-0xc0 vs target -0x98). The draft is a goto-heavy m2c layout (block_23/35/46/47/57/59/114/115) of 982 instructions, and the guarded-assignment head does not match the target's first loads. Six local repair families gave no gain (signedness, declaration_order, merge_integer_lifetimes, goto_leaf, retry_goto_scope, reassociate). Next step: a structured rewrite of the whole loop body from get_assembly, starting with the loop head: D_80141588 as the bound, the -0x98 frame locals, then one compile_and_diff before the case 0-6 dispatch on temp_v1_7.",
   "by": "claude-haiku-73",
   "created_at": 1797225740.5314429,
@@ -8718,7 +8735,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:33a7e922707ea5d20e56957b8d5d3fdafbf1e0c6b9fbf6b991239c026155e6a0"
  },
  {
-  "function": "func_800ABBC0",
+  "function": "updateColorSelectScreen",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session. The brief is over 100 KB, so get_function(section=\"brief\") does not fit in context. Previous handoff: 6584 bytes, goto-heavy, best score 97723 on revision 874c3e8e9b123b5fcfd3 after 28 automatic repair trials. Local repairs have not closed the gap. Next step: write a structured C rewrite from get_assembly, starting from the function's control-flow blocks rather than the m2c draft, and compile it with compile_and_diff in batches of loops.",
   "by": "claude-haiku-73",
   "created_at": 1797225834.892052,
@@ -8813,7 +8830,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:60b41d585906112b304858208e873cfa5752fc12d003d682da4f52eb5912b083"
  },
  {
-  "function": "func_800ABBC0",
+  "function": "updateColorSelectScreen",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on by claude-haiku-72: released to free the claim at the end of this session's context budget. The brief is over 100 KB, and the saved draft is 6584 bytes with goto-heavy control flow (best 97723). Next step (untested): read get_assembly in 40-line pages, then rewrite the goto blocks as structured C before any compile.",
   "by": "claude-haiku-72",
   "created_at": 1797226726.536159,
@@ -8838,7 +8855,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:85a8da248400c8861b9a62b151349ad11e6361bb49a5092fdae160affc1c0de6"
  },
  {
-  "function": "func_800ABBC0",
+  "function": "updateColorSelectScreen",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted by me beyond reading. Target is 1758 asm lines (very large), saved best 97143 (rechecked), with a deep m2c draft containing goto/block labels, unresolved switch and `sp38`/`unksp` stack artifacts. Not realistic to match in one claim without first splitting or restructuring the draft. Next step: rewrite the top-level structure (init block under D_800ADAF0==0, per-slot loop over 0x11 entries of stride 0x64, then the D_800954D2 / D_8013435E / func_800954D0 input branches) as clean C, then compile_and_diff in sections.",
   "by": "claude-haiku-72",
   "created_at": 1797286474.978925,
@@ -8855,7 +8872,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:7d925aa6dd04091fa054d6aff5fec6eb1551979456c531f66d25320157825620"
  },
  {
-  "function": "func_800ABBC0",
+  "function": "updateColorSelectScreen",
   "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of my session budget and did not work it: 6584-byte function, about 1758 asm lines, with a goto-heavy draft (best 97143). Released unworked so the next agent can start with a structural rewrite, as the previous handoff suggests.",
   "by": "claude-haiku-73",
   "created_at": 1797286549.1573381,
@@ -8863,7 +8880,7 @@
   "score_after": 97723
  },
  {
-  "function": "func_800ABBC0",
+  "function": "updateColorSelectScreen",
   "text": "Not matched (claude-haiku-73). Best measured: score 97143 (40.9% match; target 1646 insns, candidate 1574) on revision 874c3e8e9b123b5fcfd3. Findings: (1) the target has a jump/pointer-table data mismatch: linking shows D_800D8BF0 and D_800D8C10/D_800D8C28 contents differ from the ROM (table of pointers in the 0x800AC4xx-0x800AD5xx range), so the data tables are not yet modeled; (2) prologue frame is 0xa8 vs target 0xa0 (8 bytes of locals too many); (3) the draft's goto/block_NN structure does not match the original control flow, and the candidate is ~70 instructions short. Tried without gain: try_local_repairs (loop hoist, counter reassign/merge/swap, call init, signedness), and changing the unksp locals to u8 (no score change). Next step: first fix the D_800D8BF0 pointer table declarations (check get_data_unit / read_data for D_800D8BF0 and D_800D8C10), then rewrite the do-while state machine as structured C to remove the goto blocks, then fix the stack frame size via locals.",
   "by": "claude-haiku-73",
   "created_at": 1797286850.924425,
@@ -9727,7 +9744,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:318595b91bf67e7f6e31f92a22b3043d567a57be6c85afbcd387dfeea3e091bc"
  },
  {
-  "function": "func_800ABBC0",
+  "function": "updateColorSelectScreen",
   "text": "Profile probe: this saved C scores 83214 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -fschedule-insns -fschedule-insns2 (7 functions of this project were built with it), 97143 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797743387.235295,
@@ -10490,7 +10507,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:4049831c3a65404e73cea91e3edc5ed5720b4d547e00073f0ebda2f4badd542e:318595b91bf67e7f6e31f92a22b3043d567a57be6c85afbcd387dfeea3e091bc"
  },
  {
-  "function": "func_800ABBC0",
+  "function": "updateColorSelectScreen",
   "text": "Profile probe: this saved C scores 83214 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -fschedule-insns -fschedule-insns2 (8 functions of this project were built with it), 97143 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1798013303.6967192,
@@ -10582,29 +10599,12 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:4049831c3a65404e73cea91e3edc5ed5720b4d547e00073f0ebda2f4badd542e:f15ba7843d687e828628bd53522d0a70024cd1cf0e829ec4171bd7b61bbd21ce"
  },
  {
-  "function": "func_80079368",
+  "function": "updateRacerColorZones",
   "text": "Exact source found (score 0 in the standalone judge, KMC 2.7.2, profile unchanged). The app could not record it at first: its compiler RAM disk was unmounted (23 Dec, about 15:17), so compile_and_diff errored. Shape: records typed as in func_80078AE8 / func_8007B18C (Zone, 0x174 bytes); D_800EC908 is {u16 count; s16 (*points)[3]} [2]; f32 dist declared inside each search loop body; normalizeVec3(target) and the three stores in both arms; animated = 1 before sampleKeyTrack.",
   "by": "manual-82a67cf72f4649eb",
   "created_at": 1798039852.629594,
   "score_before": 12033,
   "score_after": 12033,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:4049831c3a65404e73cea91e3edc5ed5720b4d547e00073f0ebda2f4badd542e:8052e7840702dc4451c377b0a27003aa7f5323a2877ceb9d0863d8f883cfb599"
- },
- {
-  "function": "emitSlotDisplayList",
-  "text": "[Released without compiling it once; notes not checked by a compile.] No compile attempts this session. Inherited m2c-draft candidate (da29dce0d7ffee1294e9, score 36359) is far from match. Target is a 678-instruction display-list builder (2712 bytes): outer loop over D_801347F4 entries (stride 44) with flag-gated emission blocks, plus a tail block gated on D_8012FD88/var_s4. Draft is dense with M2C_FIELD casts and goto merges. Next step: rewrite outer loop cleanly as a for-loop and verify the emission branches one at a time rather than running local repairs on the draft.",
-  "by": "claude-haiku-73",
-  "created_at": 1797214177.1211672,
-  "score_before": 36359,
-  "score_after": 36359
- },
- {
-  "function": "emitSlotDisplayList",
-  "text": "Measured this session: score 36359 (46.3%), target 678 insns vs draft 655. First mismatch is the prologue: target frame 0x60 with sw $s6 at 0x50 and move $t5,$a0 / move $s6,$a2 at entry; candidate has move $t6,$a0 and sw $fp at 0x58 with move $fp,$a1. So the values carried across the outer loop land in the wrong saved registers. A loop_address_hoist of &D_80022DC4 scored 39609 (worse); do not take it. Target also uses lui $s3,%hi(D_8014B880) 42 times, which suggests the candidate's var_s3/var_s1 base pointers should be recomputed per iteration instead of carried. Next step: keep arg2 in a local live across the outer loop and recompute &D_8014B880 per entry, then re-check the prologue before editing the emission blocks.\nloop_address_hoist of &D_80022DC4 (variant 1, worse at 39609); no-op comment patch to get a measured baseline\nbaseline 36359 unchanged; first mismatch is prologue register/stack assignment for arg0/arg2",
-  "by": "claude-haiku-72",
-  "created_at": 1797223829.430241,
-  "score_before": 40584,
-  "score_after": 36359,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:39f010854d497fced6327d565eb01aeddd085e990e395a49fa587afdba357419"
  }
 ]

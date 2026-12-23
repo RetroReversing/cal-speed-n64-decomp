@@ -28,7 +28,7 @@ typedef struct {
     char pad86A[0x8B4 - 0x86A];
 } RacerState;
 
-extern LeadSlot gPlayerTintFades[];
+extern LeadSlot gPlayerInputs[];
 extern RacerState gRacerStates[];
 extern SensorRow gRacerSubEntries[];
 extern volatile f32 gGameTime;
@@ -67,7 +67,7 @@ void updateRacerSensorSounds(s16 active) {
     f32 threshold;
 
     for (player = 0; player < playerCount; player++) {
-        racer = &gRacerStates[gPlayerTintFades[player].racer];
+        racer = &gRacerStates[gPlayerInputs[player].racer];
         roll = randomFloat(12.0f);
         sndD = (player != 0 ? 0x200 : 0);
         oddRoll = roll % 2;
