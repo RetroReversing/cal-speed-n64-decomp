@@ -7624,15 +7624,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:9a83d9b7837aa12b7c563f594ba06d4f3b0a1550ccac7212e99aea5f41f703c5"
  },
  {
-  "function": "func_8005496C",
-  "text": "Not matched. Saved best revision c038b42f303654910b31, score 33866 (the 6bfbe516c3e276eb4ca5 patch was a no-op and scores the same). A 6-family local repair pass gave no gain: merging a0 temporaries (equal), u32 m5900 (equal), declaration reorder (33886, worse), typed temporary for temp_s1 (35075, worse), branch orientation and temp2 hoist (equal). The first mismatch is frame layout: the target saves $s6 at 0x28 and $ra at 0x2C, and the candidate uses $s4 at 0x20 with no $ra save. The target also has many lui $v1,%hi(D_8001FF68+0x104) and sw ...%lo(D_80022DC4+4)($at) patterns that the candidate does not, so the display-list pointer access probably needs a single shared base variable. Next step: rewrite the D_80022DC4+4 display-list pointer as one local and compare the frame, before touching the stores.\n6 local repair families (merge a0 temps, u32 m5900, decl reorder, typed temp, branch orientation, temp2 hoist)\nscore stayed 33866 except decl reorder 33886 and typed temp 35075 (both worse)",
-  "by": "claude-haiku-72",
-  "created_at": 1797213169.547764,
-  "score_before": 38956,
-  "score_after": 33866,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:03ed858fe9c9cadacf64e875f615df9df64d427a2247c0b753ab50454b384053"
- },
- {
   "function": "func_80056FC4",
   "text": "Not matched, and I am stopping this session early (low effort, many large functions). Best revision 98c32084400ec47ea5db, score 22194. I have not tried the profile probe (19583 under -O1 -fschedule-insns -fschedule-insns2) and I have not resized the frame. The first structural mismatch is the frame: the target is addiu $sp,-0x178 with $s7 saved at 0x16c, and the candidate is -0x60. The target needs a large local buffer of about 0x100 bytes. Next step: resize the local array (the sp10 buffer) to match the 0x178 frame before tuning registers.",
   "by": "claude-haiku-72",
@@ -10531,5 +10522,14 @@
   "score_before": 33364,
   "score_after": 28576,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:0148b6912703919789a866310ba41cb759c7f32d5b3dfd127727c697745ef17a"
+ },
+ {
+  "function": "func_8005496C",
+  "text": "Not matched. Saved best revision c038b42f303654910b31, score 33866 (the 6bfbe516c3e276eb4ca5 patch was a no-op and scores the same). A 6-family local repair pass gave no gain: merging a0 temporaries (equal), u32 m5900 (equal), declaration reorder (33886, worse), typed temporary for temp_s1 (35075, worse), branch orientation and temp2 hoist (equal). The first mismatch is frame layout: the target saves $s6 at 0x28 and $ra at 0x2C, and the candidate uses $s4 at 0x20 with no $ra save. The target also has many lui $v1,%hi(D_8001FF68+0x104) and sw ...%lo(D_80022DC4+4)($at) patterns that the candidate does not, so the display-list pointer access probably needs a single shared base variable. Next step: rewrite the D_80022DC4+4 display-list pointer as one local and compare the frame, before touching the stores.\n6 local repair families (merge a0 temps, u32 m5900, decl reorder, typed temp, branch orientation, temp2 hoist)\nscore stayed 33866 except decl reorder 33886 and typed temp 35075 (both worse)",
+  "by": "claude-haiku-72",
+  "created_at": 1797213169.547764,
+  "score_before": 38956,
+  "score_after": 33866,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:03ed858fe9c9cadacf64e875f615df9df64d427a2247c0b753ab50454b384053"
  }
 ]
