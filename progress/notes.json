@@ -7825,15 +7825,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:c58a3e00aef65b97a05c51602ce1f0173ed97c381c21bc91ec8295c74748a02d"
  },
  {
-  "function": "func_800CBC6C",
-  "text": "Low-effort session: compiled saved candidate (score 99985, 45.1% match, target 1822 insns vs candidate 1577), no improvement. First divergence row 63: target addiu $t2,$zero,2 vs candidate addiu $a1,$zero,2 (register choice and block order). Machine draft references undeclared D_8012FD88 (needs extern in context). Next step: split the function at its internal branch targets and match the first block alone before attempting the whole 7288-byte body.",
-  "by": "claude-haiku-73",
-  "created_at": 1797216790.9283001,
-  "score_before": 102825,
-  "score_after": 99985,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:7ba34a90db262ab17c21b621eae12436fe233e632ecc700326f1dd97c36f86b1"
- },
- {
   "function": "updateChannelLevels",
   "text": "Best 665 (revision ca0a981280658b689eca): the C structure matches the asm (arg0==0 branch writes two s16 tables at off=arg3*2, else branch does compare-and-raise, then if arg0>=3 halves *D_80169F30[arg3] and computes a2=(s16)(D_800EC924[arg3]*0x4E), calls func_800561D8 when a2==0 then clears func_800AE3DC+8, else calls func_80056004). Remaining diff is register allocation only: target keeps copies of args in t0..t3 (addu t2,a0 etc.) and reuses a3 for the index in the else branch; ours uses a0 as scratch. Tried: var_v0 vs temp return variable (665), index as (s32)(arg3<<16)>>15 (665), branch orientation swap (worse), u16 temp_a0 (665). Next step: try parameter-copy lifetimes via explicit local copies of arg0..arg3 declared in the same order as the asm (t2=arg0, t0=arg1, t1=arg2, t3=arg3), or try_local_repairs(families=[\"cfg_integer_lifetimes\"]) on revision ca0a981280658b689eca.",
   "by": "claude-haiku-72",
@@ -10579,5 +10570,14 @@
   "created_at": 1798034756.738569,
   "score_before": 347,
   "score_after": 347
+ },
+ {
+  "function": "func_800CBC6C",
+  "text": "Low-effort session: compiled saved candidate (score 99985, 45.1% match, target 1822 insns vs candidate 1577), no improvement. First divergence row 63: target addiu $t2,$zero,2 vs candidate addiu $a1,$zero,2 (register choice and block order). Machine draft references undeclared D_8012FD88 (needs extern in context). Next step: split the function at its internal branch targets and match the first block alone before attempting the whole 7288-byte body.",
+  "by": "claude-haiku-73",
+  "created_at": 1797216790.9283001,
+  "score_before": 102825,
+  "score_after": 99985,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:7ba34a90db262ab17c21b621eae12436fe233e632ecc700326f1dd97c36f86b1"
  }
 ]
