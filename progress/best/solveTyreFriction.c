@@ -1,281 +1,263 @@
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)
-extern u32 m2c_bits;
-#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))
-extern f32 m2c_fbits;
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+typedef struct {
+    u8 pad0[0x3F4];
+    f32 x3F4;
+    u8 pad3F8[0x40];
+    f32 x438;
+    u8 pad43C[0x1D8];
+    f32 x614;
+    u8 pad618[0x7C];
+    f32 x694;
+} Obj;
 
-f32 safeDivideF32(void *); /* matched callee */
-f32 sqrtf(f32); /* matched callee */
+typedef struct {
+    f32 x;
+    f32 y;
+    f32 z;
+} Vec;
+
+typedef struct {
+    f32 x0;
+    f32 x4;
+    f32 x8;
+    f32 xC;
+    f32 x10;
+    f32 x14;
+    f32 x18;
+    f32 x1C;
+    f32 x20;
+    f32 x24;
+    f32 x28;
+    u8 pad2C[0x18];
+    f32 x44;
+    f32 x48;
+    f32 x4C;
+    f32 x50;
+    f32 x54;
+    u8 x58;
+} Tyre;
+
+f32 safeDivideF32(Vec *);
+f32 sqrtf(f32);
 extern f64 D_800DC0C0;
 
-void solveTyreFriction(void *arg0, void *arg1, f32 arg2, f32 arg3, void *arg4, f32 *arg5, f32 *arg6) {
-    f32 temp_fa0;
-    f32 temp_fa0_2;
-    f32 temp_fa1;
-    f32 temp_fa1_2;
-    f32 temp_fs0;
-    f32 temp_fs0_2;
-    f32 temp_fs1;
-    f32 temp_fs1_2;
-    f32 temp_fs3;
-    f32 temp_ft0;
-    f32 temp_ft0_2;
-    f32 temp_ft0_3;
-    f32 temp_ft0_4;
-    f32 temp_ft0_5;
-    f32 temp_ft0_6;
-    f32 temp_ft0_7;
-    f32 temp_ft0_8;
-    f32 temp_ft1;
-    f32 temp_ft1_2;
-    f32 temp_ft1_3;
-    f32 temp_ft1_4;
-    f32 temp_ft1_5;
-    f32 temp_ft1_6;
-    f32 temp_ft1_7;
-    f32 temp_ft1_8;
-    f32 temp_ft2;
-    f32 temp_ft2_2;
-    f32 temp_ft3;
-    f32 temp_ft4;
-    f32 temp_ft4_2;
-    f32 temp_fv0;
-    f32 temp_fv0_10;
-    f32 temp_fv0_11;
-    f32 temp_fv0_2;
-    f32 temp_fv0_3;
-    f32 temp_fv0_4;
-    f32 temp_fv0_5;
-    f32 temp_fv0_6;
-    f32 temp_fv0_7;
-    f32 temp_fv0_8;
-    f32 temp_fv0_9;
-    f32 temp_fv1;
-    f32 temp_fv1_2;
-    f32 temp_fv1_3;
-    f32 temp_fv1_4;
-    f32 temp_fv1_5;
-    f32 temp_fv1_6;
-    f32 temp_fv1_7;
-    f32 temp_fv1_8;
-    f32 var_fs0;
-    f32 var_fs1;
-    f32 var_fs2;
-    f32 var_fs4;
-    f32 var_ft0;
-    f32 var_ft2;
-    f32 var_ft2_2;
-    f32 var_fv0;
-    f32 var_fv0_2;
-    f32 var_fv1;
-    u8 var_v0;
+void solveTyreFriction(Obj *car, Vec *vel, f32 load, f32 timeStep, Tyre *t, f32 *fx, f32 *fz) {
+    f32 dt;
+    f32 stiff;
+    f32 kc;
+    f32 ratio;
+    f32 k;
+    f32 maxF;
+    f32 force;
+    f32 limit;
+    f32 slip;
+    f32 len;
+    f32 z;
+    f32 w;
+    f32 a;
+    f32 b;
+    f32 c;
+    f32 s;
+    f32 q;
+    f32 r;
+    f32 c2;
+    f32 tmp;
+    f32 grip;
+    f32 ret;
+    f32 d;
+    f32 e;
+    f32 x44;
+    f32 v;
+    f32 b1;
+    f32 c1;
+    f32 f;
 
-    var_fs4 = arg2;
-    if (var_fs4 > 1100.0f) {
-        var_fs4 = 1100.0f;
+    if (load > 1100.0f) {
+        load = 1100.0f;
     }
-    temp_ft1 = M2C_FIELD(arg4, f32 *, 0);
-    M2C_FIELD(arg4, u8 *, 0x58) = 0U;
-    temp_ft3 = M2C_FIELD(arg1, f32 *, 8) / temp_ft1;
-    temp_ft2 = M2C_FIELD(arg0, f32 *, 0x614) * M2C_FIELD(arg4, f32 *, 0);
-    temp_fs1 = M2C_FIELD(arg4, f32 *, 0x10) * var_fs4;
-    temp_fv0 = M2C_FIELD(arg4, f32 *, 0x48);
-    temp_fa0 = (temp_ft2 * arg3) / (temp_ft2 + (1.0f / M2C_FIELD(arg4, f32 *, 0x14)));
-    temp_ft0 = temp_fs1 * temp_ft1;
-    if (temp_ft3 < temp_fv0) {
-        M2C_FIELD(arg4, f32 *, 0x4C) = temp_ft0;
-        temp_fv1 = M2C_FIELD(arg4, f32 *, 0x48) + ((arg3 - temp_ft0) * M2C_FIELD(arg4, f32 *, 0x14) * M2C_FIELD(arg0, f32 *, 0x694));
-        M2C_FIELD(arg4, f32 *, 0x48) = temp_fv1;
-        if (temp_fv1 <= temp_ft3) {
-            M2C_FIELD(arg4, u8 *, 0x58) = 0xAU;
-            M2C_FIELD(arg4, f32 *, 0x48) = temp_ft3;
-            goto block_25;
-        }
-        temp_fs0 = M2C_FIELD(arg1, f32 *, 8) - (temp_fv1 * M2C_FIELD(arg4, f32 *, 0));
-        temp_fv0_2 = M2C_FIELD(arg1, f32 *, 0);
-        temp_fv0_3 = sqrtf((temp_fs0 * temp_fs0) + (temp_fv0_2 * temp_fv0_2));
-        if (temp_fv0_3 != 0.0f) {
-            temp_fv0_4 = -temp_fs1;
-            *arg6 = (temp_fv0_4 * temp_fs0) / temp_fv0_3;
-            *arg5 = (temp_fv0_4 * M2C_FIELD(arg1, f32 *, 0)) / temp_fv0_3;
+    stiff = t->x0;
+    kc = car->x614;
+    t->x58 = 0;
+    ratio = vel->z / stiff;
+    k = kc * t->x0;
+    dt = timeStep;
+    maxF = t->x10 * load;
+    force = (k * dt) / (k + 1.0f / t->x14);
+    limit = maxF * stiff;
+    if (ratio < t->x48) {
+        t->x4C = limit;
+        t->x48 = t->x48 + (dt - limit) * t->x14 * car->x694;
+        if (t->x48 <= ratio) {
+            t->x58 = 10;
+            t->x48 = ratio;
         } else {
-            *arg6 = temp_fs1;
-            *arg5 = 0.0f;
-        }
-        M2C_FIELD(arg4, u8 *, 0x58) = 0x14U;
-        return;
-    }
-    if (temp_fv0 < temp_ft3) {
-        temp_fv1_2 = -temp_ft0;
-        M2C_FIELD(arg4, f32 *, 0x4C) = temp_fv1_2;
-        if (arg3 < (temp_fv1_2 / 2.0f)) {
-            var_fv0 = temp_ft3 - ((temp_ft3 - M2C_FIELD(arg4, f32 *, 0x48)) * fabsf(M2C_FIELD(arg0, f32 *, 0x3F4)));
-        } else {
-            var_fv0 = M2C_FIELD(arg4, f32 *, 0x48) + ((arg3 - temp_fv1_2) * M2C_FIELD(arg4, f32 *, 0x14) * M2C_FIELD(arg0, f32 *, 0x694));
-        }
-        M2C_FIELD(arg4, f32 *, 0x48) = var_fv0;
-        temp_fv1_3 = M2C_FIELD(arg4, f32 *, 0x48);
-        if (temp_ft3 <= temp_fv1_3) {
-            M2C_FIELD(arg4, f32 *, 0x48) = temp_ft3;
-            M2C_FIELD(arg4, u8 *, 0x58) = 0x1EU;
-            goto block_25;
-        }
-        temp_fs0_2 = M2C_FIELD(arg1, f32 *, 8) - (temp_fv1_3 * M2C_FIELD(arg4, f32 *, 0));
-        temp_fv0_5 = M2C_FIELD(arg1, f32 *, 0);
-        temp_fv0_6 = sqrtf((temp_fs0_2 * temp_fs0_2) + (temp_fv0_5 * temp_fv0_5));
-        if (temp_fv0_6 != 0.0f) {
-            temp_fs1_2 = -temp_fs1;
-            *arg6 = (temp_fs1_2 * temp_fs0_2) / temp_fv0_6;
-            if (D_800DC0C0 < (f64) M2C_FIELD(arg0, f32 *, 0x438)) {
-                temp_fv1_4 = M2C_FIELD(arg1, f32 *, 8);
-                temp_fv0_7 = M2C_FIELD(arg1, f32 *, 0);
-                *arg5 = (temp_fs1_2 * M2C_FIELD(arg1, f32 *, 0)) / (sqrtf((temp_fv1_4 * temp_fv1_4) + (temp_fv0_7 * temp_fv0_7)) + 2.0f);
+            slip = vel->z - t->x48 * t->x0;
+            len = sqrtf(slip * slip + vel->x * vel->x);
+            if (len == 0.0f) {
+                *fz = maxF;
+                *fx = 0.0f;
             } else {
-                *arg5 = (temp_fs1_2 * M2C_FIELD(arg1, f32 *, 0)) / temp_fv0_6;
+                *fz = -maxF * slip / len;
+                *fx = -maxF * vel->x / len;
             }
-        } else {
-            *arg6 = -temp_fs1;
-            *arg5 = 0.0f;
-        }
-        M2C_FIELD(arg4, u8 *, 0x58) = 0x28U;
-        return;
-    }
-block_25:
-    M2C_FIELD(arg4, f32 *, 0x4C) = 0.0f;
-    temp_fv1_5 = M2C_FIELD(arg4, f32 *, 0x4C);
-    if (var_fs4 <= temp_fv1_5) {
-        *arg5 = temp_fv1_5;
-        *arg6 = temp_fv1_5;
-        var_fv1 = arg3 * M2C_FIELD(arg4, f32 *, 0x14);
-        M2C_FIELD(arg4, u8 *, 0x58) = (u8) (M2C_FIELD(arg4, u8 *, 0x58) + 3);
-        goto block_58;
-    }
-    if (temp_fa0 == temp_fv1_5) {
-        *arg6 = temp_fv1_5;
-        var_fs2 = M2C_FIELD(arg4, f32 *, 0x24);
-        var_fs1 = M2C_FIELD(arg4, f32 *, 0x28);
-        var_ft2 = M2C_FIELD(arg4, f32 *, 0x10);
-        var_fs0 = M2C_FIELD(arg4, f32 *, 0x1C);
-        goto block_38;
-    }
-    if (!(temp_ft0 <= temp_fa0)) {
-        temp_ft0_2 = -temp_ft0;
-        if (temp_fa0 <= temp_ft0_2) {
-            *arg6 = -temp_fs1;
-            *arg5 = temp_fv1_5;
-            var_fv1 = (arg3 - temp_ft0_2) * M2C_FIELD(arg4, f32 *, 0x14);
-            M2C_FIELD(arg4, f32 *, 0x4C) = temp_ft0_2;
-            M2C_FIELD(arg4, u8 *, 0x58) = (u8) (M2C_FIELD(arg4, u8 *, 0x58) + 5);
-            goto block_58;
-        }
-        temp_fv0_8 = temp_fa0 / M2C_FIELD(arg4, f32 *, 0);
-        temp_ft2_2 = temp_fv0_8 / var_fs4;
-        *arg6 = temp_fv0_8;
-        temp_fv0_9 = M2C_FIELD(arg4, f32 *, 0x10);
-        temp_ft0_3 = M2C_FIELD(arg4, f32 *, 0x20);
-        temp_ft1_2 = temp_ft0_3 * temp_ft0_3;
-        var_ft2 = sqrtf((temp_fv0_9 * temp_fv0_9) - (temp_ft2_2 * temp_ft2_2));
-        temp_fv1_6 = var_ft2 * 3.0f;
-        var_fs2 = temp_ft1_2 / temp_fv1_6;
-        var_fs0 = temp_fv1_6 / temp_ft0_3;
-        var_fs1 = (temp_ft1_2 * temp_ft0_3) / (var_ft2 * 27.0f * var_ft2);
-block_38:
-        temp_fs3 = var_ft2 * var_fs4;
-        temp_fv0_10 = safeDivideF32(arg1);
-        M2C_FIELD(arg4, f32 *, 0x4C) = 0.0f;
-        temp_fa0_2 = M2C_FIELD(arg4, f32 *, 0x4C);
-        if (!(temp_fa0_2 <= temp_fv0_10)) {
-            if (!(temp_fv0_10 <= -var_fs0)) {
-                temp_ft1_3 = var_fs2 * temp_fv0_10;
-                temp_fa1 = M2C_FIELD(arg4, f32 *, 0x20);
-                temp_ft4 = var_fs1 * temp_fv0_10 * temp_fv0_10;
-                M2C_FIELD(arg4, u8 *, 0x58) = (u8) (M2C_FIELD(arg4, u8 *, 0x58) + 9);
-                var_ft2_2 = (M2C_FIELD(arg1, f32 *, 8) * M2C_FIELD(arg4, f32 *, 4)) / (var_fs4 * (temp_fa1 + temp_ft1_3 + temp_ft4));
-                if (var_ft2_2 < temp_fa0_2) {
-                    var_ft2_2 = -var_ft2_2;
-                }
-                if (!((var_ft2_2 * M2C_FIELD(arg0, f32 *, 0x694)) < 0.5f)) {
-                    var_ft0 = temp_ft4 * temp_fv0_10;
-                    var_fv0_2 = (temp_fa1 * temp_fv0_10) + (temp_ft1_3 * temp_fv0_10);
-                    goto block_66;
-                }
-                goto block_64;
-            }
-            temp_ft1_4 = -M2C_FIELD(arg1, f32 *, 0);
-            temp_ft0_4 = M2C_FIELD(arg4, f32 *, 0x44) + (temp_ft1_4 * M2C_FIELD(arg0, f32 *, 0x694));
-            temp_fv1_7 = (M2C_FIELD(arg4, f32 *, 4) * temp_ft0_4) + (M2C_FIELD(arg4, f32 *, 8) * temp_ft1_4);
-            M2C_FIELD(arg4, f32 *, 0x44) = temp_ft0_4;
-            *arg5 = temp_fv1_7;
-            if (temp_fs3 < temp_fv1_7) {
-                *arg5 = temp_fs3;
-                M2C_FIELD(arg4, f32 *, 0x44) = (f32) (temp_fs3 / M2C_FIELD(arg4, f32 *, 4));
-            }
-            var_v0 = M2C_FIELD(arg4, u8 *, 0x58) + 8;
-            goto block_57;
-        }
-        if (!(var_fs0 <= temp_fv0_10)) {
-            temp_ft1_5 = var_fs2 * temp_fv0_10;
-            temp_fa1_2 = M2C_FIELD(arg4, f32 *, 0x20);
-            temp_ft4_2 = var_fs1 * temp_fv0_10 * temp_fv0_10;
-            M2C_FIELD(arg4, u8 *, 0x58) = (u8) (M2C_FIELD(arg4, u8 *, 0x58) + 7);
-            var_ft2_2 = (M2C_FIELD(arg1, f32 *, 8) * M2C_FIELD(arg4, f32 *, 4)) / (var_fs4 * ((temp_fa1_2 - temp_ft1_5) + temp_ft4_2));
-            if (var_ft2_2 < temp_fa0_2) {
-                var_ft2_2 = -var_ft2_2;
-            }
-            if (!((var_ft2_2 * M2C_FIELD(arg0, f32 *, 0x694)) < 0.5f)) {
-                var_ft0 = temp_ft4_2 * temp_fv0_10;
-                var_fv0_2 = (temp_fa1_2 * temp_fv0_10) - (temp_ft1_5 * temp_fv0_10);
-block_66:
-                temp_fv0_11 = -(var_fv0_2 + var_ft0) * var_fs4;
-                *arg5 = temp_fv0_11;
-                M2C_FIELD(arg4, u8 *, 0x58) = (u8) (M2C_FIELD(arg4, u8 *, 0x58) - 0x38);
-                M2C_FIELD(arg4, f32 *, 0x44) = (f32) (temp_fv0_11 / M2C_FIELD(arg4, f32 *, 4));
-                return;
-            }
-block_64:
-            temp_ft0_5 = M2C_FIELD(arg4, f32 *, 0x44);
-            temp_ft1_6 = (-var_ft2_2 * temp_ft0_5) - M2C_FIELD(arg1, f32 *, 0);
-            temp_ft0_6 = temp_ft0_5 + (temp_ft1_6 * M2C_FIELD(arg0, f32 *, 0x694));
-            M2C_FIELD(arg4, f32 *, 0x44) = temp_ft0_6;
-            *arg5 = (M2C_FIELD(arg4, f32 *, 4) * temp_ft0_6) + (M2C_FIELD(arg4, f32 *, 8) * temp_ft1_6);
-            M2C_FIELD(arg4, u8 *, 0x58) = (u8) (M2C_FIELD(arg4, u8 *, 0x58) + 0x64);
+            t->x58 = 20;
             return;
         }
-        temp_ft1_7 = -M2C_FIELD(arg1, f32 *, 0);
-        temp_ft0_7 = M2C_FIELD(arg4, f32 *, 0x44) + (temp_ft1_7 * M2C_FIELD(arg0, f32 *, 0x694));
-        temp_fv1_8 = (M2C_FIELD(arg4, f32 *, 4) * temp_ft0_7) + (M2C_FIELD(arg4, f32 *, 8) * temp_ft1_7);
-        temp_ft1_8 = -temp_fs3;
-        M2C_FIELD(arg4, f32 *, 0x44) = temp_ft0_7;
-        *arg5 = temp_fv1_8;
-        if (temp_fv1_8 < temp_ft1_8) {
-            *arg5 = temp_ft1_8;
-            M2C_FIELD(arg4, f32 *, 0x44) = (f32) (temp_ft1_8 / M2C_FIELD(arg4, f32 *, 4));
+    } else if (t->x48 < ratio) {
+        limit = -limit;
+        t->x4C = limit;
+        if (dt < limit / 2.0f) {
+            t->x48 = ratio - (ratio - t->x48) * fabsf(car->x3F4);
+        } else {
+            t->x48 = t->x48 + (dt - limit) * t->x14 * car->x694;
         }
-        var_v0 = M2C_FIELD(arg4, u8 *, 0x58) + 6;
-block_57:
-        M2C_FIELD(arg4, u8 *, 0x58) = var_v0;
-        temp_ft0_8 = *arg6 * M2C_FIELD(arg4, f32 *, 0);
-        var_fv1 = (arg3 - temp_ft0_8) * M2C_FIELD(arg4, f32 *, 0x14);
-        M2C_FIELD(arg4, f32 *, 0x4C) = temp_ft0_8;
-        goto block_58;
+        if (ratio <= t->x48) {
+            t->x48 = ratio;
+            t->x58 = 30;
+        } else {
+            slip = vel->z - t->x48 * t->x0;
+            len = sqrtf(slip * slip + vel->x * vel->x);
+            if (len == 0.0f) {
+                *fz = -maxF;
+                *fx = 0.0f;
+            } else {
+                maxF = -maxF;
+                *fz = maxF * slip / len;
+                if (D_800DC0C0 < car->x438) {
+                    len = sqrtf(vel->z * vel->z + vel->x * vel->x);
+                    *fx = maxF * vel->x / (len + 2.0f);
+                } else {
+                    *fx = maxF * vel->x / len;
+                }
+            }
+            t->x58 = 40;
+            return;
+        }
     }
-    *arg6 = temp_fs1;
-    *arg5 = temp_fv1_5;
-    var_fv1 = (arg3 - temp_ft0) * M2C_FIELD(arg4, f32 *, 0x14);
-    M2C_FIELD(arg4, f32 *, 0x4C) = temp_ft0;
-    M2C_FIELD(arg4, u8 *, 0x58) = (u8) (M2C_FIELD(arg4, u8 *, 0x58) + 4);
-block_58:
-    M2C_FIELD(arg4, f32 *, 0x48) = (f32) (M2C_FIELD(arg4, f32 *, 0x48) + (var_fv1 * M2C_FIELD(arg0, f32 *, 0x694)));
+    t->x4C = 0.0f;
+    z = t->x4C;
+    if (load <= z) {
+        *fx = z;
+        *fz = z;
+        w = dt * t->x14;
+        t->x58 += 3;
+        t->x48 += w * car->x694;
+        return;
+    }
+    if (force != z) {
+        if (limit <= force) {
+            *fz = maxF;
+            *fx = z;
+            w = (dt - limit) * t->x14;
+            t->x4C = limit;
+            t->x58 += 4;
+            t->x48 += w * car->x694;
+            return;
+        } else if (force <= -limit) {
+            limit = -limit;
+            *fz = -maxF;
+            *fx = z;
+            w = (dt - limit) * t->x14;
+            t->x4C = limit;
+            t->x58 += 5;
+            t->x48 += w * car->x694;
+            return;
+        } else {
+            q = force / t->x0;
+            r = q / load;
+            *fz = q;
+            s = sqrtf(t->x10 * t->x10 - r * r);
+            c2 = t->x20 * t->x20;
+            tmp = s * 3.0f;
+            b = c2 / tmp;
+            a = tmp / t->x20;
+            c = c2 * t->x20 / (s * 27.0f * s);
+        }
+    } else {
+        *fz = z;
+        b = t->x24;
+        c = t->x28;
+        s = t->x10;
+        a = t->x1C;
+    }
+    grip = s * load;
+    ret = safeDivideF32(vel);
+    t->x4C = 0.0f;
+    z = t->x4C;
+    if (z <= ret) {
+        if (a <= ret) {
+            e = -vel->x;
+            x44 = t->x44 + e * car->x694;
+            v = t->x4 * x44 + t->x8 * e;
+            t->x44 = x44;
+            *fx = v;
+            if (v < -grip) {
+                *fx = -grip;
+                t->x44 = -grip / t->x4;
+            }
+            t->x58 += 6;
+            tmp = *fz * t->x0;
+            w = (dt - tmp) * t->x14;
+            t->x4C = tmp;
+            t->x48 += w * car->x694;
+            return;
+        }
+        b1 = b * ret;
+        c1 = c * ret * ret;
+        t->x58 += 7;
+        d = (vel->z * t->x4) / (load * ((t->x20 - b1) + c1));
+        if (d < z) {
+            d = -d;
+        }
+        if (d * car->x694 < 0.5f) {
+            x44 = t->x44;
+            e = -d * x44 - vel->x;
+            x44 = x44 + e * car->x694;
+            t->x44 = x44;
+            *fx = t->x4 * x44 + t->x8 * e;
+            t->x58 += 100;
+            return;
+        }
+        f = -(t->x20 * ret - b1 * ret + c1 * ret) * load;
+        *fx = f;
+        t->x58 -= 56;
+        t->x44 = f / t->x4;
+        return;
+    }
+    if (ret <= -a) {
+        e = -vel->x;
+        x44 = t->x44 + e * car->x694;
+        v = t->x4 * x44 + t->x8 * e;
+        t->x44 = x44;
+        *fx = v;
+        if (grip < v) {
+            *fx = grip;
+            t->x44 = grip / t->x4;
+        }
+        t->x58 += 8;
+        tmp = *fz * t->x0;
+        w = (dt - tmp) * t->x14;
+        t->x4C = tmp;
+        t->x48 += w * car->x694;
+        return;
+    }
+    b1 = b * ret;
+    c1 = c * ret * ret;
+    t->x58 += 9;
+    d = (vel->z * t->x4) / (load * ((t->x20 + b1) + c1));
+    if (d < z) {
+        d = -d;
+    }
+    if (d * car->x694 < 0.5f) {
+        x44 = t->x44;
+        e = -d * x44 - vel->x;
+        x44 = x44 + e * car->x694;
+        t->x44 = x44;
+        *fx = t->x4 * x44 + t->x8 * e;
+        t->x58 += 100;
+        return;
+    }
+    f = -(t->x20 * ret + b1 * ret + c1 * ret) * load;
+    *fx = f;
+    t->x58 -= 56;
+    t->x44 = f / t->x4;
 }

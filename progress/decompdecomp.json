@@ -1,7 +1,7 @@
 {
  "format": 3,
- "saved_at": 1797988335.775426,
- "revision": 3154,
+ "saved_at": 1798013311.422378,
+ "revision": 3230,
  "title": "CAL SPEED",
  "platform": "n64",
  "game": {
@@ -778,8 +778,8 @@
   },
   "func_80002024": {
    "vram": 2147491876,
-   "best_score": 14123,
-   "best_by": ""
+   "matched_by": "manual-2091285609884302",
+   "readable": false
   },
   "roundDecimalDigits": {
    "vram": 2147493884,
@@ -2528,8 +2528,8 @@
   },
   "func_800596FC": {
    "vram": 2147849980,
-   "best_score": 100,
-   "best_by": "manual-0484982ca31c4ac3"
+   "matched_by": "manual-0484982ca31c4ac3",
+   "readable": false
   },
   "updateAnimObject": {
    "vram": 2147850984,
@@ -2613,8 +2613,8 @@
   },
   "func_8005C718": {
    "vram": 2147862296,
-   "best_score": 16025,
-   "best_by": "permuter"
+   "matched_by": "manual-69592801671b4b50",
+   "readable": false
   },
   "fillClippedRect": {
    "vram": 2147863748,
@@ -2625,6 +2625,11 @@
    "vram": 2147864188,
    "matched_by": "manual-0a7996aa461942be",
    "readable": true
+  },
+  "func_8005D000": {
+   "vram": 2147864576,
+   "best_score": 900,
+   "best_by": "autopilot"
   },
   "initSaveSystem": {
    "vram": 2147864592,
@@ -2638,8 +2643,8 @@
   },
   "func_8005D1C8": {
    "vram": 2147865032,
-   "best_score": 15632,
-   "best_by": "permuter"
+   "matched_by": "manual-ab24eaed2c2b4275",
+   "readable": false
   },
   "sumSaveBytes": {
    "vram": 2147867732,
@@ -2803,8 +2808,8 @@
   },
   "func_80060BAC": {
    "vram": 2147879852,
-   "best_score": 12070,
-   "best_by": "permuter"
+   "matched_by": "manual-69aab75e15a94dce",
+   "readable": false
   },
   "debugHookNoop": {
    "vram": 2147881900,
@@ -3498,8 +3503,8 @@
   },
   "func_8006D07C": {
    "vram": 2147930236,
-   "best_score": 11215,
-   "best_by": "permuter"
+   "matched_by": "manual-9b6a2df578544a70",
+   "readable": false
   },
   "invertMatrix3x3": {
    "vram": 2147930880,
@@ -3548,8 +3553,18 @@
   },
   "func_8006DDA8": {
    "vram": 2147933608,
-   "best_score": 18705,
-   "best_by": "permuter"
+   "best_score": 2520,
+   "best_by": "autopilot"
+  },
+  "func_8006E034": {
+   "vram": 2147934260,
+   "matched_by": "manual-0956ab07c7374601",
+   "readable": false
+  },
+  "func_8006E0B4": {
+   "vram": 2147934388,
+   "matched_by": "manual-d186decf4fd24667",
+   "readable": false
   },
   "func_8006E2F4": {
    "vram": 2147934964,
@@ -3565,6 +3580,11 @@
    "vram": 2147937452,
    "matched_by": "manual-541159175aa64d72",
    "readable": true
+  },
+  "boundary_tail_8006ED40": {
+   "vram": 2147937600,
+   "best_score": 1000,
+   "best_by": "autopilot"
   },
   "handleStartMenuInput": {
    "vram": 2147937632,
@@ -3713,8 +3733,8 @@
   },
   "func_800713F0": {
    "vram": 2147947504,
-   "best_score": 16306,
-   "best_by": ""
+   "matched_by": "manual-ae41f7ced1b74957",
+   "readable": false
   },
   "absInt": {
    "vram": 2147950200,
@@ -3773,8 +3793,8 @@
   },
   "func_80074900": {
    "vram": 2147961088,
-   "best_score": 11418,
-   "best_by": ""
+   "matched_by": "manual-51bae2f81f9f465d",
+   "readable": false
   },
   "updateSelectItemActor": {
    "vram": 2147962892,
@@ -3863,8 +3883,8 @@
   },
   "func_80078AE8": {
    "vram": 2147977960,
-   "best_score": 15148,
-   "best_by": ""
+   "matched_by": "manual-6887d4fe012e4858",
+   "readable": false
   },
   "isColorKeyInRange": {
    "vram": 2147979764,
@@ -3898,8 +3918,8 @@
   },
   "func_8007B18C": {
    "vram": 2147987852,
-   "best_score": 14999,
-   "best_by": ""
+   "matched_by": "manual-060f392ebca747d5",
+   "readable": false
   },
   "initRacerGroupSlots": {
    "vram": 2147989632,
@@ -3988,8 +4008,8 @@
   },
   "func_8007DCF4": {
    "vram": 2147998964,
-   "best_score": 16164,
-   "best_by": "claude-haiku-73"
+   "matched_by": "manual-98505c479f6249eb",
+   "readable": false
   },
   "updateRacerImpactSensors": {
    "vram": 2148001360,
@@ -4033,8 +4053,8 @@
   },
   "func_8007ED84": {
    "vram": 2148003204,
-   "best_score": 16666,
-   "best_by": ""
+   "matched_by": "manual-05863a9a2f4446d0",
+   "readable": false
   },
   "clearPlayerSoundSlots": {
    "vram": 2148005328,
@@ -4138,8 +4158,8 @@
   },
   "func_800821E4": {
    "vram": 2148016612,
-   "best_score": 17757,
-   "best_by": ""
+   "matched_by": "manual-3acb610da93a479d",
+   "readable": false
   },
   "updateRacerInputs": {
    "vram": 2148017924,
@@ -4233,13 +4253,13 @@
   },
   "func_80087738": {
    "vram": 2148038456,
-   "best_score": 15981,
-   "best_by": ""
+   "matched_by": "manual-8aa11736a4dc4af2",
+   "readable": false
   },
   "func_80087F2C": {
    "vram": 2148040492,
-   "best_score": 14452,
-   "best_by": "claude-haiku-72"
+   "matched_by": "manual-435a4ecdefd34aa0",
+   "readable": false
   },
   "func_80088ABC": {
    "vram": 2148043452,
@@ -4453,8 +4473,8 @@
   },
   "func_8008C76C": {
    "vram": 2148058988,
-   "best_score": 18556,
-   "best_by": "autopilot"
+   "matched_by": "manual-4edba052193a4b3d",
+   "readable": false
   },
   "requestLoadById": {
    "vram": 2148060704,
@@ -4773,8 +4793,8 @@
   },
   "func_80093678": {
    "vram": 2148087416,
-   "best_score": 18190,
-   "best_by": "claude-haiku-73"
+   "matched_by": "manual-420923ac7bb64baa",
+   "readable": false
   },
   "updateRaceSceneFrame": {
    "vram": 2148090420,
@@ -4813,8 +4833,8 @@
   },
   "func_80094D00": {
    "vram": 2148093184,
-   "best_score": 16673,
-   "best_by": "autopilot"
+   "matched_by": "manual-8bcc5b3149584167",
+   "readable": false
   },
   "resetGameFlags": {
    "vram": 2148094176,
@@ -4888,8 +4908,8 @@
   },
   "func_80096C38": {
    "vram": 2148101176,
-   "best_score": 12905,
-   "best_by": "claude-haiku-73"
+   "matched_by": "manual-5024020f344b4fca",
+   "readable": false
   },
   "clearPlayerFlagBytes": {
    "vram": 2148103668,
@@ -4923,8 +4943,8 @@
   },
   "func_80097DD8": {
    "vram": 2148105688,
-   "best_score": 11034,
-   "best_by": "manual-979ed9b7c8cf49cf"
+   "matched_by": "manual-ddb03bc06edb4f18",
+   "readable": false
   },
   "actorStepAnimGroup": {
    "vram": 2148106748,
@@ -5033,8 +5053,8 @@
   },
   "func_8009A300": {
    "vram": 2148115200,
-   "best_score": 12758,
-   "best_by": "autopilot"
+   "matched_by": "manual-8667d44a405c41d8",
+   "readable": false
   },
   "getCarClassFactor": {
    "vram": 2148116468,
@@ -5193,8 +5213,8 @@
   },
   "func_8009E480": {
    "vram": 2148131968,
-   "best_score": 11819,
-   "best_by": ""
+   "matched_by": "manual-265e755a2e044c15",
+   "readable": false
   },
   "resolveTrackPosition": {
    "vram": 2148132904,
@@ -5208,8 +5228,8 @@
   },
   "func_8009EB44": {
    "vram": 2148133700,
-   "best_score": 14787,
-   "best_by": "claude-haiku-72"
+   "matched_by": "manual-8344072b888444f7",
+   "readable": false
   },
   "setRacerColorAndReset": {
    "vram": 2148135064,
@@ -5333,8 +5353,8 @@
   },
   "func_800A0DF4": {
    "vram": 2148142580,
-   "best_score": 15930,
-   "best_by": ""
+   "matched_by": "manual-9d4c42f3d61644b7",
+   "readable": false
   },
   "nextSerialId": {
    "vram": 2148143864,
@@ -5403,8 +5423,8 @@
   },
   "func_800A2504": {
    "vram": 2148148484,
-   "best_score": 14880,
-   "best_by": "claude-haiku-73"
+   "matched_by": "manual-eb68d0aa137541eb",
+   "readable": false
   },
   "getNextTrackSegment": {
    "vram": 2148149732,
@@ -5503,8 +5523,8 @@
   },
   "resetCarToTrackStart": {
    "vram": 2148155424,
-   "best_score": 13540,
-   "best_by": "claude-haiku-73"
+   "matched_by": "manual-7c5876bac53f437e",
+   "readable": false
   },
   "findRacerTrackPoint": {
    "vram": 2148156908,
@@ -5588,8 +5608,8 @@
   },
   "func_800A64EC": {
    "vram": 2148164844,
-   "best_score": 12845,
-   "best_by": "claude-haiku-73"
+   "matched_by": "manual-565e4a223ee04673",
+   "readable": false
   },
   "initPlayerSlotRings": {
    "vram": 2148166628,
@@ -5633,7 +5653,7 @@
   },
   "func_800AA124": {
    "vram": 2148180260,
-   "best_score": 24187,
+   "best_score": 24117,
    "best_by": "autopilot"
   },
   "actorStateDisplayHandler": {
@@ -5833,8 +5853,8 @@
   },
   "func_800AFAFC": {
    "vram": 2148203260,
-   "best_score": 17304,
-   "best_by": "claude-haiku-72"
+   "matched_by": "manual-5462334f0ca14444",
+   "readable": false
   },
   "slideActorAlongCollision": {
    "vram": 2148205860,
@@ -5953,8 +5973,8 @@
   },
   "func_800B6158": {
    "vram": 2148229464,
-   "best_score": 12386,
-   "best_by": "claude-haiku-73"
+   "matched_by": "manual-8c4b1f033dcb47aa",
+   "readable": false
   },
   "drawStackedRows": {
    "vram": 2148230496,
@@ -6148,8 +6168,8 @@
   },
   "solveTyreFriction": {
    "vram": 2148241256,
-   "best_score": 18875,
-   "best_by": "autopilot"
+   "best_score": 2345,
+   "best_by": "manual-6dafa926c0bc4728"
   },
   "safeDivideF32": {
    "vram": 2148243204,
@@ -6163,8 +6183,8 @@
   },
   "func_800B989C": {
    "vram": 2148243612,
-   "best_score": 15714,
-   "best_by": "claude-haiku-72"
+   "matched_by": "manual-40d288c577cc43bc",
+   "readable": false
   },
   "buildNameIdTables": {
    "vram": 2148245452,
@@ -6218,7 +6238,7 @@
   },
   "func_800BA8C4": {
    "vram": 2148247748,
-   "best_score": 1087,
+   "best_score": 347,
    "best_by": "manual-8c8e4d5e18134b68"
   },
   "findNumberedAsset": {
@@ -6238,8 +6258,8 @@
   },
   "func_800BAFE8": {
    "vram": 2148249576,
-   "best_score": 13069,
-   "best_by": "claude-haiku-73"
+   "matched_by": "manual-9aebc9cd21dd4e80",
+   "readable": false
   },
   "adjustTintChannel": {
    "vram": 2148250376,
@@ -6263,8 +6283,8 @@
   },
   "func_800BB9F0": {
    "vram": 2148252144,
-   "best_score": 13719,
-   "best_by": "claude-haiku-72"
+   "matched_by": "manual-3c7163f4e7884292",
+   "readable": false
   },
   "updateRacerSlotTree": {
    "vram": 2148253844,
@@ -6548,8 +6568,8 @@
   },
   "func_800C59A0": {
    "vram": 2148293024,
-   "best_score": 19302,
-   "best_by": ""
+   "matched_by": "manual-f218c99ef2c64a5b",
+   "readable": false
   },
   "resetWheelSprays": {
    "vram": 2148294320,
@@ -7098,8 +7118,8 @@
   },
   "func_800CDE40": {
    "vram": 2148326976,
-   "best_score": 17305,
-   "best_by": "claude-haiku-72"
+   "matched_by": "manual-dfddfeaccf064414",
+   "readable": false
   },
   "func_800CE61C": {
    "vram": 2148328988,
@@ -7108,8 +7128,8 @@
   },
   "func_800CF0B4": {
    "vram": 2148331700,
-   "best_score": 38968,
-   "best_by": "manual-443c2d4c3634425d"
+   "best_score": 38779,
+   "best_by": "autopilot"
   },
   "drawSpriteTiles": {
    "vram": 2148334456,
@@ -7520,7 +7540,7 @@
    "name": "func_80002DD8",
    "vram": 2147495384,
    "size": 644,
-   "status": "open"
+   "status": "asm"
   },
   {
    "name": "cosineF",
@@ -11174,7 +11194,19 @@
   {
    "name": "func_8006DDA8",
    "vram": 2147933608,
-   "size": 1356,
+   "size": 652,
+   "status": "open"
+  },
+  {
+   "name": "func_8006E034",
+   "vram": 2147934260,
+   "size": 128,
+   "status": "open"
+  },
+  {
+   "name": "func_8006E0B4",
+   "vram": 2147934388,
+   "size": 576,
    "status": "open"
   },
   {
@@ -27888,7 +27920,7 @@
   },
   {
    "address": 2147608040,
-   "type": "OSContPad[4]",
+   "type": "volatile ContPad[4]",
    "source": "match"
   },
   {
@@ -27963,12 +27995,12 @@
   },
   {
    "address": 2147614564,
-   "type": "volatile u32",
+   "type": "int",
    "source": "match"
   },
   {
    "address": 2147614568,
-   "type": "u8[]",
+   "type": "s32",
    "source": "match"
   },
   {
@@ -27998,7 +28030,7 @@
   },
   {
    "address": 2147614824,
-   "type": "u16",
+   "type": "s16",
    "source": "match"
   },
   {
@@ -28088,7 +28120,7 @@
   },
   {
    "address": 2147618472,
-   "type": "float",
+   "type": "volatile f32",
    "source": "match"
   },
   {
@@ -28423,7 +28455,7 @@
   },
   {
    "address": 2147976884,
-   "type": "s8",
+   "type": "u8",
    "source": "match"
   },
   {
@@ -28543,7 +28575,7 @@
   },
   {
    "address": 2147995676,
-   "type": "char[]",
+   "type": "s8[]",
    "source": "match"
   },
   {
@@ -28573,7 +28605,7 @@
   },
   {
    "address": 2147996625,
-   "type": "u8[][21]",
+   "type": "s8[][21]",
    "source": "match"
   },
   {
@@ -28688,12 +28720,12 @@
   },
   {
    "address": 2148095184,
-   "type": "TintFade[]",
+   "type": "PlayerPad[]",
    "source": "match"
   },
   {
    "address": 2148095186,
-   "type": "IndexedRow[]",
+   "type": "u16",
    "source": "match"
   },
   {
@@ -28703,7 +28735,7 @@
   },
   {
    "address": 2148095212,
-   "type": "s8 *",
+   "type": "SaveRow *",
    "source": "match"
   },
   {
@@ -28877,6 +28909,11 @@
    "source": "match"
   },
   {
+   "address": 2148215060,
+   "type": "s32[]",
+   "source": "match"
+  },
+  {
    "address": 2148215336,
    "type": "s32[][2]",
    "source": "match"
@@ -28968,12 +29005,12 @@
   },
   {
    "address": 2148268140,
-   "type": "char[]",
+   "type": "ColorAnim *[]",
    "source": "match"
   },
   {
    "address": 2148268204,
-   "type": "s32 *",
+   "type": "ColorAnim *",
    "source": "match"
   },
   {
@@ -28983,7 +29020,7 @@
   },
   {
    "address": 2148294872,
-   "type": "s8",
+   "type": "u8",
    "source": "match"
   },
   {
@@ -29013,7 +29050,7 @@
   },
   {
    "address": 2148308352,
-   "type": "u8[]",
+   "type": "f32[]",
    "source": "match"
   },
   {
@@ -29108,7 +29145,7 @@
   },
   {
    "address": 2148361240,
-   "type": "char[]",
+   "type": "RacerModel *[]",
    "source": "match"
   },
   {
@@ -29328,7 +29365,7 @@
   },
   {
    "address": 2148408192,
-   "type": "s8",
+   "type": "u8",
    "source": "match"
   },
   {
@@ -29338,32 +29375,32 @@
   },
   {
    "address": 2148408194,
-   "type": "s8",
+   "type": "u8[]",
    "source": "match"
   },
   {
    "address": 2148408198,
-   "type": "char[]",
+   "type": "u8[]",
    "source": "match"
   },
   {
    "address": 2148408202,
-   "type": "s8",
+   "type": "u8[]",
    "source": "match"
   },
   {
    "address": 2148408206,
-   "type": "char[]",
+   "type": "s16[]",
    "source": "match"
   },
   {
    "address": 2148408216,
-   "type": "char[]",
+   "type": "OSPfs[]",
    "source": "match"
   },
   {
    "address": 2148408632,
-   "type": "s32",
+   "type": "OSPfs[]",
    "source": "match"
   },
   {
@@ -29373,7 +29410,7 @@
   },
   {
    "address": 2148409052,
-   "type": "s8",
+   "type": "u8",
    "source": "match"
   },
   {
@@ -29893,12 +29930,12 @@
   },
   {
    "address": 2148435840,
-   "type": "RacerRoot[]",
+   "type": "SlotRoot[]",
    "source": "match"
   },
   {
    "address": 2148435842,
-   "type": "Slot_800E8782[]",
+   "type": "SlotRecord[]",
    "source": "match"
   },
   {
@@ -30178,7 +30215,7 @@
   },
   {
    "address": 2148500048,
-   "type": "s8",
+   "type": "u8",
    "source": "match"
   },
   {
@@ -30238,7 +30275,7 @@
   },
   {
    "address": 2148501536,
-   "type": "IndexedRow[]",
+   "type": "LoadBlock[]",
    "source": "match"
   },
   {
@@ -30338,7 +30375,7 @@
   },
   {
    "address": 2148710328,
-   "type": "s8[]",
+   "type": "Six[]",
    "source": "match"
   },
   {
@@ -30438,7 +30475,7 @@
   },
   {
    "address": 2148746168,
-   "type": "s16",
+   "type": "u16[]",
    "source": "match"
   },
   {
@@ -30488,7 +30525,7 @@
   },
   {
    "address": 2148747268,
-   "type": "volatile u16",
+   "type": "volatile s16",
    "source": "match"
   },
   {
@@ -30523,7 +30560,7 @@
   },
   {
    "address": 2148747328,
-   "type": "u16",
+   "type": "volatile u16[]",
    "source": "match"
   },
   {
@@ -30553,7 +30590,7 @@
   },
   {
    "address": 2148799824,
-   "type": "char[]",
+   "type": "u8[]",
    "source": "match"
   },
   {
@@ -30583,17 +30620,17 @@
   },
   {
    "address": 2148799882,
-   "type": "volatile u8[]",
+   "type": "volatile u8[][2]",
    "source": "match"
   },
   {
    "address": 2148799883,
-   "type": "volatile u8[]",
+   "type": "volatile u8[][2]",
    "source": "match"
   },
   {
    "address": 2148799890,
-   "type": "s16",
+   "type": "s16[]",
    "source": "match"
   },
   {
@@ -30618,12 +30655,12 @@
   },
   {
    "address": 2148800842,
-   "type": "volatile u8[]",
+   "type": "volatile u8[][2]",
    "source": "match"
   },
   {
    "address": 2148800843,
-   "type": "volatile u8[]",
+   "type": "volatile u8[][2]",
    "source": "match"
   },
   {
@@ -30683,7 +30720,7 @@
   },
   {
    "address": 2148804356,
-   "type": "u8 *",
+   "type": "RawPointsRef",
    "source": "match"
   },
   {
@@ -30693,7 +30730,7 @@
   },
   {
    "address": 2148804364,
-   "type": "s32",
+   "type": "TrackSlotsRef",
    "source": "match"
   },
   {
@@ -30763,7 +30800,7 @@
   },
   {
    "address": 2148837200,
-   "type": "u16",
+   "type": "s16",
    "source": "match"
   },
   {
@@ -30788,7 +30825,7 @@
   },
   {
    "address": 2148838488,
-   "type": "char[]",
+   "type": "u8[]",
    "source": "match"
   },
   {
@@ -30803,7 +30840,7 @@
   },
   {
    "address": 2148838520,
-   "type": "u16",
+   "type": "s16",
    "source": "match"
   },
   {
@@ -30908,7 +30945,7 @@
   },
   {
    "address": 2148859256,
-   "type": "u8[][7]",
+   "type": "Rec7[]",
    "source": "match"
   },
   {
@@ -30923,12 +30960,12 @@
   },
   {
    "address": 2148859408,
-   "type": "s32",
+   "type": "u8 *",
    "source": "match"
   },
   {
    "address": 2148859412,
-   "type": "s8[]",
+   "type": "Six",
    "source": "match"
   },
   {
@@ -30988,7 +31025,7 @@
   },
   {
    "address": 2148866816,
-   "type": "Racer[]",
+   "type": "RacerRec[]",
    "source": "match"
   },
   {
@@ -31043,12 +31080,12 @@
   },
   {
    "address": 2148872624,
-   "type": "Mtx43[]",
+   "type": "Xform[]",
    "source": "match"
   },
   {
    "address": 2148872660,
-   "type": "f32[3]",
+   "type": "IndexedRow[]",
    "source": "match"
   },
   {
@@ -31058,12 +31095,12 @@
   },
   {
    "address": 2148872792,
-   "type": "Slot_80153258[]",
+   "type": "TrackPath[]",
    "source": "match"
   },
   {
    "address": 2148872796,
-   "type": "char[]",
+   "type": "PathTable[]",
    "source": "match"
   },
   {
@@ -31083,7 +31120,7 @@
   },
   {
    "address": 2148906112,
-   "type": "SlotEntry[]",
+   "type": "Node[]",
    "source": "match"
   },
   {
@@ -31133,12 +31170,12 @@
   },
   {
    "address": 2148962160,
-   "type": "Rec[]",
+   "type": "SaveRec[]",
    "source": "match"
   },
   {
    "address": 2148962172,
-   "type": "u8[]",
+   "type": "u8[][1500]",
    "source": "match"
   },
   {
@@ -31193,7 +31230,7 @@
   },
   {
    "address": 2148966758,
-   "type": "IndexedRow[]",
+   "type": "s16[][0x28]",
    "source": "match"
   },
   {
@@ -31223,7 +31260,7 @@
   },
   {
    "address": 2148979070,
-   "type": "volatile s8[4]",
+   "type": "volatile u8[]",
    "source": "match"
   },
   {
@@ -31234,6 +31271,11 @@
   {
    "address": 2148979076,
    "type": "u16",
+   "source": "match"
+  },
+  {
+   "address": 2148979088,
+   "type": "Zone[]",
    "source": "match"
   },
   {
@@ -31258,12 +31300,12 @@
   },
   {
    "address": 2148981016,
-   "type": "volatile u16",
+   "type": "volatile s16",
    "source": "match"
   },
   {
    "address": 2148981018,
-   "type": "u16",
+   "type": "s16",
    "source": "match"
   },
   {
@@ -31419,6 +31461,18 @@
    "name": "func_80002CF0",
    "vram": 2147495152,
    "asm_code": "writes s0 before saving it: compiled code keeps callee-saved registers for its caller and saves one before its first write"
+  },
+  {
+   "name": "func_80002DD8",
+   "vram": 2147495384,
+   "not_c": {
+    "you": {
+     "model": "you",
+     "why": "agent proposal (manual-51bae2f81f9f465d), applied by manual-51bae2f81f9f465d: Hand-written (or hand-edited) assembly, the partner of func_80002CF0 (already filed as asm). (1) After every `jal func_80002CF0` (0x80002E9C, 0x80002EDC, 0x80002F24, 0x80002F64) the code reads `lbu 0($t1)` with $t1 never saved or set in this function since the call: the refill hands the new source pointer back in $t1 (func_80002CF0 ends `addu $t1, $s1, $zero`), which no C call can express (results come back in $v0). Around osInvalDCache/osPiStartDma the same $t1 and $t0 ARE saved (0x80/0x5C), so it is not a global register variable. (2) $s0 is saved/restored around only the func_80002CF0 calls (sw $s0,0x54 in the jal slot, lw after), matching that callee clobbering $s0-$s4 without saving them; no GCC caller-save spills a callee-saved register. (3) The prologue saves $s1-$s4, which the body never uses, and leaves the $fp slot at 0x48 empty (ra 0x4C, s7 0x44); KMC GCC 2.7.2, SN 2.7.2 builds 0001/0004/0006, SN 2.8.1 and GCC 2.8.1 all put an odd-count pad above $ra instead. Saved best 11042 after 68+ attempts under -O2 and -O1. Not libultra/SDK: it is the game's own LZ ring-buffer (0x1000) decoder streaming 4 KB chunks by PI DMA. Not ruled out: a GCC build with inline asm for the refill call (the judge refuses inline asm anyway).",
+     "t": 1797989449.680806
+    }
+   },
+   "asm_code": "you set it aside: agent proposal (manual-51bae2f81f9f465d), applied by manual-51bae2f81f9f465d: Hand-written (or hand-edited) assembly, the partner of func_80002CF0 (already filed as asm). (1) After every `jal func_80002CF0` (0x80002E9C, 0x80002EDC, 0x80002F24, 0x80002F64) the code reads `lbu 0($t1)` with $t1 never saved or set in this function since the call: the refill hands the new source pointer back in $t1 (func_80002CF0 ends `addu $t1, $s1, $zero`), which no C call can express (results come back in $v0). Around osInvalDCache/osPiStartDma the same $t1 and $t0 ARE saved (0x80/0x5C), so it is not a global register variable. (2) $s0 is saved/restored around only the func_80002CF0 calls (sw $s0,0x54 in the jal slot, lw after), matching that callee clobbering $s0-$s4 without saving them; no GCC caller-save spills a callee-saved register. (3) The prologue saves $s1-$s4, which the body never uses, and leaves the $fp slot at 0x48 empty (ra 0x4C, s7 0x44); KMC GCC 2.7.2, SN 2.7.2 builds 0001/0004/0006, SN 2.8.1 and GCC 2.8.1 all put an odd-count pad above $ra instead. Saved best 11042 after 68+ attempts under -O2 and -O1. Not libultra/SDK: it is the game's own LZ ring-buffer (0x1000) decoder streaming 4 KB chunks by PI DMA. Not ruled out: a GCC build with inline asm for the refill call (the judge refuses inline asm anyway)."
   },
   {
    "name": "guLookAt",

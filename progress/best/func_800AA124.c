@@ -18,6 +18,9 @@ extern f32 m2c_fbits;
 
 s32 acquireSlot(s32, s32); /* matched callee */
 void clearSlotTreeFlags(s32, s32, s32); /* matched callee */
+void func_800A64EC(s32); /* matched callee */
+s32 func_800A9B54(void); /* matched callee */
+void func_800BB9F0(s16, s16, u8, u8, s32, void *, u8); /* matched callee */
 void initPlayerColorTables(void); /* matched callee */
 void initPlayerSlotRings(void); /* matched callee */
 void initSceneSlots(void); /* matched callee */
@@ -33,12 +36,9 @@ void setupMenuView(s32); /* matched callee */
 void updateAnimGroups(void); /* matched callee */
 void updatePlayerHudTints(void); /* matched callee */
 void updatePlayerPresets(s32); /* matched callee */
-M2C_UNK func_800A64EC(M2C_UNK);                     /* extern */
 M2C_UNK func_800A6F80();                            /* extern */
 M2C_UNK func_800A7ED8();                            /* extern */
 M2C_UNK func_800A9488();                            /* extern */
-s32 func_800A9B54(s16);                             /* extern */
-M2C_UNK func_800BB9F0(s16, s32, u8, u8, f32 *, void *, s32); /* extern */
 extern s32 D_800AAC68;
 extern s32 D_800AAC6C;
 extern s32 D_800AAC88;
@@ -89,6 +89,7 @@ void func_800AA124(void) {
     s16 var_a1;
     s16 var_a1_2;
     s16 var_s1_2;
+    s16 var_t2;
     s32 *temp_a0_3;
     s32 *var_s0_2;
     s32 *var_s1_3;
@@ -123,7 +124,6 @@ void func_800AA124(void) {
     s32 var_s4_2;
     s32 var_s6;
     s32 var_t1;
-    s32 var_t2;
     void **var_s0_4;
     void **var_s2_2;
     void *temp_a2;
@@ -156,7 +156,7 @@ void func_800AA124(void) {
     }
     if ((D_800AAE54 != 0) || (func_800A9488(), (D_800AAE54 != 0))) {
         if (((playerCount == 1) && (D_800AAE4C != -1)) || ((playerCount == 2) && (D_800AAE4C != -1) && (D_800AAE50 != -1))) {
-            temp_v0 = func_800A9B54(playerCount);
+            temp_v0 = func_800A9B54();
             if (temp_v0 != 0) {
                 if (temp_v0 <= 0) {
                     if (temp_v0 != -1) {
@@ -197,7 +197,7 @@ loop_26:
                                 temp_v0_2 = var_t2 * 0x15;
                                 sp24 = *(&D_800E4FC4 + temp_a0_2) - *(s32 *)((temp_a1 * 4) + &D_800AADF8);
                                 sp28 = *(&D_800E4FC8 + temp_a0_2);
-                                func_800BB9F0(var_s1_2, var_t2, *(s32 *)(temp_v0_2 + &gPlayerSlotIdsA + temp_a1), *(s32 *)(temp_v0_2 + &gPlayerSlotIdsB + temp_a1), &sp20, temp_t0 + (temp_t1 + &D_800E4FB8) + 0x14, 0);
+                                func_800BB9F0(var_s1_2, var_t2, *(s32 *)(temp_v0_2 + &gPlayerSlotIdsA + temp_a1), *(s32 *)(temp_v0_2 + &gPlayerSlotIdsB + temp_a1), (s32) &sp20, temp_t0 + (temp_t1 + &D_800E4FB8) + 0x14, 0U);
                             }
                             var_s0_2 += 8;
                             var_s1_2 += 1;

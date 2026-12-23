@@ -39,14 +39,17 @@ void func_800BA8C4(s16 racer, s16 arg1, u8 arg2) {
     s32 x;
 
     tbl = gAnimFrameTable;
-    flags = 4;
     kind = (s16)(racer % 21);
     root = &gRacerSlotRoots[racer];
     root->part[0] = setupSlotRecord(gAnimFrameTable[racer], arg1, -1, 0x6018, racer, 0, arg2);
     forwardSlotRecordId(racer, D_800BF3E0);
     forwardSlotRecordValue(racer, D_800BF3E4);
     x = 0;
-    do { } while (0);
+    do {
+        do {
+            flags = 4;
+        } while (0);
+    } while (0);
     if (x) {
         tbl = 0;
         flags = 0;
@@ -56,10 +59,7 @@ void func_800BA8C4(s16 racer, s16 arg1, u8 arg2) {
     root->part[3] = setupSlotRecord(tbl[0x2A], arg1, root->part[0], flags, racer, 3, arg2);
     root->part[4] = setupSlotRecord(tbl[0x2A], arg1, root->part[0], flags, racer, 4, arg2);
     row = D_8007D3BC;
-    if (gSlotKindTable[kind][0] == 8) {
-        row += (kind + 1) * 21;
-    }
-    setSlotEntryValue(root->part[1], gSlotEntryValues[row[kind]], -1);
+    setSlotEntryValue(root->part[1], gSlotEntryValues[(gSlotKindTable[kind][0] == 8 && (row += (kind + 1) * 21), row[kind])], -1);
     if (arg2) {
         tmp.c = D_800DD2F0;
         col = tmp.w;

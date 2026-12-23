@@ -10366,5 +10366,153 @@
   "score_before": 11958,
   "score_after": 0,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:4049831c3a65404e73cea91e3edc5ed5720b4d547e00073f0ebda2f4badd542e:cd5027cffd71cb06cfb16c45d9c07e58ff9dae23a0ca62d689460c31929050b5"
+ },
+ {
+  "function": "func_800BA8C4",
+  "text": "Hand-off of func_800BA8C4: best 347 (28 differing rows) in /tmp/dd-cal-opus-389/w/R/R8.c.\n\nRemaining rows (marker | target | candidate):\n  s | addiu $sp, $sp, -0x78 | addiu $sp, $sp, -0x60\n  s | sw $s3, 0x5c($sp) | sw $s3, 0x44($sp)\n  s | sw $s4, 0x60($sp) | sw $s4, 0x48($sp)\n  s | sw $ra, 0x74($sp) | sw $ra, 0x5c($sp)\n  s | sw $fp, 0x70($sp) | sw $fp, 0x58($sp)\n  s | sw $s7, 0x6c($sp) | sw $s7, 0x54($sp)\n  s | sw $s6, 0x68($sp) | sw $s6, 0x50($sp)\n  s | sw $s5, 0x64($sp) | sw $s5, 0x4c($sp)\n  s | sw $s2, 0x58($sp) | sw $s2, 0x40($sp)\n  s | sw $s1, 0x54($sp) | sw $s1, 0x3c($sp)\n  s | sw $s0, 0x50($sp) | sw $s0, 0x38($sp)\n  o |  | addiu $s0, $zero, 4\n  o |  | addiu $v0, $zero, 1\n  r | move $a1, $s3 | move $s2, $s4\n  < | move $s2, $s4 | \n  o | addiu $v0, $zero, 1 | \n  o | addiu $s0, $zero, 4 | move $a1, $s3\n  s | lw $ra, 0x74($sp) | lw $ra, 0x5c($sp)\n  s | lw $fp, 0x70($sp) | lw $fp, 0x58($sp)\n  s | lw $s7, 0x6c($sp) | lw $s7, 0x54($sp)\n  s | lw $s6, 0x68($sp) | lw $s6, 0x50($sp)\n  s | lw $s5, 0x64($sp) | lw $s5, 0x4c($sp)\n  s | lw $s4, 0x60($sp) | lw $s4, 0x48($sp)\n  s | lw $s3, 0x5c($sp) | lw $s3, 0x44($sp)\n  s | lw $s2, 0x58($sp) | lw $s2, 0x40($sp)\n  s | lw $s1, 0x54($sp) | lw $s1, 0x3c($sp)\n  s | lw $s0, 0x50($sp) | lw $s0, 0x38($sp)\n  s | addiu $sp, $sp, 0x78 | addiu $sp, $sp, 0x60\n\nRegister pairs (explain_regs.py):\n  $s2 where the target has $a1 (1 row):\n  why not $a1: block-local: local-alloc gives quantities registers in priority order and $a1 was taken or tied up in that block (also in $a1: pseudo 82 (0.53)). Move it: change its refs/length against those, or make it global (a use in another block).\n  cause: conflict: insn 186 sets $a1 as argument 2 of the call to setupSlotRecord (insn 192), C lines 44, 57, 58 while pseudo 134 is live: move that argument's computation or the value's last use.\n  cause: conflict: insn 217 sets $a1 as argument 2 of the call to setupSlotRecord (insn 223), C lines 44, 57, 58 while pseudo 134 is live: move that argument's computation or the value's last use.\n  cause: conflict: insn 248 sets $a1 as argument 2 of the call to setupSlotRecord (insn 254), C lines 44, 57, 58 while pseudo 134 is live: move that argument's computation or the value's last use.\n  why not $a1: $a1 is live across it (a fixed use: an argument, return value or call-clobbered register), so it can never get it: shorten its life or move the use of $a1.\n  cause: conflict: insn 500 sets $a1 as argument 2 of the call to setupSlotRecord (insn 506), C lines 44, 57, 58 while pseudo 245 is live: move that argument's computation or the value's last use.\n  $s4 where the target has $s3 (1 row):\n  why not $s3: $s3 is live across it (a fixed use: an argument, return value or call-clobbered register), so it can never get it: shorten its life or move the use of $s3.\n  why not $s3: a lower-priority conflicting pseudo (244, 0.08) prefers $s3, so find_reg's first pass skipped it (regs_someone_prefers): end that overlap, or drop that copy preference (the move into/out of $s3).\n\nTried (approach: score):\n  - do{}while(0) cse1 boundary before the four setupSlotRecord calls (racer/arg2 copies): part of 3091\n  - flags local for the literal 4: 2635\n  - x = 0; do{}while(0); if (x) { tbl = 0; flags = 0; } before the calls (cse2 skip-blocks invalidates tbl/flags): 1087, 887 with flags=4 after the do/while\n  - flags = 4 inside two nested do{}while(0) (flow weights refs; local-alloc gives flags s0): 822\n  - row adjust moved into setSlotEntryValue's argument: (c == 8 && (row += (kind+1)*21), row[kind]): 347\n  - real loops / -funroll-loops / inline helper / SN 0001,0004,0006 / KMC flag variants (-O1 sched, -fno-strength-reduce, -O3, -fforce-addr...): all worse or same; none changes the 0x60 frame\n  - unused s32 pad[6]: frame 0x78 but shifts every local (334, wrong layout, not kept)\n\nFindings:\nLeft at 347: (1) frame 0x78 vs 0x60: the target has 24 unused bytes AFTER the arg1<<16 spill slot at 0x34, i.e. allocated in reload (three more 8-byte spill slots or ",
+  "by": "manual-8c8e4d5e18134b68",
+  "created_at": 1797989536.049873,
+  "score_before": 3364,
+  "score_after": 347,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:4049831c3a65404e73cea91e3edc5ed5720b4d547e00073f0ebda2f4badd542e:15801cdd5b139e3cc7caf93f8b4ebe80bc9291196fb783eaeccf388215cccd8e"
+ },
+ {
+  "function": "func_800BA8C4",
+  "text": "Hand-off of func_800BA8C4: best 347 (28 differing rows) in /tmp/dd-cal-opus-389/w/R/R8.c.\n\nRemaining rows (marker | target | candidate):\n  s | addiu $sp, $sp, -0x78 | addiu $sp, $sp, -0x60\n  s | sw $s3, 0x5c($sp) | sw $s3, 0x44($sp)\n  s | sw $s4, 0x60($sp) | sw $s4, 0x48($sp)\n  s | sw $ra, 0x74($sp) | sw $ra, 0x5c($sp)\n  s | sw $fp, 0x70($sp) | sw $fp, 0x58($sp)\n  s | sw $s7, 0x6c($sp) | sw $s7, 0x54($sp)\n  s | sw $s6, 0x68($sp) | sw $s6, 0x50($sp)\n  s | sw $s5, 0x64($sp) | sw $s5, 0x4c($sp)\n  s | sw $s2, 0x58($sp) | sw $s2, 0x40($sp)\n  s | sw $s1, 0x54($sp) | sw $s1, 0x3c($sp)\n  s | sw $s0, 0x50($sp) | sw $s0, 0x38($sp)\n  o |  | addiu $s0, $zero, 4\n  o |  | addiu $v0, $zero, 1\n  r | move $a1, $s3 | move $s2, $s4\n  < | move $s2, $s4 | \n  o | addiu $v0, $zero, 1 | \n  o | addiu $s0, $zero, 4 | move $a1, $s3\n  s | lw $ra, 0x74($sp) | lw $ra, 0x5c($sp)\n  s | lw $fp, 0x70($sp) | lw $fp, 0x58($sp)\n  s | lw $s7, 0x6c($sp) | lw $s7, 0x54($sp)\n  s | lw $s6, 0x68($sp) | lw $s6, 0x50($sp)\n  s | lw $s5, 0x64($sp) | lw $s5, 0x4c($sp)\n  s | lw $s4, 0x60($sp) | lw $s4, 0x48($sp)\n  s | lw $s3, 0x5c($sp) | lw $s3, 0x44($sp)\n  s | lw $s2, 0x58($sp) | lw $s2, 0x40($sp)\n  s | lw $s1, 0x54($sp) | lw $s1, 0x3c($sp)\n  s | lw $s0, 0x50($sp) | lw $s0, 0x38($sp)\n  s | addiu $sp, $sp, 0x78 | addiu $sp, $sp, 0x60\n\nRegister pairs (explain_regs.py):\n  $s2 where the target has $a1 (1 row):\n  why not $a1: block-local: local-alloc gives quantities registers in priority order and $a1 was taken or tied up in that block (also in $a1: pseudo 82 (0.53)). Move it: change its refs/length against those, or make it global (a use in another block).\n  cause: conflict: insn 186 sets $a1 as argument 2 of the call to setupSlotRecord (insn 192), C lines 44, 57, 58 while pseudo 134 is live: move that argument's computation or the value's last use.\n  cause: conflict: insn 217 sets $a1 as argument 2 of the call to setupSlotRecord (insn 223), C lines 44, 57, 58 while pseudo 134 is live: move that argument's computation or the value's last use.\n  cause: conflict: insn 248 sets $a1 as argument 2 of the call to setupSlotRecord (insn 254), C lines 44, 57, 58 while pseudo 134 is live: move that argument's computation or the value's last use.\n  why not $a1: $a1 is live across it (a fixed use: an argument, return value or call-clobbered register), so it can never get it: shorten its life or move the use of $a1.\n  cause: conflict: insn 500 sets $a1 as argument 2 of the call to setupSlotRecord (insn 506), C lines 44, 57, 58 while pseudo 245 is live: move that argument's computation or the value's last use.\n  $s4 where the target has $s3 (1 row):\n  why not $s3: $s3 is live across it (a fixed use: an argument, return value or call-clobbered register), so it can never get it: shorten its life or move the use of $s3.\n  why not $s3: a lower-priority conflicting pseudo (244, 0.08) prefers $s3, so find_reg's first pass skipped it (regs_someone_prefers): end that overlap, or drop that copy preference (the move into/out of $s3).\n\nTried (approach: score):\n  - about 120 source variants scored with fast_judge (loops, unrolling, inline helper, CSE hiding, ternary/&& forms, SN and KMC flag variants): best 347\n\nFindings:\nWhy it cannot get closer by source spelling: every instruction and register now matches; what is left is the frame size (24 unused bytes the target's reload allocated after the 0x34 spill slot: no source construct tried adds reload-time slots without moving the locals) and one scheduling position (li s0,4) that follows from where the original set its flag. Both point at the original's hidden structure (dead code / allocator state), not at a spelling the permuter or rules can reach. Repair requests 1797989516-f46a, -feb5, -50ee hold the steps.",
+  "by": "manual-8c8e4d5e18134b68",
+  "created_at": 1797989556.633975,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:4049831c3a65404e73cea91e3edc5ed5720b4d547e00073f0ebda2f4badd542e:15801cdd5b139e3cc7caf93f8b4ebe80bc9291196fb783eaeccf388215cccd8e"
+ },
+ {
+  "function": "func_800BA8C4",
+  "text": "handed off at 347: see the note (1 approaches tried)",
+  "by": "manual-8c8e4d5e18134b68",
+  "created_at": 1797989556.661009,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:4049831c3a65404e73cea91e3edc5ed5720b4d547e00073f0ebda2f4badd542e:15801cdd5b139e3cc7caf93f8b4ebe80bc9291196fb783eaeccf388215cccd8e"
+ },
+ {
+  "function": "func_800BA8C4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: this session was told by its coordinator to skip func_800BA8C4 and take another function. Nothing tried, no evidence either way.",
+  "by": "manual-eb68d0aa137541eb",
+  "created_at": 1797993827.986051,
+  "score_before": 347,
+  "score_after": 347
+ },
+ {
+  "function": "func_800BA8C4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: this session was told to skip func_800BA8C4 (assigned elsewhere). No attempts made.",
+  "by": "manual-ab24eaed2c2b4275",
+  "created_at": 1797995169.809719,
+  "score_before": 347,
+  "score_after": 347
+ },
+ {
+  "function": "func_800BA8C4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Released unworked by cal-opus-418: the coordinator excluded this function from this session's assignment (claimed by the nearest strategy). No attempts made.",
+  "by": "manual-ae41f7ced1b74957",
+  "created_at": 1797997417.877339,
+  "score_before": 347,
+  "score_after": 347
+ },
+ {
+  "function": "func_800BA8C4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Released unworked by session cal-opus-422: the coordinator excluded this function for this run (other matchers hold it in their plans). No experiments made; saved best 347 under its own profile, -O3 also 347.",
+  "by": "manual-dfddfeaccf064414",
+  "created_at": 1797999278.741646,
+  "score_before": 347,
+  "score_after": 347
+ },
+ {
+  "function": "func_8007DCF4",
+  "text": "Matched (0). Scaffolding the match relies on: (1) an empty `do { } while (0);` after the sndB line; its loop-end note breaks CSE1's block, which keeps the target's copy of r before `% 4`; (2) dead float product keep-alives: `thr = max*0.01f; if (thr < 0.0f) { j = 1; }`, `j = (u32)thr;` and the `max*0.001f` block in the vec section. Removing any of them costs 105-1925. The Sensor record is updateImpactSensor's, with x/y/z as vec[3]. The final switch needs separate case 1 and case 2/3 bodies, and the s6A2 switch needs separate case 2 and 3 bodies.",
+  "by": "manual-98505c479f6249eb",
+  "created_at": 1797999414.716434,
+  "score_before": 4880,
+  "score_after": 0,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:4049831c3a65404e73cea91e3edc5ed5720b4d547e00073f0ebda2f4badd542e:f9ef44604be349f9f3d31452a5f388304fd239cb2448e33a4d2d9af73f4bd12d"
+ },
+ {
+  "function": "func_8006DDA8",
+  "text": "Boundary: the extent holds three functions. The first ends at 0x8006E030 (jr $ra; addiu $sp,0x18); full prologues start at 0x8006E034 and 0x8006E0B4. Releasing to apply split_end at 0x8006E034, then reclaiming the first part (163 insns).",
+  "by": "manual-0956ab07c7374601",
+  "created_at": 1798000983.697801,
+  "score_before": 18705,
+  "score_after": 18705,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:4049831c3a65404e73cea91e3edc5ed5720b4d547e00073f0ebda2f4badd542e:cab1595431f8910b3da75541b041bc587d664318416cf6e407927ad4931493c7"
+ },
+ {
+  "function": "func_800BA8C4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Released unworked by cal-opus-427: the coordinator excluded this function from this session. No attempts made; saved best 347 unchanged.",
+  "by": "manual-d186decf4fd24667",
+  "created_at": 1798001138.32842,
+  "score_before": 347,
+  "score_after": 347
+ },
+ {
+  "function": "func_800B54EC",
+  "text": "Profile probe: this saved C scores 26508 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -fschedule-insns -fschedule-insns2 (8 functions of this project were built with it), 36499 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798013288.590024,
+  "score_before": 36499,
+  "score_after": 26508,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:4049831c3a65404e73cea91e3edc5ed5720b4d547e00073f0ebda2f4badd542e:cdf813438fc1cc01f3f2e0c5815fc82ae59cada8f6894222c3d17f88b2fa04a1"
+ },
+ {
+  "function": "func_8008AF00",
+  "text": "Profile probe: this saved C scores 21483 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -fschedule-insns -fschedule-insns2 (8 functions of this project were built with it), 26058 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798013288.6311831,
+  "score_before": 26058,
+  "score_after": 21483,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:4049831c3a65404e73cea91e3edc5ed5720b4d547e00073f0ebda2f4badd542e:86de09ae6dc7252cace904cf1fa9c4836c94b62aa13775be9a22dcfacb4d025a"
+ },
+ {
+  "function": "func_80056FC4",
+  "text": "Profile probe: this saved C scores 18324 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -fschedule-insns -fschedule-insns2 (8 functions of this project were built with it), 22034 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798013289.028998,
+  "score_before": 22034,
+  "score_after": 18324,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:9e0ee7f75738b9a3297d5239b2fa80ca93a30ab75bcbfe2c70cd16ec177d0d1d"
+ },
+ {
+  "function": "func_800BA8C4",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 11284 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -fschedule-insns -fschedule-insns2 (8 functions of this project were built with it), 13261 under its own settings (the saved C: 347); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798013289.596647,
+  "score_before": 347,
+  "score_after": 11284,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:4049831c3a65404e73cea91e3edc5ed5720b4d547e00073f0ebda2f4badd542e:15801cdd5b139e3cc7caf93f8b4ebe80bc9291196fb783eaeccf388215cccd8e"
+ },
+ {
+  "function": "func_8007F7F8",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 32715 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -fschedule-insns -fschedule-insns2 (8 functions of this project were built with it), 37296 under its own settings (the saved C: 25001); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798013297.204478,
+  "score_before": 25001,
+  "score_after": 32715,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:85a8da248400c8861b9a62b151349ad11e6361bb49a5092fdae160affc1c0de6"
+ },
+ {
+  "function": "func_8009BF2C",
+  "text": "Profile probe: this saved C scores 14347 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O3 -funsigned-char (24 functions of this project were built with it), 22749 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798013302.438646,
+  "score_before": 22749,
+  "score_after": 14347,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:4049831c3a65404e73cea91e3edc5ed5720b4d547e00073f0ebda2f4badd542e:318595b91bf67e7f6e31f92a22b3043d567a57be6c85afbcd387dfeea3e091bc"
+ },
+ {
+  "function": "func_800ABBC0",
+  "text": "Profile probe: this saved C scores 83214 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -fschedule-insns -fschedule-insns2 (8 functions of this project were built with it), 97143 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798013303.6967192,
+  "score_before": 97143,
+  "score_after": 83214,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:4049831c3a65404e73cea91e3edc5ed5720b4d547e00073f0ebda2f4badd542e:bf61ebe6eed0c64bf341428d31ae7901e53623bd100f38d7d88937e2ad1e909a"
  }
 ]
