@@ -2877,14 +2877,6 @@
   "score_after": 19583
  },
  {
-  "function": "func_8007F7F8",
-  "text": "Profile probe: this saved C scores 26595 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -fschedule-insns -fschedule-insns2 (5 functions of this project were built with it), 30106 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796254720.70221,
-  "score_before": 30106,
-  "score_after": 26595
- },
- {
   "function": "updateAmbientSounds",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 16171 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 21621 under its own settings (the saved C: 8331); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -7823,14 +7815,6 @@
   "score_after": 29184
  },
  {
-  "function": "func_8007F7F8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Stalled, not matched. Probe under -O1 -fschedule-insns -fschedule-insns2 scored 26365 (62.3%); own-profile saved best is 30106. Largest gap is the frame: target -0x88 with saved $ra/$s0/$s1 at 0x78-0x80, candidate -0x38. The target keeps $s0-$s3 plus the table bases (D_8014FD7E, D_8016A144/148/15C) live across the loop, so the local array declarations are too small and the loop variables are reused. Its compile errors (undeclared D_800E3DA4, D_800EC8F8, D_80134804, D_800954D0, D_8014AC7A, D_800F93D3, D_800E3DA8) are fixed by the extern list. Not yet tried: enlarging the sort/index arrays so the frame reaches 0x88.",
-  "by": "claude-haiku-72",
-  "created_at": 1797214587.272562,
-  "score_before": 25001,
-  "score_after": 25001
- },
- {
   "function": "func_800A8790",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted. The saved draft does not compile: it has parse errors at the `case` labels (`func.c:95` and later, `before 'C80'` / `'C84'`) and a stray `phantom_wide` block at `case 16`. Clean it up first, then compile. The function is a switch over arg0->0x2C with 0x18 / 0xE result fields. The draft's `D_8007D411` / `D_8007D426` / `D_8007D451` / `D_8007D466` array pairs, and the `% 21` index, need checking against the real arrays before the switch is written. Next step: rewrite the draft as a plain switch (no goto blocks) and compile with compile_and_diff.",
   "by": "claude-haiku-72",
@@ -8630,14 +8614,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:340825a911da5a3cdcc62aa54ac8851f1e6ed26a516d9b2fa181c282b8295281"
  },
  {
-  "function": "func_8007F7F8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Best candidate d3ade97e0d2a scores 25001 (rechecked). try_local_repairs on it (6 variants: signedness, declaration_order, local_width, widening, dead_copy_source, copy_register_reuse) changed nothing; only the u16/short variant got worse (25671). The main gap is the frame: target is addiu -0x88 with saves at 0x80/0x7C/0x78, candidate is -0x38, and ~445 instruction rows differ. The loop structure (three passes over the 0x8B4/0x2C8 records, the swap/sort of the sp10 arrays, the 2x f32 loop) is not yet in the right order.",
-  "by": "claude-haiku-73",
-  "created_at": 1797224921.9541051,
-  "score_before": 25001,
-  "score_after": 25001
- },
- {
   "function": "func_800A8790",
   "text": "Not matched. My rewrite (flat switch, cases 0-37 grouped by shared bodies, no goto) compiles but scores 60429, far worse than the saved best 21279. It emits 198 of the target's 647 instructions, and the target's frame is -0x18 against my -0x30. The linker also reports the jump table at D_800D8860 differs from the ROM, so the case-to-body mapping is wrong. The target body is much larger: many `addu`/`sll`/`lw D_800AAC68` loads, which suggests the per-index work is unrolled rather than looped. Use the saved best as the start, not this candidate. Next step: rebuild the switch from the target's jump-table entries (get the 0x800D8860 table order) before touching any arithmetic.",
   "by": "claude-haiku-73",
@@ -8770,14 +8746,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:af6b0d471fa7a4c1f0892337605d30f357cc497cab0c45d6495bdb6bde6c193d"
  },
  {
-  "function": "func_8007F7F8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on in this session; released at session end. The saved draft (25001 best) still has m2c artifacts (__repair_pin, goto loop_66, undeclared D_ globals, M2C_FIELD casts). Next step: write a structured rewrite from the assembly (frame -0x88, saves at 0x78-0x80) rather than repairing the draft.",
-  "by": "claude-haiku-73",
-  "created_at": 1797226605.66923,
-  "score_before": 25001,
-  "score_after": 25001
- },
- {
   "function": "func_80093678",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on; released at session end. Saved draft has undeclared globals and goto/block_N labels. Next step: try_compiler(function=\"func_80093678\", compiler=\"gcc-2.7.2-kmc\", flags=\"-G0 -mips3 -mgp32 -mfp32 -O3 -funsigned-char\", source=<saved 17425 C>) as the handoff suggests, before any source edits.",
   "by": "claude-haiku-73",
@@ -8809,15 +8777,6 @@
   "created_at": 1797226872.722352,
   "score_before": 290378,
   "score_after": 290378
- },
- {
-  "function": "func_8007F7F8",
-  "text": "Not matched. Saved best 25001 (m2c draft, d3ade97e0d2a) is still the best. My clean rewrite (revision 725b4780bfd7907bff40) scores 61058: it is structurally too small (403 insns vs target 700) and its frame is -0xc0 where the target is -0x88 (saves at 0x80/0x7C/0x78). The rewrite omits the target's expanded sorting/merge loops (the L1/L2 index arrays and key-swap passes are compiled very differently) and the 0x2000 flag loop. Tried: 3 compiles of a clean rewrite, no improvement beyond 61058.\nclean rewrite with typed locals L1/L2/key arrays and a top-level loop, compile_and_diff\nscore 61058, frame -0xc0 vs target -0x88, 403 vs 700 insns; no better",
-  "by": "claude-haiku-72",
-  "created_at": 1797286381.314603,
-  "score_before": 30606,
-  "score_after": 30606,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:85a8da248400c8861b9a62b151349ad11e6361bb49a5092fdae160affc1c0de6"
  },
  {
   "function": "func_800ABBC0",
@@ -9673,15 +9632,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:80811c070756a7cd306d1fbca8dcef0583c31b4e1bf2a3afe3768e4e8acc4e67"
  },
  {
-  "function": "func_8007F7F8",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 32775 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -fschedule-insns -fschedule-insns2 (7 functions of this project were built with it), 37286 under its own settings (the saved C: 25001); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797743374.63645,
-  "score_before": 25001,
-  "score_after": 32775,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:85a8da248400c8861b9a62b151349ad11e6361bb49a5092fdae160affc1c0de6"
- },
- {
   "function": "func_800AFAFC",
   "text": "Profile probe: this saved C scores 14836 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -fschedule-insns -fschedule-insns2 (7 functions of this project were built with it), 17304 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -10436,15 +10386,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:4049831c3a65404e73cea91e3edc5ed5720b4d547e00073f0ebda2f4badd542e:15801cdd5b139e3cc7caf93f8b4ebe80bc9291196fb783eaeccf388215cccd8e"
  },
  {
-  "function": "func_8007F7F8",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 32715 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -fschedule-insns -fschedule-insns2 (8 functions of this project were built with it), 37296 under its own settings (the saved C: 25001); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798013297.204478,
-  "score_before": 25001,
-  "score_after": 32715,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:85a8da248400c8861b9a62b151349ad11e6361bb49a5092fdae160affc1c0de6"
- },
- {
   "function": "func_8009BF2C",
   "text": "Profile probe: this saved C scores 14347 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O3 -funsigned-char (24 functions of this project were built with it), 22749 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -10531,5 +10472,64 @@
   "score_before": 26058,
   "score_after": 21483,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:4049831c3a65404e73cea91e3edc5ed5720b4d547e00073f0ebda2f4badd542e:86de09ae6dc7252cace904cf1fa9c4836c94b62aa13775be9a22dcfacb4d025a"
+ },
+ {
+  "function": "func_8007F7F8",
+  "text": "Profile probe: this saved C scores 26595 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -fschedule-insns -fschedule-insns2 (5 functions of this project were built with it), 30106 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796254720.70221,
+  "score_before": 30106,
+  "score_after": 26595
+ },
+ {
+  "function": "func_8007F7F8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Stalled, not matched. Probe under -O1 -fschedule-insns -fschedule-insns2 scored 26365 (62.3%); own-profile saved best is 30106. Largest gap is the frame: target -0x88 with saved $ra/$s0/$s1 at 0x78-0x80, candidate -0x38. The target keeps $s0-$s3 plus the table bases (D_8014FD7E, D_8016A144/148/15C) live across the loop, so the local array declarations are too small and the loop variables are reused. Its compile errors (undeclared D_800E3DA4, D_800EC8F8, D_80134804, D_800954D0, D_8014AC7A, D_800F93D3, D_800E3DA8) are fixed by the extern list. Not yet tried: enlarging the sort/index arrays so the frame reaches 0x88.",
+  "by": "claude-haiku-72",
+  "created_at": 1797214587.272562,
+  "score_before": 25001,
+  "score_after": 25001
+ },
+ {
+  "function": "func_8007F7F8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Best candidate d3ade97e0d2a scores 25001 (rechecked). try_local_repairs on it (6 variants: signedness, declaration_order, local_width, widening, dead_copy_source, copy_register_reuse) changed nothing; only the u16/short variant got worse (25671). The main gap is the frame: target is addiu -0x88 with saves at 0x80/0x7C/0x78, candidate is -0x38, and ~445 instruction rows differ. The loop structure (three passes over the 0x8B4/0x2C8 records, the swap/sort of the sp10 arrays, the 2x f32 loop) is not yet in the right order.",
+  "by": "claude-haiku-73",
+  "created_at": 1797224921.9541051,
+  "score_before": 25001,
+  "score_after": 25001
+ },
+ {
+  "function": "func_8007F7F8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on in this session; released at session end. The saved draft (25001 best) still has m2c artifacts (__repair_pin, goto loop_66, undeclared D_ globals, M2C_FIELD casts). Next step: write a structured rewrite from the assembly (frame -0x88, saves at 0x78-0x80) rather than repairing the draft.",
+  "by": "claude-haiku-73",
+  "created_at": 1797226605.66923,
+  "score_before": 25001,
+  "score_after": 25001
+ },
+ {
+  "function": "func_8007F7F8",
+  "text": "Not matched. Saved best 25001 (m2c draft, d3ade97e0d2a) is still the best. My clean rewrite (revision 725b4780bfd7907bff40) scores 61058: it is structurally too small (403 insns vs target 700) and its frame is -0xc0 where the target is -0x88 (saves at 0x80/0x7C/0x78). The rewrite omits the target's expanded sorting/merge loops (the L1/L2 index arrays and key-swap passes are compiled very differently) and the 0x2000 flag loop. Tried: 3 compiles of a clean rewrite, no improvement beyond 61058.\nclean rewrite with typed locals L1/L2/key arrays and a top-level loop, compile_and_diff\nscore 61058, frame -0xc0 vs target -0x88, 403 vs 700 insns; no better",
+  "by": "claude-haiku-72",
+  "created_at": 1797286381.314603,
+  "score_before": 30606,
+  "score_after": 30606,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:85a8da248400c8861b9a62b151349ad11e6361bb49a5092fdae160affc1c0de6"
+ },
+ {
+  "function": "func_8007F7F8",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 32775 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -fschedule-insns -fschedule-insns2 (7 functions of this project were built with it), 37286 under its own settings (the saved C: 25001); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797743374.63645,
+  "score_before": 25001,
+  "score_after": 32775,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:85a8da248400c8861b9a62b151349ad11e6361bb49a5092fdae160affc1c0de6"
+ },
+ {
+  "function": "func_8007F7F8",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 32715 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -fschedule-insns -fschedule-insns2 (8 functions of this project were built with it), 37296 under its own settings (the saved C: 25001); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798013297.204478,
+  "score_before": 25001,
+  "score_after": 32715,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:85a8da248400c8861b9a62b151349ad11e6361bb49a5092fdae160affc1c0de6"
  }
 ]
