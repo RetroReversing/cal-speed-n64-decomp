@@ -7118,7 +7118,7 @@
   "score_after": 5914
  },
  {
-  "function": "func_8007B18C",
+  "function": "checkCarColorFlags",
   "text": "No match. Best 14999 (abe2e998ba73a02ea5f9); the recompiled draft gives the same 14999 (f621975acbe2d7707923). try_local_repairs (6 trials, default families) found no improvement: declaration-order, operand-temporary, signedness and array-store-order variants scored 14999 or worse. Target frame is addiu $sp,-0x90 with nine saved words (ra, s0-s7 at 0x68..0x8C); arg0 is kept in $s1 (sw $s1,0x6c), while the candidate uses $s2 with frame -0x78. The target has 294 insns, the candidate 313. Diff shows the target uses lb/sb of the flag tables at D_8016D190/D_8016D224 four times each, and reloads of 0x64($sp). Structural mismatch, so local edits do not reach it. Next step: rewrite the inner loop so the per-entry flag stores and table loads are grouped as in the target (one base per table, addiu $s7 stride 0x174 done once per iteration), then grow the frame to 0x90 with live locals across the func_800C90CC/func_800C9008 calls, and only then fix arg0 in $s1.\nrecompiled current draft; local repair families (declaration order, operand temporary, signedness, array store order)\nscore unchanged at 14999; instruction diff unchanged; frame still -0x78 vs target -0x90",
   "by": "claude-haiku-73",
   "created_at": 1797207409.928365,
@@ -7172,7 +7172,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:715d805e4b8a52db21b8d723e1b50ae2029496330cf8218c34341f613094026f"
  },
  {
-  "function": "func_80097DD8",
+  "function": "updateSlotObjArc",
   "text": "Compiled once: revision bc5782987f59ce66c786 scores 11034 (58%). The first mismatch is the frame. The target is 0x90 and saves ra, s0-s7 (8 regs), with the locals in 0x10-0x47. Ours is 0x80 and saves fp, with no $f28. Two fixes are needed: (1) the target never uses $fp, so the draft's sp/fp variable is really a 9th callee-saved local to drop; (2) the target needs a 0x28-byte block at sp+0x28 for func_800C90CC, which writes three 4-byte words at +0x0/+0x4/+0x8. Next step: declare a f32 vec3 for sp18/sp1C/sp20 and make the callee block a 3-word array before touching the loop body. Not tried yet.\ncompile once as-is with the sp30/sp2C split\n11034, unchanged by the whitespace split",
   "by": "claude-haiku-72",
   "created_at": 1797207742.512635,

@@ -35,7 +35,7 @@ s32 cancelStaleMenuTimer();
 s32 applyRacerSettings();
 s32 func_80096C38();
 s32 clearPlayerFlagBytes();
-s32 func_80097DD8();
+s32 updateSlotObjArc();
 s32 resetSlotFlags();
 s32 racersAreSlow();
 s32 updateAmbientMix();
@@ -220,7 +220,7 @@ loop_13:
         stopActiveSoundRecords();
         updateAnimGroups();
         if ((((gPlayMode == 0xA) | (gPlayMode == 3)) != 0) || (gPlayMode == 4) || ((gPlayMode == 0) && (nextMenuState == 0x13))) {
-            func_80097DD8(gPlayMode);
+            updateSlotObjArc(gPlayMode);
         }
         func_800D00A8();
         updateMenuFrame();

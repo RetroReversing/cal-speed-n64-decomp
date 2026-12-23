@@ -1,7 +1,7 @@
 {
  "format": 3,
- "saved_at": 1798045688.848291,
- "revision": 3314,
+ "saved_at": 1798045858.200949,
+ "revision": 3317,
  "title": "CAL SPEED",
  "platform": "n64",
  "game": {
@@ -2701,8 +2701,7 @@
   "rdpSetRenderMode": {
    "vram": 2147852940,
    "matched_by": "manual-f32a273d87294b1e",
-   "readable": false,
-   "build": "src/code_80053710/rdpSetRenderMode.c"
+   "readable": true
   },
   "rdpEnableModes": {
    "vram": 2147854032,
@@ -4278,11 +4277,10 @@
    "readable": true,
    "build": "src/code_8007AE1C_0446DC/applyPushOffset.c"
   },
-  "func_8007B18C": {
+  "checkCarColorFlags": {
    "vram": 2147987852,
    "matched_by": "manual-060f392ebca747d5",
-   "readable": false,
-   "build": "src/code_8007AE1C_0447DC/func_8007B18C.c"
+   "readable": true
   },
   "initRacerGroupSlots": {
    "vram": 2147989632,
@@ -4507,8 +4505,7 @@
   "checkCarCollisions": {
    "vram": 2148011980,
    "matched_by": "manual-1651d53b3bbb49b8",
-   "readable": true,
-   "build": "src/code_8007AE1C_04A2C4/checkCarCollisions.c"
+   "readable": true
   },
   "isPointInBounds": {
    "vram": 2148012720,
@@ -5479,11 +5476,10 @@
    "readable": false,
    "build": "src/code_80086C40_0611B0/func_80097B60.c"
   },
-  "func_80097DD8": {
+  "updateSlotObjArc": {
    "vram": 2148105688,
    "matched_by": "manual-ddb03bc06edb4f18",
-   "readable": false,
-   "build": "src/code_80086C40_061428/func_80097DD8.c"
+   "readable": true
   },
   "actorStepAnimGroup": {
    "vram": 2148106748,
@@ -12611,7 +12607,7 @@
    "status": "open"
   },
   {
-   "name": "func_8007B18C",
+   "name": "checkCarColorFlags",
    "vram": 2147987852,
    "size": 1176,
    "status": "open"
@@ -13841,7 +13837,7 @@
    "status": "open"
   },
   {
-   "name": "func_80097DD8",
+   "name": "updateSlotObjArc",
    "vram": 2148105688,
    "size": 1060,
    "status": "open"
@@ -21529,6 +21525,12 @@
    "kind": "func"
   },
   {
+   "name": "checkCarColorFlags",
+   "address": 2147987852,
+   "size": 1176,
+   "kind": "func"
+  },
+  {
    "name": "initRacerGroupSlots",
    "address": 2147989632,
    "size": 120,
@@ -22948,6 +22950,12 @@
    "name": "releaseSceneActor",
    "address": 2148104992,
    "size": 64,
+   "kind": "func"
+  },
+  {
+   "name": "updateSlotObjArc",
+   "address": 2148105688,
+   "size": 1060,
    "kind": "func"
   },
   {
@@ -32579,7 +32587,7 @@
   },
   {
    "address": 2148872624,
-   "type": "Transform[]",
+   "type": "Mtx43[]",
    "source": "match"
   },
   {
