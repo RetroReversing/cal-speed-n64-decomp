@@ -7033,14 +7033,6 @@
   "score_after": 6579
  },
  {
-  "function": "func_800A2A3C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on; released to end the session. The saved m2c draft has M2C_FIELD and M2C_UNALIGNED32 macros without definitions in the compile, undeclared D_ globals, and goto-based loops. Recorded note: under -O1 this draft once scored 19752 (not exact). Next step: replace the M2C macros with plain struct field accesses, declare the globals, then compile once.",
-  "by": "claude-haiku-73",
-  "created_at": 1797206530.008335,
-  "score_before": 19953,
-  "score_after": 19953
- },
- {
   "function": "func_80094D00",
   "text": "Started from m2c draft (own profile 18612). Local repairs: variant 2 (sp2C=0 moved into the func_80002A34 call argument) gives 18522, which is saved as revision bd0c2ec76d112a4f8ccc. Target frame is 0x58 and the draft has 0x60 (extra spill). Many byte-level globals (D_8014FE14..D_8014FE19, D_8014B7A0..AF, D_80168F70 array). Calls func_8009558C, which has no matched C yet. Not attempted a rewrite. Next step: rebuild the D_8014B7A0..AF block as a single byte array and set the first store block before the first loop, then compare frame size.",
   "by": "claude-haiku-72",
@@ -8359,14 +8351,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:16222e1b7bd361a7039845a5ae900e94586f5948c578bc624625348485dc512d"
  },
  {
-  "function": "func_800A2A3C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled yet. Read the first 135 target instructions: the prologue copies a 16-byte struct from D_801410E4+0x32C with lwl/lwr unaligned loads into D_80142700 (fields at 0, 4, 8 (u8), 0xC). Then nested do/while loops over D_80142708 and D_8016D184 with a 'loop_N' pattern that m2c emitted as goto; these probably need plain for/while loops. Next step: rewrite the struct copy as memcpy-free field copies with an unaligned-safe read, then compile the prologue section alone to check the loop shape.",
-  "by": "claude-haiku-72",
-  "created_at": 1797220942.2991512,
-  "score_before": 19953,
-  "score_after": 19953
- },
- {
   "function": "drawNameEntryScreen",
   "text": "Best candidate revision 898ee3c0e26cf6c8ed83, score 320 (98.0%). Changes vs the old 21c6 draft: added local s32 s4 = 0xA5 (set before the loop, used only in the row-break reset s2 = s4 - 0x36, which matches target addiu $s2,$s4,-0x36); s1 = 0x92 is assigned after s4 = 0xA5; loop row break keeps (s0 + 1) % 9 == 0. Remaining diff: target keeps the loop increment as addiu $s0,$s0,1 at the bottom, while ours emits move $s0,$zero early (s0 = 0 scheduling/placement). Tried and worse: moving s0 = 0 after the first BC98 call (470); moving s0++ above the mod check (710, computes mod on s0 instead of s0+1 and breaks the temporary); try_local_repairs families loop_guard_value_sink/call_args_before_stores/loop_constant_restate (605-966); do-while pre-increment (equal 320, no gain). Next step: try restructuring the loop as a for (s0 = 0; s0 < 0x24; s0++) with the same body, so gcc keeps s0 increment at the bottom.\ns4 local for reset, s1 after s4, s0++ moved above mod check, s0=0 moved\nbest 320; s0 placement and loop increment still differ",
   "by": "claude-haiku-73",
@@ -8742,15 +8726,6 @@
   "score_before": 9002,
   "score_after": 9002,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:ada4e89ecc4ac8b06a52a58b8463e2b49000e3f7bdeacfdf2b3531b54f8b4874"
- },
- {
-  "function": "func_800A2A3C",
-  "text": "Compiles with plain struct copies: __attribute__((packed)) is rejected by gcc-2.7.2-kmc, so use struct { u8 b[16]; } for the unaligned 16-byte copy. Current candidate (revision 81ee96fdcdb2417b0243) scores 21854, worse than the saved 19953. Its prologue frame is 0x38 vs target 0x18, so it keeps too many temporaries live across the loops. The empty for-loops (k=1..3, k<count) are real loop bodies in the target and need a different shape; not yet verified. Next step: restore saved_best, reduce locals (drop i/j/k/n/off/arg3 temporaries) and check whether the frame drops to 0x18 before judging other diffs.\nplain u8[16] / u8[8] struct copies in place of packed attributes, with the m2c loop structure\ncompiles; score 21854 (worse than saved 19953); frame 0x38 vs target 0x18",
-  "by": "claude-haiku-73",
-  "created_at": 1797226208.651546,
-  "score_before": 19953,
-  "score_after": 19953,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:84c710df607a332abe40b4c4c3690592d4ebc6f3c9965ba036057c5c952934f3"
  },
  {
   "function": "func_8009A300",
@@ -10514,5 +10489,30 @@
   "score_before": 11990,
   "score_after": 11990,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:6e36251d54706c4f23289d5d8f4dc945e6e2f54d32d5581e8bffd39882fb319f"
+ },
+ {
+  "function": "func_800A2A3C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on; released to end the session. The saved m2c draft has M2C_FIELD and M2C_UNALIGNED32 macros without definitions in the compile, undeclared D_ globals, and goto-based loops. Recorded note: under -O1 this draft once scored 19752 (not exact). Next step: replace the M2C macros with plain struct field accesses, declare the globals, then compile once.",
+  "by": "claude-haiku-73",
+  "created_at": 1797206530.008335,
+  "score_before": 19953,
+  "score_after": 19953
+ },
+ {
+  "function": "func_800A2A3C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled yet. Read the first 135 target instructions: the prologue copies a 16-byte struct from D_801410E4+0x32C with lwl/lwr unaligned loads into D_80142700 (fields at 0, 4, 8 (u8), 0xC). Then nested do/while loops over D_80142708 and D_8016D184 with a 'loop_N' pattern that m2c emitted as goto; these probably need plain for/while loops. Next step: rewrite the struct copy as memcpy-free field copies with an unaligned-safe read, then compile the prologue section alone to check the loop shape.",
+  "by": "claude-haiku-72",
+  "created_at": 1797220942.2991512,
+  "score_before": 19953,
+  "score_after": 19953
+ },
+ {
+  "function": "func_800A2A3C",
+  "text": "Compiles with plain struct copies: __attribute__((packed)) is rejected by gcc-2.7.2-kmc, so use struct { u8 b[16]; } for the unaligned 16-byte copy. Current candidate (revision 81ee96fdcdb2417b0243) scores 21854, worse than the saved 19953. Its prologue frame is 0x38 vs target 0x18, so it keeps too many temporaries live across the loops. The empty for-loops (k=1..3, k<count) are real loop bodies in the target and need a different shape; not yet verified. Next step: restore saved_best, reduce locals (drop i/j/k/n/off/arg3 temporaries) and check whether the frame drops to 0x18 before judging other diffs.\nplain u8[16] / u8[8] struct copies in place of packed attributes, with the m2c loop structure\ncompiles; score 21854 (worse than saved 19953); frame 0x38 vs target 0x18",
+  "by": "claude-haiku-73",
+  "created_at": 1797226208.651546,
+  "score_before": 19953,
+  "score_after": 19953,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:84c710df607a332abe40b4c4c3690592d4ebc6f3c9965ba036057c5c952934f3"
  }
 ]

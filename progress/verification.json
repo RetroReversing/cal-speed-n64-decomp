@@ -89061,6 +89061,91 @@
    "vram": 2147934388,
    "unit": "code_80069E10",
    "mode": "rom"
+  },
+  "func_800A2A3C": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "bd4c070a71ef58499587cb811fb7490b88dd7c0b"
+   },
+   "symbols_sha256": "a7732c3fd49d63852ae6b04f69c1549ae9ea9ec114300823c1125baecb695b8e",
+   "recorded_at": 1798024648.677732,
+   "attempt_id": 206158455035,
+   "source_sha256": "dd5286f981eea1e74a51217e868819a10bec3cb99dd4073df1fb7740a5da9f36",
+   "header_sha256": "3696d7652fcb16f3c1be0eda7280481006312eced888723a5137599c0afad953",
+   "context_version": 40,
+   "compiler": {
+    "toolchain": "gcc-2.7.2-kmc",
+    "flags": [
+     "-G0",
+     "-mips3",
+     "-mgp32",
+     "-mfp32",
+     "-O2"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "gcc-2.7.2-kmc",
+    "registry_sha256": "4c9219e2e39691732f9af9f01279bf7cf8412b2726422c5d5a88e6586165979c",
+    "install_sha256": "c6bac03886ec74260ab0f44614df86e236f46917e31a7f8acfe28e021e13db98",
+    "executables": {
+     "gcc": "d5040a0455ea435101eb64d23cfc41cd8111c733a6945128d8f25fa6cddac814",
+     "cc1": "8bb09e09f15e44b8fe27c4d232770d999d18c927a07378bfc90f391a5f57ba1f",
+     "as": "4bf2c8fa4d91917186280914f53f3f28c44b49e7507298ed9f22a6e1fbbf0c21"
+    }
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "gcc-2.7.2-kmc",
+     "flags": [
+      "-G0",
+      "-mips3",
+      "-mgp32",
+      "-mfp32",
+      "-O2"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "bd4c070a71ef58499587cb811fb7490b88dd7c0b",
+     "game_code": "NCLE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "effective_command": [
+     "/Users/a/Library/Application Support/decompnet/toolchains/gcc-2.7.2-kmc/gcc",
+     "-B/Users/a/Library/Application Support/decompnet/toolchains/gcc-2.7.2-kmc/",
+     "-c",
+     "-G0",
+     "-mips3",
+     "-mgp32",
+     "-mfp32",
+     "-O2",
+     "-I{include}",
+     "{src}",
+     "-o",
+     "{obj}"
+    ],
+    "language": "c",
+    "context_unit": "",
+    "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
+    "context_sha256": "3696d7652fcb16f3c1be0eda7280481006312eced888723a5137599c0afad953"
+   },
+   "target_sha256": "cc15f3e650b864c4627b3f967c3fee36cae30fec28a30f0687a79e2741a5341a",
+   "relocations_sha256": "c5d86b1238448516298eb0804fb4109c4956a837aa4c268504bcde2660f2cf45",
+   "vram": 2148149820,
+   "unit": "code_80086C40_06C08C",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -90322,7 +90407,8 @@
   "3eada6d78081dab29600ad6de384aa21113de7468b9708b9585121b3bfbd2352": "typedef struct {\n    s32 unk0;\n    s16 unk4;\n} Unk80092494;\n\nextern f32 gEffectBlinkStart;\nextern u16 gEffectBlinkSavedMode;\nextern f32 gGameTime;\nextern f32 gEffectBlinkLevel;\nextern Unk80092494 *effectGroupSets[24];\n\nf32 randomFloat(f32 range);\n\n/* Random effect-group blink: when idle, a 5% chance per frame starts a blink that hides every effect group (unk4 = -1); after 0.2 s it restores the saved mode and sets gEffectBlinkLevel to 0.5, otherwise the level is 0.7 during the blink. */ void updateEffectGroupBlink(void) {\n    s32 i;\n    f32 elapsed;\n\n    if (gEffectBlinkStart < 0.0f) {\n        if (randomFloat(1.0f) > 0.95f) {\n            gEffectBlinkStart = gGameTime;\n            gEffectBlinkSavedMode = effectGroupSets[0]->unk4;\n            for (i = 0; i < 24; i++) {\n                effectGroupSets[i]->unk4 = -1;\n            }\n        }\n    } else {\n        elapsed = gGameTime - gEffectBlinkStart;\n        if ((elapsed > 0.2f) | (elapsed < 0.0f)) {\n            gEffectBlinkStart = -1.0f;\n            for (i = 0; i < 24; i++) {\n                effectGroupSets[i]->unk4 = gEffectBlinkSavedMode;\n            }\n            gEffectBlinkLevel = 0.5f;\n        } else {\n            gEffectBlinkLevel = 0.7f;\n        }\n    }\n}\n",
   "a4d63b19c967bddbb333d114120d09547f1a24c05578fbefde2970d58ba24834": "void refreshActorDisplay(void *);\nextern s32 D_800AD578;\ntypedef struct { u8 pad0[0xE]; s16 unkE; u8 pad10[0x1C]; u32 state; } Obj800AAF30;\n/* Actor state handler: in state 0x10 sets the actor's +0xE offset from D_800AD578, then refreshes its display entry. */\ns32 actorStateDisplayHandler(Obj800AAF30 *actor) {\n    switch (actor->state) {\n    case 0x10:\n        actor->unkE = (s32) (D_800AD578 * 0.32f) + 0xC;\n        break;\n    case 0x20:\n        break;\n    case 0x40:\n        break;\n    }\n    refreshActorDisplay(actor);\n    return 1;\n}",
   "0553a81808f63efd47359ec69bd497ad464dcdea26c72b5be09ab70387e9481d": "u8 setActorFlagAndRefresh(void *, s32);\nvoid refreshActorDisplay(void *);\nextern s8 D_80020AC0[];\n\ns32 func_8006E034(void *arg0) {\n    if (setActorFlagAndRefresh(arg0, D_80020AC0[0xA] < 5)) {\n        return 1;\n    }\n    if (*(s32 *)((s8 *)arg0 + 0x2C) & 0xF0) {\n        *(s32 *)((s8 *)arg0 + 0x2C) &= 0xF;\n        *(s16 *)((s8 *)arg0 + 0xE) = 0xA0 - (*(s16 *)((s8 *)arg0 + 0x14) / 2);\n        refreshActorDisplay(arg0);\n    }\n    return 1;\n}\n",
-  "90a2d391c029c6ddc7cc19e06a1928d6c6f444b41c7c48b56c193239e31dbff3": "u8 setActorFlagAndRefresh(void *, s32);\nvoid refreshActorDisplay(void *);\nextern s8 D_80020AC0[];\nextern s32 D_800E2B78;\nextern s32 D_800E2B7C;\nextern u8 D_800E2B9C;\n\ns32 func_8006E0B4(void *arg0) {\n    s32 flags;\n\n    if (setActorFlagAndRefresh(arg0, D_80020AC0[0xA] < 5)) {\n        return 1;\n    }\n    switch (*(u32 *)((s8 *)arg0 + 0x2C) & 0xF) {\n    case 1:\n    case 2:\n        if (*(s32 *)((s8 *)arg0 + 0x2C) & 0xF0) {\n            *(s16 *)((s8 *)arg0 + 0xE) = ((*(s32 *)((s8 *)arg0 + 0x2C) & 0xF) == 1 ? 0x82 : 0xBE) - (*(s16 *)((s8 *)arg0 + 0x14) / 2);\n            *(s16 *)((s8 *)arg0 + 0x1C) = 0;\n            *(s16 *)((s8 *)arg0 + 0x20) = 0;\n            *(s16 *)((s8 *)arg0 + 0x1E) = (*(s16 *)((s8 *)arg0 + 0x16) >> 1) - 1;\n            *(s16 *)((s8 *)arg0 + 0x22) = *(s16 *)((s8 *)arg0 + 0x14) - 1;\n            *(s32 *)((s8 *)arg0 + 0x2C) &= 0xF;\n            refreshActorDisplay(arg0);\n            D_800E2B78 = 0x10;\n            D_800E2B7C = 1;\n        }\n        if ((*(s32 *)((s8 *)arg0 + 0x2C) & 0xF) == D_800E2B9C + 1) {\n            if (*(s8 *)((s8 *)arg0 + 0x1A) != 0) {\n                setActorFlagAndRefresh(arg0, 0);\n                *(u8 *)((s8 *)arg0 + 0x18) = 0xFF;\n                D_800E2B78 = 0x10;\n                D_800E2B7C = 1;\n            } else {\n                *(u8 *)((s8 *)arg0 + 0x18) = D_800E2B78 * 8 + 0x7F;\n                D_800E2B78 += D_800E2B7C;\n                if (D_800E2B78 > 0x10) {\n                    D_800E2B78 = 0x10;\n                    D_800E2B7C = -1;\n                } else if (D_800E2B78 < 0) {\n                    D_800E2B78 = 0;\n                    D_800E2B7C = 1;\n                }\n            }\n            refreshActorDisplay(arg0);\n        } else {\n            setActorFlagAndRefresh(arg0, 1);\n        }\n        return 1;\n    }\n    flags = *(s32 *)((s8 *)arg0 + 0x2C);\n    if (flags & 0xF0) {\n        s16 x = ((flags & 0xF) == 9 ? 0x82 : 0xBE) - (*(s16 *)((s8 *)arg0 + 0x14) / 2);\n        *(s16 *)((s8 *)arg0 + 0xE) = x;\n        *(s16 *)((s8 *)arg0 + 0x20) = 0;\n        *(s16 *)((s8 *)arg0 + 0x1C) = *(s16 *)((s8 *)arg0 + 0x16) >> 1;\n        *(s16 *)((s8 *)arg0 + 0x1E) = *(s16 *)((s8 *)arg0 + 0x16) - 1;\n        *(s16 *)((s8 *)arg0 + 0x22) = *(s16 *)((s8 *)arg0 + 0x14) - 1;\n        *(s32 *)((s8 *)arg0 + 0x2C) &= 0xF;\n        refreshActorDisplay(arg0);\n    }\n    return 1;\n}\n"
+  "90a2d391c029c6ddc7cc19e06a1928d6c6f444b41c7c48b56c193239e31dbff3": "u8 setActorFlagAndRefresh(void *, s32);\nvoid refreshActorDisplay(void *);\nextern s8 D_80020AC0[];\nextern s32 D_800E2B78;\nextern s32 D_800E2B7C;\nextern u8 D_800E2B9C;\n\ns32 func_8006E0B4(void *arg0) {\n    s32 flags;\n\n    if (setActorFlagAndRefresh(arg0, D_80020AC0[0xA] < 5)) {\n        return 1;\n    }\n    switch (*(u32 *)((s8 *)arg0 + 0x2C) & 0xF) {\n    case 1:\n    case 2:\n        if (*(s32 *)((s8 *)arg0 + 0x2C) & 0xF0) {\n            *(s16 *)((s8 *)arg0 + 0xE) = ((*(s32 *)((s8 *)arg0 + 0x2C) & 0xF) == 1 ? 0x82 : 0xBE) - (*(s16 *)((s8 *)arg0 + 0x14) / 2);\n            *(s16 *)((s8 *)arg0 + 0x1C) = 0;\n            *(s16 *)((s8 *)arg0 + 0x20) = 0;\n            *(s16 *)((s8 *)arg0 + 0x1E) = (*(s16 *)((s8 *)arg0 + 0x16) >> 1) - 1;\n            *(s16 *)((s8 *)arg0 + 0x22) = *(s16 *)((s8 *)arg0 + 0x14) - 1;\n            *(s32 *)((s8 *)arg0 + 0x2C) &= 0xF;\n            refreshActorDisplay(arg0);\n            D_800E2B78 = 0x10;\n            D_800E2B7C = 1;\n        }\n        if ((*(s32 *)((s8 *)arg0 + 0x2C) & 0xF) == D_800E2B9C + 1) {\n            if (*(s8 *)((s8 *)arg0 + 0x1A) != 0) {\n                setActorFlagAndRefresh(arg0, 0);\n                *(u8 *)((s8 *)arg0 + 0x18) = 0xFF;\n                D_800E2B78 = 0x10;\n                D_800E2B7C = 1;\n            } else {\n                *(u8 *)((s8 *)arg0 + 0x18) = D_800E2B78 * 8 + 0x7F;\n                D_800E2B78 += D_800E2B7C;\n                if (D_800E2B78 > 0x10) {\n                    D_800E2B78 = 0x10;\n                    D_800E2B7C = -1;\n                } else if (D_800E2B78 < 0) {\n                    D_800E2B78 = 0;\n                    D_800E2B7C = 1;\n                }\n            }\n            refreshActorDisplay(arg0);\n        } else {\n            setActorFlagAndRefresh(arg0, 1);\n        }\n        return 1;\n    }\n    flags = *(s32 *)((s8 *)arg0 + 0x2C);\n    if (flags & 0xF0) {\n        s16 x = ((flags & 0xF) == 9 ? 0x82 : 0xBE) - (*(s16 *)((s8 *)arg0 + 0x14) / 2);\n        *(s16 *)((s8 *)arg0 + 0xE) = x;\n        *(s16 *)((s8 *)arg0 + 0x20) = 0;\n        *(s16 *)((s8 *)arg0 + 0x1C) = *(s16 *)((s8 *)arg0 + 0x16) >> 1;\n        *(s16 *)((s8 *)arg0 + 0x1E) = *(s16 *)((s8 *)arg0 + 0x16) - 1;\n        *(s16 *)((s8 *)arg0 + 0x22) = *(s16 *)((s8 *)arg0 + 0x14) - 1;\n        *(s32 *)((s8 *)arg0 + 0x2C) &= 0xF;\n        refreshActorDisplay(arg0);\n    }\n    return 1;\n}\n",
+  "dd5286f981eea1e74a51217e868819a10bec3cb99dd4073df1fb7740a5da9f36": "typedef struct {\n    u16 pointCount;\n    s16 *rawPoints;\n    u8 slotCount;\n    void *slots;\n} TrackHeader;\n\ntypedef struct {\n    u8 pad0[0xA];\n    u16 count;\n    s16 *verts;\n} TrackSlot;\n\ntypedef struct {\n    u16 count;\n    void *points;\n} TrackPath;\n\nvoid *memcpy(void *, const void *, u32);\nvoid buildSegmentLinks(s16 mode);\nvoid updateTrackSlots(void);\nvoid computeVertexBounds(void);\nvoid func_800A2504(void);\n\nextern char *D_801410E4;\nextern TrackSlot *D_801410D4;\nextern TrackHeader gTrackPointCount;\nextern u16 gBoundsVertCount;\nextern s16 *gBoundsVerts;\nextern TrackPath gTrackPathHeaders[4];\nextern s16 D_800EC8FC[4];\nextern void *D_80141DE0[4];\nextern TrackPath D_800EC908[2];\nextern s16 D_800F8E00[2];\nextern void *D_8012B7A8[2];\n\nvoid func_800A2A3C(void) {\n    char *p;\n    s16 i;\n    s16 j;\n    s16 k;\n\n    p = D_801410E4 + 0x32C;\n    memcpy(&gTrackPointCount, p, sizeof(TrackHeader));\n    p += sizeof(TrackHeader);\n    D_801410D4 = (TrackSlot *) p;\n    p += gTrackPointCount.slotCount * sizeof(TrackSlot);\n    for (j = 0; j < gTrackPointCount.slotCount; j++) {\n    }\n    memcpy(&gBoundsVertCount, p, sizeof(gBoundsVertCount));\n    p += sizeof(gBoundsVertCount);\n    gBoundsVerts = (s16 *) p;\n    p += gTrackPointCount.pointCount * 6;\n    for (j = 0; j < gBoundsVertCount; j++) {\n        for (k = 0; k < 3; k++) {\n        }\n    }\n    gTrackPointCount.rawPoints = gBoundsVerts;\n    if (gTrackPointCount.slotCount != 0) {\n        gTrackPointCount.slots = D_801410D4;\n    } else {\n        D_801410D4 = NULL;\n        gTrackPointCount.slots = NULL;\n    }\n    for (j = 0; j < gTrackPointCount.slotCount; j++) {\n        D_801410D4[j].verts = (s16 *) p;\n        p += D_801410D4[j].count * 6;\n    }\n    for (i = 0; i < 4; i++) {\n        memcpy(&gTrackPathHeaders[i], p, sizeof(TrackPath));\n        p += sizeof(TrackPath);\n        D_800EC8FC[i] = gTrackPathHeaders[i].count;\n        D_80141DE0[i] = p;\n        gTrackPathHeaders[i].points = p;\n        p += gTrackPathHeaders[i].count * 8;\n        for (j = 0; j < gTrackPathHeaders[i].count; j++) {\n            for (k = 0; k < 3; k++) {\n            }\n        }\n    }\n    for (i = 0; i < 2; i++) {\n        memcpy(&D_800EC908[i], p, sizeof(TrackPath));\n        p += sizeof(TrackPath);\n        D_800F8E00[i] = D_800EC908[i].count;\n        D_8012B7A8[i] = p;\n        D_800EC908[i].points = p;\n        p += D_800EC908[i].count * 6;\n        for (j = 0; j < D_800EC908[i].count; j++) {\n            for (k = 0; k < 3; k++) {\n            }\n        }\n    }\n    buildSegmentLinks(-1);\n    updateTrackSlots();\n    computeVertexBounds();\n    func_800A2504();\n}\n"
  },
  "headers": {
   "b98ab7828f411fd1dc952a2856af3365d27c431f0e9d579e2ba996ed1e87ec37": "/* context.h for CAL SPEED: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n",
