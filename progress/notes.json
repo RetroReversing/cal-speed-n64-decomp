@@ -7815,14 +7815,6 @@
   "score_after": 25343
  },
  {
-  "function": "func_80088ABC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on: releasing unstarted to end this session. Saved draft (revision ce1fc8d4e25f23663708) is a raw m2c draft with many undeclared temporaries (for example temp_v1_4, temp_a0_3, temp_v0_9, var_a1_7, var_a1_5) and a large goto/label structure; it needs declarations fixed before any compile. Next step: declare the missing variables, then compile_and_diff for a baseline.",
-  "by": "claude-haiku-72",
-  "created_at": 1797215653.999969,
-  "score_before": 32738,
-  "score_after": 32738
- },
- {
   "function": "func_800D00A8",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on: released unstarted to end this session. The saved draft (revision 487b3dd2fc63f30894e6) has undeclared globals (D_80134870, D_800EC504, D_801531B0, D_800F9778, D_8001FF68, D_800F977A, D_800F977C, D_800F977E), so it fails to compile. Next step: declare those symbols, then compile_and_diff for a baseline.",
   "by": "claude-haiku-72",
@@ -8526,15 +8518,6 @@
   "score_before": 20,
   "score_after": 20,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:11e0980aa6af10d0cdb524e46e5b065eec2a02d59d224d444664c59f40234119"
- },
- {
-  "function": "func_80088ABC",
-  "text": "Declared the draft's temporaries and compiled once. The first pass dropped the draft's goto/label control flow and the case 1-4 bodies, so this candidate is a stub (275 of 904 target instructions, score 70923). Not a fair test of the draft.\nCompiles. Linker reports data mismatch at D_800D70C8 and D_800D70E0 (the jump-table entries differ from the ROM), so the switch's case set or table order must be rebuilt, not just the arithmetic.",
-  "by": "claude-haiku-73",
-  "created_at": 1797225524.283402,
-  "score_before": 40153,
-  "score_after": 40153,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:ef4834446d77564e703752d754267f1a1e7f3023a0501cc2de33b58627a59f60"
  },
  {
   "function": "func_800D00A8",
@@ -10531,5 +10514,22 @@
   "score_before": 74553,
   "score_after": 69183,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:5f7193053bad12519f48d9505c908b83707458023871a628e6c42b862e83da88"
+ },
+ {
+  "function": "func_80088ABC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on: releasing unstarted to end this session. Saved draft (revision ce1fc8d4e25f23663708) is a raw m2c draft with many undeclared temporaries (for example temp_v1_4, temp_a0_3, temp_v0_9, var_a1_7, var_a1_5) and a large goto/label structure; it needs declarations fixed before any compile. Next step: declare the missing variables, then compile_and_diff for a baseline.",
+  "by": "claude-haiku-72",
+  "created_at": 1797215653.999969,
+  "score_before": 32738,
+  "score_after": 32738
+ },
+ {
+  "function": "func_80088ABC",
+  "text": "Declared the draft's temporaries and compiled once. The first pass dropped the draft's goto/label control flow and the case 1-4 bodies, so this candidate is a stub (275 of 904 target instructions, score 70923). Not a fair test of the draft.\nCompiles. Linker reports data mismatch at D_800D70C8 and D_800D70E0 (the jump-table entries differ from the ROM), so the switch's case set or table order must be rebuilt, not just the arithmetic.",
+  "by": "claude-haiku-73",
+  "created_at": 1797225524.283402,
+  "score_before": 40153,
+  "score_after": 40153,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:ef4834446d77564e703752d754267f1a1e7f3023a0501cc2de33b58627a59f60"
  }
 ]

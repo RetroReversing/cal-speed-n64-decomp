@@ -835,6 +835,19 @@
    "timeout": 20,
    "function": "vsprintfCore",
    "vram": 2147488960
+  },
+  "336140:2148043452": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "function": "func_80088ABC",
+   "vram": 2148043452
   }
  },
  "instructions": "",
@@ -893,7 +906,8 @@
   "code_80086C40_071528": "common_code_80086C40_071528.h",
   "code_800B5150": "common_code_800B5150.h",
   "code_800CD8E4": "common_code_800CD8E4.h",
-  "code_80001410": "common_code_80001410.h"
+  "code_80001410": "common_code_80001410.h",
+  "code_80086C40_05210C": "common_code_80086C40_05210C.h"
  },
  "functions": {
   "main": {
@@ -4488,8 +4502,8 @@
   },
   "func_80088ABC": {
    "vram": 2148043452,
-   "best_score": 31398,
-   "best_by": "restored"
+   "matched_by": "manual-8ed1a73fed53489a",
+   "readable": false
   },
   "func_800898DC": {
    "vram": 2148047068,
