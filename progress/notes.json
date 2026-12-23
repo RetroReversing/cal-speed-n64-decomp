@@ -7815,15 +7815,6 @@
   "score_after": 35888
  },
  {
-  "function": "func_800AA124",
-  "text": "Stalled at score 24757 (60.5%, saved best now revision 47b153d90df33263b721; was 25087). Removing the MULT_HI line was accepted. Local repair families (loop_counter_reassign, merge_integer_lifetimes, callee_parameter_width, signedness) gave no improvement. Open problems: frame is 0x50 vs target 0x70 (saved registers sit at the wrong offsets); the call to func_8005FC4C has an extra third argument in the draft (`temp_a2`), which the 2-arg prototype rejects; the `void **` pointer walk (var_s0_4, var_s2_2, stride 0x30) and the `%` by 21 (`x - ((hi>>2) - (x>>31))*21`, i.e. plain `x % 21`) are untested as a replacement. Draft's `*var_s0_4 * (s32)7` is invalid on void*.",
-  "by": "claude-haiku-72",
-  "created_at": 1797214344.320696,
-  "score_before": 25087,
-  "score_after": 24757,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:a3fe46321d2a31027dd125dd9b104af4acfb6025650bf0a4760469d734387069"
- },
- {
   "function": "func_8005D1C8",
   "text": "[Released without compiling it once; notes not checked by a compile.] Stalled, not matched. Under the function's own profile the best is 16902. try_compiler with -O1 -fschedule-insns -fschedule-insns2 gives 14499 (78.5%), still not a match. The largest structural gap is the frame: target `addiu $sp,-0x120` with spills at 0xf4-0x11c, versus candidate -0xb8. The target's locals are laid out in a larger region, so the local array/struct declarations (sp18, spAC/sp78, spB4 region) are likely too small or in the wrong order. Register allocation (move $s4/$s2 vs $v1) follows from that. Also: the loop over four controller slots (`slti ... 4` / `bnez` back-edge) is the loop shape to match first.",
   "by": "claude-haiku-72",
@@ -10531,5 +10522,14 @@
   "score_before": 29364,
   "score_after": 23803,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:177d9433a56e0c3f025b753ab2fbda823f4c3bdb133f6094a748447f8da43ef5"
+ },
+ {
+  "function": "func_800AA124",
+  "text": "Stalled at score 24757 (60.5%, saved best now revision 47b153d90df33263b721; was 25087). Removing the MULT_HI line was accepted. Local repair families (loop_counter_reassign, merge_integer_lifetimes, callee_parameter_width, signedness) gave no improvement. Open problems: frame is 0x50 vs target 0x70 (saved registers sit at the wrong offsets); the call to func_8005FC4C has an extra third argument in the draft (`temp_a2`), which the 2-arg prototype rejects; the `void **` pointer walk (var_s0_4, var_s2_2, stride 0x30) and the `%` by 21 (`x - ((hi>>2) - (x>>31))*21`, i.e. plain `x % 21`) are untested as a replacement. Draft's `*var_s0_4 * (s32)7` is invalid on void*.",
+  "by": "claude-haiku-72",
+  "created_at": 1797214344.320696,
+  "score_before": 25087,
+  "score_after": 24757,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:a3fe46321d2a31027dd125dd9b104af4acfb6025650bf0a4760469d734387069"
  }
 ]
