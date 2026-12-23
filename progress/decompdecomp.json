@@ -1,7 +1,7 @@
 {
  "format": 3,
- "saved_at": 1798039104.380947,
- "revision": 3281,
+ "saved_at": 1798039954.277995,
+ "revision": 3285,
  "title": "CAL SPEED",
  "platform": "n64",
  "game": {
@@ -965,6 +965,19 @@
    "timeout": 20,
    "function": "func_800835D4",
    "vram": 2148021716
+  },
+  "272824:2147980136": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "function": "func_80079368",
+   "vram": 2147980136
   }
  },
  "instructions": "",
@@ -1029,7 +1042,8 @@
   "code_80086C40_0647F4": "common_code_80086C40_0647F4.h",
   "code_80086C40_075210": "common_code_80086C40_075210.h",
   "code_800C4D68_0952BC": "common_code_800C4D68_0952BC.h",
-  "code_8007AE1C_04C600": "common_code_8007AE1C_04C600.h"
+  "code_8007AE1C_04C600": "common_code_8007AE1C_04C600.h",
+  "code_80078860": "common_code_80078860.h"
  },
  "functions": {
   "main": {
@@ -4259,8 +4273,8 @@
   },
   "func_80079368": {
    "vram": 2147980136,
-   "best_score": 146536,
-   "best_by": "autopilot"
+   "matched_by": "manual-82a67cf72f4649eb",
+   "readable": false
   },
   "updateProximityScale": {
    "vram": 2147986972,

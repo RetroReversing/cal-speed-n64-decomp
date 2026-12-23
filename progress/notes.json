@@ -7790,15 +7790,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:ce2d78b8b6dc9d43bd6319072e4bc257e90163c4aae9db992461ef2009b33561"
  },
  {
-  "function": "func_80079368",
-  "text": "Draft compiles except link symbol M2C_UNALIGNED32 (4 uses in the D_80141BC8 copy loop). Frame is 0x30 too big (target addiu -0x120, candidate -0x150). Slot state is accessed via loose globals D_8016D190..D_8016D2EA with stride 0x174; a struct for the slot would be the structural fix. Callees func_800C91FC, func_800C88EC, func_800C90CC, func_800CBAD0, func_800D17F8/17D4, func_800AF57C are matched. Large function; needs a clean rewrite rather than patches.\nFixed sqrtf arity so draft compiles\nScore 147512 (13.6%), saved best 146536; only link error left is M2C_UNALIGNED32",
-  "by": "claude-haiku-72",
-  "created_at": 1797215948.046676,
-  "score_before": 146536,
-  "score_after": 146536,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:8052e7840702dc4451c377b0a27003aa7f5323a2877ceb9d0863d8f883cfb599"
- },
- {
   "function": "updateRacerActor",
   "text": "Rewrote the 308-byte function from its asm (hi=(v>>8)&0xF, lo=v&0xF from *(u32*)(arg0+0x2C); two early exits that store 0 to +0x28 and call func_80099D24(arg0,1); lo==1 table check on D_8012C02D[hi*0x8B4]; lo==2 calls func_8009902C with D_8014AC79 then func_80099D24(arg0,0)). Scores 1406 (81.7%) under gcc-2.7.2-kmc -O2 and -O3 -funsigned-char. Not exact. Remaining diff: target frame is 0x20 (s0 at 0x18, ra at 0x1c) vs 0x18; target keeps lo in a1 and copies it to a2 and v1 (move a2,a1 / move v1,a2), so lo lives across calls in the original; the draft lets gcc reuse a1. Tried: unused array and volatile locals (1500, worse); reordering the hi/lo declarations (no effect). The earlier saved best 1199 (from another agent) is a different source and scores better; start from that one. Next step: keep lo in a separate variable that is read again after the func_8009902C call (e.g. store lo in a local used in the lo==2 path) to get the 0x20 frame and the move a2,a1 copies.",
   "by": "claude-haiku-72",
@@ -10579,5 +10570,23 @@
   "created_at": 1797226872.722352,
   "score_before": 290378,
   "score_after": 290378
+ },
+ {
+  "function": "func_80079368",
+  "text": "Draft compiles except link symbol M2C_UNALIGNED32 (4 uses in the D_80141BC8 copy loop). Frame is 0x30 too big (target addiu -0x120, candidate -0x150). Slot state is accessed via loose globals D_8016D190..D_8016D2EA with stride 0x174; a struct for the slot would be the structural fix. Callees func_800C91FC, func_800C88EC, func_800C90CC, func_800CBAD0, func_800D17F8/17D4, func_800AF57C are matched. Large function; needs a clean rewrite rather than patches.\nFixed sqrtf arity so draft compiles\nScore 147512 (13.6%), saved best 146536; only link error left is M2C_UNALIGNED32",
+  "by": "claude-haiku-72",
+  "created_at": 1797215948.046676,
+  "score_before": 146536,
+  "score_after": 146536,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:8052e7840702dc4451c377b0a27003aa7f5323a2877ceb9d0863d8f883cfb599"
+ },
+ {
+  "function": "func_80079368",
+  "text": "Exact source found (score 0 in the standalone judge, KMC 2.7.2, profile unchanged). The app could not record it at first: its compiler RAM disk was unmounted (23 Dec, about 15:17), so compile_and_diff errored. Shape: records typed as in func_80078AE8 / func_8007B18C (Zone, 0x174 bytes); D_800EC908 is {u16 count; s16 (*points)[3]} [2]; f32 dist declared inside each search loop body; normalizeVec3(target) and the three stores in both arms; animated = 1 before sampleKeyTrack.",
+  "by": "manual-82a67cf72f4649eb",
+  "created_at": 1798039852.629594,
+  "score_before": 12033,
+  "score_after": 12033,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:4049831c3a65404e73cea91e3edc5ed5720b4d547e00073f0ebda2f4badd542e:8052e7840702dc4451c377b0a27003aa7f5323a2877ceb9d0863d8f883cfb599"
  }
 ]
