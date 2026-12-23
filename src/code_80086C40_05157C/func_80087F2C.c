@@ -50,7 +50,7 @@ extern char D_800D7008[];
 extern char D_800D7020[];
 extern char D_800D7038[];
 extern char D_800D7058[];
-extern s32 D_800E4440;
+extern s32 gRewardAnimFrame;
 extern s32 D_800E4444;
 extern s32 D_800E4448;
 extern s32 D_800E444C[3];
@@ -62,7 +62,7 @@ extern f32 D_800E44B8[];
 extern f32 D_800E4530[];
 extern s32 D_800E4554;
 
-s32 func_80087F2C(s32 arg0) {
+/* Reward screen: on first call spawns the reward's 3D props and label, then animates them each frame and returns 1 when the player confirms. */ s32 func_80087F2C(s32 rewardId) {
     f32 pos[3];
     s32 name[6];
     char text[40];
@@ -76,7 +76,7 @@ s32 func_80087F2C(s32 arg0) {
     if (D_8008A8C8 == 0) {
         setMenuSlotsForState(0x3E6);
         setVertexAnimPlaying(0);
-        D_800E4440 = 0;
+        gRewardAnimFrame = 0;
         D_8008A8C8 = 1;
     }
     if (D_8008A8CC == 0) {
@@ -161,7 +161,7 @@ s32 func_80087F2C(s32 arg0) {
         copyMatrix3x3(gIdentityBasis, D_800E4530);
         rotateMatrixZ(1.5707964f, D_800E4530);
         rotateMatrixY(0.7853982f, D_800E4530);
-        switch (arg0) {
+        switch (rewardId) {
         case 7:
             __builtin_memcpy(name, D_800D6A64, 15);
             scaleMatrix3x3(D_800E4530, D_800E4530, 5.02f);
@@ -189,7 +189,7 @@ s32 func_80087F2C(s32 arg0) {
         setObjectPosAndGetMatrix(D_800E4464, pos, D_800E4530);
         D_8008A8CC = 1;
     }
-    switch (arg0) {
+    switch (rewardId) {
     case 7:
         sprintfFormat(text, D_800D6FEC);
         break;
@@ -209,7 +209,7 @@ s32 func_80087F2C(s32 arg0) {
     setActiveEntryIndex(2);
     loadColorRow(0x13);
     applyValueByMode(getCenteredTextX(text, 0xA0), 0xD2, text);
-    if (D_800E4440 >= 10 && D_800E4440 < 60) {
+    if (gRewardAnimFrame >= 10 && gRewardAnimFrame < 60) {
         calcObjectWorldPos(pos, D_800E4458);
         pos[0] -= 1.0f;
         setObjectPosAndGetMatrix(D_800E4458, pos, NULL);
@@ -219,7 +219,7 @@ s32 func_80087F2C(s32 arg0) {
         setObjectPosAndGetMatrix(D_800E444C[1], NULL, D_800E4490);
         setObjectPosAndGetMatrix(D_800E444C[2], NULL, D_800E4490);
     }
-    if (D_800E4440 >= 70 && D_800E4440 < 90) {
+    if (gRewardAnimFrame >= 70 && gRewardAnimFrame < 90) {
         calcObjectWorldPos(pos, D_800E4448);
         pos[1] -= 1.0f;
         setObjectPosAndGetMatrix(D_800E4448, pos, NULL);
@@ -229,7 +229,7 @@ s32 func_80087F2C(s32 arg0) {
         setObjectPosAndGetMatrix(D_800E444C[1], NULL, D_800E4490);
         setObjectPosAndGetMatrix(D_800E444C[2], NULL, D_800E4490);
     }
-    if (D_800E4440 >= 90 && D_800E4440 < 180) {
+    if (gRewardAnimFrame >= 90 && gRewardAnimFrame < 180) {
         rotateMatrixY(-0.034906585f, D_800E44B8);
         setObjectPosAndGetMatrix(D_800E4448, NULL, D_800E44B8);
         rotateMatrixY(-0.06981317f, D_800E4468);
@@ -238,8 +238,8 @@ s32 func_80087F2C(s32 arg0) {
         setObjectPosAndGetMatrix(D_800E444C[1], NULL, D_800E4490);
         setObjectPosAndGetMatrix(D_800E444C[2], NULL, D_800E4490);
     }
-    if (D_800E4440 < 181) {
-        D_800E4440++;
+    if (gRewardAnimFrame < 181) {
+        gRewardAnimFrame++;
     }
     rotateVectorPair(0.034906585f, D_800E4530);
     setObjectPosAndGetMatrix(D_800E4464, NULL, D_800E4530);

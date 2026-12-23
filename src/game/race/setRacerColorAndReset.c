@@ -9,7 +9,7 @@ extern u8 D_8014FD7C[][7];
 extern u8 D_8014FD7D[][7];
 extern u8 gSlotKindTable[][7];
 extern s16 gRacerSlotCount;
-extern u8 gPlayerTintFades;
+extern u8 gPlayerInputs;
 
 /* Sets the racer color selection (arg wraps to 0 past 15 when it is cycled) and resets the 8 racer slots. */
 void setRacerColorAndReset(s32 arg0) {
@@ -34,6 +34,6 @@ void setRacerColorAndReset(s32 arg0) {
         gRacerSlotEntries[slot][0] = gColorIndex;
     }
     D_8013482D = 2;
-    gGroupRacerIndex = gPlayerTintFades;
+    gGroupRacerIndex = gPlayerInputs;
 }
 

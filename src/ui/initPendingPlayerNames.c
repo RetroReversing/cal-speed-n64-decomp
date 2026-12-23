@@ -8,7 +8,7 @@ typedef struct {
 
 u8 *copyString(u8 *dst, u8 *src);
 extern u8 D_800954D1;
-extern struct { Rec *p; } gColorLookupTable;
+extern struct { Rec *p; } gSaveSlots;
 extern u8 screenMode;
 extern struct { Rec *p; } gLookupTableB;
 extern u8 gNamePlayer1[];
@@ -23,10 +23,10 @@ extern s16 gPendingSaveSlots[];
     Rec *recs;
 
     if (confirm != 0) {
-        gColorLookupTable.p = &gPendingSaveRecData[D_800954D1];
+        gSaveSlots.p = &gPendingSaveRecData[D_800954D1];
         gPendingSaveSlots[D_800954D1] = -1;
-        copyString(gNamePlayer1, gColorLookupTable.p->name);
-        gPendingSaveRecData[D_800954D1] = *gColorLookupTable.p;
+        copyString(gNamePlayer1, gSaveSlots.p->name);
+        gPendingSaveRecData[D_800954D1] = *gSaveSlots.p;
         recs = gPendingSaveRecData;
         if (playerCount == 2) {
             gLookupTableB.p = &recs[screenMode];

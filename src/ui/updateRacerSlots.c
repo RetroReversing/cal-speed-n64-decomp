@@ -4,7 +4,7 @@ f32 randomFloat(f32);
 void updateRacerTransform(void *);
 void syncSlotPositions(void);
 extern f32 gSlotShuffleTime[];
-extern u8 gPlayerTintFades[];
+extern u8 gPlayerInputs[];
 extern u8 gRacerRecords[];
 extern s16 gAnimGroupCount;
 extern f32 gGameTime;
@@ -17,7 +17,7 @@ extern u8 gSplitTimingOff;
     f32 elapsed;
 
     for (racerIndex = 0; racerIndex < gAnimGroupCount; racerIndex++) {
-        slotEntry = gPlayerTintFades + racerIndex * 0x30;
+        slotEntry = gPlayerInputs + racerIndex * 0x30;
         racerRec = gRacerRecords + racerIndex * 0x2C8;
         if (gSplitTimingOff == 0) {
             if (*(u16 *)(slotEntry + 2) & *(s16 *)(slotEntry + 0x16)) {

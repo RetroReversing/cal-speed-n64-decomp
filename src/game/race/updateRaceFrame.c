@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80079368(f32);                         /* extern */
+M2C_UNK updateRacerColorZones(f32);                         /* extern */
 M2C_UNK updateAllRacerFrames(f32);                         /* extern */
 M2C_UNK updateEmptySlotBatch(f32);                         /* extern */
 M2C_UNK updateRacerSpeeds();                            /* extern */
@@ -41,7 +41,7 @@ extern s32 gPlayMode;
         updateRacerSpeeds();
         updateRacerEffects(gRaceTime);
         if (gColorZonesActive != 0) {
-            func_80079368(frameTime);
+            updateRacerColorZones(frameTime);
         }
         updateAllRacerFrames(gRaceTime);
         updateEmptySlotBatch(gRaceTime);

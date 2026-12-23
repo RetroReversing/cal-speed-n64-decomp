@@ -110,7 +110,7 @@ extern volatile s16 gRacerSlotCount;
 extern s16 gSlotBatchStep;
 extern s8 gSceneSlotCount;
 extern u8 D_8016D924;
-extern LeadRow gPlayerTintFades[];
+extern LeadRow gPlayerInputs[];
 
 /* Resets every racer state and record for the new race, then marks the active
  * slots and copies their model, lead and track data into them. Slots past the
@@ -155,7 +155,7 @@ void func_8009EB44(void) {
             rec->b101 = D_8014FD7C[i][0];
             state->kind = gSlotKindTable[i][0] < 8 ? 1 : 2;
             if (state->kind == 2) {
-                rec->lead = &gPlayerTintFades[i];
+                rec->lead = &gPlayerInputs[i];
             }
             if (state->empty) {
                 state->b842 = D_8014FD79[i][0];
@@ -170,7 +170,7 @@ void func_8009EB44(void) {
                 state->b842 = rec->lead->info->w14 & 0x1F;
                 state->b843 = D_8014FD7A[i][0];
                 state->b844 = D_8014FD7B[i][0];
-                voice = rec->b2B8 != (s16) gPlayerTintFades[0].b0;
+                voice = rec->b2B8 != (s16) gPlayerInputs[0].b0;
                 gVoiceStates[voice] = (s8) D_8007D284[state->b842];
                 if (gSplitTimingOff == 0 || D_800F93D3 != 0) {
                     restartVoice(voice);

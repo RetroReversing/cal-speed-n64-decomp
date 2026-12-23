@@ -9,7 +9,7 @@ s32 walkTrackSlotChain(s32 slot, s32 segLength, s32 *outLastLength, s32 *outTota
 s32 walkTrackSlots(u32 slot, s32 offset, u32 *outSlot, s32 *outOffset, s32 *accum, u8 flag, s32 depth);
 void findTrackDistance(s32 segment, s32 position, s32 refPosition, s32 *outSegment, s32 *outDistance);
 extern s32 gTrackVisitedSlots[];
-extern u16 gTrackPointCount;
+extern u16 gTrackHeader;
 extern s32 gTrackSlots;
 extern s16 gTrackFirstSegment;
 typedef struct { s16 m0; char pad2[0x4E]; } IndexedRow;
@@ -62,7 +62,7 @@ s32 func_8009E480(s32 slot, s32 offset, s32 *outSlot, s32 *outOffset, u8 flag, s
                 return 0;
             }
             firstSeg = &gTrackFirstSegment;
-            pointCount = &gTrackPointCount;
+            pointCount = &gTrackHeader;
             i = (*pointCount - segStart) + (segEnd - gTrackStartTable[*firstSeg].m0);
             wrapOffset = segStart + (offset * (i + 1)) / M2C_FIELD(entry, u16 *, 0xA);
             *outOffset = wrapOffset;
@@ -89,7 +89,7 @@ s32 func_8009E480(s32 slot, s32 offset, s32 *outSlot, s32 *outOffset, u8 flag, s
     }
     if (lastLength > endLastLength) {
         gapA = lastLength - endLastLength;
-        gapB = endLastLength + (gTrackPointCount - lastLength);
+        gapB = endLastLength + (gTrackHeader - lastLength);
         if (gapA < gapB) {
             lastLength = endLastLength;
             totalLength += gapA;
@@ -98,7 +98,7 @@ s32 func_8009E480(s32 slot, s32 offset, s32 *outSlot, s32 *outOffset, u8 flag, s
         }
     } else {
         gapA = endLastLength - lastLength;
-        gapB = lastLength + (gTrackPointCount - endLastLength);
+        gapB = lastLength + (gTrackHeader - endLastLength);
         if (gapB < gapA) {
             lastLength = endLastLength;
             totalLength += gapB;

@@ -10,7 +10,7 @@ extern SaveEntry gPendingSaveRecData[];
 extern u8 gDeleteConfirmOpen;
 extern s32 menuMode;
 extern u8 buttonsPressed[];
-extern u8 gColorLookupTable[];
+extern u8 gSaveSlots[];
 extern s8 gMenuMovedUp;
 extern s8 gMenuMovedDown;
 extern s16 slotCount;
@@ -90,7 +90,7 @@ void updateSaveSlotMenuInput(void) {
         do {
             row = selectedSlot;
         } while (0);
-        *(SaveEntry **)(gColorLookupTable + pad * 0x30) = &entries[pad];
+        *(SaveEntry **)(gSaveSlots + pad * 0x30) = &entries[pad];
         do {
             gPendingSaveSlots[pad] = menuCursorIndex;
             D_800E2474[pad] = 1;

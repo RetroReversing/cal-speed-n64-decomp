@@ -38,7 +38,7 @@ typedef struct {
 
 void updateRacerCheckpoint(void *racer);
 void updateRacerTrackProgress(void);
-extern u8 gPlayerTintFades;
+extern u8 gPlayerInputs;
 extern f32 D_800E3DA4;
 extern u8 D_800E3DA8;
 extern volatile f32 gGameTime;
@@ -46,7 +46,7 @@ extern u8 D_800F93D3;
 extern Racer gRacerStates[];
 extern volatile u16 gKind2SlotCount;
 extern volatile u16 gPadButtons[];
-extern TrackHeader gTrackPointCount;
+extern TrackHeader gTrackHeader;
 extern u8 gSplitTimingOff;
 extern u8 gSlotKindTable[][7];
 extern RacerRecord gRacerRecords[];
@@ -55,166 +55,167 @@ extern TrackSegment gTrackSegmentTable[];
 extern volatile u16 gRacerSlotCount;
 extern u8 gSceneSlotCount;
 
+/* Updates each racer's travel direction and checkpoints, then assigns race places by sorting racers on track progress. */
 void func_8007F7F8(void) {
-    f32 d[3];
-    s16 listA[8];
-    s16 listB[8];
-    s32 key[8];
-    f32 base[2];
-    f32 delta[2];
-    TrackSegment *segs;
-    Racer *st;
-    RacerRecord *rec;
-    s32 dir;
+    f32 offset[3];
+    s16 orderA[8];
+    s16 orderB[8];
+    s32 sortKey[8];
+    f32 segBase[2];
+    f32 segDelta[2];
+    TrackSegment *segments;
+    Racer *state;
+    RacerRecord *record;
+    s32 dirSign;
     s16 i;
     s16 j;
     s16 nActive;
-    s16 nA;
-    s16 nB;
-    s32 bi;
+    s16 countA;
+    s16 countB;
+    s32 bestIdx;
     s32 best;
-    s32 tmp;
-    s32 last;
-    s32 nx;
-    s16 next;
-    f32 sumA;
-    f32 sumB;
-    s16 place;
-    u8 kind;
+    s32 swap;
+    s32 lastKey;
+    s32 nextIdx;
+    s16 nextPoint;
+    f32 dotA;
+    f32 dotB;
+    s16 placeNum;
+    u8 slotKind;
 
     updateRacerTrackProgress();
-    segs = gTrackSegmentTable;
+    segments = gTrackSegmentTable;
     for (i = 0; i < (s16) gRacerSlotCount; i++) {
-        st = &gRacerStates[i];
-        rec = &gRacerRecords[i];
-        kind = gSlotKindTable[i][0];
-        if (kind == 0 || kind == 8) {
-            d[0] = rec->pos[0] - segs[st->seg].pos[0];
-            d[1] = rec->pos[1] - segs[st->seg].pos[1];
-            d[2] = rec->pos[2] - segs[st->seg].pos[2];
-            dir = 1;
-            if (d[0] * segs[st->seg].normal[0] + d[1] * segs[st->seg].normal[1] + d[2] * segs[st->seg].normal[2] < 0.0f) {
-                dir = -1;
+        state = &gRacerStates[i];
+        record = &gRacerRecords[i];
+        slotKind = gSlotKindTable[i][0];
+        if (slotKind == 0 || slotKind == 8) {
+            offset[0] = record->pos[0] - segments[state->seg].pos[0];
+            offset[1] = record->pos[1] - segments[state->seg].pos[1];
+            offset[2] = record->pos[2] - segments[state->seg].pos[2];
+            dirSign = 1;
+            if (offset[0] * segments[state->seg].normal[0] + offset[1] * segments[state->seg].normal[1] + offset[2] * segments[state->seg].normal[2] < 0.0f) {
+                dirSign = -1;
             }
-            if (dir != st->dir) {
-                st->dir = dir;
-                if (d[0] * d[0] + d[2] * d[2] < (f32) segs[st->seg].radiusSq) {
-                    updateRacerCheckpoint(st);
+            if (dirSign != state->dir) {
+                state->dir = dirSign;
+                if (offset[0] * offset[0] + offset[2] * offset[2] < (f32) segments[state->seg].radiusSq) {
+                    updateRacerCheckpoint(state);
                 }
             }
         }
     }
 
     nActive = 0;
-    nA = 0;
-    nB = 0;
+    countA = 0;
+    countB = 0;
     for (i = 0; i < (s8) gSceneSlotCount; i++) {
         if (gRacerRecords[i].unk102 != 1) {
             nActive++;
             if (gRacerRecords[i].slot == -1) {
-                listA[nA++] = i;
+                orderA[countA++] = i;
             } else {
-                listB[nB++] = i;
+                orderB[countB++] = i;
             }
         }
     }
 
-    if (nA != 0) {
-        for (i = 0; i < nA; i++) {
-            if (gRacerRecords[listA[i]].index == 0 && gRacerRecords[listA[i]].index2 != 0
-                && gRacerStates[listA[i]].seg == gTrackFirstSegment[0]) {
-                key[i] = (gRacerStates[listA[i]].lap + 1) * gTrackPointCount.pointCount;
+    if (countA != 0) {
+        for (i = 0; i < countA; i++) {
+            if (gRacerRecords[orderA[i]].index == 0 && gRacerRecords[orderA[i]].index2 != 0
+                && gRacerStates[orderA[i]].seg == gTrackFirstSegment[0]) {
+                sortKey[i] = (gRacerStates[orderA[i]].lap + 1) * gTrackHeader.pointCount;
             } else {
-                key[i] = gRacerRecords[listA[i]].index + gRacerStates[listA[i]].lap * gTrackPointCount.pointCount;
+                sortKey[i] = gRacerRecords[orderA[i]].index + gRacerStates[orderA[i]].lap * gTrackHeader.pointCount;
             }
         }
 
-        for (i = 0; i < nA; i++) {
-            best = key[i];
-            bi = i;
-            for (j = i + 1; j < nA; j++) {
-                if (best < key[j]) {
-                    best = key[j];
-                    bi = j;
+        for (i = 0; i < countA; i++) {
+            best = sortKey[i];
+            bestIdx = i;
+            for (j = i + 1; j < countA; j++) {
+                if (best < sortKey[j]) {
+                    best = sortKey[j];
+                    bestIdx = j;
                 }
             }
-            if (bi != i) {
-                key[bi] = key[i];
-                tmp = listA[bi];
-                listA[bi] = listA[i];
-                key[i] = best;
-                listA[i] = tmp;
+            if (bestIdx != i) {
+                sortKey[bestIdx] = sortKey[i];
+                swap = orderA[bestIdx];
+                orderA[bestIdx] = orderA[i];
+                sortKey[i] = best;
+                orderA[i] = swap;
             }
         }
 
-        for (i = 0; i < nB; i++) {
-            best = gRacerRecords[listB[i]].place;
-            bi = i;
-            for (j = i + 1; j < nB; j++) {
-                if (best < gRacerRecords[listB[j]].place) {
-                    best = gRacerRecords[listB[j]].place;
-                    bi = j;
+        for (i = 0; i < countB; i++) {
+            best = gRacerRecords[orderB[i]].place;
+            bestIdx = i;
+            for (j = i + 1; j < countB; j++) {
+                if (best < gRacerRecords[orderB[j]].place) {
+                    best = gRacerRecords[orderB[j]].place;
+                    bestIdx = j;
                 }
-                if (bi != i) {
-                    tmp = listB[i];
-                    listB[bi] = listB[i];
-                    listB[i] = tmp;
+                if (bestIdx != i) {
+                    swap = orderB[i];
+                    orderB[bestIdx] = orderB[i];
+                    orderB[i] = swap;
                 }
             }
         }
 
         if (gPadButtons[0] & 0x2000) {
-            for (i = 0; i < nA; i++) {
+            for (i = 0; i < countA; i++) {
             }
         }
 
         i = 0;
-        last = -10;
-        while (i < nA - 1) {
-            nx = i + 1;
-            if (key[nx] == key[i]) {
-                if (last != key[nx]) {
-                    last = key[nx];
-                    if (last < gTrackPointCount.pointCount - 1) {
-                        next = last + 1;
+        lastKey = -10;
+        while (i < countA - 1) {
+            nextIdx = i + 1;
+            if (sortKey[nextIdx] == sortKey[i]) {
+                if (lastKey != sortKey[nextIdx]) {
+                    lastKey = sortKey[nextIdx];
+                    if (lastKey < gTrackHeader.pointCount - 1) {
+                        nextPoint = lastKey + 1;
                     } else {
-                        next = last;
-                        last--;
+                        nextPoint = lastKey;
+                        lastKey--;
                     }
                     for (j = 0; j < 2; j++) {
-                        base[j] = gTrackPointCount.points[last].v[j * 2];
-                        delta[j] = gTrackPointCount.points[next].v[j * 2] - base[j];
+                        segBase[j] = gTrackHeader.points[lastKey].v[j * 2];
+                        segDelta[j] = gTrackHeader.points[nextPoint].v[j * 2] - segBase[j];
                     }
                 }
-                sumA = sumB = 0.0f;
+                dotA = dotB = 0.0f;
                 for (j = 0; j < 2; j++) {
-                    sumA += (gRacerRecords[listA[i]].pos2[j * 2] - base[j]) * delta[j];
-                    sumB += (gRacerRecords[listA[nx]].pos2[j * 2] - base[j]) * delta[j];
+                    dotA += (gRacerRecords[orderA[i]].pos2[j * 2] - segBase[j]) * segDelta[j];
+                    dotB += (gRacerRecords[orderA[nextIdx]].pos2[j * 2] - segBase[j]) * segDelta[j];
                 }
-                if (sumA < sumB) {
-                    tmp = listA[i];
-                    listA[i] = listA[i + 1];
-                    listA[i + 1] = tmp;
+                if (dotA < dotB) {
+                    swap = orderA[i];
+                    orderA[i] = orderA[i + 1];
+                    orderA[i + 1] = swap;
                 }
             }
             i++;
         }
 
         j = 0;
-        place = (s8) gSceneSlotCount - nActive;
-        for (i = 0; i < nA; i++) {
-            while (j < nB && gRacerRecords[listB[j]].place == place) {
+        placeNum = (s8) gSceneSlotCount - nActive;
+        for (i = 0; i < countA; i++) {
+            while (j < countB && gRacerRecords[orderB[j]].place == placeNum) {
                 j++;
-                place++;
+                placeNum++;
             }
-            gRacerRecords[listA[i]].place = place++;
+            gRacerRecords[orderA[i]].place = placeNum++;
         }
     }
 
     if (D_800E3DA4 != 0.0f && gGameTime - D_800E3DA4 > 3.0f) {
         D_800E3DA4 = 0.0f;
     }
-    if ((s16) gKind2SlotCount == 1 && gRacerRecords[gPlayerTintFades].place == 0
+    if ((s16) gKind2SlotCount == 1 && gRacerRecords[gPlayerInputs].place == 0
         && (gSplitTimingOff == 0 || D_800F93D3 != 0)) {
         if (D_800E3DA8 == 0 && D_800E3DA4 == 0.0f) {
             D_800E3DA8 = 1;
@@ -224,4 +225,3 @@ void func_8007F7F8(void) {
         D_800E3DA8 = 0;
     }
 }
-

@@ -52,7 +52,7 @@ typedef struct {
 
 extern Rgba8 gDefaultTintColor;
 extern Racer gRacerRecords[];
-extern TintFade gPlayerTintFades[];
+extern TintFade gPlayerInputs[];
 extern PlayerTint gPlayerTints[];
 extern TintZoneSet gTintZoneSets[];
 extern s8 gColorIndex;
@@ -91,7 +91,7 @@ void func_800C4F34(u8 player) {
     base.c = gDefaultTintColor;
     word = base.w;
     racer = &gRacerRecords[player];
-    fade = &gPlayerTintFades[player];
+    fade = &gPlayerInputs[player];
     tint = &gPlayerTints[player];
     setSlotFlags(racer->slot, getSlotFlags(racer->slot) | 0x2000);
     r = tint->rgb[0] + 100;

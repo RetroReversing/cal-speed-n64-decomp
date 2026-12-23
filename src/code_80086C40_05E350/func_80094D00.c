@@ -42,7 +42,7 @@ extern SaveRec gPendingSaveRecData[];
 extern s16 gPendingSaveSlots[];
 extern s16 gPendingSaveRecs[];
 extern u8 D_800D73D8[];
-extern PlayerRec gPlayerTintFades[];
+extern PlayerRec gPlayerInputs[];
 extern s16 gDisplayMode;
 extern s8 D_800EC8A0;
 extern s32 D_80142738;
@@ -106,7 +106,7 @@ void func_80094D00(void) {
         gPendingSaveRecData[slot].preset = gResetPresets;
         initWindowFlagMask(&gPendingSaveRecData[slot]);
         resetWindowRecords(&gPendingSaveRecData[slot]);
-        gPlayerTintFades[slot].rec = &gPendingSaveRecData[slot];
+        gPlayerInputs[slot].rec = &gPendingSaveRecData[slot];
     }
     initSlotFlags(0, -1);
     gDisplayMode = -1;

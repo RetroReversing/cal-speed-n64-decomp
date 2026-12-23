@@ -21,7 +21,7 @@ extern s16 gStickTrimY;
 extern s16 gStickTrimX;
 extern OutVtx *gSlotVtxBuf;
 extern PoolTable gSlotItemTable[];
-extern s32 gfxInitDone;
+extern s32 gTlutMode;
 extern s32 gSlotPoolCount;
 extern PoolTable gBankTable[];
 extern s8 gMirrorMode;
@@ -334,9 +334,9 @@ void func_800CE61C(s32 racerIdx, s32 arg1, s32 pass) {
         }
     next:;
     }
-    if (gfxInitDone != 1) {
+    if (gTlutMode != 1) {
         Gfx *cmd = gGfxWritePtr++;
-        gfxInitDone = 1;
+        gTlutMode = 1;
         cmd->w0 = 0xE3001001;
         cmd->w1 = 0x8000;
     }

@@ -31,7 +31,7 @@ extern u16 gPadPressedEdges[];
 extern s16 playerCount;
 extern signed char D_80020ACA;
 extern u8 gRacerStates[];
-extern PlayerPad gPlayerTintFades[];
+extern PlayerPad gPlayerInputs[];
 void updateSteerAxes(void *axes, void *input);
 void updateSteeringAngle(void *racer, void *ctrl);
 
@@ -83,7 +83,7 @@ void updateSteeringAngle(void *racer, void *ctrl);
         gPadPressedEdges[i] |= changedButtons & buttons;
         gPadButtons[i] = buttons;
     }
-    player = gPlayerTintFades;
+    player = gPlayerInputs;
     for (i = 0; i < playerCount; i++, player++) {
         racer = gRacerStates + player->racer * 0x8B4;
         if (player->controller == 5) {

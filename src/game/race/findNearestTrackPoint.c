@@ -14,7 +14,7 @@ typedef struct {
     Vec3s *points;
 } TrackSlot;
 
-extern u16 gTrackPointCount[];
+extern u16 gTrackHeader[];
 extern Vec3s *gRawTrackPoints;
 extern u8 trackSlotCount[];
 extern TrackSlot *gTrackSlots;
@@ -29,7 +29,7 @@ void findNearestTrackPoint(s32 ownSlot, u8 side, Vec3s *pos, s32 *outSlot, s32 *
 
     *outSlot = -1;
     bestDistSq = 1e20f;
-    for (i = 0; i < gTrackPointCount[0]; i++) {
+    for (i = 0; i < gTrackHeader[0]; i++) {
         dx = gRawTrackPoints[i].x - pos->x;
         dy = gRawTrackPoints[i].y - pos->y;
         dz = gRawTrackPoints[i].z - pos->z;

@@ -90,7 +90,7 @@ extern s8 D_80134460[];
 extern s8 D_80141B5D;
 extern f32 D_800D7380[];
 extern s32 D_8012FDA0;
-extern u8 D_80094CFC;
+extern u8 gRaceStartInitDone;
 
 void func_800952AC(void);
 void func_8009F3A8(void);
@@ -122,16 +122,16 @@ void func_8007B880(void);
 void func_8007D4B4(s16);
 void func_80081E78(void);
 
-u8 func_80093678(u8 arg0, u8 arg1) {
+/* Race start state machine: resets racer slots and track state on first call, runs the start-line setup, and returns 1 once the race is ready. */ /* Race start state machine: resets racer slots and track state on first call, runs the start-line setup, and returns 1 once the race is ready. */ u8 func_80093678(u8 runExtraSetup, u8 reset) {
     s32 i;
     u8 kind;
 
-    if (arg1 != 0) {
-        D_80094CFC = 0;
+    if (reset != 0) {
+        gRaceStartInitDone = 0;
         return 0;
     }
-    if (D_80094CFC == 0) {
-        D_80094CFC = 1;
+    if (gRaceStartInitDone == 0) {
+        gRaceStartInitDone = 1;
         func_800952AC();
         func_8009F3A8();
         if (gPlayMode == 6) {
@@ -193,7 +193,7 @@ u8 func_80093678(u8 arg0, u8 arg1) {
                 func_8009F194(0, gRacerStates[i].slot);
             }
             func_80097A50();
-            D_80094CFC = 0;
+            gRaceStartInitDone = 0;
             return 1;
         }
         gConeAngleDeg = 90.0f;
@@ -274,14 +274,14 @@ u8 func_80093678(u8 arg0, u8 arg1) {
     for (i = 0; i < 8; i++) {
         func_8007D4B4(i);
     }
-    if (arg0 != 0) {
+    if (runExtraSetup != 0) {
         func_80097A50();
     }
     D_8012FDA0 = playerCount;
     if (gRacerPaletteDisabled == 0) {
         func_80081E78();
     }
-    D_80094CFC = 0;
+    gRaceStartInitDone = 0;
     return 1;
 }
 

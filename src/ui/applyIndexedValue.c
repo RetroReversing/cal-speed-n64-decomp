@@ -17,10 +17,10 @@ typedef s32 M2C_UNK32;
 s16 getRightAlignedTextX(M2C_UNK, s16);                    /* extern */
 M2C_UNK loadColorRow(s32);                         /* extern */
 M2C_UNK applyValueByMode(s16, s16, M2C_UNK);           /* extern */
-extern s16 D_80076C28;
+extern s16 gMenuCardCursor;
 
-/* Selects a converter table row (0x13 when mode matches the current D_80076C28, else 1), then applies value converted by index. */ void applyIndexedValue(s16 value, s16 param, s32 mode, M2C_UNK index) {
-    loadColorRow((-(D_80076C28 == mode) & 0x13) | 1);
+/* Selects a converter table row (0x13 when mode matches the current gMenuCardCursor, else 1), then applies value converted by index. */ void applyIndexedValue(s16 value, s16 param, s32 mode, M2C_UNK index) {
+    loadColorRow((-(gMenuCardCursor == mode) & 0x13) | 1);
     applyValueByMode(getRightAlignedTextX(index, value), param, index);
 }
 

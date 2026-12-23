@@ -1,6 +1,6 @@
 #include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
 #line 1 "func.c"
-extern void func_8006C490(void);
+extern void matrixAdjugate4x4(void);
 extern double D_800D2AC8;
 /* Scales the 4x4 float matrix mtx by 1.0 / w, where w is the dot product of the vector vec
    with mtx's first column. Returns 1 if the matrix was scaled, 0 if w was zero. */
@@ -8,7 +8,7 @@ s32 mtxNormalizeByW(f32 *vec, f32 *mtx) {
     f32 w;
     s32 scaled;
 
-    func_8006C490();
+    matrixAdjugate4x4();
     w = (vec[0] * mtx[0]) + (vec[1] * mtx[4]) + (vec[2] * mtx[8]) + (vec[3] * mtx[12]);
     scaled = 0;
     if (w != 0.0f) {

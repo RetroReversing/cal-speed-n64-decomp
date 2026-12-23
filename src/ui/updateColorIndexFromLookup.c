@@ -1,6 +1,6 @@
 #include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
 #line 1 "func.c"
-extern s8 *gColorLookupTable;
+extern s8 *gSaveSlots;
 extern u8 gColorMapMode0[];
 extern u8 gColorMapMode1[];
 extern u8 gColorMapMode2[];
@@ -15,31 +15,31 @@ void updateColorIndexFromLookup(void) {
     switch (gDisplayMode) {
     case 0:
         {
-            s8 *lookup = gColorLookupTable;
+            s8 *lookup = gSaveSlots;
             u8 *row = &gColorMapMode0[lookup[0x3FF] * 33];
             gColorIndex = row[lookup[0x3FE]];
         }
         break;
     case 1:
         {
-            s8 *lookup = gColorLookupTable;
+            s8 *lookup = gSaveSlots;
             u8 *row = &gColorMapMode1[lookup[0x412] * 33];
             gColorIndex = row[lookup[0x411]];
         }
         break;
     case 2:
         {
-            s8 *lookup = gColorLookupTable;
+            s8 *lookup = gSaveSlots;
             u8 *row = &gColorMapMode2[lookup[0x425] * 33];
             gColorIndex = row[lookup[0x424]];
         }
         break;
     case 3:
-        gColorIndex = gColorMapMode3[gColorLookupTable[0x43A]];
+        gColorIndex = gColorMapMode3[gSaveSlots[0x43A]];
         break;
     case 4:
         {
-            s8 *lookup = gColorLookupTable;
+            s8 *lookup = gSaveSlots;
             u8 *row = &gColorMapMode4[lookup[0x524] * 33];
             gColorIndex = row[lookup[0x523]];
         }

@@ -11,7 +11,7 @@ typedef struct {
 } Entry;
 
 extern s32 stepSlotRing(s32 player, s32 slot, s32 dir, s32 steps);
-extern Entry *gColorLookupTable;
+extern Entry *gSaveSlots;
 extern Entry *gLookupTableB;
 extern s32 gPlayer1Character[];
 extern s32 gPlayerSlotsReady[];
@@ -33,7 +33,7 @@ void initPlayerSlotRings(void) {
         for (ringSlot = (player ? 0 : 21); player ? ringSlot < 21 : ringSlot < 42; ringSlot++) {
             gSlotRing[ringSlot].free = 1;
         }
-        slot = stepSlotRing(player, player ? (gLookupTableB->index & 0x1F) : (gColorLookupTable->index & 0x1F) + 21, 1, 0);
+        slot = stepSlotRing(player, player ? (gLookupTableB->index & 0x1F) : (gSaveSlots->index & 0x1F) + 21, 1, 0);
         gSlotRing[slot].free = 0;
         gSlotRing[slot].pos = tintPos;
         gPlayer1TintTable[player][tintPos][0] = slot;

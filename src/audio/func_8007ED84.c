@@ -41,7 +41,7 @@ typedef struct {
 extern void clearPlayerSoundSlots(s16);
 extern s32 updateChannelLevels(s16, s16, s16, s16);
 extern f32 D_8007D498;
-extern u8 gPlayerTintFades[];
+extern u8 gPlayerInputs[];
 extern u8 D_800F93D3;
 extern RacerState gRacerStates[];
 extern SoundSlot gPlayerSoundSlots[][4];
@@ -102,13 +102,13 @@ void func_8007ED84(s16 player) {
         inPit = 1;
     }
     isLeadPlayer = 0;
-    if (player == gPlayerTintFades[0] || (playerCount == 2 && player == gPlayerTintFades[0x30])) {
+    if (player == gPlayerInputs[0] || (playerCount == 2 && player == gPlayerInputs[0x30])) {
         if (gSplitTimingOff == 0 || D_800F93D3 == 1) {
             isLeadPlayer = 1;
         }
     }
     if (isLeadPlayer) {
-        channel = player != gPlayerTintFades[0];
+        channel = player != gPlayerInputs[0];
     }
     if ((skidding | airborne | stopped | inPit) && racer->x7C6 >= 0x29) {
         racer->flags |= 0xF0000;

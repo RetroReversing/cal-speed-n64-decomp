@@ -42,7 +42,7 @@ void buildChannelCurveTable(s16 *table, s32 levelA, s32 levelB);
 void setSlotRecordWord(s16 slotIndex, s32 value);
 void func_8000E0FC(s32, s32, s32);
 Asset *findNumberedAsset(s16 slot, s32 number, s8 *nameBuf, s8 *assetType);
-extern Save *gColorLookupTable;
+extern Save *gSaveSlots;
 extern SlotRecord gSlotRecords[];
 extern SlotWords D_800EAE0C[];
 extern LoadBlock gLoadBlocks[];
@@ -67,8 +67,8 @@ void func_800BAFE8(s16 racer, u8 tintA, u8 tintB) {
     if (gRandomRacerIds != 1 || gPlayMode == 2 || (racer == 0 || (racer == gRandomRacerIds && playerCount >= 2))) {
         buildChannelCurveTable((s16 *) &palette, gTintPalette[tintA], gTintPalette[tintB]);
     } else {
-        buildChannelCurveTable((s16 *) &palette, gColorLookupTable->b[gDisplayMode].e[racer].colorA,
-                               gColorLookupTable->b[gDisplayMode].e[racer].colorB);
+        buildChannelCurveTable((s16 *) &palette, gSaveSlots->b[gDisplayMode].e[racer].colorA,
+                               gSaveSlots->b[gDisplayMode].e[racer].colorB);
     }
     for (i = 0; i < 8; i++) {
         asset = findNumberedAsset(racer, i, nameBuf, assetType);

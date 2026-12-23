@@ -31,7 +31,7 @@ f32 getTimeSinceMark(void);
 
 extern SceneSlot gSceneSlots[];
 extern RacerRec gRacerRecords[];
-extern f32 D_8009243C[];
+extern f32 gEaseMultiplier[];
 extern s8 gColorIndex;
 extern s32 gRandomRacerIds;
 extern u8 gSplitTimingOff;
@@ -41,16 +41,16 @@ extern s8 gRaceDifficulty;
 extern s8 gSceneSlotCount;
 extern u8 D_8016D924;
 
-void updateSlotTargets(void) {
+/* Retargets the scene's racer slots each frame: sorts them by place, lets each player racer claim a nearby rival to chase or hold back, and eases every slot's scale and limit toward values based on its gap to the racers ahead and behind. */ void updateSlotTargets(void) {
     s16 marks[8];
-    s16 players[8];
-    s16 rivals[8];
-    s16 claims[8];
+    s16 playerSlots[8];
+    s16 rivalSlots[8];
+    s16 claimCounts[8];
     s16 order[8];
     s16 place[8];
     f32 delta[3];
     f32 dist[8][8];
-    RacerRec *recA;
+    RacerRec *racerRec;
     s16 i;
     s16 j;
     s16 k;
@@ -59,10 +59,10 @@ void updateSlotTargets(void) {
     s16 pos;
     s16 rivalCount;
     s16 playerTotal;
-    s16 other;
-    s16 back;
-    s16 ahead;
-    s16 behind;
+    s16 otherSlot;
+    s16 behindSlot;
+    s16 aheadCount;
+    s16 behindCount;
     s16 rank;
     f32 frac;
     f32 ease;
@@ -105,13 +105,13 @@ void updateSlotTargets(void) {
         }
         order[i] = id;
         if (gSceneSlots[id].mode == 2) {
-            players[playerTotal++] = id;
+            playerSlots[playerTotal++] = id;
         } else {
-            rivals[rivalCount++] = id;
+            rivalSlots[rivalCount++] = id;
         }
     }
     for (i = 0; i < rivalCount; i++) {
-        gRacerRecords[rivals[i]].order = i;
+        gRacerRecords[rivalSlots[i]].order = i;
     }
     if (gSplitTimingOff != 0) {
         for (i = 0; i < gSceneSlotCount; i++) {
@@ -127,76 +127,76 @@ void updateSlotTargets(void) {
     if (getTimeSinceMark() < 5.0f) {
         for (i = 0; i < rivalCount; i++) {
             rank = rivalCount - i - 1;
-            gSceneSlots[rivals[i]].limit = rank * 0.02f + 0.98f;
-            gSceneSlots[rivals[i]].scale = 1.0f;
+            gSceneSlots[rivalSlots[i]].limit = rank * 0.02f + 0.98f;
+            gSceneSlots[rivalSlots[i]].scale = 1.0f;
         }
         return;
     }
     for (i = 0; i < gSceneSlotCount; i++) {
         id = gSceneSlots[i].id;
-        claims[id] = 0;
-        recA = &gRacerRecords[id];
+        claimCounts[id] = 0;
+        racerRec = &gRacerRecords[id];
         for (j = i; j < gSceneSlotCount; j++) {
-            other = gSceneSlots[j].id;
-            if (id == other) {
+            otherSlot = gSceneSlots[j].id;
+            if (id == otherSlot) {
                 dist[id][id] = 1e8f;
             } else {
                 for (k = 0; k < 3; k++) {
-                    delta[k] = recA->pos[k] - gRacerRecords[other].pos[k];
+                    delta[k] = racerRec->pos[k] - gRacerRecords[otherSlot].pos[k];
                 }
                 gap = delta[0] * delta[0] + delta[1] * delta[1] + delta[2] * delta[2];
-                dist[other][id] = gap;
-                dist[id][other] = gap;
+                dist[otherSlot][id] = gap;
+                dist[id][otherSlot] = gap;
             }
         }
     }
     for (i = 0; i < rivalCount; i++) {
-        gSceneSlots[rivals[i]].target = rivals[i];
+        gSceneSlots[rivalSlots[i]].target = rivalSlots[i];
     }
     for (i = 0; i < playerTotal; i++) {
         for (j = i + 1; j < playerTotal; j++) {
-            if (dist[players[i]][players[j]] < 4900.0f) {
-                claims[players[i]] += 10;
-                claims[players[j]] += 10;
+            if (dist[playerSlots[i]][playerSlots[j]] < 4900.0f) {
+                claimCounts[playerSlots[i]] += 10;
+                claimCounts[playerSlots[j]] += 10;
             }
         }
     }
     for (i = 0; i < playerTotal; i++) {
-        if (claims[players[i]] < 10) {
-            id = players[i];
-            back = -1;
-            other = -1;
+        if (claimCounts[playerSlots[i]] < 10) {
+            id = playerSlots[i];
+            behindSlot = -1;
+            otherSlot = -1;
             pos = place[id];
             if (pos > 0) {
                 j = order[pos - 1];
-                if (gSceneSlots[j].mode == 1 && claims[j] == 0) {
-                    other = j;
+                if (gSceneSlots[j].mode == 1 && claimCounts[j] == 0) {
+                    otherSlot = j;
                 }
             }
             if (pos < gSceneSlotCount - 1) {
                 j = order[pos + 1];
-                if (gSceneSlots[j].mode == 1 && claims[j] == 0) {
-                    back = j;
+                if (gSceneSlots[j].mode == 1 && claimCounts[j] == 0) {
+                    behindSlot = j;
                 }
             }
-            if (other != -1 && back != -1) {
-                if (dist[back][id] < dist[other][id]) {
-                    other = back;
+            if (otherSlot != -1 && behindSlot != -1) {
+                if (dist[behindSlot][id] < dist[otherSlot][id]) {
+                    otherSlot = behindSlot;
                 }
-            } else if (other == -1) {
-                other = back;
+            } else if (otherSlot == -1) {
+                otherSlot = behindSlot;
             }
-            if (other != -1) {
-                claims[id]++;
-                claims[other]++;
-                gSceneSlots[other].target = id;
+            if (otherSlot != -1) {
+                claimCounts[id]++;
+                claimCounts[otherSlot]++;
+                gSceneSlots[otherSlot].target = id;
             }
         }
     }
     for (n = 0; n < gSceneSlotCount; n++) {
         id = gSceneSlots[n].id;
         if (gSceneSlots[id].empty != 0) {
-            other = gSceneSlots[id].target;
+            otherSlot = gSceneSlots[id].target;
             pos = place[id];
             if (gRaceDifficulty == 5) {
                 frac = 0.0f;
@@ -205,7 +205,7 @@ void updateSlotTargets(void) {
             } else {
                 frac = (f32) pos / (gSceneSlotCount - 1);
             }
-            ease = (1.0f - gRaceDifficulty / 5.0f) * D_8009243C[gColorIndex];
+            ease = (1.0f - gRaceDifficulty / 5.0f) * gEaseMultiplier[gColorIndex];
             lowA = ease * (0.15f - 0.05f) + 0.05f;
             lowB = ease * (1.0f - 1.1f) + 1.1f;
             maxLimit = lowB - frac * lowA;
@@ -216,12 +216,12 @@ void updateSlotTargets(void) {
             lowD = ease * (0.05f - 0.02f) + 0.02f;
             lowF = ease * (0.96f - 1.0f) + 1.0f;
             baseScale = lowF - frac * lowD;
-            if (other != id) {
-                gap = gRacerRecords[id].dist - gRacerRecords[other].dist;
+            if (otherSlot != id) {
+                gap = gRacerRecords[id].dist - gRacerRecords[otherSlot].dist;
                 if (gap < -20.0f) {
                     limit = lerpClamped(-300.0f, -60.0f, maxLimit, baseLimit, gap);
                     scale = baseScale;
-                } else if (claims[other] < 2) {
+                } else if (claimCounts[otherSlot] < 2) {
                     scale = lerpClamped(200.0f, 60.0f, minScale, baseScale, gap);
                     limit = baseLimit;
                 } else {
@@ -240,8 +240,8 @@ void updateSlotTargets(void) {
                         limit = baseLimit;
                     }
                 } else if (pos == gSceneSlotCount - 1) {
-                    other = order[gSceneSlotCount - 2];
-                    gap = gRacerRecords[id].dist - gRacerRecords[other].dist;
+                    otherSlot = order[gSceneSlotCount - 2];
+                    gap = gRacerRecords[id].dist - gRacerRecords[otherSlot].dist;
                     if (gap < -150.0f) {
                         limit = lerpClamped(-150.0f, -300.0f, baseLimit, maxLimit, gap);
                         scale = baseScale;
@@ -250,10 +250,10 @@ void updateSlotTargets(void) {
                         limit = baseLimit;
                     }
                 } else {
-                    other = order[pos - 1];
-                    gap = gRacerRecords[id].dist - gRacerRecords[other].dist;
-                    other = order[pos + 1];
-                    gap2 = gRacerRecords[id].dist - gRacerRecords[other].dist;
+                    otherSlot = order[pos - 1];
+                    gap = gRacerRecords[id].dist - gRacerRecords[otherSlot].dist;
+                    otherSlot = order[pos + 1];
+                    gap2 = gRacerRecords[id].dist - gRacerRecords[otherSlot].dist;
                     if (gap > -150.0f && gap2 < 150.0f) {
                         mid = (gap + gap2) / 2.0f;
                         if (mid < 0.0f) {
@@ -264,18 +264,18 @@ void updateSlotTargets(void) {
                             limit = baseLimit;
                         }
                     } else {
-                        for (i = 0, ahead = 0; i < pos; i++) {
+                        for (i = 0, aheadCount = 0; i < pos; i++) {
                             if (gSceneSlots[order[i]].mode == 2) {
-                                ahead++;
+                                aheadCount++;
                             }
                         }
-                        behind = 0;
+                        behindCount = 0;
                         for (i = pos; i < gSceneSlotCount; i++) {
                             if (gSceneSlots[order[i]].mode == 2) {
-                                behind++;
+                                behindCount++;
                             }
                         }
-                        if (ahead >= behind) {
+                        if (aheadCount >= behindCount) {
                             if (gap < -150.0f) {
                                 limit = lerpClamped(-150.0f, -300.0f, baseLimit, maxLimit, gap);
                                 scale = baseScale;
@@ -298,7 +298,7 @@ void updateSlotTargets(void) {
             if (gSpeedLockActive != 0 || gTurboActive != 0) {
                 limit = baseLimit;
             }
-            if (D_8016D924 != 0 && gRacerRecords[players[playerTotal - 1]].place > place[id]) {
+            if (D_8016D924 != 0 && gRacerRecords[playerSlots[playerTotal - 1]].place > place[id]) {
                 scale = baseScale;
                 limit = baseLimit;
             }

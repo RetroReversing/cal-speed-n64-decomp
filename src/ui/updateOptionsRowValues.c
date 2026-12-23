@@ -1,6 +1,6 @@
 #include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
 #line 1 "func.c"
-#define FIELD16(off) (*(u16 *)((u8 *)D_800AD718 + (off)))
+#define FIELD16(off) (*(u16 *)((u8 *)colorActorBatch + (off)))
 u8 setActiveEntryIndex(u8 arg0);
 s16 getCenteredTextX(s32 arg0, s32 arg1);
 void refreshActorDisplay(void *arg0);
@@ -9,13 +9,13 @@ void applyValueByMode(s16 arg0, s16 arg1, s32 arg2);
 void sprintfFormat(s32 arg0, s32 arg1, ...);
 extern char D_800AD5CC[];
 extern char D_800AD5E0[];
-extern s32 D_800AD608;
+extern s32 colorOptions;
 extern s32 D_800AD60C;
 extern s32 D_800AD610;
 extern s32 D_800AD614;
 extern s32 D_800AD618;
 extern s32 highlightMenuPage;
-extern void *D_800AD718;
+extern void *colorActorBatch;
 extern s32 D_800ADAE4;
 extern s32 D_800ADAE8;
 extern s32 D_800ADAEC;
@@ -47,7 +47,7 @@ inline static s32 inline_fn(s32 arg0, s8 arg1)
     if (D_800ADAE4 != 0)
     {
       FIELD16(0xE) += 9;
-      refreshActorDisplay(D_800AD718);
+      refreshActorDisplay(colorActorBatch);
       D_800ADAE4 -= 1;
     }
     goto block_10;
@@ -55,13 +55,13 @@ inline static s32 inline_fn(s32 arg0, s8 arg1)
   if (D_800ADAE4 != 0x14)
   {
     FIELD16(0xE) -= 9;
-    refreshActorDisplay(D_800AD718);
+    refreshActorDisplay(colorActorBatch);
     D_800ADAE4 += 1;
   }
   if ((highlightRow != 5) && (D_800ADAEC != 0x14))
   {
     FIELD16(0x4E) -= 9;
-    refreshActorDisplay(((u8 *) D_800AD718) + 0x40);
+    refreshActorDisplay(((u8 *) colorActorBatch) + 0x40);
     D_800ADAEC += 1;
   }
   if ((arg0 == 0) || (highlightRow == 5))
@@ -70,7 +70,7 @@ inline static s32 inline_fn(s32 arg0, s8 arg1)
     if (D_800ADAEC != 0)
     {
       FIELD16(0x4E) += 9;
-      refreshActorDisplay(((u8 *) D_800AD718) + 0x40);
+      refreshActorDisplay(((u8 *) colorActorBatch) + 0x40);
       D_800ADAEC -= 1;
     }
 
@@ -80,7 +80,7 @@ inline static s32 inline_fn(s32 arg0, s8 arg1)
     if ((highlightRow == 5) && (D_800ADAE8 != 0x14))
     {
       FIELD16(0x8E) -= 9;
-      refreshActorDisplay(((u8 *) D_800AD718) + 0x80);
+      refreshActorDisplay(((u8 *) colorActorBatch) + 0x80);
       D_800ADAE8 += 1;
     }
     if ((arg0 == 0) || (highlightRow != 5))
@@ -94,7 +94,7 @@ inline static s32 inline_fn(s32 arg0, s8 arg1)
     if (D_800ADAE8 != 0)
     {
       FIELD16(0x8E) += 9;
-      refreshActorDisplay(((u8 *) D_800AD718) + 0x80);
+      refreshActorDisplay(((u8 *) colorActorBatch) + 0x80);
       D_800ADAE8 -= 1;
     }
 
@@ -138,7 +138,7 @@ inline static s32 inline_fn(s32 arg0, s8 arg1)
   switch (highlightRow)
   {
     case 0:
-      sprintfFormat((s32) sp10, (s32) (D_800AD5CC + (D_800AD608 * 10)));
+      sprintfFormat((s32) sp10, (s32) (D_800AD5CC + (colorOptions * 10)));
       break;
 
     case 1:

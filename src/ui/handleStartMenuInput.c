@@ -16,7 +16,7 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK setSlotValue(M2C_UNK, M2C_UNK);            /* extern */
 extern struct { u8 value; } D_800954D1;
-extern M2C_UNK *gColorLookupTable;
+extern M2C_UNK *gSaveSlots;
 extern u8 screenMode;
 extern u16 D_800F5F32;
 extern u16 D_80134834;
@@ -41,7 +41,7 @@ s32 handleStartMenuInput(void) {
                         setSlotValue(1, 1);
                     }
                 }
-                gColorLookupTable = &gPendingSaveRecData;
+                gSaveSlots = &gPendingSaveRecData;
                 return 1;
             }
             goto block_7;

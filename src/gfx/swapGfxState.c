@@ -1,10 +1,10 @@
 #include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
 #line 1 "func.c"
-extern s32 D_800F8024;
+extern s32 gTextureLutMode;
 extern s32 gfxBufferIndex;
 extern s32 gfxViewportMinY;
 extern u16 gRdpPrimDepth;
-extern s64 D_800F94A0;
+extern s64 gLastTextureRectKey;
 extern s32 gfxViewportMaxX;
 extern s32 gLastPaletteData;
 extern s32 gfxDLPtr;
@@ -12,7 +12,7 @@ extern s32 gfxModeFlags;
 extern s32 gfxRenderMode;
 extern s32 gfxViewportMinX;
 extern s32 gfxViewportMaxY;
-extern s32 D_80142778;
+extern s32 gLastTextureAddr;
 extern u8 func_8005D000[];
 
 typedef struct {
@@ -48,7 +48,7 @@ typedef struct {
     u8 *bytePtr = func_8005D000 + 3;
 
     scratch = gfxViewportMinX;
-    scratch2 = D_80142778;
+    scratch2 = gLastTextureAddr;
     savedByte = *bytePtr;
     oldMinX = saved->minX;
     oldMinY = saved->minY;
@@ -56,7 +56,7 @@ typedef struct {
     oldMaxY = saved->maxY;
     oldModeFlags = gfxModeFlags;
     oldPrimDepth = gRdpPrimDepth;
-    oldV20 = D_800F94A0;
+    oldV20 = gLastTextureRectKey;
     oldColorDirty = gLastPaletteData;
     saved->minX = scratch;
     scratch = gfxViewportMinY;
@@ -65,7 +65,7 @@ typedef struct {
     saved->maxX = scratch;
     scratch = gfxViewportMaxY;
     saved->maxY = scratch;
-    scratch = D_800F8024;
+    scratch = gTextureLutMode;
     gfxModeFlags = saved->modeFlags;
     saved->modeFlags = oldModeFlags;
     gfxViewportMinX = oldMinX;
@@ -74,16 +74,16 @@ typedef struct {
     saved->primDepth = oldPrimDepth;
     gfxViewportMaxX = oldMaxX;
     gfxViewportMaxY = oldMaxY;
-    D_800F8024 = saved->v18;
+    gTextureLutMode = saved->v18;
     saved->v18 = scratch;
-    D_80142778 = saved->v1C;
+    gLastTextureAddr = saved->v1C;
     scratch = gfxBufferIndex;
     saved->v1C = scratch2;
     scratch2 = gfxDLPtr;
     oldBufferIndex = saved->bufferIndex;
     saved->bufferIndex = scratch;
     scratch = gfxRenderMode;
-    D_800F94A0 = saved->v20;
+    gLastTextureRectKey = saved->v20;
     gfxBufferIndex = oldBufferIndex;
     gfxRenderMode = saved->renderMode;
     gLastPaletteData = saved->colorDirty;

@@ -15,7 +15,7 @@ extern s8 gDialogActiveBox;
 extern s16 D_800F6104;
 extern s32 gPoolUsedCount;
 extern s32 gRecordCount;
-extern char D_800F9778[];
+extern char gScissorRect[];
 extern f32 D_8013438C;
 extern char D_801343A8[];
 extern s32 gSlotPoolCount;
@@ -53,8 +53,8 @@ short __repair_constant = -1;
     }
     gDialogMode = 1;
     gDialogActiveBox = 0;
-    initConeRecord(0, D_800D20B0, D_800F9778, gConeAngleDeg, 0, 320.0f, 240.0f, 160.0f, 120.0f);
-    setRectRecord(D_800F9778, gStickTrimLimitX, gStickTrimLimitY, (u16) ((0x140 - gStickTrimLimitX) & 0xFFFF), (u16)(0xF0 - gStickTrimLimitY));
+    initConeRecord(0, D_800D20B0, gScissorRect, gConeAngleDeg, 0, 320.0f, 240.0f, 160.0f, 120.0f);
+    setRectRecord(gScissorRect, gStickTrimLimitX, gStickTrimLimitY, (u16) ((0x140 - gStickTrimLimitX) & 0xFFFF), (u16)(0xF0 - gStickTrimLimitY));
     initConeRecord(1, D_800D20D0, D_801343A8, gConeAngleDeg, 0, 320.0f, 120.0f, 160.0f, 180.0f);
     D_8013438C = 1.0f;
 }

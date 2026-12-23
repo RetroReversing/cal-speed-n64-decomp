@@ -22,7 +22,7 @@ M2C_UNK updateTargetSpeed(void *);                      /* extern */
 M2C_UNK placeRacerOnPath(void *, void *);              /* extern */
 M2C_UNK updateSpeedLag(void *, f32);                 /* extern */
 M2C_UNK updateRacerSlipFactor(void *, void *);              /* extern */
-M2C_UNK func_8009CF00(s16);                         /* extern */
+M2C_UNK updateAiSteering(s16);                         /* extern */
 extern f32 D_8009E868[];
 extern f32 D_8009E878[];
 extern s8 D_80141B5D;
@@ -38,7 +38,7 @@ void updateRacerSpeed(void *car) {
     advanceRacerSegment(car, racer);
     updateTargetSpeed(racer);
     placeRacerOnPath(car, racer);
-    func_8009CF00(M2C_FIELD(car, s16 *, 0x83A));
+    updateAiSteering(M2C_FIELD(car, s16 *, 0x83A));
     speed = M2C_FIELD(racer, f32 *, 0x10);
     if (M2C_FIELD(car, f32 *, 0x240) < 0.0f) {
         speed *= D_8009E868[D_80141B5D];

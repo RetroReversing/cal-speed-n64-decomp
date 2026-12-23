@@ -14191,6 +14191,110 @@
    "timeout": 20,
    "vram": 2148335784,
    "function": "func_800D00A8"
+  },
+  "8384:2147488960": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "vram": 2147488960,
+   "function": "func_800014C0"
+  },
+  "259384:2147966696": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "vram": 2147966696,
+   "function": "func_80075EE8"
+  },
+  "314404:2148021716": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "vram": 2148021716,
+   "function": "func_800835D4"
+  },
+  "328712:2148036024": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "vram": 2148036024,
+   "function": "func_80086DB8"
+  },
+  "336140:2148043452": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "vram": 2148043452,
+   "function": "func_80088ABC"
+  },
+  "411636:2148118948": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "vram": 2148118948,
+   "function": "func_8009B1A4"
+  },
+  "460240:2148167552": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "vram": 2148167552,
+   "function": "func_800A6F80"
+  },
+  "479760:2148187072": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "vram": 2148187072,
+   "function": "func_800ABBC0"
   }
  },
  "gp": 0,
@@ -16161,7 +16265,65 @@
    "seg": "code_80001410",
    "vram": 2147488960,
    "rom": 8384,
-   "asm": "asm/nonmatchings/code_80001410/func_800014C0.s"
+   "asm": "asm/nonmatchings/code_80001410/func_800014C0.s",
+   "c": "src/code_80001410/func_800014C0.c",
+   "entry_only": true,
+   "own": {},
+   "links": {
+    "span": [
+     1,
+     0,
+     2916
+    ],
+    "own": [
+     [
+      7,
+      0,
+      2147596384
+     ],
+     [
+      7,
+      16,
+      2147596400
+     ],
+     [
+      7,
+      32,
+      2147596416
+     ],
+     [
+      7,
+      36,
+      2147596420
+     ],
+     [
+      7,
+      40,
+      2147596424
+     ],
+     [
+      7,
+      60,
+      2147596444
+     ],
+     [
+      7,
+      68,
+      2147596452
+     ],
+     [
+      7,
+      88,
+      2147596472
+     ],
+     [
+      7,
+      120,
+      2147596504
+     ]
+    ],
+    "calls": {}
+   }
   },
   {
    "name": "func_80002024",
@@ -23011,7 +23173,30 @@
    "seg": "code_80069E10_03978C",
    "vram": 2147966696,
    "rom": 259384,
-   "asm": "asm/nonmatchings/code_80069E10_03978C/func_80075EE8.s"
+   "asm": "asm/nonmatchings/code_80069E10_03978C/func_80075EE8.s",
+   "c": "src/code_80069E10_03978C/func_80075EE8.c",
+   "entry_only": true,
+   "own": {},
+   "links": {
+    "span": [
+     1,
+     0,
+     2700
+    ],
+    "own": [
+     [
+      7,
+      0,
+      2148353832
+     ],
+     [
+      7,
+      32,
+      2148353864
+     ]
+    ],
+    "calls": {}
+   }
   },
   {
    "name": "updateActorPlayerMode",
@@ -23806,7 +23991,90 @@
    "seg": "code_8007AE1C_04C600",
    "vram": 2148021716,
    "rom": 314404,
-   "asm": "asm/nonmatchings/code_8007AE1C_04C600/func_800835D4.s"
+   "asm": "asm/nonmatchings/code_8007AE1C_04C600/func_800835D4.s",
+   "c": "src/code_8007AE1C_04C600/func_800835D4.c",
+   "entry_only": true,
+   "own": {},
+   "links": {
+    "span": [
+     1,
+     0,
+     13932
+    ],
+    "own": [
+     [
+      7,
+      0,
+      2148362624
+     ],
+     [
+      7,
+      4,
+      2148362628
+     ],
+     [
+      7,
+      8,
+      2148362632
+     ],
+     [
+      7,
+      12,
+      2148362636
+     ],
+     [
+      7,
+      16,
+      2148363088
+     ],
+     [
+      7,
+      40,
+      2148363112
+     ],
+     [
+      7,
+      64,
+      2148363136
+     ],
+     [
+      7,
+      104,
+      2148363176
+     ],
+     [
+      7,
+      144,
+      2148363216
+     ],
+     [
+      7,
+      184,
+      2148363256
+     ],
+     [
+      7,
+      248,
+      2148363320
+     ],
+     [
+      7,
+      288,
+      2148363360
+     ],
+     [
+      7,
+      312,
+      2148363384
+     ],
+     [
+      7,
+      376,
+      2148363448
+     ]
+    ],
+    "calls": {}
+   }
   },
   {
    "name": "waitForMenuConfirm",
@@ -23831,7 +24099,35 @@
    "seg": "code_80086C40_050408",
    "vram": 2148036024,
    "rom": 328712,
-   "asm": "asm/nonmatchings/code_80086C40_050408/func_80086DB8.s"
+   "asm": "asm/nonmatchings/code_80086C40_050408/func_80086DB8.s",
+   "c": "src/game/race/func_80086DB8.c",
+   "entry_only": true,
+   "own": {},
+   "links": {
+    "span": [
+     1,
+     0,
+     2432
+    ],
+    "own": [
+     [
+      7,
+      0,
+      2148363776
+     ],
+     [
+      7,
+      88,
+      2148363864
+     ],
+     [
+      7,
+      176,
+      2148363952
+     ]
+    ],
+    "calls": {}
+   }
   },
   {
    "name": "func_80087738",
@@ -23893,7 +24189,40 @@
    "seg": "code_80086C40_05210C",
    "vram": 2148043452,
    "rom": 336140,
-   "asm": "asm/nonmatchings/code_80086C40_05210C/func_80088ABC.s"
+   "asm": "asm/nonmatchings/code_80086C40_05210C/func_80088ABC.s",
+   "c": "src/ui/func_80088ABC.c",
+   "entry_only": true,
+   "own": {},
+   "links": {
+    "span": [
+     1,
+     0,
+     3616
+    ],
+    "own": [
+     [
+      7,
+      0,
+      2148364488
+     ],
+     [
+      7,
+      24,
+      2148364512
+     ],
+     [
+      7,
+      48,
+      2148364536
+     ],
+     [
+      7,
+      72,
+      2148364560
+     ]
+    ],
+    "calls": {}
+   }
   },
   {
    "name": "func_800898DC",
@@ -23901,7 +24230,7 @@
    "vram": 2148047068,
    "rom": 339756,
    "asm": "asm/nonmatchings/code_80086C40_052F2C/func_800898DC.s",
-   "c": "src/code_80086C40_052F2C/func_800898DC.c",
+   "c": "src/ui/func_800898DC.c",
    "own": {},
    "entry_only": true,
    "links": {
@@ -24845,7 +25174,7 @@
    "vram": 2148077380,
    "rom": 370068,
    "asm": "asm/nonmatchings/code_80086C40_05A594/updateSlotTargets.s",
-   "c": "src/code_80086C40_05A594/updateSlotTargets.c",
+   "c": "src/game/race/updateSlotTargets.c",
    "own": {}
   },
   {
@@ -25713,7 +26042,30 @@
    "seg": "code_80086C40_0647F4",
    "vram": 2148118948,
    "rom": 411636,
-   "asm": "asm/nonmatchings/code_80086C40_0647F4/func_8009B1A4.s"
+   "asm": "asm/nonmatchings/code_80086C40_0647F4/func_8009B1A4.s",
+   "c": "src/game/race/func_8009B1A4.c",
+   "entry_only": true,
+   "own": {},
+   "links": {
+    "span": [
+     1,
+     0,
+     3464
+    ],
+    "own": [
+     [
+      7,
+      0,
+      2148369616
+     ],
+     [
+      7,
+      8,
+      2148369624
+     ]
+    ],
+    "calls": {}
+   }
   },
   {
    "name": "func_8009BF2C",
@@ -26747,7 +27099,25 @@
    "seg": "code_80086C40_0705D0",
    "vram": 2148167552,
    "rom": 460240,
-   "asm": "asm/nonmatchings/code_80086C40_0705D0/func_800A6F80.s"
+   "asm": "asm/nonmatchings/code_80086C40_0705D0/func_800A6F80.s",
+   "c": "src/ui/func_800A6F80.c",
+   "entry_only": true,
+   "own": {},
+   "links": {
+    "span": [
+     1,
+     0,
+     3928
+    ],
+    "own": [
+     [
+      7,
+      0,
+      2148370480
+     ]
+    ],
+    "calls": {}
+   }
   },
   {
    "name": "func_800A7ED8",
@@ -26950,7 +27320,35 @@
    "seg": "code_80086C40_075210",
    "vram": 2148187072,
    "rom": 479760,
-   "asm": "asm/nonmatchings/code_80086C40_075210/func_800ABBC0.s"
+   "asm": "asm/nonmatchings/code_80086C40_075210/func_800ABBC0.s",
+   "c": "src/code_80086C40_075210/func_800ABBC0.c",
+   "entry_only": true,
+   "own": {},
+   "links": {
+    "span": [
+     1,
+     0,
+     6584
+    ],
+    "own": [
+     [
+      7,
+      0,
+      2148371440
+     ],
+     [
+      7,
+      32,
+      2148371472
+     ],
+     [
+      7,
+      56,
+      2148371496
+     ]
+    ],
+    "calls": {}
+   }
   },
   {
    "name": "highlightBaseRgb",
@@ -29846,7 +30244,7 @@
    "vram": 2148335784,
    "rom": 628472,
    "asm": "asm/nonmatchings/code_800CD8E4/func_800D00A8.s",
-   "c": "src/code_800CD8E4/func_800D00A8.c",
+   "c": "src/gfx/dl/func_800D00A8.c",
    "own": {}
   },
   {
@@ -37695,7 +38093,84 @@
   "sRampFrames": 2148979056,
   "gAudioHeapBase": 2148979064,
   "gRacerColorZones": 2148979088,
-  "gGhostRecords": 2148979128
+  "gGhostRecords": 2148979128,
+  "loadSpriteTexture": 2147855524,
+  "matrixAdjugate4x4": 2147927184,
+  "updateMenuCarousel": 2147951832,
+  "gMenuCardCursor": 2147970088,
+  "gMenuCardsAnimating": 2147970100,
+  "updateRacerColorZones": 2147980136,
+  "updateCareerSelectScreen": 2148021716,
+  "updateRewardShowcase": 2148040492,
+  "updateCareerProgression": 2148043452,
+  "updateCareerMenu": 2148047068,
+  "gCareerActorBatch": 2148050228,
+  "gCareerSpawnDesc": 2148050232,
+  "gCareerProgressionInited": 2148051156,
+  "gCareerMenuInited": 2148051164,
+  "gCareerHighlightSet": 2148051168,
+  "gEaseMultiplier": 2148082748,
+  "updateRaceStartState": 2148087416,
+  "gRaceStartInitDone": 2148093180,
+  "gPlayerInputs": 2148095184,
+  "gSaveSlots": 2148095212,
+  "updateRacerTrackLateral": 2148118948,
+  "updateAiSteering": 2148126464,
+  "updateCharTintInput": 2148167552,
+  "gPrevTintModes": 2148183152,
+  "gCharSelectExitRequest": 2148183176,
+  "updateColorSelectScreen": 2148187072,
+  "gPaintColor": 2148193656,
+  "gColorUnlockFlag": 2148193668,
+  "colorOptions": 2148193800,
+  "colorActorBatch": 2148194072,
+  "colorItemSetup": 2148194076,
+  "colorScreenActive": 2148195056,
+  "emitSceneDisplayList": 2148335784,
+  "sCareerLabelLight": 2148362588,
+  "sCareerLabelSport": 2148362596,
+  "sCareerLabelHeavy": 2148362604,
+  "sCareerLabelDostate": 2148362612,
+  "sCareerLabelCup": 2148362620,
+  "sCareerWeeksLabel": 2148364580,
+  "sCareerCompletedText": 2148364616,
+  "sCareerTrackFmt": 2148364628,
+  "sCareerWeekFmt": 2148364640,
+  "sCareerDescLabel": 2148364656,
+  "gDefaultGfxState": 2148390320,
+  "gColorZoneFwdIndex": 2148416840,
+  "gColorZoneBackIndex": 2148416844,
+  "gRewardAnimFrame": 2148418624,
+  "gCareerFlowStep": 2148418904,
+  "gCareerRewardId": 2148418908,
+  "gCareerTrackId": 2148418912,
+  "gCareerPendingAction": 2148418916,
+  "gCareerSelection": 2148418920,
+  "gCareerValueX": 2148418924,
+  "gCareerLabelX": 2148418926,
+  "gCareerRowY": 2148418928,
+  "gCareerHeaderY": 2148418930,
+  "gAiPrevVel": 2148420848,
+  "gAiBaseVel": 2148420944,
+  "colorItems": 2148422448,
+  "colorBasis": 2148424152,
+  "colorExitReady": 2148424188,
+  "savedColorIndex": 2148424206,
+  "gColorZonePaths": 2148452616,
+  "gColorZoneFwdPoints": 2148452620,
+  "gColorZoneBackPoints": 2148452628,
+  "gTextureLutMode": 2148499492,
+  "gLastTextureRectKey": 2148504736,
+  "gScissorRect": 2148505464,
+  "gTlutMode": 2148728200,
+  "gColorZoneSearchIndex": 2148746252,
+  "gRspLights": 2148746256,
+  "gCharSelectBackRequest": 2148804348,
+  "gTrackHeader": 2148804352,
+  "gLastTextureAddr": 2148804472,
+  "gSceneLights": 2148841120,
+  "gColorZoneSkins": 2148841192,
+  "gCareerSelectActor": 2148872512
  },
  "tools": {
   "gcc-2.7.2-kmc": {

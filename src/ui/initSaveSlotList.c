@@ -1,7 +1,7 @@
 #include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
 #line 1 "func.c"
 extern u8 saveSlotBuffers[];
-extern u8 gColorLookupTable[];
+extern u8 gSaveSlots[];
 extern s32 rowHeight;
 extern s32 gMaxVisibleRows;
 extern s16 slotCount;
@@ -45,7 +45,7 @@ extern u16 gPadButtons;
             slotOffset += 0x5DC;
         } while (slotIndex < 5);
         for (orderIndex = 0; orderIndex < slotCount; orderIndex++) {
-            if (*(s32 *)(gColorLookupTable + padIndex * 0x30) == (s32)(menuCursorIndex * 0x2300 + saveSlotBuffers + 0x5A0 + slotOrder[orderIndex] * 0x5DC)) {
+            if (*(s32 *)(gSaveSlots + padIndex * 0x30) == (s32)(menuCursorIndex * 0x2300 + saveSlotBuffers + 0x5A0 + slotOrder[orderIndex] * 0x5DC)) {
                 selectedSlot = orderIndex;
                 break;
             }

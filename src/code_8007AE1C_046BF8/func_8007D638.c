@@ -28,7 +28,7 @@ typedef struct {
     char pad83A[0x8B4 - 0x83A];
 } RacerState;
 
-extern LeadSlot gPlayerTintFades[];
+extern LeadSlot gPlayerInputs[];
 extern RacerState gRacerStates[];
 extern SoundSlot gLeadSoundSlot[];
 extern s16 playerCount;
@@ -54,7 +54,7 @@ void func_8007D638(s16 playing, s8 skipUpdate) {
 
     state = 0;
     for (i = 0; i < playerCount; i++) {
-        racer = &gRacerStates[gPlayerTintFades[i].racer];
+        racer = &gRacerStates[gPlayerInputs[i].racer];
         speed = racer->f438 * racer->f438 + 19.6608;
         if (playing == 0) {
             stopPlayerSounds(racer->id);

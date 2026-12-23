@@ -24,7 +24,7 @@ M2C_UNK setSoundSlotLevel(M2C_UNK, M2C_UNK, s32);       /* extern */
 M2C_UNK setSoundSlotLevelAlt(M2C_UNK, M2C_UNK, s32);       /* extern */
 extern u8 func_800954D0;
 
-/* Stops sound 0x1D, then reapplies the four sound command/channel updates using whether mode differs from the global gPlayerTintFades. */ void refreshSoundChannels(s32 mode) {
+/* Stops sound 0x1D, then reapplies the four sound command/channel updates using whether mode differs from the global gPlayerInputs. */ void refreshSoundChannels(s32 mode) {
     s32 modeChanged;
 
     stopSoundsById(0x1D);

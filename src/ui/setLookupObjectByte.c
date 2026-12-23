@@ -18,9 +18,9 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern void *gColorLookupTable;
+extern void *gSaveSlots;
 
-/* Stores value at offset 0x40A of the object whose pointer sits at offset 0x3FF of gColorLookupTable (called through a table). */ void setLookupObjectByte(s8 value) {
-    M2C_FIELD((gColorLookupTable + M2C_FIELD(gColorLookupTable, s8 *, 0x3FF)), s8 *, 0x40A) = value;
+/* Stores value at offset 0x40A of the object whose pointer sits at offset 0x3FF of gSaveSlots (called through a table). */ void setLookupObjectByte(s8 value) {
+    M2C_FIELD((gSaveSlots + M2C_FIELD(gSaveSlots, s8 *, 0x3FF)), s8 *, 0x40A) = value;
 }
 

@@ -13,7 +13,7 @@ typedef struct {
     u16 pressed;
     u8 pad8[0x28];
 } PlayerInput;
-extern PlayerInput gPlayerTintFades[];
+extern PlayerInput gPlayerInputs[];
 extern u8 D_800E3DB8[];
 extern u8 D_800E3DC8[][16];
 extern u16 gPadPressedEdges[];
@@ -76,7 +76,7 @@ void updateFadeWeight();
             D_80141BC0 |= D_800E3DBC[padIdx];
         }
     }
-    player = gPlayerTintFades;
+    player = gPlayerInputs;
     for (padIdx = 0; padIdx < playerCount; padIdx++, player++) {
         u8 *racer = gRacerStates + player->racer * 0x8B4;
         player->held = (player->controller != 5) ? D_80134834[player->controller] : 0;

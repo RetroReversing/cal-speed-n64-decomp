@@ -22,20 +22,20 @@ void refreshActorDisplay(void *); /* matched callee */
 extern s32 D_800AD578;
 extern s32 D_800AD57C;
 extern s32 D_800AD580;
-extern void *D_800AD718;
+extern void *colorActorBatch;
 
-/* Sets the x position of three display items in the object at D_800AD718 from scaled values in D_800AD578..580, then refreshes each one. */ void layoutThreeDisplayItems(void) {
+/* Sets the x position of three display items in the object at colorActorBatch from scaled values in D_800AD578..580, then refreshes each one. */ void layoutThreeDisplayItems(void) {
     s32 offsetOne;
     s32 offsetTwo;
     s32 offsetThree;
     offsetOne = (s32) ((f32) D_800AD578 * 0.32f) + 0xC;
-    M2C_FIELD(D_800AD718, s16 *, 0xCE) = (s16) (M2C_FIELD(D_800AD718, u16 *, 0x8E) + offsetOne);
-    refreshActorDisplay(D_800AD718 + 0xC0);
+    M2C_FIELD(colorActorBatch, s16 *, 0xCE) = (s16) (M2C_FIELD(colorActorBatch, u16 *, 0x8E) + offsetOne);
+    refreshActorDisplay(colorActorBatch + 0xC0);
     offsetTwo = (s32) ((f32) D_800AD57C * 0.32f) + 0xC;
-    M2C_FIELD(D_800AD718, s16 *, 0x10E) = (s16) (offsetTwo + M2C_FIELD(D_800AD718, u16 *, 0x8E));
-    refreshActorDisplay(D_800AD718 + 0x100);
+    M2C_FIELD(colorActorBatch, s16 *, 0x10E) = (s16) (offsetTwo + M2C_FIELD(colorActorBatch, u16 *, 0x8E));
+    refreshActorDisplay(colorActorBatch + 0x100);
     offsetThree = (s32) ((f32) D_800AD580 * 0.32f) + 0xC;
-    M2C_FIELD(D_800AD718, s16 *, 0x14E) = (s16) (offsetThree + M2C_FIELD(D_800AD718, u16 *, 0x8E));
-    refreshActorDisplay(D_800AD718 + 0x140);
+    M2C_FIELD(colorActorBatch, s16 *, 0x14E) = (s16) (offsetThree + M2C_FIELD(colorActorBatch, u16 *, 0x8E));
+    refreshActorDisplay(colorActorBatch + 0x140);
 }
 

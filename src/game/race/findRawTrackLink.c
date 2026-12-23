@@ -15,7 +15,7 @@ typedef struct {
     char pad1C[0x34];
 } IndexedRow;
 
-extern u16 gTrackPointCount[];
+extern u16 gTrackHeader[];
 extern Vec3s *gRawTrackPoints;
 extern IndexedRow gTrackSegmentTable[];
 
@@ -33,8 +33,8 @@ extern IndexedRow gTrackSegmentTable[];
     minDistSq = 1e20f;
     offsetAndDir[2] = gTrackSegmentTable[segmentIdx].mC;
     offsetAndDir[3] = gTrackSegmentTable[segmentIdx].m14;
-    for (step = -1, pointIdx = 0; step < gTrackPointCount[0]; step++) {
-        if (pointIdx == gTrackPointCount[0]) {
+    for (step = -1, pointIdx = 0; step < gTrackHeader[0]; step++) {
+        if (pointIdx == gTrackHeader[0]) {
             pointIdx = 0;
         }
         offsetAndDir[0] = gRawTrackPoints[pointIdx].x - gTrackSegmentTable[segmentIdx].m0;
@@ -55,7 +55,7 @@ extern IndexedRow gTrackSegmentTable[];
         prevDistSq = distSq;
         prevCrossSide = crossSide;
     }
-    if (step == gTrackPointCount[0]) {
+    if (step == gTrackHeader[0]) {
         return nearestPoint;
     }
     return pointIdx;

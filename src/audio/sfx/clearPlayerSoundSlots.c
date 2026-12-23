@@ -9,7 +9,7 @@ typedef struct {
 
 extern void clearSoundSlot(void *);
 extern s32 updateChannelLevels(s16, s16, s16, s16);
-extern u8 gPlayerTintFades[];
+extern u8 gPlayerInputs[];
 extern SoundSlot gPlayerSoundSlots[][4];
 extern s16 playerCount;
 
@@ -20,9 +20,9 @@ extern s16 playerCount;
         if (gPlayerSoundSlots[player][slot].a != 0 || gPlayerSoundSlots[player][slot].b != 0 || gPlayerSoundSlots[player][slot].d != 0 || gPlayerSoundSlots[player][slot].c != 0) {
             clearSoundSlot(&gPlayerSoundSlots[player][slot]);
         }
-        if (player == gPlayerTintFades[0]) {
+        if (player == gPlayerInputs[0]) {
             updateChannelLevels(slot, 0, 0, 0);
-        } else if (playerCount == 2 && player == gPlayerTintFades[0x30]) {
+        } else if (playerCount == 2 && player == gPlayerInputs[0x30]) {
             updateChannelLevels(slot, 0, 0, 1);
         }
     }

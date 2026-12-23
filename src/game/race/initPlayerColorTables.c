@@ -18,7 +18,7 @@ extern u8 gPlayerColorIds[][21];
 extern u8 gPlayerSlotIdsA[][21];
 extern u8 gPlayerSlotIdsB[][21];
 extern Flag954 gPlayerColorFlags[];
-extern LookupEntry gColorLookupTable[];
+extern LookupEntry gSaveSlots[];
 extern s16 playerCount;
 
 /* Fills the per-player slot id and colour tables for every player, and sets each player's colour flag. */ void initPlayerColorTables(void) {
@@ -29,9 +29,9 @@ extern s16 playerCount;
         for (slot = 0; slot < 21; slot++) {
             gPlayerSlotIdsA[player][slot] = player * 42 + slot;
             gPlayerSlotIdsB[player][slot] = player * 42 + (slot + 21);
-            gPlayerColorIds[player][slot] = gColorLookupTable[player].obj->e[slot].v;
+            gPlayerColorIds[player][slot] = gSaveSlots[player].obj->e[slot].v;
         }
-        gPlayerColorFlags[player].v = (gColorLookupTable[player].obj->flags >> 20) & 1;
+        gPlayerColorFlags[player].v = (gSaveSlots[player].obj->flags >> 20) & 1;
     }
 }
 

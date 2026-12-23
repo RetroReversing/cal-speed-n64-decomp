@@ -11,7 +11,7 @@ void flushSaveSlots(s8);
 void recordRaceResultsToSave(s32, s16, u8 *, s32, s32, s32);
 void drawTimeRecords(s32, s32, s32, s32);
 extern u16 buttonsPressed;
-extern s32 gColorLookupTable;
+extern s32 gSaveSlots;
 extern s8 *gLookupTableB;
 extern s32 gPlayerLoadScreenActive;
 extern s32 gMenuPage;
@@ -51,7 +51,7 @@ s32 func_80096578(void) {
     if (gPlayerLoadScreenActive == 0) {
         drawTimeRecords(0, gColorIndex, 0, 0);
         if (gRandomRacerIds == 1) {
-            recordRaceResultsToSave(gColorLookupTable, gDisplayMode, D_800E482A, 0, 0, 0);
+            recordRaceResultsToSave(gSaveSlots, gDisplayMode, D_800E482A, 0, 0, 0);
             if (playerCount >= 2) {
                 switch (gDisplayMode) {
                 case 0:

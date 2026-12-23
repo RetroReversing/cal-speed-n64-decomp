@@ -19,7 +19,7 @@ extern s32 D_80068844;
 extern u16 buttonsPressed;
 extern u16 D_800954D4;
 extern u16 D_800954D6;
-extern s32 *gColorLookupTable;
+extern s32 *gSaveSlots;
 extern s32 *gLookupTableB;
 extern Blk40 D_800D288C;
 extern s16 menuCursorIndex;
@@ -63,7 +63,7 @@ extern s16 D_8016D174;
             switch (mode) {
             case 1:
                 if (D_800E2474 == 0) {
-                    gColorLookupTable = &gPendingSaveRecData;
+                    gSaveSlots = &gPendingSaveRecData;
                     gPendingSaveSlots = -1;
                 }
                 if (playerCount >= 2 && D_800E2475 == 0) {

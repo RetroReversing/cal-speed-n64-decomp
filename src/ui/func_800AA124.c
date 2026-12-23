@@ -72,12 +72,12 @@ void setupMenuView(s32);
 void updateAnimGroups(void);
 void updatePlayerHudTints(void);
 void updatePlayerPresets(s32);
-void func_800A6F80(void);
+void updateCharTintInput(void);
 void updateCharSelectCarousel(void);
 void drawPlayerSetupInfo(void);
 
 extern s32 gPlayerTintModes[];
-extern s32 D_800AAC88;
+extern s32 gCharSelectExitRequest;
 extern s32 D_800AAC8C;
 extern f32 gCarouselSlotYOffsets[];
 extern s32 gCarouselInputDir[];
@@ -88,9 +88,9 @@ extern s32 D_800D8754;
 extern const s32 D_800D87BC;
 extern ClampObj gPlayerWedgeObjs[];
 extern ClampObj gPlayerClampObjs[][4];
-extern s32 D_801426FC;
+extern s32 gCharSelectBackRequest;
 extern f32 D_8015320C;
-extern PlayerRec gPlayerTintFades[];
+extern PlayerRec gPlayerInputs[];
 extern s16 gDisplayMode;
 extern HudObj *gHudTintObj;
 extern s32 gPlayMode;
@@ -122,7 +122,7 @@ extern Vec3 racerBodies;
         setPlayerViewRects();
         setupPlayerSelectObjects(1);
         initPlayerSlotRings();
-        D_801426FC = 1;
+        gCharSelectBackRequest = 1;
         gCharSelectInitDone = 1;
         gHudTintObj[3].x = 0xB8;
         gHudTintObj[4].x = 0xC6;
@@ -187,12 +187,12 @@ extern Vec3 racerBodies;
                 break;
             case 1:
                 for (playerIdx = 0; playerIdx < playerCount; playerIdx++) {
-                    gRacerSlotEntries[gPlayerTintFades[playerIdx].slot].state = 0xA0;
-                    gRacerSlotEntries[gPlayerTintFades[playerIdx].slot].player = gCarouselInputDir[playerIdx];
-                    gRacerSlotEntries[gPlayerTintFades[playerIdx].slot].idA = gPlayerSlotIdsA[playerIdx][gCarouselInputDir[playerIdx]];
-                    gRacerSlotEntries[gPlayerTintFades[playerIdx].slot].idB = gPlayerSlotIdsB[playerIdx][gCarouselInputDir[playerIdx]];
-                    gPlayerTintFades[playerIdx].obj->flags = (gPlayerTintFades[playerIdx].obj->flags & ~0x1F) | gCarouselInputDir[playerIdx];
-                    markSaveRange(&gPlayerTintFades[playerIdx].obj->flags, 4);
+                    gRacerSlotEntries[gPlayerInputs[playerIdx].slot].state = 0xA0;
+                    gRacerSlotEntries[gPlayerInputs[playerIdx].slot].player = gCarouselInputDir[playerIdx];
+                    gRacerSlotEntries[gPlayerInputs[playerIdx].slot].idA = gPlayerSlotIdsA[playerIdx][gCarouselInputDir[playerIdx]];
+                    gRacerSlotEntries[gPlayerInputs[playerIdx].slot].idB = gPlayerSlotIdsB[playerIdx][gCarouselInputDir[playerIdx]];
+                    gPlayerInputs[playerIdx].obj->flags = (gPlayerInputs[playerIdx].obj->flags & ~0x1F) | gCarouselInputDir[playerIdx];
+                    markSaveRange(&gPlayerInputs[playerIdx].obj->flags, 4);
                 }
                 gPlayMode = 7;
                 setupPlayerSelectObjects(0);
@@ -207,9 +207,9 @@ extern Vec3 racerBodies;
             }
         } else {
             for (playerIdx = 0; playerIdx < playerCount; playerIdx++) {
-                gPlayerTintFades[playerIdx].obj->flags = (gPlayerTintFades[playerIdx].obj->flags & ~0x1F) | (gPlayerClampObjs[playerIdx][gPlayer1Character[playerIdx]].tint % 21);
+                gPlayerInputs[playerIdx].obj->flags = (gPlayerInputs[playerIdx].obj->flags & ~0x1F) | (gPlayerClampObjs[playerIdx][gPlayer1Character[playerIdx]].tint % 21);
             }
-            markSaveRange(&gPlayerTintFades[playerIdx].obj->flags, 4);
+            markSaveRange(&gPlayerInputs[playerIdx].obj->flags, 4);
             resetSceneState(1);
             acquireSlot(4, 0);
             setupMenuView(1);
@@ -230,8 +230,8 @@ extern Vec3 racerBodies;
     } else {
         updatePlayerHudTints();
         updateCharSelectCarousel();
-        if (D_801426FC != 0) {
-            if (D_800AAC88 != 0) {
+        if (gCharSelectBackRequest != 0) {
+            if (gCharSelectExitRequest != 0) {
                 racerBodies.z -= D_800D8750;
                 D_8015320C -= D_800D8750;
                 updateAnimGroups();
@@ -244,10 +244,10 @@ extern Vec3 racerBodies;
                 }
                 if (++D_800AAC8C == D_800D8754) {
                     D_800AAC8C = 0;
-                    D_801426FC = 0;
-                    D_800AAC88 = 0;
+                    gCharSelectBackRequest = 0;
+                    gCharSelectExitRequest = 0;
                     gCarouselFinished = 1;
-                    func_800A6F80();
+                    updateCharTintInput();
                 }
             } else {
                 racerBodies.z += D_800D8750;
@@ -262,11 +262,11 @@ extern Vec3 racerBodies;
                 }
                 if (++D_800AAC8C == D_800D8754) {
                     D_800AAC8C = 0;
-                    D_801426FC = 0;
+                    gCharSelectBackRequest = 0;
                 }
             }
         } else {
-            func_800A6F80();
+            updateCharTintInput();
         }
     }
 }

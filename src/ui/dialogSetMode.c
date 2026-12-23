@@ -14,7 +14,7 @@ extern char D_800D20D0[];
 extern s8 gDialogMode;
 extern u8 gDialogActiveBox;
 extern char D_800EC512[];
-extern char D_800F9778[];
+extern char gScissorRect[];
 extern char D_801343A8[];
 
 /**
@@ -25,8 +25,8 @@ u8 dialogSetMode(s32 arg0) {
         gDialogMode = arg0;
         if (arg0 == 1) {
             setConeRecord(0, gConeAngleDeg, 0.0f, 320.0f, 240.0f, 160.0f, 120.0f);
-            setRectRecord(D_800F9778, gStickTrimLimitX, gStickTrimLimitY, (u16) ((0x140 - gStickTrimLimitX) & 0xFFFF), (u16) ((0xF0 - gStickTrimLimitY) & 0xFFFF));
-            setConeRecordPair(0, (s32) &D_800D20B0, (s32) &D_800F9778);
+            setRectRecord(gScissorRect, gStickTrimLimitX, gStickTrimLimitY, (u16) ((0x140 - gStickTrimLimitX) & 0xFFFF), (u16) ((0xF0 - gStickTrimLimitY) & 0xFFFF));
+            setConeRecordPair(0, (s32) &D_800D20B0, (s32) &gScissorRect);
             gDialogActiveBox = 0;
         } else {
             setConeRecord(0, gConeAngleDeg, 0.0f, 320.0f, 120.0f, 160.0f, 60.0f);

@@ -9,7 +9,7 @@ s32 updatePakSaveSlots();
 s32 measureTextWidth();
 s32 setupMenuView();
 s32 enterTwoPlayerMode();
-extern u16 D_80076C28;
+extern u16 gMenuCardCursor;
 extern s8 listShown;
 extern u8 listInitialized;
 extern u8 screenMode;
@@ -110,7 +110,7 @@ centredLeftX += edgeX; edgeX = centredLeftX;
     D_800E3D2C = arg2;
     D_800E3D30 = arg3;
     listShown = 1;
-    D_80076C28 = listCursor;
+    gMenuCardCursor = listCursor;
     if (D_80141070 & 0x1000) {
         playMenuSound(0x4D);
         return 1;

@@ -2,7 +2,7 @@
 #line 1 "func.c"
 void updatePresetSelectScreen(s32);
 void updateAudioOptionsScreen(s32);
-void func_800898DC(s32);
+void updateCareerMenu(s32);
 void menuSetActive(s32);
 void menuUpdatePlayerSelect(s32);
 void setCopyrightVisible(s32);
@@ -17,7 +17,7 @@ void updateP2SelectMenu(s32);
 void updatePressStartScreen(s32);
 void updateRaceIntro(u8, u8, s16);
 void updateSettingsMenu(s32);
-void func_80088ABC(s32);
+void updateCareerProgression(s32);
 void noopOverlayHook(s32);
 extern s16 gActiveMenuScreen;
 
@@ -57,10 +57,10 @@ extern s16 gActiveMenuScreen;
         updateSettingsMenu(active);
         break;
     case 12:
-        func_800898DC(active);
+        updateCareerMenu(active);
         break;
     case 13:
-        func_80088ABC(active);
+        updateCareerProgression(active);
         break;
     case 14:
         menuSetActive(active);

@@ -51,171 +51,171 @@ void updateProximityScale(RacerState *viewer, f32 *scaleOut);
 extern RacerState gRacerStates[];
 extern PathRec gPathRecords[];
 extern TrackPath gTrackPaths[];
-extern f32 D_800E4CF0[][3];
-extern f32 D_800E4D50[][3];
+extern f32 gAiPrevVel[][3];
+extern f32 gAiBaseVel[][3];
 extern u8 gColorZonesActive;
 extern s8 gSceneSlotCount;
 
-void func_8009CF00(s16 idx) {
-    f32 local[3];
-    f32 diff[3];
-    f32 target[3];
+/* AI steering: turns a racer toward its path target, slows it for racers ahead and updates its speed and direction. */ void func_8009CF00(s16 racerIdx) {
+    f32 localDir[3];
+    f32 offset[3];
+    f32 pathTarget[3];
     f32 pos[3];
-    f32 vel[3];
-    f32 base[3];
+    f32 velocity[3];
+    f32 baseVel[3];
     f32 scale;
-    PathRec *rec;
+    PathRec *pathRec;
     RacerState *self;
     f32 speed;
-    f32 f;
-    f32 mag;
+    f32 slowFactor;
+    f32 speedScale;
     s16 i;
     s16 slot;
     s8 clear;
     s8 kind;
 
-    rec = &gPathRecords[idx];
-    self = &gRacerStates[idx];
-    target[0] = rec->dir[0];
-    target[1] = rec->dir[1];
-    target[2] = rec->dir[2];
-    diff[0] = target[0] - self->body.pos[0];
-    diff[1] = target[1] - self->body.pos[1];
-    diff[2] = target[2] - self->body.pos[2];
-    mulMat3Vec3(diff, local, self->body.rot);
+    pathRec = &gPathRecords[racerIdx];
+    self = &gRacerStates[racerIdx];
+    pathTarget[0] = pathRec->dir[0];
+    pathTarget[1] = pathRec->dir[1];
+    pathTarget[2] = pathRec->dir[2];
+    offset[0] = pathTarget[0] - self->body.pos[0];
+    offset[1] = pathTarget[1] - self->body.pos[1];
+    offset[2] = pathTarget[2] - self->body.pos[2];
+    mulMat3Vec3(offset, localDir, self->body.rot);
     if ((self->f698 == 0.0f) || ((speed = self->f438) < 0.1f)) {
-        gRacerStates[idx].clear = 0;
-        local[0] = 0.0f;
-        rec->speed = 100.0f;
-        rec->dir[0] = local[0];
-        rec->dir[1] = local[1];
-        rec->dir[2] = local[2];
+        gRacerStates[racerIdx].clear = 0;
+        localDir[0] = 0.0f;
+        pathRec->speed = 100.0f;
+        pathRec->dir[0] = localDir[0];
+        pathRec->dir[1] = localDir[1];
+        pathRec->dir[2] = localDir[2];
         for (i = 0; i < 3; i++) {
-            D_800E4CF0[idx][i] = 0.0f;
+            gAiPrevVel[racerIdx][i] = 0.0f;
         }
         return;
     }
-    if (speed < gTrackPaths[rec->path].segs[rec->seg].limit * 1.4666667f * 0.5f) {
-        local[0] *= 0.2f;
-        rec->speed = gTrackPaths[rec->path].segs[rec->seg].limit * 1.4666667f * 1.5f;
-        rec->dir[0] = local[0];
-        rec->dir[1] = local[1];
-        rec->dir[2] = local[2];
+    if (speed < gTrackPaths[pathRec->path].segs[pathRec->seg].limit * 1.4666667f * 0.5f) {
+        localDir[0] *= 0.2f;
+        pathRec->speed = gTrackPaths[pathRec->path].segs[pathRec->seg].limit * 1.4666667f * 1.5f;
+        pathRec->dir[0] = localDir[0];
+        pathRec->dir[1] = localDir[1];
+        pathRec->dir[2] = localDir[2];
         for (i = 0; i < 3; i++) {
-            D_800E4CF0[idx][i] = 0.0f;
+            gAiPrevVel[racerIdx][i] = 0.0f;
         }
-        gRacerStates[idx].clear = 0;
+        gRacerStates[racerIdx].clear = 0;
         return;
     }
-    if (local[2] < fabsf(2.0f * local[0])) {
-        rec->dir[0] = local[0];
-        rec->dir[1] = local[1];
-        rec->dir[2] = local[2];
+    if (localDir[2] < fabsf(2.0f * localDir[0])) {
+        pathRec->dir[0] = localDir[0];
+        pathRec->dir[1] = localDir[1];
+        pathRec->dir[2] = localDir[2];
         for (i = 0; i < 3; i++) {
-            D_800E4CF0[idx][i] = 0.0f;
+            gAiPrevVel[racerIdx][i] = 0.0f;
         }
-        gRacerStates[idx].clear = 0;
+        gRacerStates[racerIdx].clear = 0;
         return;
     }
-    mag = (self->f438 * self->f694) / vec3Length(local);
-    vel[0] = local[0] * mag;
-    vel[1] = local[1] * mag;
-    vel[2] = local[2] * mag;
-    base[0] = vel[0];
-    base[1] = vel[1];
-    base[2] = vel[2];
-    pos[0] = gRacerStates[idx].body.pos[0];
-    pos[1] = gRacerStates[idx].body.pos[1];
-    pos[2] = gRacerStates[idx].body.pos[2];
+    speedScale = (self->f438 * self->f694) / vec3Length(localDir);
+    velocity[0] = localDir[0] * speedScale;
+    velocity[1] = localDir[1] * speedScale;
+    velocity[2] = localDir[2] * speedScale;
+    baseVel[0] = velocity[0];
+    baseVel[1] = velocity[1];
+    baseVel[2] = velocity[2];
+    pos[0] = gRacerStates[racerIdx].body.pos[0];
+    pos[1] = gRacerStates[racerIdx].body.pos[1];
+    pos[2] = gRacerStates[racerIdx].body.pos[2];
     clear = 1;
     scale = 1.0f;
     for (i = 0; i < gSceneSlotCount; i++) {
         slot = gRacerStates[i].slot;
-        if (slot == idx) {
+        if (slot == racerIdx) {
             continue;
         }
         self = &gRacerStates[slot];
-        diff[0] = self->body.pos[0] - pos[0];
-        diff[1] = self->body.pos[1] - pos[1];
-        diff[2] = self->body.pos[2] - pos[2];
-        mulMat3Vec3(diff, local, (&gRacerStates[idx].body)->rot);
-        if ((local[0] * local[0]) + (local[2] * local[2]) > 90000.0f) {
+        offset[0] = self->body.pos[0] - pos[0];
+        offset[1] = self->body.pos[1] - pos[1];
+        offset[2] = self->body.pos[2] - pos[2];
+        mulMat3Vec3(offset, localDir, (&gRacerStates[racerIdx].body)->rot);
+        if ((localDir[0] * localDir[0]) + (localDir[2] * localDir[2]) > 90000.0f) {
             continue;
         }
-        if ((self->kind == 2) && (fabsf(local[0]) < 60.0f) && (fabsf(local[2]) < 200.0f)) {
+        if ((self->kind == 2) && (fabsf(localDir[0]) < 60.0f) && (fabsf(localDir[2]) < 200.0f)) {
             clear = 0;
         }
-        if (local[2] < 0.0f) {
+        if (localDir[2] < 0.0f) {
             continue;
         }
-        if (fabsf(local[0]) > 8.0f) {
+        if (fabsf(localDir[0]) > 8.0f) {
             continue;
         }
-        f = 1.0f;
-        if (local[2] < 20.0f) {
-            f = 0.9f;
-        } else if (local[2] < 100.0f) {
-            f = 1.0 - (100.0f - local[2]) * 0.0012500002861023604;
+        slowFactor = 1.0f;
+        if (localDir[2] < 20.0f) {
+            slowFactor = 0.9f;
+        } else if (localDir[2] < 100.0f) {
+            slowFactor = 1.0 - (100.0f - localDir[2]) * 0.0012500002861023604;
         }
-        if (f < scale) {
-            scale = f;
+        if (slowFactor < scale) {
+            scale = slowFactor;
         }
     }
     if (gColorZonesActive != 0) {
-        updateProximityScale(&gRacerStates[idx], &scale);
+        updateProximityScale(&gRacerStates[racerIdx], &scale);
     }
-    if (fabsf(vel[0]) * 4.0f < fabsf(vel[2])) {
-        if (vel[0] < 0.0f) {
-            vel[0] += (1.0f - scale) * 8.0f;
+    if (fabsf(velocity[0]) * 4.0f < fabsf(velocity[2])) {
+        if (velocity[0] < 0.0f) {
+            velocity[0] += (1.0f - scale) * 8.0f;
         } else {
-            vel[0] -= (1.0f - scale) * 8.0f;
+            velocity[0] -= (1.0f - scale) * 8.0f;
         }
     } else if (scale < 0.9f) {
-        if (vel[0] < 0.0f) {
-            vel[0] = (1.0f - scale) * 4.0f;
+        if (velocity[0] < 0.0f) {
+            velocity[0] = (1.0f - scale) * 4.0f;
         } else {
-            vel[0] = -(1.0f - scale) * 4.0f;
+            velocity[0] = -(1.0f - scale) * 4.0f;
         }
     }
-    kind = gTrackPaths[rec->path].segs[rec->seg].kind;
-    if ((D_800E4CF0[idx][0] == 0.0f) && (D_800E4CF0[idx][2] == 0.0f)) {
-        vel[0] = 0.0f;
-        rec->speed *= 1.0f - (1.0f - scale) * 0.3f;
+    kind = gTrackPaths[pathRec->path].segs[pathRec->seg].kind;
+    if ((gAiPrevVel[racerIdx][0] == 0.0f) && (gAiPrevVel[racerIdx][2] == 0.0f)) {
+        velocity[0] = 0.0f;
+        pathRec->speed *= 1.0f - (1.0f - scale) * 0.3f;
     } else if (kind == 5) {
-        vel[0] *= 0.4f;
-    } else if ((kind == 2) || ((D_800E4CF0[idx][0] == 0.0f) && (D_800E4CF0[idx][2] == 0.0f))) {
-        vel[0] = base[0];
-        vel[1] = base[1];
-        vel[2] = base[2];
-        rec->speed *= 1.0f - (1.0f - scale) * 0.3f;
+        velocity[0] *= 0.4f;
+    } else if ((kind == 2) || ((gAiPrevVel[racerIdx][0] == 0.0f) && (gAiPrevVel[racerIdx][2] == 0.0f))) {
+        velocity[0] = baseVel[0];
+        velocity[1] = baseVel[1];
+        velocity[2] = baseVel[2];
+        pathRec->speed *= 1.0f - (1.0f - scale) * 0.3f;
     } else if (kind == 1) {
-        if ((D_800E4CF0[idx][0] == 0.0f) && (D_800E4CF0[idx][2] == 0.0f)) {
-            vel[0] = base[0];
-            vel[1] = base[1];
-            vel[2] = base[2];
+        if ((gAiPrevVel[racerIdx][0] == 0.0f) && (gAiPrevVel[racerIdx][2] == 0.0f)) {
+            velocity[0] = baseVel[0];
+            velocity[1] = baseVel[1];
+            velocity[2] = baseVel[2];
         } else {
-            vel[0] = base[0] * 0.15f + D_800E4CF0[idx][0] * 0.85f;
+            velocity[0] = baseVel[0] * 0.15f + gAiPrevVel[racerIdx][0] * 0.85f;
         }
-        rec->speed *= 1.0f - (1.0f - scale) * 0.1f;
+        pathRec->speed *= 1.0f - (1.0f - scale) * 0.1f;
     } else if (kind == 3) {
-        vel[0] = base[0] - D_800E4D50[idx][0];
-        base[0] = D_800E4D50[idx][0];
-        base[1] = D_800E4D50[idx][1];
-        base[2] = D_800E4D50[idx][2];
+        velocity[0] = baseVel[0] - gAiBaseVel[racerIdx][0];
+        baseVel[0] = gAiBaseVel[racerIdx][0];
+        baseVel[1] = gAiBaseVel[racerIdx][1];
+        baseVel[2] = gAiBaseVel[racerIdx][2];
     } else if (kind == 4) {
-        vel[0] = base[0] - D_800E4D50[idx][0];
+        velocity[0] = baseVel[0] - gAiBaseVel[racerIdx][0];
     } else {
-        vel[0] = vel[0] * 0.5f + D_800E4CF0[idx][0] * 0.5f;
+        velocity[0] = velocity[0] * 0.5f + gAiPrevVel[racerIdx][0] * 0.5f;
     }
-    gRacerStates[idx].clear = clear;
-    rec->dir[0] = vel[0];
-    rec->dir[1] = vel[1];
-    rec->dir[2] = vel[2];
-    D_800E4CF0[idx][0] = vel[0];
-    D_800E4CF0[idx][1] = vel[1];
-    D_800E4CF0[idx][2] = vel[2];
-    D_800E4D50[idx][0] = base[0];
-    D_800E4D50[idx][1] = base[1];
-    D_800E4D50[idx][2] = base[2];
+    gRacerStates[racerIdx].clear = clear;
+    pathRec->dir[0] = velocity[0];
+    pathRec->dir[1] = velocity[1];
+    pathRec->dir[2] = velocity[2];
+    gAiPrevVel[racerIdx][0] = velocity[0];
+    gAiPrevVel[racerIdx][1] = velocity[1];
+    gAiPrevVel[racerIdx][2] = velocity[2];
+    gAiBaseVel[racerIdx][0] = baseVel[0];
+    gAiBaseVel[racerIdx][1] = baseVel[1];
+    gAiBaseVel[racerIdx][2] = baseVel[2];
 }
 

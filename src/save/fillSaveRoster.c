@@ -34,7 +34,7 @@ typedef struct {
     u8 pad[0x2C];
 } Ref;
 
-extern Ref gColorLookupTable[];
+extern Ref gSaveSlots[];
 extern s16 playerCount;
 extern s16 gDisplayMode;
 
@@ -46,26 +46,26 @@ extern s16 gDisplayMode;
 
     rng = 0x15;
     for (i = 0; i < playerCount; i++) {
-        copyString(((Save *) gColorLookupTable[0].p)->b[gDisplayMode].e[i].name, gColorLookupTable[i].p + 2);
+        copyString(((Save *) gSaveSlots[0].p)->b[gDisplayMode].e[i].name, gSaveSlots[i].p + 2);
     }
     for (i = playerCount; i < 8; i++) {
         do {
-            copyString(((Save *) gColorLookupTable[0].p)->b[gDisplayMode].e[i].name, (u8 *) pickRandomEntry());
+            copyString(((Save *) gSaveSlots[0].p)->b[gDisplayMode].e[i].name, (u8 *) pickRandomEntry());
             nameOk = 1;
             for (j = 0; j < i; j++) {
-                if (strcmp(((Save *) gColorLookupTable[0].p)->b[gDisplayMode].e[j].name, ((Save *) gColorLookupTable[0].p)->b[gDisplayMode].e[i].name) == 0
-                    || func_8000E0D8(((Save *) gColorLookupTable[0].p)->b[gDisplayMode].e[i].name) == 0) {
+                if (strcmp(((Save *) gSaveSlots[0].p)->b[gDisplayMode].e[j].name, ((Save *) gSaveSlots[0].p)->b[gDisplayMode].e[i].name) == 0
+                    || func_8000E0D8(((Save *) gSaveSlots[0].p)->b[gDisplayMode].e[i].name) == 0) {
                     nameOk = 0;
                 }
             }
         } while (nameOk == 0);
         rng = stepSlotRing(0, rng, 1, 1);
-        ((Save *) gColorLookupTable[0].p)->b[gDisplayMode].e[i].unkB = rng % 21;
-        ((Save *) gColorLookupTable[0].p)->b[gDisplayMode].e[i].unk16 = i - 1;
-        ((Save *) gColorLookupTable[0].p)->b[gDisplayMode].e[i].unkC = (randomU15() * 2) | 1;
-        ((Save *) gColorLookupTable[0].p)->b[gDisplayMode].e[i].unkE = (randomU15() * 2) | 1;
-        ((Save *) gColorLookupTable[0].p)->b[gDisplayMode].e[i].unk10 = 0;
-        ((Save *) gColorLookupTable[0].p)->b[gDisplayMode].e[i].unk15 = 0;
+        ((Save *) gSaveSlots[0].p)->b[gDisplayMode].e[i].unkB = rng % 21;
+        ((Save *) gSaveSlots[0].p)->b[gDisplayMode].e[i].unk16 = i - 1;
+        ((Save *) gSaveSlots[0].p)->b[gDisplayMode].e[i].unkC = (randomU15() * 2) | 1;
+        ((Save *) gSaveSlots[0].p)->b[gDisplayMode].e[i].unkE = (randomU15() * 2) | 1;
+        ((Save *) gSaveSlots[0].p)->b[gDisplayMode].e[i].unk10 = 0;
+        ((Save *) gSaveSlots[0].p)->b[gDisplayMode].e[i].unk15 = 0;
     }
     markSaveRange(saveBase + 0x3C, 0x3C0);
 }

@@ -20,11 +20,11 @@ extern f32 m2c_fbits;
 
 s32 rdpSetRenderMode();
 s32 rdpEnableModes();
-extern s32 D_800F8024;
+extern s32 gTextureLutMode;
 extern s32 gfxBufferIndex;
 extern s32 gfxViewportMinY;
 extern s16 gRdpPrimDepth;
-extern s32 D_800F94A0;
+extern s32 gLastTextureRectKey;
 extern s32 D_800F94A4;
 extern s32 gfxViewportMaxX;
 extern s32 gLastPaletteData;
@@ -33,7 +33,7 @@ extern s32 gfxModeFlags;
 extern s32 gfxRenderMode;
 extern s32 gfxViewportMinX;
 extern s32 gfxViewportMaxY;
-extern s32 D_80142778;
+extern s32 gLastTextureAddr;
 extern char gfxDLBuffers[];
 extern s32 func_8005D000;
 
@@ -45,20 +45,20 @@ typedef struct { s32 f0; s32 f4; s32 f8; s32 fC; s32 f10; s32 f14; } GfxDLWords;
     if (gfxDLPtr == NULL) {
         gfxViewportMaxX = 0x13F;
         gfxViewportMaxY = 0xEF;
-        *(s64 *) &D_800F94A0 = 0;
+        *(s64 *) &gLastTextureRectKey = 0;
         gfxModeFlags = 0;
         gfxViewportMinX = 0;
         gfxViewportMinY = 0;
         gRdpPrimDepth = 0;
         M2C_FIELD(&func_8005D000, u8 *, 3) = 0xFF;
-        D_80142778 = 0;
+        gLastTextureAddr = 0;
         nextIndex = gfxBufferIndex + 1;
         gfxBufferIndex = nextIndex;
         if (nextIndex >= 2) {
             gfxBufferIndex = 0;
         }
         gfxRenderMode = -1;
-        D_800F8024 = -1;
+        gTextureLutMode = -1;
         dl = (gfxBufferIndex * 0x3E80) + gfxDLBuffers;
         gfxDLPtr = dl;
         gLastPaletteData = 0;

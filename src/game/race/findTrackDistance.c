@@ -1,7 +1,7 @@
 #include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
 #line 1 "func.c"
 
-extern u16 gTrackPointCount[];
+extern u16 gTrackHeader[];
 extern s32 gTrackSlots;
 extern s16 gTrackFirstSegment;
 typedef struct { s16 m0; char pad2[0x4E]; } IndexedRow;
@@ -20,7 +20,7 @@ extern IndexedRow gTrackStartTable[];
         } else if (delta < gTrackStartTable[*startIndexPtr].m0) {
             indexPtr = startIndexPtr;
             do {
-                total = *outDistance + (gTrackPointCount[0] - gTrackStartTable[*indexPtr].m0);
+                total = *outDistance + (gTrackHeader[0] - gTrackStartTable[*indexPtr].m0);
                 *outDistance = total;
             } while (total < gTrackStartTable[*indexPtr].m0);
         }

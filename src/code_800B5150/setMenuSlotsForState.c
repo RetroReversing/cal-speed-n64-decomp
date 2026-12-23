@@ -11,12 +11,12 @@ void setMenuSlotEntry(s32 slot, s32 kind, s32 value);
 void drawPlateText(s32 arg0, u8 *arg1, s32 arg2, s32 arg3);
 void drawStackedRows(void);
 
-void setMenuSlotsForState(s32 state) {
+/* Sets up the five menu plate slots (label text and highlight) for the given menu page; the page-state codes are the game's own. */ void setMenuSlotsForState(s32 menuPage) {
     if (D_800B71A8 == 0) {
         drawStackedRows();
         D_800B71A8 = 1;
     }
-    switch (state) {
+    switch (menuPage) {
     case 0:
         switch (D_801411A8) {
         case 1:

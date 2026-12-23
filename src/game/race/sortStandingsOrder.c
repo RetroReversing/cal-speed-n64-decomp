@@ -1,6 +1,6 @@
 #include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
 #line 1 "func.c"
-extern s8 *gColorLookupTable;
+extern s8 *gSaveSlots;
 extern s16 gDisplayMode;
 typedef struct { s32 idx[8]; u32 key[8]; } SortBuf;
 extern SortBuf standingsSortBuf;
@@ -17,9 +17,9 @@ extern SortBuf standingsSortBuf;
         standingsSortBuf.idx[i] = i;
         keyPtr = &standingsSortBuf.key[i];
         if (displayMode == 3) {
-            *keyPtr = ((s32 *) gColorLookupTable)[i + 0x140];
+            *keyPtr = ((s32 *) gSaveSlots)[i + 0x140];
         } else {
-            *keyPtr = (gColorLookupTable + (displayMode * 0xC0 + i * 0x18))[0x50];
+            *keyPtr = (gSaveSlots + (displayMode * 0xC0 + i * 0x18))[0x50];
         }
     }
     for (i = 0; i < 7; i++) {

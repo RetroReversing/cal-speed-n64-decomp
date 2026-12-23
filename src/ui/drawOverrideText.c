@@ -6,7 +6,7 @@ void rdpEnableModes();
 void rdpDisableModes();
 void setGfxViewport();
 void emitPaletteCmds();
-void func_8005ACA4();
+void loadSpriteTexture();
 void drawClippedTextureRect();
 extern char gOverrideColors[];
 extern s32 gOverrideFlags;
@@ -70,7 +70,7 @@ extern Font D_80069D74[];
     rdpDisableModes(~gOverrideFlags);
     emitPaletteCmds(gOverrideColors, 4, 0, 0);
     font = &D_80069D74[gActiveEntryIndex];
-    func_8005ACA4(font->ranges->tex, 4, 0, font->ranges->w, font->ranges->h, 0, 0, (font->ranges->w - 1) & 0xFFFF, (font->ranges->h - 1) & 0xFFFF, 0, 0);
+    loadSpriteTexture(font->ranges->tex, 4, 0, font->ranges->w, font->ranges->h, 0, 0, (font->ranges->w - 1) & 0xFFFF, (font->ranges->h - 1) & 0xFFFF, 0, 0);
     if (*text == 0xFF) {
         chars = text + 1;
         wideChars = 1;
@@ -120,7 +120,7 @@ extern Font D_80069D74[];
         }
         if (rangeIdx != prevRangeIdx) {
             prevRangeIdx = rangeIdx;
-            func_8005ACA4(range->tex, 4, 0, range->w, range->h, 0, 0, (font->ranges[rangeIdx].w - 1) & 0xFFFF, (font->ranges[rangeIdx].h - 1) & 0xFFFF, 0, 0);
+            loadSpriteTexture(range->tex, 4, 0, range->w, range->h, 0, 0, (font->ranges[rangeIdx].w - 1) & 0xFFFF, (font->ranges[rangeIdx].h - 1) & 0xFFFF, 0, 0);
         }
         w = glyph->w;
         if (w < 0) {

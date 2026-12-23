@@ -21,7 +21,7 @@ typedef struct {
 } Racer;
 
 s32 resolveTrackPosition(s32 slot, s32 offset, s32 *outSlot, s32 *outOffset, u8 skipWalk);
-extern u16 gTrackPointCount[];
+extern u16 gTrackHeader[];
 extern Vec3s *gRawTrackPoints;
 extern u8 trackSlotCount[];
 extern TrackSlot *gTrackSlots;
@@ -42,7 +42,7 @@ extern s16 gTrackStartTable[][0x28];
     slot = -1;
     index = 0;
     z = x = y = 0.0f;
-    for (i = 0; i < gTrackPointCount[0]; i++) {
+    for (i = 0; i < gTrackHeader[0]; i++) {
         dx = gRawTrackPoints[i].x - x;
         dy = gRawTrackPoints[i].y - y;
         dz = gRawTrackPoints[i].z - z;
@@ -100,7 +100,7 @@ extern s16 gTrackStartTable[][0x28];
     }
     if (slot < 0) {
         if (racer->unk850 < racer->unk84E) {
-            end = gTrackPointCount[0];
+            end = gTrackHeader[0];
         } else {
             end = gTrackStartTable[racer->unk850][0];
         }

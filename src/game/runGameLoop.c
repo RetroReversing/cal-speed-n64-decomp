@@ -5,7 +5,7 @@ void resetRaceTiming(void);
 void updatePauseMenu(void);
 void updateAnimGroups(void);
 void freeFinishedActors(void);
-void func_800D00A8(void);
+void emitSceneDisplayList(void);
 void updateMenuFrame(void);
 void accumulateLoadTime(void);
 void updatePlayModeState(void);
@@ -20,7 +20,7 @@ extern volatile s32 gMainLoopFrames;
         if (D_80020AC0[0xA] != 0) {
             updateAnimGroups();
             freeFinishedActors();
-            func_800D00A8();
+            emitSceneDisplayList();
             updateMenuFrame();
             continue;
         }

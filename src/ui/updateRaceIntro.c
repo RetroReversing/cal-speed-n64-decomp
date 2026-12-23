@@ -18,7 +18,7 @@ void sendSceneIndexMessage(s32);
 void sendSceneMessage(s32, s32);
 void *spawnActor(void *, s32, s32);
 void startCountdown(f32);
-s32 func_80093678(s32, s32);
+s32 updateRaceStartState(s32, s32);
 void updateAmbientMix(s32);
 
 typedef struct { u8 pad0[0x18]; u8 unk18; } Actor6F808;
@@ -70,7 +70,7 @@ void updateRaceIntro(u8 active, u8 withSound, s16 slot) {
                 D_800F8DF8 = 0;
             }
         }
-        if (D_800701A8 == 0 && (u8) func_80093678(D_80141E00 == 0x13, 0) != 0) {
+        if (D_800701A8 == 0 && (u8) updateRaceStartState(D_80141E00 == 0x13, 0) != 0) {
             activateEnabledRows();
             resetSlotFlags();
             clearRaceStartFlags();

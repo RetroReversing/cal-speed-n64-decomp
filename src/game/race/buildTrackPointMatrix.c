@@ -13,7 +13,7 @@ typedef struct {
 } TrackSlot;
 
 extern f64 kPi;
-extern u16 gTrackPointCount;
+extern u16 gTrackHeader;
 extern Vec3s *gRawTrackPoints;
 extern TrackSlot *gTrackSlots;
 extern s16 gTrackFirstSegment;
@@ -65,7 +65,7 @@ void buildTrackPointMatrix(s32 segment, s32 pointIndex, f32 *matrix) {
         point[0] = rawPoint->x;
         point[1] = rawPoint->y;
         point[2] = rawPoint->z;
-        if (pointIndex == gTrackPointCount - 1) {
+        if (pointIndex == gTrackHeader - 1) {
             tangent[0] = gRawTrackPoints[gTrackStartTable[gTrackFirstSegment][0]].x - rawPoint->x;
             tangent[1] = gRawTrackPoints[gTrackStartTable[gTrackFirstSegment][0]].y - rawPoint->y;
             tangent[2] = gRawTrackPoints[gTrackStartTable[gTrackFirstSegment][0]].z - rawPoint->z;

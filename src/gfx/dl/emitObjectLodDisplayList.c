@@ -35,7 +35,7 @@ void emitPaletteLoad(Gfx **arg0, Pal *arg1);
 void loadTextureTiles(Gfx **arg0, void *arg1, void *arg2, s32 arg3, s32 arg4);
 extern u8 gfxGeometryModeSet;
 extern PoolTable gSlotItemTable[];
-extern s32 gfxInitDone;
+extern s32 gTlutMode;
 extern f32 D_80134360;
 extern PoolTable gBankTable[];
 extern void *gLastTlut;
@@ -122,11 +122,11 @@ extern IndexedRow racerBodies[];
                 g->w0 = 0xDE000000;
                 g->w1 = (u32) dl;
             }
-            if (gfxInitDone == 0) {
+            if (gTlutMode == 0) {
                 Gfx *g = gfx++;
                 g->w0 = 0xE3001001;
                 g->w1 = 0x8000;
-                gfxInitDone = 1;
+                gTlutMode = 1;
             }
             if (lod->e[level].flags & 2) {
                 gLastTlut = NULL;

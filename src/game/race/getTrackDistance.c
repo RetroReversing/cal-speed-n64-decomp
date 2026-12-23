@@ -4,7 +4,7 @@ f32 sqrtf(f32);
 void getNextTrackEntry(s32 slot, s32 index, s32 *outSlot, s32 *outIndex);
 typedef struct { s16 x, y, z; } TrackPoint;
 typedef struct { s16 m0; char pad2[0x4E]; } IndexedRow;
-extern u16 gTrackPointCount;
+extern u16 gTrackHeader;
 extern TrackPoint *gRawTrackPoints;
 extern s16 gTrackFirstSegment;
 extern IndexedRow gTrackStartTable[];
@@ -21,7 +21,7 @@ f32 getTrackDistance(s32 fromPt, s32 toPt) {
         return -1.0f;
     }
     if (toPt < fromPt) {
-        endPt = gTrackPointCount;
+        endPt = gTrackHeader;
     } else {
         endPt = toPt;
     }

@@ -6,19 +6,19 @@ typedef struct {
     s16 s;
 } Entry;
 
-extern Entry D_8014B6A0[];
+extern Entry gSceneLights[];
 
-/* Stores the two optional 3-float vectors (each skipped if NULL) and the s16 value into entry index of the D_8014B6A0 table. */ void setEntryVectors(s32 index, f32 *vecA, f32 *vecB, s32 value) {
+/* Stores the two optional 3-float vectors (each skipped if NULL) and the s16 value into entry index of the gSceneLights table. */ void setEntryVectors(s32 index, f32 *vecA, f32 *vecB, s32 value) {
     if (vecA != NULL) {
-        D_8014B6A0[index].v0[0] = vecA[0];
-        D_8014B6A0[index].v0[1] = vecA[1];
-        D_8014B6A0[index].v0[2] = vecA[2];
+        gSceneLights[index].v0[0] = vecA[0];
+        gSceneLights[index].v0[1] = vecA[1];
+        gSceneLights[index].v0[2] = vecA[2];
     }
     if (vecB != NULL) {
-        D_8014B6A0[index].v1[0] = vecB[0];
-        D_8014B6A0[index].v1[1] = vecB[1];
-        D_8014B6A0[index].v1[2] = vecB[2];
+        gSceneLights[index].v1[0] = vecB[0];
+        gSceneLights[index].v1[1] = vecB[1];
+        gSceneLights[index].v1[2] = vecB[2];
     }
-    D_8014B6A0[index].s = value;
+    gSceneLights[index].s = value;
 }
 
