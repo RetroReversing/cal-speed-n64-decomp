@@ -7526,15 +7526,6 @@
   "score_after": 23333
  },
  {
-  "function": "updatePlayerTint",
-  "text": "Stalled at 10345 (revision fcad20db3bdedb1752eb). Why it can't get closer with local edits: the target is ~415 instructions, and the m2c draft has 224 mismatched rows. Six try_local_repairs variants (signedness, declaration order, operand temporaries, integer lifetimes, address sums, reassociation) tied or worsened the score. The draft's frame layout (4-byte constant spilled via lwl/lwr + swl/swr at sp+0x10, sp+0x24 pointer) and its stride reads on D_800F9440 (0x54) and D_80151B00 (0x2C8) are wrong, and it references undeclared externs. Closing the gap needs a clean rewrite from the full assembly, not more patches to this draft. Next step: rewrite from the assembly, starting with the prologue and the calls to func_800D17D4 / func_800D17F8, then the loop over D_800C573C.",
-  "by": "claude-haiku-72",
-  "created_at": 1797212051.55952,
-  "score_before": 10345,
-  "score_after": 10345,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:a30e48018815da15296c8a4c971b6cbc032437119e582cadd291b526ba2f4660"
- },
- {
   "function": "func_80075444",
   "text": "Stalled at saved best d1b8eb9601151694524a (score 8378). This session: (1) a plain-global rewrite of the held D_80150B32 pointer blocks scored 10358 (worse; discard). (2) try_local_repairs families spill_normalization and stack_padding have no untried applicable repairs on the saved best. (3) The target frame is 0x28 saving only $s0 and $ra, while the saved best's frame and register use differ, so the early-block structure is probably off, not just registers. Next step: restructure the first block (the arg0==0 early return and the D_80078738 init block) against the target prologue before tuning the later branches. Untested.",
   "by": "claude-haiku-73",
@@ -10606,5 +10597,14 @@
   "score_before": 12033,
   "score_after": 12033,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:4049831c3a65404e73cea91e3edc5ed5720b4d547e00073f0ebda2f4badd542e:8052e7840702dc4451c377b0a27003aa7f5323a2877ceb9d0863d8f883cfb599"
+ },
+ {
+  "function": "updatePlayerTint",
+  "text": "Stalled at 10345 (revision fcad20db3bdedb1752eb). Why it can't get closer with local edits: the target is ~415 instructions, and the m2c draft has 224 mismatched rows. Six try_local_repairs variants (signedness, declaration order, operand temporaries, integer lifetimes, address sums, reassociation) tied or worsened the score. The draft's frame layout (4-byte constant spilled via lwl/lwr + swl/swr at sp+0x10, sp+0x24 pointer) and its stride reads on D_800F9440 (0x54) and D_80151B00 (0x2C8) are wrong, and it references undeclared externs. Closing the gap needs a clean rewrite from the full assembly, not more patches to this draft. Next step: rewrite from the assembly, starting with the prologue and the calls to func_800D17D4 / func_800D17F8, then the loop over D_800C573C.",
+  "by": "claude-haiku-72",
+  "created_at": 1797212051.55952,
+  "score_before": 10345,
+  "score_after": 10345,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:a30e48018815da15296c8a4c971b6cbc032437119e582cadd291b526ba2f4660"
  }
 ]

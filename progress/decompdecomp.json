@@ -1,7 +1,7 @@
 {
  "format": 3,
- "saved_at": 1798045433.406646,
- "revision": 3309,
+ "saved_at": 1798045467.836207,
+ "revision": 3310,
  "title": "CAL SPEED",
  "platform": "n64",
  "game": {
@@ -627,6 +627,19 @@
     "-fschedule-insns",
     "-fschedule-insns2"
    ]
+  },
+  "583044:2148290356": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "function": "updatePlayerTint",
+   "vram": 2148290356
   }
  },
  "instructions": "",
@@ -673,7 +686,8 @@
   "local_source_206158431422": "common_local_source_206158431422.h",
   "local_source_206158431485": "common_local_source_206158431485.h",
   "local_source_206158431570": "common_local_source_206158431570.h",
-  "local_source_206158431587": "common_local_source_206158431587.h"
+  "local_source_206158431587": "common_local_source_206158431587.h",
+  "code_800C4D68_08E584": "common_code_800C4D68_08E584.h"
  },
  "functions": {
   "main": {
@@ -26104,6 +26118,54 @@
   {
    "name": "promptActorTemplate",
    "address": 2148363476,
+   "size": 0,
+   "kind": "data"
+  },
+  {
+   "name": "sBrightPalName",
+   "address": 2148364940,
+   "size": 0,
+   "kind": "data"
+  },
+  {
+   "name": "sDarkPalName",
+   "address": 2148364952,
+   "size": 0,
+   "kind": "data"
+  },
+  {
+   "name": "sPlate1Name",
+   "address": 2148364960,
+   "size": 0,
+   "kind": "data"
+  },
+  {
+   "name": "sPlate2Name",
+   "address": 2148364968,
+   "size": 0,
+   "kind": "data"
+  },
+  {
+   "name": "sPlate5Name",
+   "address": 2148364976,
+   "size": 0,
+   "kind": "data"
+  },
+  {
+   "name": "sPlate6Name",
+   "address": 2148364984,
+   "size": 0,
+   "kind": "data"
+  },
+  {
+   "name": "sPlate3Name",
+   "address": 2148364992,
+   "size": 0,
+   "kind": "data"
+  },
+  {
+   "name": "sPlate4Name",
+   "address": 2148365000,
    "size": 0,
    "kind": "data"
   },
