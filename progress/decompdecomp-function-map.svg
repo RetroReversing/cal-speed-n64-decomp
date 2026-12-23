@@ -2774,7 +2774,7 @@
 <g><title>actorStepAnimGroup: {&#x27;matched&#x27;: 1}</title>
 <rect x="400.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8009834C: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateMinimapMarker: {&#x27;matched&#x27;: 1}</title>
 <rect x="410.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>advanceActorAnimation: {&#x27;matched&#x27;: 1}</title>

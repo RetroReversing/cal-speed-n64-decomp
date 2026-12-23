@@ -7710,7 +7710,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:9fad2512354266d24ff91627111c7b20c3b1b814843be00ace24635fd1fc7f5e"
  },
  {
-  "function": "func_8009834C",
+  "function": "updateMinimapMarker",
   "text": "Score 9120, 452 vs 466 instructions. Not a near-match; best attempts so far are all 9120 or worse. Do not repeat the cfg_integer_lifetimes renames alone.\nRecompiled the saved-best source (the cfg_integer_lifetimes variant 1 was a tie at 9120). Also tried a stripped-down stub (compile error, discarded).\nStill 9120 (80.4% match). Target has 466 instructions, candidate 452. The first mismatch is the prologue frame layout (target sw $s1 at 0x34($sp), candidate 0x2c), then bc1tl/beql branch structure around the float clamp blocks.",
   "by": "claude-haiku-73",
   "created_at": 1797213589.201644,

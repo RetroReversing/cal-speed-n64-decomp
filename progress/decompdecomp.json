@@ -1,7 +1,7 @@
 {
  "format": 3,
- "saved_at": 1798048064.154837,
- "revision": 3355,
+ "saved_at": 1798048195.280763,
+ "revision": 3358,
  "title": "CAL SPEED",
  "platform": "n64",
  "game": {
@@ -5463,11 +5463,10 @@
    "readable": true,
    "build": "src/code_80086C40_061428/actorStepAnimGroup.c"
   },
-  "func_8009834C": {
+  "updateMinimapMarker": {
    "vram": 2148107084,
    "matched_by": "manual-0bf5fc5cb27f4424",
-   "readable": false,
-   "build": "src/code_80086C40_061428/func_8009834C.c"
+   "readable": true
   },
   "advanceActorAnimation": {
    "vram": 2148108948,
@@ -6881,8 +6880,7 @@
   "solveTyreFriction": {
    "vram": 2148241256,
    "matched_by": "manual-6dafa926c0bc4728",
-   "readable": false,
-   "build": "src/code_800B5150/solveTyreFriction.c"
+   "readable": true
   },
   "safeDivideF32": {
    "vram": 2148243204,
@@ -13799,7 +13797,7 @@
    "status": "open"
   },
   {
-   "name": "func_8009834C",
+   "name": "updateMinimapMarker",
    "vram": 2148107084,
    "size": 1864,
    "status": "open"
@@ -23089,6 +23087,12 @@
    "kind": "func"
   },
   {
+   "name": "updateMinimapMarker",
+   "address": 2148107084,
+   "size": 1864,
+   "kind": "func"
+  },
+  {
    "name": "advanceActorAnimation",
    "address": 2148108948,
    "size": 204,
@@ -29515,6 +29519,12 @@
    "kind": "data"
   },
   {
+   "name": "gGhostRecords",
+   "address": 2148979128,
+   "size": 0,
+   "kind": "data"
+  },
+  {
    "name": "truckFrameId",
    "address": 2148979188,
    "size": 4,
@@ -32686,7 +32696,7 @@
   },
   {
    "address": 2148712476,
-   "type": "IndexedRow[]",
+   "type": "ActorSlot[]",
    "source": "match"
   },
   {
@@ -33366,7 +33376,7 @@
   },
   {
    "address": 2148866816,
-   "type": "RacerRec[]",
+   "type": "RacerRecord[]",
    "source": "match"
   },
   {
@@ -33635,6 +33645,11 @@
    "source": "match"
   },
   {
+   "address": 2148979128,
+   "type": "GhostRecord[]",
+   "source": "match"
+  },
+  {
    "address": 2148979188,
    "type": "s32",
    "source": "match"
@@ -33656,7 +33671,7 @@
   },
   {
    "address": 2148981016,
-   "type": "volatile s16",
+   "type": "volatile u16",
    "source": "match"
   },
   {
