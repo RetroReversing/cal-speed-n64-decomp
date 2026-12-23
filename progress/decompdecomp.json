@@ -1,7 +1,7 @@
 {
  "format": 3,
- "saved_at": 1798029480.389289,
- "revision": 3247,
+ "saved_at": 1798029667.031141,
+ "revision": 3248,
  "title": "CAL SPEED",
  "platform": "n64",
  "game": {
@@ -627,6 +627,19 @@
     "-fschedule-insns",
     "-fschedule-insns2"
    ]
+  },
+  "231568:2147938880": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "function": "func_8006F240",
+   "vram": 2147938880
   }
  },
  "instructions": "",
@@ -673,7 +686,8 @@
   "local_source_206158431422": "common_local_source_206158431422.h",
   "local_source_206158431485": "common_local_source_206158431485.h",
   "local_source_206158431570": "common_local_source_206158431570.h",
-  "local_source_206158431587": "common_local_source_206158431587.h"
+  "local_source_206158431587": "common_local_source_206158431587.h",
+  "code_80069E10": "common_code_80069E10.h"
  },
  "functions": {
   "main": {
