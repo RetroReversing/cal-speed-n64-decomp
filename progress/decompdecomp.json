@@ -627,6 +627,19 @@
     "-fschedule-insns",
     "-fschedule-insns2"
    ]
+  },
+  "242908:2147950220": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "function": "drawMenuLabelGlyphs",
+   "vram": 2147950220
   }
  },
  "instructions": "",
@@ -673,7 +686,8 @@
   "local_source_206158431422": "common_local_source_206158431422.h",
   "local_source_206158431485": "common_local_source_206158431485.h",
   "local_source_206158431570": "common_local_source_206158431570.h",
-  "local_source_206158431587": "common_local_source_206158431587.h"
+  "local_source_206158431587": "common_local_source_206158431587.h",
+  "code_80069E10": "common_code_80069E10.h"
  },
  "functions": {
   "main": {
