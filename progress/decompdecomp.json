@@ -900,6 +900,19 @@
    "timeout": 20,
    "function": "func_800D00A8",
    "vram": 2148335784
+  },
+  "479760:2148187072": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "function": "func_800ABBC0",
+   "vram": 2148187072
   }
  },
  "instructions": "",
@@ -961,7 +974,8 @@
   "code_80001410": "common_code_80001410.h",
   "code_80086C40_05210C": "common_code_80086C40_05210C.h",
   "code_80086C40_0705D0": "common_code_80086C40_0705D0.h",
-  "code_80086C40_0647F4": "common_code_80086C40_0647F4.h"
+  "code_80086C40_0647F4": "common_code_80086C40_0647F4.h",
+  "code_80086C40_075210": "common_code_80086C40_075210.h"
  },
  "functions": {
   "main": {
@@ -5986,8 +6000,8 @@
   },
   "func_800ABBC0": {
    "vram": 2148187072,
-   "best_score": 97143,
-   "best_by": "claude-haiku-73"
+   "matched_by": "manual-1d7115f6784a40a5",
+   "readable": false
   },
   "updateMenuCursorSound": {
    "vram": 2148195072,

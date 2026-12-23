@@ -7799,14 +7799,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:ce2d78b8b6dc9d43bd6319072e4bc257e90163c4aae9db992461ef2009b33561"
  },
  {
-  "function": "func_800ABBC0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session. The saved m2c draft (874c3e8e9b123b5fcfd3) is 6584 bytes with many goto labels that jump into and out of nested switch and if blocks (block_98, block_163, block_233, block_238), plus unresolved temporaries. It needs a full structured rewrite before any compile can be measured. Recorded near-match: score 83794 under -O1 -fschedule-insns -fschedule-insns2; best under own profile: 97723.",
-  "by": "claude-haiku-72",
-  "created_at": 1797215812.909816,
-  "score_before": 97723,
-  "score_after": 97723
- },
- {
   "function": "func_80079368",
   "text": "Draft compiles except link symbol M2C_UNALIGNED32 (4 uses in the D_80141BC8 copy loop). Frame is 0x30 too big (target addiu -0x120, candidate -0x150). Slot state is accessed via loose globals D_8016D190..D_8016D2EA with stride 0x174; a struct for the slot would be the structural fix. Callees func_800C91FC, func_800C88EC, func_800C90CC, func_800CBAD0, func_800D17F8/17D4, func_800AF57C are matched. Large function; needs a clean rewrite rather than patches.\nFixed sqrtf arity so draft compiles\nScore 147512 (13.6%), saved best 146536; only link error left is M2C_UNALIGNED32",
   "by": "claude-haiku-72",
@@ -8479,14 +8471,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:11e0980aa6af10d0cdb524e46e5b065eec2a02d59d224d444664c59f40234119"
  },
  {
-  "function": "func_800ABBC0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session. The brief is over 100 KB, so get_function(section=\"brief\") does not fit in context. Previous handoff: 6584 bytes, goto-heavy, best score 97723 on revision 874c3e8e9b123b5fcfd3 after 28 automatic repair trials. Local repairs have not closed the gap. Next step: write a structured C rewrite from get_assembly, starting from the function's control-flow blocks rather than the m2c draft, and compile it with compile_and_diff in batches of loops.",
-  "by": "claude-haiku-73",
-  "created_at": 1797225834.892052,
-  "score_before": 97723,
-  "score_after": 97723
- },
- {
   "function": "func_800835D4",
   "text": "[Released without compiling it once; notes not checked by a compile.] Claimed by an agent at low effort and released unstarted, with no compile. The function is 13932 bytes, so it is a multi-hour structured rewrite. Next step: start from get_assembly and split the function into blocks before any compile.",
   "by": "claude-haiku-73",
@@ -8566,28 +8550,12 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:60b41d585906112b304858208e873cfa5752fc12d003d682da4f52eb5912b083"
  },
  {
-  "function": "func_800ABBC0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on by claude-haiku-72: released to free the claim at the end of this session's context budget. The brief is over 100 KB, and the saved draft is 6584 bytes with goto-heavy control flow (best 97723). Next step (untested): read get_assembly in 40-line pages, then rewrite the goto blocks as structured C before any compile.",
-  "by": "claude-haiku-72",
-  "created_at": 1797226726.536159,
-  "score_before": 97723,
-  "score_after": 97723
- },
- {
   "function": "func_800835D4",
   "text": "[Released without compiling it once; notes not checked by a compile.] Released without a compile of my own. The candidate (revision f30db10e0f5672e273f5, score 290378) is the m2c goto-only draft: the flowgraph is not reducible, so the switch fallthroughs and block_N labels are not usable as written. Its per-block pattern (func_800C99FC/func_800CA014/func_800CB204 sequences keyed on D_800954EC offsets 0x40A/0x41D/0x430/0x52F, D_8014FD56 mode dispatch) repeats about 10 times and should be rebuilt as a helper or loop from the assembly, not patched block by block. Next step: start from get_assembly at the entry 0x800835D4 and the top-level dispatch on D_8014FD56 (modes 3, 4, other), then write a structured C skeleton with the per-mode branches before tuning registers. Do not start from this draft's arithmetic: the float constants are plausible but unverified.",
   "by": "claude-haiku-72",
   "created_at": 1797226872.722352,
   "score_before": 290378,
   "score_after": 290378
- },
- {
-  "function": "func_800ABBC0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted by me beyond reading. Target is 1758 asm lines (very large), saved best 97143 (rechecked), with a deep m2c draft containing goto/block labels, unresolved switch and `sp38`/`unksp` stack artifacts. Not realistic to match in one claim without first splitting or restructuring the draft. Next step: rewrite the top-level structure (init block under D_800ADAF0==0, per-slot loop over 0x11 entries of stride 0x64, then the D_800954D2 / D_8013435E / func_800954D0 input branches) as clean C, then compile_and_diff in sections.",
-  "by": "claude-haiku-72",
-  "created_at": 1797286474.978925,
-  "score_before": 97723,
-  "score_after": 97723
  },
  {
   "function": "func_80093678",
@@ -8597,23 +8565,6 @@
   "score_before": 31798,
   "score_after": 18190,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:7d925aa6dd04091fa054d6aff5fec6eb1551979456c531f66d25320157825620"
- },
- {
-  "function": "func_800ABBC0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of my session budget and did not work it: 6584-byte function, about 1758 asm lines, with a goto-heavy draft (best 97143). Released unworked so the next agent can start with a structural rewrite, as the previous handoff suggests.",
-  "by": "claude-haiku-73",
-  "created_at": 1797286549.1573381,
-  "score_before": 97723,
-  "score_after": 97723
- },
- {
-  "function": "func_800ABBC0",
-  "text": "Not matched (claude-haiku-73). Best measured: score 97143 (40.9% match; target 1646 insns, candidate 1574) on revision 874c3e8e9b123b5fcfd3. Findings: (1) the target has a jump/pointer-table data mismatch: linking shows D_800D8BF0 and D_800D8C10/D_800D8C28 contents differ from the ROM (table of pointers in the 0x800AC4xx-0x800AD5xx range), so the data tables are not yet modeled; (2) prologue frame is 0xa8 vs target 0xa0 (8 bytes of locals too many); (3) the draft's goto/block_NN structure does not match the original control flow, and the candidate is ~70 instructions short. Tried without gain: try_local_repairs (loop hoist, counter reassign/merge/swap, call init, signedness), and changing the unksp locals to u8 (no score change). Next step: first fix the D_800D8BF0 pointer table declarations (check get_data_unit / read_data for D_800D8BF0 and D_800D8C10), then rewrite the do-while state machine as structured C to remove the goto blocks, then fix the stack frame size via locals.",
-  "by": "claude-haiku-73",
-  "created_at": 1797286850.924425,
-  "score_before": 107100,
-  "score_after": 97143,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:bf61ebe6eed0c64bf341428d31ae7901e53623bd100f38d7d88937e2ad1e909a"
  },
  {
   "function": "stopActiveSoundRecords",
@@ -9435,15 +9386,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:318595b91bf67e7f6e31f92a22b3043d567a57be6c85afbcd387dfeea3e091bc"
  },
  {
-  "function": "func_800ABBC0",
-  "text": "Profile probe: this saved C scores 83214 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -fschedule-insns -fschedule-insns2 (7 functions of this project were built with it), 97143 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797743387.235295,
-  "score_before": 97143,
-  "score_after": 83214,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:bf61ebe6eed0c64bf341428d31ae7901e53623bd100f38d7d88937e2ad1e909a"
- },
- {
   "function": "updateP2SelectMenu",
   "text": "[Released without compiling it once; notes not checked by a compile.] Menu/select state machine (P2START/P2NOC/PLAYER 1 strings, two text objects at D_800E3CDC/CE0, input bits in D_800954D2). Purpose of the entry point not yet confirmed, so I did not name it.",
   "by": "claude-haiku-133",
@@ -10171,15 +10113,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:4049831c3a65404e73cea91e3edc5ed5720b4d547e00073f0ebda2f4badd542e:318595b91bf67e7f6e31f92a22b3043d567a57be6c85afbcd387dfeea3e091bc"
  },
  {
-  "function": "func_800ABBC0",
-  "text": "Profile probe: this saved C scores 83214 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -fschedule-insns -fschedule-insns2 (8 functions of this project were built with it), 97143 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798013303.6967192,
-  "score_before": 97143,
-  "score_after": 83214,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:4049831c3a65404e73cea91e3edc5ed5720b4d547e00073f0ebda2f4badd542e:bf61ebe6eed0c64bf341428d31ae7901e53623bd100f38d7d88937e2ad1e909a"
- },
- {
   "function": "func_8006F0A8",
   "text": "Cannot get closer: the remaining 171 rows are a second function (func_8006F240, own prologue at 0x8006F240, calls func_8006F0A8 three times) inside this extent. Releasing to apply split_end at 0x8006F240; the first 102 instructions already match exactly.",
   "by": "manual-76252aad0ae8472a",
@@ -10531,5 +10464,72 @@
   "score_before": 89869,
   "score_after": 62439,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:e1d77338cece070da92d991c01a1542b61679ec6e6bdd1fb991fe28dd2642f7a"
+ },
+ {
+  "function": "func_800ABBC0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session. The saved m2c draft (874c3e8e9b123b5fcfd3) is 6584 bytes with many goto labels that jump into and out of nested switch and if blocks (block_98, block_163, block_233, block_238), plus unresolved temporaries. It needs a full structured rewrite before any compile can be measured. Recorded near-match: score 83794 under -O1 -fschedule-insns -fschedule-insns2; best under own profile: 97723.",
+  "by": "claude-haiku-72",
+  "created_at": 1797215812.909816,
+  "score_before": 97723,
+  "score_after": 97723
+ },
+ {
+  "function": "func_800ABBC0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session. The brief is over 100 KB, so get_function(section=\"brief\") does not fit in context. Previous handoff: 6584 bytes, goto-heavy, best score 97723 on revision 874c3e8e9b123b5fcfd3 after 28 automatic repair trials. Local repairs have not closed the gap. Next step: write a structured C rewrite from get_assembly, starting from the function's control-flow blocks rather than the m2c draft, and compile it with compile_and_diff in batches of loops.",
+  "by": "claude-haiku-73",
+  "created_at": 1797225834.892052,
+  "score_before": 97723,
+  "score_after": 97723
+ },
+ {
+  "function": "func_800ABBC0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on by claude-haiku-72: released to free the claim at the end of this session's context budget. The brief is over 100 KB, and the saved draft is 6584 bytes with goto-heavy control flow (best 97723). Next step (untested): read get_assembly in 40-line pages, then rewrite the goto blocks as structured C before any compile.",
+  "by": "claude-haiku-72",
+  "created_at": 1797226726.536159,
+  "score_before": 97723,
+  "score_after": 97723
+ },
+ {
+  "function": "func_800ABBC0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted by me beyond reading. Target is 1758 asm lines (very large), saved best 97143 (rechecked), with a deep m2c draft containing goto/block labels, unresolved switch and `sp38`/`unksp` stack artifacts. Not realistic to match in one claim without first splitting or restructuring the draft. Next step: rewrite the top-level structure (init block under D_800ADAF0==0, per-slot loop over 0x11 entries of stride 0x64, then the D_800954D2 / D_8013435E / func_800954D0 input branches) as clean C, then compile_and_diff in sections.",
+  "by": "claude-haiku-72",
+  "created_at": 1797286474.978925,
+  "score_before": 97723,
+  "score_after": 97723
+ },
+ {
+  "function": "func_800ABBC0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of my session budget and did not work it: 6584-byte function, about 1758 asm lines, with a goto-heavy draft (best 97143). Released unworked so the next agent can start with a structural rewrite, as the previous handoff suggests.",
+  "by": "claude-haiku-73",
+  "created_at": 1797286549.1573381,
+  "score_before": 97723,
+  "score_after": 97723
+ },
+ {
+  "function": "func_800ABBC0",
+  "text": "Not matched (claude-haiku-73). Best measured: score 97143 (40.9% match; target 1646 insns, candidate 1574) on revision 874c3e8e9b123b5fcfd3. Findings: (1) the target has a jump/pointer-table data mismatch: linking shows D_800D8BF0 and D_800D8C10/D_800D8C28 contents differ from the ROM (table of pointers in the 0x800AC4xx-0x800AD5xx range), so the data tables are not yet modeled; (2) prologue frame is 0xa8 vs target 0xa0 (8 bytes of locals too many); (3) the draft's goto/block_NN structure does not match the original control flow, and the candidate is ~70 instructions short. Tried without gain: try_local_repairs (loop hoist, counter reassign/merge/swap, call init, signedness), and changing the unksp locals to u8 (no score change). Next step: first fix the D_800D8BF0 pointer table declarations (check get_data_unit / read_data for D_800D8BF0 and D_800D8C10), then rewrite the do-while state machine as structured C to remove the goto blocks, then fix the stack frame size via locals.",
+  "by": "claude-haiku-73",
+  "created_at": 1797286850.924425,
+  "score_before": 107100,
+  "score_after": 97143,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:bf61ebe6eed0c64bf341428d31ae7901e53623bd100f38d7d88937e2ad1e909a"
+ },
+ {
+  "function": "func_800ABBC0",
+  "text": "Profile probe: this saved C scores 83214 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -fschedule-insns -fschedule-insns2 (7 functions of this project were built with it), 97143 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797743387.235295,
+  "score_before": 97143,
+  "score_after": 83214,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:bf61ebe6eed0c64bf341428d31ae7901e53623bd100f38d7d88937e2ad1e909a"
+ },
+ {
+  "function": "func_800ABBC0",
+  "text": "Profile probe: this saved C scores 83214 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -fschedule-insns -fschedule-insns2 (8 functions of this project were built with it), 97143 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798013303.6967192,
+  "score_before": 97143,
+  "score_after": 83214,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:4049831c3a65404e73cea91e3edc5ed5720b4d547e00073f0ebda2f4badd542e:bf61ebe6eed0c64bf341428d31ae7901e53623bd100f38d7d88937e2ad1e909a"
  }
 ]
