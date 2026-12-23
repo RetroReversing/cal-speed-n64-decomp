@@ -7781,15 +7781,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:5456625617739658eb6c05b9b293252f749c18a4831a18a279301e10258fa687"
  },
  {
-  "function": "vsprintfCore",
-  "text": "Not matched. The printf-style core (~729 insns) needs its full state machine rebuilt. Best saved score is still 74553 (revision a29e2ccaa2df54a29faa); a clean switch-based stub (revision b743d037882e22f24d2f) scores 69183 but emits only 107 insns, so its score is not meaningful progress. Facts: jump table D_8001B8D8 dispatches format chars 0x20..0x78; pad tables D_8001B860/D_8001B870 are 16-byte copies via lwl/lwr (alignment-1 struct copy reproduces it); fmt pointer spilled at 0x1B4($sp), output count at 0x1BC($sp); arg pointer in $s4 with +4 aligned steps; frame 0x218. Compile errors to avoid: needs `extern u8 D_8001B860[]` decls; the switch's jump table references .rodata that the ROM code does not have.",
-  "by": "claude-haiku-73",
-  "created_at": 1797214902.54361,
-  "score_before": 74553,
-  "score_after": 69183,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:5f7193053bad12519f48d9505c908b83707458023871a628e6c42b862e83da88"
- },
- {
   "function": "func_80087F2C",
   "text": "Moving on: no improvement from 2 compiles on rev 028c271d86b9b69f7bdf (baseline 14452 rechecked). Frame is 0x80 vs target 0xd8, so the local layout needs a real rewrite (sp18/sp28 region and the arg0 switch memcpys), not a local repair. Next step: enlarge the stack locals to match frame 0xd8 (target saves s6 at 0xb8), then re-run try_local_repairs.\ntry_local_repairs families loop_address_hoist, call_initialization, signedness\nbest stays 14452 (rechecked); hoist variant worse at 15137",
   "by": "claude-haiku-72",
@@ -10531,5 +10522,14 @@
   "created_at": 1797215163.645816,
   "score_before": 51328,
   "score_after": 51328
+ },
+ {
+  "function": "vsprintfCore",
+  "text": "Not matched. The printf-style core (~729 insns) needs its full state machine rebuilt. Best saved score is still 74553 (revision a29e2ccaa2df54a29faa); a clean switch-based stub (revision b743d037882e22f24d2f) scores 69183 but emits only 107 insns, so its score is not meaningful progress. Facts: jump table D_8001B8D8 dispatches format chars 0x20..0x78; pad tables D_8001B860/D_8001B870 are 16-byte copies via lwl/lwr (alignment-1 struct copy reproduces it); fmt pointer spilled at 0x1B4($sp), output count at 0x1BC($sp); arg pointer in $s4 with +4 aligned steps; frame 0x218. Compile errors to avoid: needs `extern u8 D_8001B860[]` decls; the switch's jump table references .rodata that the ROM code does not have.",
+  "by": "claude-haiku-73",
+  "created_at": 1797214902.54361,
+  "score_before": 74553,
+  "score_after": 69183,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:5f7193053bad12519f48d9505c908b83707458023871a628e6c42b862e83da88"
  }
 ]
