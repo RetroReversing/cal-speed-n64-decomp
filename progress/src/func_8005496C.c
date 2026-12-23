@@ -30,8 +30,8 @@ typedef struct {
 #define gSPGeometryMode(pkt, c, s) { Gfx *_g = (Gfx *) (pkt); _g->w0 = _SHIFTL(0xD9, 24, 8) | _SHIFTL(~(u32) (c), 0, 24); _g->w1 = (u32) (s); }
 #define gSPSetGeometryMode(pkt, word) gSPGeometryMode((pkt), 0, (word))
 
-extern s32 D_8001F800;
-extern s32 D_800200DC;
+extern s32 gMtxCursor;
+extern s32 gSubGfxCursor;
 extern s32 D_8002006C;
 extern s32 D_8001FF5C;
 extern s16 gStickTrimY;
@@ -71,9 +71,9 @@ s32 dialogSetMode(s32);
 void func_8005496C(Task *task) {
     Dynamic *dyn = task->dyn;
 
-    D_8001F800 = (s32) dyn->m180;
+    gMtxCursor = (s32) dyn->m180;
     gGfxWritePtr = dyn->glist;
-    D_800200DC = (s32) dyn->mB080;
+    gSubGfxCursor = (s32) dyn->mB080;
     gDynamicGfx = dyn;
     gSPSegment(gGfxWritePtr++, 0, 0);
     if (D_8002006C < 2) {

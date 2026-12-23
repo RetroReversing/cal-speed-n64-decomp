@@ -21,7 +21,7 @@ typedef char *va_list;
 void *func_8000E0FC(void *, void *, s32);
 s32 isDoubleNaN(f64);
 s32 isInfinite(f64);
-s32 func_80002024(f64 number, s32 prec, s32 flags, u8 *signp, s32 fmtch, u8 *startp, u8 *endp);
+s32 formatFloatForPrintf(f64 number, s32 prec, s32 flags, u8 *signp, s32 fmtch, u8 *startp, u8 *endp);
 s32 func_8000E0D8(u8 *);
 void *func_80002A60(void *, s32, s32);
 
@@ -187,7 +187,7 @@ reswitch:
             }
             cp = buf;
             *cp = '\0';
-            size = func_80002024(number, prec, flags, &softsign, ch, cp, buf + sizeof(buf));
+            size = formatFloatForPrintf(number, prec, flags, &softsign, ch, cp, buf + sizeof(buf));
             if (softsign) {
                 sign = '-';
             }

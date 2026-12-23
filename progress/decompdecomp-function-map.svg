@@ -77,7 +77,7 @@
 <g><title>vsprintfCore: {&#x27;matched&#x27;: 1}</title>
 <rect x="210.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80002024: {&#x27;matched&#x27;: 1}</title>
+<g><title>formatFloatForPrintf: {&#x27;matched&#x27;: 1}</title>
 <rect x="220.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>roundDecimalDigits: {&#x27;matched&#x27;: 1}</title>
@@ -4079,7 +4079,7 @@
 <g><title>emitObjectLodDisplayList: {&#x27;matched&#x27;: 1}</title>
 <rect x="750.000" y="320" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800CDE40: {&#x27;matched&#x27;: 1}</title>
+<g><title>emitNodeTreeGfx: {&#x27;matched&#x27;: 1}</title>
 <rect x="760.000" y="320" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_800CE61C: {&#x27;matched&#x27;: 1}</title>

@@ -1,7 +1,7 @@
 {
  "format": 3,
- "saved_at": 1798048195.280763,
- "revision": 3358,
+ "saved_at": 1798048285.17227,
+ "revision": 3361,
  "title": "CAL SPEED",
  "platform": "n64",
  "game": {
@@ -793,11 +793,10 @@
    "matched_by": "manual-cff9aa429fc241ee",
    "readable": false
   },
-  "func_80002024": {
+  "formatFloatForPrintf": {
    "vram": 2147491876,
    "matched_by": "manual-2091285609884302",
-   "readable": false,
-   "build": "src/code_80001410/func_80002024.c"
+   "readable": true
   },
   "roundDecimalDigits": {
    "vram": 2147493884,
@@ -2242,8 +2241,7 @@
   "submitGfxTask": {
    "vram": 2147832168,
    "matched_by": "manual-6496084bd2564524",
-   "readable": true,
-   "build": "src/code_80053710/submitGfxTask.c"
+   "readable": true
   },
   "getSfxVolume": {
    "vram": 2147832800,
@@ -8000,11 +7998,10 @@
    "readable": true,
    "build": "src/code_800CD8E4/emitObjectLodDisplayList.c"
   },
-  "func_800CDE40": {
+  "emitNodeTreeGfx": {
    "vram": 2148326976,
    "matched_by": "manual-dfddfeaccf064414",
-   "readable": false,
-   "build": "src/code_800CD8E4/func_800CDE40.c"
+   "readable": true
   },
   "func_800CE61C": {
    "vram": 2148328988,
@@ -8389,7 +8386,7 @@
    "status": "open"
   },
   {
-   "name": "func_80002024",
+   "name": "formatFloatForPrintf",
    "vram": 2147491876,
    "size": 2008,
    "status": "open"
@@ -16407,7 +16404,7 @@
    "status": "open"
   },
   {
-   "name": "func_800CDE40",
+   "name": "emitNodeTreeGfx",
    "vram": 2148326976,
    "size": 2012,
    "status": "open"
@@ -16802,6 +16799,12 @@
    "name": "vsprintfCore",
    "address": 2147488960,
    "size": 2916,
+   "kind": "func"
+  },
+  {
+   "name": "formatFloatForPrintf",
+   "address": 2147491876,
+   "size": 2008,
    "kind": "func"
   },
   {
@@ -18743,6 +18746,12 @@
    "kind": "bss"
   },
   {
+   "name": "gMtxCursor",
+   "address": 2147612672,
+   "size": 4,
+   "kind": "bss"
+  },
+  {
    "name": "gContPifBuf",
    "address": 2147612688,
    "size": 64,
@@ -18848,6 +18857,12 @@
    "name": "gLastTaskTicks",
    "address": 2147614936,
    "size": 8,
+   "kind": "bss"
+  },
+  {
+   "name": "gSubGfxCursor",
+   "address": 2147614940,
+   "size": 4,
    "kind": "bss"
   },
   {
@@ -26021,6 +26036,12 @@
    "kind": "func"
   },
   {
+   "name": "emitNodeTreeGfx",
+   "address": 2148326976,
+   "size": 2012,
+   "kind": "func"
+  },
+  {
    "name": "drawSpriteTiles",
    "address": 2148334456,
    "size": 1328,
@@ -29810,6 +29831,11 @@
    "source": "match"
   },
   {
+   "address": 2147612672,
+   "type": "Mtx *",
+   "source": "match"
+  },
+  {
    "address": 2147612688,
    "type": "OSPifRam",
    "source": "sdk"
@@ -29932,6 +29958,11 @@
   {
    "address": 2147614936,
    "type": "u8[]",
+   "source": "match"
+  },
+  {
+   "address": 2147614940,
+   "type": "Gfx *",
    "source": "match"
   },
   {
@@ -33436,7 +33467,7 @@
   },
   {
    "address": 2148872660,
-   "type": "Vec3",
+   "type": "IndexedRow[]",
    "source": "match"
   },
   {
@@ -33481,7 +33512,7 @@
   },
   {
    "address": 2148906112,
-   "type": "SlotEntry[]",
+   "type": "Node[]",
    "source": "match"
   },
   {

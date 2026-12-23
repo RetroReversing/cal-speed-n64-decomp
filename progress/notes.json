@@ -7605,7 +7605,7 @@
   "score_after": 20722
  },
  {
-  "function": "func_80002024",
+  "function": "formatFloatForPrintf",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted; released so the claim is clean. This is a float-to-string routine (2008 bytes) built on func_80002AA0 (f64 split with pointer out-arg) and func_800027FC / func_80002958. The draft does not compile as is: func_80002AA0 is called with the wrong argument count, several 'invalid operands to binary -' errors on lines 155/159/335, and pointer/integer assignments. Next step: fix the prototypes first (func_80002AA0 takes (f64, f64 *) per the draft but is called with 2 args at line 84), then get a compiling draft and compare the prologue frame size before touching the switch.",
   "by": "claude-haiku-72",
   "created_at": 1797212821.068081,
@@ -7631,7 +7631,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:3774de256663fbe65e8ec2cc84234de72f5a0c168603c2bcd1dfafa417574df2"
  },
  {
-  "function": "func_800CDE40",
+  "function": "emitNodeTreeGfx",
   "text": "Not matched. Best now revision 9e3f1ebad262fac03312, score 17305 (from 17705). Change: the parenthesised reassociation of the 0xC/0x2 shift-or expression (variant 6). Remaining diffs: frame is 0xB0 in the candidate and 0xA0 in the target, the target spills $f22 at 0x98 and the candidate doesn't, and the target has an early lui $at,0x3f80 for a 1.0f constant that the candidate hoists differently. Tried this round, no gain: unsigned truth (equal), volatile D_8001F800 (equal), hoisting temp (equal), explicit *(s16*) casts (worse, 18904). Next step: fix the frame size first (drop one spill-prone local or move var_s2/var_s4 declarations), then re-check the f22 spill.",
   "by": "claude-haiku-72",
   "created_at": 1797213077.133226,
@@ -8621,7 +8621,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:39f010854d497fced6327d565eb01aeddd085e990e395a49fa587afdba357419"
  },
  {
-  "function": "func_80002024",
+  "function": "formatFloatForPrintf",
   "text": "Compiled once at revision ccce4787becf191d8ccb: COMPILE ERROR, not scored. My hand-restructured rewrite still fails: parse errors at lines 104/146/170/189/258 ('before u8', C89 declarations after statements; M2C_FIELD macro undefined because the defines block was dropped), and 'label block_32 used but not defined' at line 335. Also 'assignment makes pointer from integer' at lines 71/87 (f64 temps stored into s32/out-args). Next step: restart from a compiling skeleton: include the M2C_FIELD define, declare all locals at block tops, fix labels, and compile for a baseline score before touching the float-to-string logic.\nHand-restructured the m2c control flow (removed goto block_32, dropped bogus var_v1_2 logic), kept the f64 helper prototypes.\nDoes not compile; no score.",
   "by": "claude-haiku-73",
   "created_at": 1797223853.8586528,
