@@ -20,7 +20,7 @@ typedef struct {
 void copyMatrix3x3(f32 *, f32 *);
 void rotateMatrixY(f32, f32 *);
 void setObjectPosAndGetMatrix(s16, Vec3 *, f32 *);
-void func_800BB9F0(s16, s16, u8, u8, f32 *, void *, s32);
+void updateRacerDisplay(s16, s16, u8, u8, f32 *, void *, s32);
 float cosineF(float);
 float sinf(float);
 
@@ -129,13 +129,13 @@ void func_800A7ED8(void) {
             pos[0] = D_800E4FB8[i][k].pos.x;
             pos[1] = D_800E4FB8[i][k].pos.y - D_800AADF8[j % 21];
             pos[2] = D_800E4FB8[i][k].pos.z;
-            func_800BB9F0(j, i, gPlayerSlotIdsA[i][j % 21], gPlayerSlotIdsB[i][j % 21], pos,
+            updateRacerDisplay(j, i, gPlayerSlotIdsA[i][j % 21], gPlayerSlotIdsB[i][j % 21], pos,
                           D_800E4FB8[i][k].basis, 0);
         } else {
             pos[0] = 0.0f;
             pos[1] = 0.0f;
             pos[2] = 0.0f;
-            func_800BB9F0(j, i, 0, 0, pos, basis, 1);
+            updateRacerDisplay(j, i, 0, 0, pos, basis, 1);
         }
     }
 }

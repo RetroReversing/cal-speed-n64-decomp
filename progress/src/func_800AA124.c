@@ -54,7 +54,7 @@ s32 acquireSlot(s32, s32);
 void clearSlotTreeFlags(s32, s32, s32);
 void func_800A64EC(s32);
 s32 updatePlayerSetupScreen(void);
-void func_800BB9F0(s16, s16, u8, u8, f32 *, void *, s32);
+void updateRacerDisplay(s16, s16, u8, u8, f32 *, void *, s32);
 void initPlayerColorTables(void);
 void initPlayerSlotRings(void);
 void initSceneSlots(void);
@@ -150,7 +150,7 @@ void func_800AA124(void) {
                             pos[0] = D_800E4FB8[side][k].pos.x;
                             pos[1] = D_800E4FB8[side][k].pos.y - D_800AADF8[j % 21];
                             pos[2] = D_800E4FB8[side][k].pos.z;
-                            func_800BB9F0(j, side, gPlayerSlotIdsA[side][j % 21], gPlayerSlotIdsB[side][j % 21], pos,
+                            updateRacerDisplay(j, side, gPlayerSlotIdsA[side][j % 21], gPlayerSlotIdsB[side][j % 21], pos,
                                           D_800E4FB8[side][k].basis, 0);
                         }
                     }

@@ -1,7 +1,7 @@
 {
  "format": 3,
- "saved_at": 1798047375.151084,
- "revision": 3341,
+ "saved_at": 1798047441.061145,
+ "revision": 3344,
  "title": "CAL SPEED",
  "platform": "n64",
  "game": {
@@ -627,19 +627,6 @@
     "-fschedule-insns",
     "-fschedule-insns2"
    ]
-  },
-  "242908:2147950220": {
-   "toolchain": "gcc-2.7.2-kmc",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-mgp32",
-    "-mfp32",
-    "-O2"
-   ],
-   "timeout": 20,
-   "function": "drawMenuLabelGlyphs",
-   "vram": 2147950220
   }
  },
  "instructions": "",
@@ -686,8 +673,7 @@
   "local_source_206158431422": "common_local_source_206158431422.h",
   "local_source_206158431485": "common_local_source_206158431485.h",
   "local_source_206158431570": "common_local_source_206158431570.h",
-  "local_source_206158431587": "common_local_source_206158431587.h",
-  "code_80069E10": "common_code_80069E10.h"
+  "local_source_206158431587": "common_local_source_206158431587.h"
  },
  "functions": {
   "main": {
@@ -6964,8 +6950,7 @@
   "initSoundSystem": {
    "vram": 2148246524,
    "matched_by": "manual-5519ee286d834731",
-   "readable": true,
-   "build": "src/code_800B5150/initSoundSystem.c"
+   "readable": true
   },
   "resetSlotEntries": {
    "vram": 2148247312,
@@ -7039,13 +7024,12 @@
   "setRacerSlotState": {
    "vram": 2148251628,
    "matched_by": "manual-9d7de3c6b878455b",
-   "readable": true,
-   "build": "src/code_800B5150/setRacerSlotState.c"
+   "readable": true
   },
-  "func_800BB9F0": {
+  "updateRacerDisplay": {
    "vram": 2148252144,
    "matched_by": "manual-3c7163f4e7884292",
-   "readable": false
+   "readable": true
   },
   "updateRacerSlotTree": {
    "vram": 2148253844,
@@ -15433,7 +15417,7 @@
    "status": "open"
   },
   {
-   "name": "func_800BB9F0",
+   "name": "updateRacerDisplay",
    "vram": 2148252144,
    "size": 1700,
    "status": "open"
@@ -24819,6 +24803,12 @@
    "kind": "func"
   },
   {
+   "name": "updateRacerDisplay",
+   "address": 2148252144,
+   "size": 1700,
+   "kind": "func"
+  },
+  {
    "name": "updateRacerSlotTree",
    "address": 2148253844,
    "size": 684,
@@ -27531,6 +27521,12 @@
    "kind": "data"
   },
   {
+   "name": "gRacerDisplayStates",
+   "address": 2148445696,
+   "size": 0,
+   "kind": "data"
+  },
+  {
    "name": "gRacerEntries",
    "address": 2148445704,
    "size": 0,
@@ -27551,6 +27547,12 @@
   {
    "name": "gLastRacerArg2",
    "address": 2148448220,
+   "size": 2,
+   "kind": "data"
+  },
+  {
+   "name": "gLastRacerModel",
+   "address": 2148448222,
    "size": 2,
    "kind": "data"
   },
@@ -31810,7 +31812,7 @@
   },
   {
    "address": 2148435840,
-   "type": "RacerRoot[]",
+   "type": "SlotRoot[]",
    "source": "match"
   },
   {
@@ -31821,6 +31823,11 @@
   {
    "address": 2148445592,
    "type": "Slot[8]",
+   "source": "match"
+  },
+  {
+   "address": 2148445696,
+   "type": "RacerState[]",
    "source": "match"
   },
   {
@@ -31840,6 +31847,11 @@
   },
   {
    "address": 2148448220,
+   "type": "s16",
+   "source": "match"
+  },
+  {
+   "address": 2148448222,
    "type": "s16",
    "source": "match"
   },
@@ -32390,7 +32402,7 @@
   },
   {
    "address": 2148746168,
-   "type": "s16",
+   "type": "s16[]",
    "source": "match"
   },
   {

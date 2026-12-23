@@ -16,8 +16,8 @@ s32 spawnObjectAtOrigin(u16, s32, s32, s32);
 AssetEntry *findAssetInBanks(void *, s16 *, s8, s8, s32);
 extern u8 sCarPaletteName[];
 extern RacerRoot gRacerSlotRoots[];
-extern s8 D_800EAE00;
-extern s16 D_800EB7DE;
+extern s8 gRacerDisplayStates;
+extern s16 gLastRacerModel;
 extern u16 D_800F862A;
 extern ActorSlot gActorSlots[];
 extern s16 gLoadValues;
@@ -42,13 +42,13 @@ void setupActiveRacers(void) {
     for (racerIdx = 0; racerIdx < 8; racerIdx++) {
         if (gActorSlots[racerIdx].f0 != 0) {
             if (gPlayMode == 2) {
-                setAnimFrameAsset(0, D_800EB7DE, gLoadValues);
-                D_800EAE00 = 1;
+                setAnimFrameAsset(0, gLastRacerModel, gLoadValues);
+                gRacerDisplayStates = 1;
             }
             setupRacerSlotParts(racerIdx, (gPlayMode != 2) ? 3 : 1, 1);
             initRacerSlots(racerIdx);
             if (gPlayMode == 2) {
-                setRacerSlotState(D_800EB7DE + 0x15, 0, 0);
+                setRacerSlotState(gLastRacerModel + 0x15, 0, 0);
             }
         }
     }

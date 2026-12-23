@@ -25,7 +25,7 @@ void applyValueByMode(s16, s16, void *);
 void drawBorderedRect(s32, s32, s32, s32, s32, s32, s32, s32);
 void releaseRectSlots(s32);
 s32 drawPlayerSetupInfo(void);
-void func_800BB9F0(s16, s16, u8, u8, f32 *, void *, s32);
+void updateRacerDisplay(s16, s16, u8, u8, f32 *, void *, s32);
 void setSlotTreeFlags(s32, s32, s32);
 extern u8 gPlayerSlotIdsA[][21];
 extern u8 gPlayerSlotIdsB[][21];
@@ -87,7 +87,7 @@ s32 updatePlayerSetupScreen(void) {
                     pos[0] = -4000.0f;
                     pos[1] = -4000.0f;
                     pos[2] = -4000.0f;
-                    func_800BB9F0(j, i, gPlayerSlotIdsA[i][j % 21], gPlayerSlotIdsB[i][j % 21], pos, basis, 0);
+                    updateRacerDisplay(j, i, gPlayerSlotIdsA[i][j % 21], gPlayerSlotIdsB[i][j % 21], pos, basis, 0);
                 }
             }
             for (j = 0; j < 4; j++) {

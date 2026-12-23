@@ -7510,6 +7510,14 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:f11743f27a8772998be76e832dda15c2247a30eb21c6f3f6434a688e1ee949f6"
  },
  {
+  "function": "drawMenuLabelGlyphs",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked in this session; released so the claim does not lapse. The draft is far from compiling cleanly: undeclared D_* globals, goto/loop_37/block_46 labels, and M2C_UNALIGNED32 macros in the copy loops. Best start is the -O1 -fschedule-insns profile (27807) vs 29093 under the function's own profile. Next: rewrite the four copy loops as plain memcpy-shaped loops and fix the layout before tuning registers.",
+  "by": "claude-haiku-73",
+  "created_at": 1797211843.800693,
+  "score_before": 29093,
+  "score_after": 29093
+ },
+ {
   "function": "func_8007D638",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked in this session; released so the claim does not lapse. The draft has an invalid do{}while(0) inside an if/else and goto block_38/block_97 labels, plus undeclared D_* globals. Best recorded is 23333 under its own profile (22728 with -O2 -fno-expensive-optimizations). Next: rebuild the switch-like if/else chain for the three func_800AE* cases from the assembly, then tune.",
   "by": "claude-haiku-73",
@@ -7554,7 +7562,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:be8a4473b9e0aa9a0b1c7687c75c045799c367f604f134cfea39aaa85c583744"
  },
  {
-  "function": "func_800BB9F0",
+  "function": "updateRacerDisplay",
   "text": "Best 13719 (67.7%) from the cleaned draft (scalar sp10/sp14/sp20/sp2C, switch with 0/11-12/15-17 cases, goto-free). Tried sp10[9] local array for func_800C88EC's 9-word output: 14085, frame grew to 0x70 vs target 0x60; reverted to scalars. Target frame is 0x60 and saves s0-s7/fp. Jump table at D_800DD428: ROM has entry[0]=0x800BBEDC and the rest 0x800BBF24, ours differs, so the case set/shape of the switch is probably wrong (target may have fewer case labels than we emit). Not yet checked: whether the switch is a plain if-chain instead.\nf32 sp10[9] local array instead of scalar temps\n14085 (frame 0x70 vs target 0x60), worse than saved best 13719",
   "by": "claude-haiku-72",
   "created_at": 1797212543.5298948,
@@ -8557,6 +8565,15 @@
   "score_before": 7085,
   "score_after": 7085,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:933df7ac4f68011c5cac09afcc39996bdc2a0646829ce044ecf356fed6fb2ec2"
+ },
+ {
+  "function": "drawMenuLabelGlyphs",
+  "text": "Released with no match, because the compiles so far cannot get closer under this approach. Three full-body rewrites (revisions e83593eff36f726e0331 score 53438, 2b58bb5db482128620ea score 23730, 32a46b681518f61f6962 score 51133). The 23730 score is NOT a valid start: it calls a static helper copy_block that does not exist in the target, so it should be ignored. Recover the saved best 9520a78ae151f888add1 (29093) or start fresh. Why the full-body versions fail: inlining the four 0x200-word copy loops (aligned and lwl/lwr unaligned variant) makes gcc 2.7.2 spill to a 0x58-0x80 frame, against the target's 0x40 frame with s0-s5 saved. Structure decoded from the target (use this to write the body): (1) if D_800E2C74==0: copy 0x200 words from func_800CA2A8(D_800D4334,&sp18,0,(s8)(D_8013479A-1),1)->+0x18 into D_800E2C80; then from the D_800D433C call into D_800E3480; set D_800E2C74=1. Each copy picks unaligned (lwl/lwr) when (src|dst)&3, else aligned lw/sw, 16 bytes per iteration. (2) s1 = the 1-based column index k with *(s32*)(D_80076C38+1080*D_800B20C0+60*arg1+4*k) == -2. (3) s5 = call D_800D4344 ->+0x18. (4) arg2==0: idx=arg0*0x68; c=D_80141147[idx]; s2 from call D_800D4334 with (c,c,1); c reloaded; t5 from D_800D433C. arg2!=0: idx=((arg2+arg0)*4+arg0)*8; s2 from D_800D4350, t5 from D_800D4358. (5) copy D_800E2C80->s2 and D_800E3480->t5 (0x200 words each, same copy shape as step 1). (6) a1=0x40-(s1*13)/2; tail: table rows of 15 s32 at base=D_80076C38+1080*B+60*arg1, 22 outer rows of 13 bytes from s5 at stride 0x1E0, bytes stored to s2+(t0<<6)+a1+a2+0x280 when a1+a2<0x40 else t5+...+0x240; a1 += 13 or 8 per column per the cell value (8 or other). Next step: write the copy loops using a single shared pointer-based macro with a branch on alignment ONCE before the copies (not per-copy), and reduce live variables in the tail (drop tt1 and use the row base directly) to get the frame to 0x40 before any register tuning.",
+  "by": "claude-haiku-72",
+  "created_at": 1797223442.415605,
+  "score_before": 29093,
+  "score_after": 23730,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:e3d60b91e4676958dce6c2e9de88906e65b14838d4adf4af42f7b135d4fa5d91"
  },
  {
   "function": "copyPlatePalettes",
@@ -10589,22 +10606,5 @@
   "score_before": 12033,
   "score_after": 12033,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:4049831c3a65404e73cea91e3edc5ed5720b4d547e00073f0ebda2f4badd542e:8052e7840702dc4451c377b0a27003aa7f5323a2877ceb9d0863d8f883cfb599"
- },
- {
-  "function": "drawMenuLabelGlyphs",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked in this session; released so the claim does not lapse. The draft is far from compiling cleanly: undeclared D_* globals, goto/loop_37/block_46 labels, and M2C_UNALIGNED32 macros in the copy loops. Best start is the -O1 -fschedule-insns profile (27807) vs 29093 under the function's own profile. Next: rewrite the four copy loops as plain memcpy-shaped loops and fix the layout before tuning registers.",
-  "by": "claude-haiku-73",
-  "created_at": 1797211843.800693,
-  "score_before": 29093,
-  "score_after": 29093
- },
- {
-  "function": "drawMenuLabelGlyphs",
-  "text": "Released with no match, because the compiles so far cannot get closer under this approach. Three full-body rewrites (revisions e83593eff36f726e0331 score 53438, 2b58bb5db482128620ea score 23730, 32a46b681518f61f6962 score 51133). The 23730 score is NOT a valid start: it calls a static helper copy_block that does not exist in the target, so it should be ignored. Recover the saved best 9520a78ae151f888add1 (29093) or start fresh. Why the full-body versions fail: inlining the four 0x200-word copy loops (aligned and lwl/lwr unaligned variant) makes gcc 2.7.2 spill to a 0x58-0x80 frame, against the target's 0x40 frame with s0-s5 saved. Structure decoded from the target (use this to write the body): (1) if D_800E2C74==0: copy 0x200 words from func_800CA2A8(D_800D4334,&sp18,0,(s8)(D_8013479A-1),1)->+0x18 into D_800E2C80; then from the D_800D433C call into D_800E3480; set D_800E2C74=1. Each copy picks unaligned (lwl/lwr) when (src|dst)&3, else aligned lw/sw, 16 bytes per iteration. (2) s1 = the 1-based column index k with *(s32*)(D_80076C38+1080*D_800B20C0+60*arg1+4*k) == -2. (3) s5 = call D_800D4344 ->+0x18. (4) arg2==0: idx=arg0*0x68; c=D_80141147[idx]; s2 from call D_800D4334 with (c,c,1); c reloaded; t5 from D_800D433C. arg2!=0: idx=((arg2+arg0)*4+arg0)*8; s2 from D_800D4350, t5 from D_800D4358. (5) copy D_800E2C80->s2 and D_800E3480->t5 (0x200 words each, same copy shape as step 1). (6) a1=0x40-(s1*13)/2; tail: table rows of 15 s32 at base=D_80076C38+1080*B+60*arg1, 22 outer rows of 13 bytes from s5 at stride 0x1E0, bytes stored to s2+(t0<<6)+a1+a2+0x280 when a1+a2<0x40 else t5+...+0x240; a1 += 13 or 8 per column per the cell value (8 or other). Next step: write the copy loops using a single shared pointer-based macro with a branch on alignment ONCE before the copies (not per-copy), and reduce live variables in the tail (drop tt1 and use the row base directly) to get the frame to 0x40 before any register tuning.",
-  "by": "claude-haiku-72",
-  "created_at": 1797223442.415605,
-  "score_before": 29093,
-  "score_after": 23730,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:e3d60b91e4676958dce6c2e9de88906e65b14838d4adf4af42f7b135d4fa5d91"
  }
 ]
