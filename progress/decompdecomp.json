@@ -1,7 +1,7 @@
 {
  "format": 3,
- "saved_at": 1798030681.194398,
- "revision": 3256,
+ "saved_at": 1798031031.923609,
+ "revision": 3258,
  "title": "CAL SPEED",
  "platform": "n64",
  "game": {
@@ -692,6 +692,19 @@
    "timeout": 20,
    "function": "func_8007F7F8",
    "vram": 2148005880
+  },
+  "259384:2147966696": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "function": "func_80075EE8",
+   "vram": 2147966696
   }
  },
  "instructions": "",
@@ -3918,8 +3931,8 @@
   },
   "func_80075EE8": {
    "vram": 2147966696,
-   "best_score": 28576,
-   "best_by": "claude-haiku-73"
+   "matched_by": "manual-b0762f9adce44eaa",
+   "readable": false
   },
   "updateActorPlayerMode": {
    "vram": 2147969396,
