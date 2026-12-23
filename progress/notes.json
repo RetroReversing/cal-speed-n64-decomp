@@ -10588,5 +10588,14 @@
   "score_before": 12033,
   "score_after": 12033,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:4049831c3a65404e73cea91e3edc5ed5720b4d547e00073f0ebda2f4badd542e:8052e7840702dc4451c377b0a27003aa7f5323a2877ceb9d0863d8f883cfb599"
+ },
+ {
+  "function": "updateSlotTargets",
+  "text": "Exact source found (isolated judge 0, profile unchanged: gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2), waiting for the app's judge: its compiler scratch volume has been gone since about 15:17 on 23 Dec, so compile_and_diff fails. The exact C is /tmp/dd-cal-opus-461-final/updateSlotTargets.c and the 'after' source of repair request 1798039547-fa68. What mattered: typed slot and racer records with for loops (77636 -> 10085); row pointer local before the inner loop, neighbours read in place (4600); each float result right after its two terms, base scale last, which hoists 0.02f into $s5 and fixes the frame (1770); then one local per target register role: every 'other slot' value on one local, the neighbour read on the inner counter, one counter for all loops, and for (i = 0, ahead = 0; ...) (0). Dead ends: symbol arrays per field instead of record members change nothing; dropping the identical arms in the first loop costs 830.",
+  "by": "manual-24c58318eb484d6b",
+  "created_at": 1798039626.43542,
+  "score_before": 10085,
+  "score_after": 220,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:4049831c3a65404e73cea91e3edc5ed5720b4d547e00073f0ebda2f4badd542e:f15ba7843d687e828628bd53522d0a70024cd1cf0e829ec4171bd7b61bbd21ce"
  }
 ]
