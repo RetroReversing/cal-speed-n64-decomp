@@ -7422,14 +7422,6 @@
   "score_after": 7085
  },
  {
-  "function": "func_8008AF00",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not started by this agent; no compile run. The draft is a repeated copy loop (16-byte unrolled, aligned vs unaligned variants) over 8 table pointers returned by func_800CA3F8. Next step: write one copy helper for the aligned/unaligned loop and call it per table, then compare the frame and loop shape.",
-  "by": "claude-haiku-72",
-  "created_at": 1797210548.2369752,
-  "score_before": 33078,
-  "score_after": 33078
- },
- {
   "function": "func_8006DDA8",
   "text": "Best 18985. Boundary evidence: 1356 bytes, no incomplete-end warning. Function is a multi-path state machine on D_80020AC0+0xA with shared tails at E130/E190/E238/E248/E258/E2D8/E2E4. Only the first path is written. Jump table D_800D2AF8 still differs from ROM.",
   "by": "claude-haiku-73",
@@ -8558,15 +8550,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:e3d60b91e4676958dce6c2e9de88906e65b14838d4adf4af42f7b135d4fa5d91"
  },
  {
-  "function": "func_8008AF00",
-  "text": "Rewrote as 8 explicit calls to func_800CA3F8 via GET_DST macro plus an aligned-only COPY_BLOCK loop. Tried a packed-struct unaligned branch (43a9db14fe3a76b4e957, 58443, worse: no lwl/lwr emitted). Tried func_800CA3F8 prototype with s32 args instead of s8 (99f22cf51feb3d1a0c80, 26058, unchanged).\nSaved best 26058 at db422b1a93ea68ce02b0. Target frame is 0x30 with s1/s2 saved; candidate uses 0x38 with s2/s3/s4 saved. Target has an unaligned lwl/lwr copy branch that the candidate lacks.",
-  "by": "claude-haiku-73",
-  "created_at": 1797223468.7883542,
-  "score_before": 33078,
-  "score_after": 26058,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:86de09ae6dc7252cace904cf1fa9c4836c94b62aa13775be9a22dcfacb4d025a"
- },
- {
   "function": "func_8007D638",
   "text": "No match. Best stays 23333 (revision 9d370cf45e3291dcb723). try_local_repairs(compare) on that revision: masked_value_reuse, cfg_integer_lifetimes, copy_register_reuse variants scored 23333, 23588, 23333; none improved. Measured diff: 387 mismatch rows of 538, so the draft is structurally far off, not a register-only problem. Frame: target allocates 0x50 and saves s0-s5, fp, ra, s6, s7 with `sb $a1,0x1f($sp)` and `sh $a0,0x16($sp)`; the draft allocates 0x60 and adds an extra s4 save with `move $s4,$zero`. The target computes D_80142A48 into s7 (`lui $s7`, then `addiu fp,s7,2`), while the draft puts D_8012B79C in fp first. Next step: rewrite the prologue and loop head so the frame is 0x50 and the first loop has the same live set, then judge again before touching the branches.",
   "by": "claude-haiku-72",
@@ -9609,15 +9592,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:8205c97ba25fa534c6b917bd936dec34839eb1275a732c0e55233e6dc25ffc39"
  },
  {
-  "function": "func_8008AF00",
-  "text": "Profile probe: this saved C scores 22157 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -fschedule-insns -fschedule-insns2 (7 functions of this project were built with it), 26058 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797743345.496684,
-  "score_before": 26058,
-  "score_after": 22157,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:86de09ae6dc7252cace904cf1fa9c4836c94b62aa13775be9a22dcfacb4d025a"
- },
- {
   "function": "func_800A2504",
   "text": "Profile probe: this saved C scores 9376 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -fschedule-insns -fschedule-insns2 (7 functions of this project were built with it), 14880 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -10444,15 +10418,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:4049831c3a65404e73cea91e3edc5ed5720b4d547e00073f0ebda2f4badd542e:cdf813438fc1cc01f3f2e0c5815fc82ae59cada8f6894222c3d17f88b2fa04a1"
  },
  {
-  "function": "func_8008AF00",
-  "text": "Profile probe: this saved C scores 21483 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -fschedule-insns -fschedule-insns2 (8 functions of this project were built with it), 26058 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798013288.6311831,
-  "score_before": 26058,
-  "score_after": 21483,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:4049831c3a65404e73cea91e3edc5ed5720b4d547e00073f0ebda2f4badd542e:86de09ae6dc7252cace904cf1fa9c4836c94b62aa13775be9a22dcfacb4d025a"
- },
- {
   "function": "func_80056FC4",
   "text": "Profile probe: this saved C scores 18324 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -fschedule-insns -fschedule-insns2 (8 functions of this project were built with it), 22034 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -10531,5 +10496,40 @@
   "score_before": 25087,
   "score_after": 24757,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:a3fe46321d2a31027dd125dd9b104af4acfb6025650bf0a4760469d734387069"
+ },
+ {
+  "function": "func_8008AF00",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not started by this agent; no compile run. The draft is a repeated copy loop (16-byte unrolled, aligned vs unaligned variants) over 8 table pointers returned by func_800CA3F8. Next step: write one copy helper for the aligned/unaligned loop and call it per table, then compare the frame and loop shape.",
+  "by": "claude-haiku-72",
+  "created_at": 1797210548.2369752,
+  "score_before": 33078,
+  "score_after": 33078
+ },
+ {
+  "function": "func_8008AF00",
+  "text": "Rewrote as 8 explicit calls to func_800CA3F8 via GET_DST macro plus an aligned-only COPY_BLOCK loop. Tried a packed-struct unaligned branch (43a9db14fe3a76b4e957, 58443, worse: no lwl/lwr emitted). Tried func_800CA3F8 prototype with s32 args instead of s8 (99f22cf51feb3d1a0c80, 26058, unchanged).\nSaved best 26058 at db422b1a93ea68ce02b0. Target frame is 0x30 with s1/s2 saved; candidate uses 0x38 with s2/s3/s4 saved. Target has an unaligned lwl/lwr copy branch that the candidate lacks.",
+  "by": "claude-haiku-73",
+  "created_at": 1797223468.7883542,
+  "score_before": 33078,
+  "score_after": 26058,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:86de09ae6dc7252cace904cf1fa9c4836c94b62aa13775be9a22dcfacb4d025a"
+ },
+ {
+  "function": "func_8008AF00",
+  "text": "Profile probe: this saved C scores 22157 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -fschedule-insns -fschedule-insns2 (7 functions of this project were built with it), 26058 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797743345.496684,
+  "score_before": 26058,
+  "score_after": 22157,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:86de09ae6dc7252cace904cf1fa9c4836c94b62aa13775be9a22dcfacb4d025a"
+ },
+ {
+  "function": "func_8008AF00",
+  "text": "Profile probe: this saved C scores 21483 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -fschedule-insns -fschedule-insns2 (8 functions of this project were built with it), 26058 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798013288.6311831,
+  "score_before": 26058,
+  "score_after": 21483,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:4049831c3a65404e73cea91e3edc5ed5720b4d547e00073f0ebda2f4badd542e:86de09ae6dc7252cace904cf1fa9c4836c94b62aa13775be9a22dcfacb4d025a"
  }
 ]
