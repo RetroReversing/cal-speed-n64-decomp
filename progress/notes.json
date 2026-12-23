@@ -7730,15 +7730,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:f9ef44604be349f9f3d31452a5f388304fd239cb2448e33a4d2d9af73f4bd12d"
  },
  {
-  "function": "func_800B54EC",
-  "text": "Stalled. Saved best 36499 (draft e376700fede631bbd963) is an m2c draft with an uninitialized sp46 and an undefined M2C_UNALIGNED32; I did not tune it. Rewrote the whole function from assembly: frame, table-entry stores at D_80141150..D_801411B0 indexed by D_800B71A4*0x74, the two func_800C99FC table entries, and six 0x200-byte copies using func_800CA3F8 results +0x14. Two compiles: first failed because gcc-2.7.2-kmc rejects __attribute__((packed)). Without packed the rewrite scored 49921 with a 0x90 frame, so it is worse than saved best. Main blocker: the unaligned copy branch in the target is 8 lwl/lwr pairs per 16 bytes for both src and dst, selected by ((src|dst)&3). Plain u32 copies do not reproduce it.\nFull C rewrite with plain u32 copy loops and an 8-byte sp40 buffer (candidate 4bf4f7fb10cda388fd0b, score 49921, frame 0x90 vs target 0x60).\nWorse than saved best 36499; frame and copy shape wrong, lwl/lwr absent.",
-  "by": "claude-haiku-72",
-  "created_at": 1797214037.1530821,
-  "score_before": 36499,
-  "score_after": 36499,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:cdf813438fc1cc01f3f2e0c5815fc82ae59cada8f6894222c3d17f88b2fa04a1"
- },
- {
   "function": "func_80096C38",
   "text": "Releasing on purpose: cannot get closer in this session. Measured 12990 for saved C 72cb4c6e25e46b01db57; best local repair 12905 (revision 7921b47026770ce8d458) is a stray brace move, not a structural fix. The stack frame (target -0x50, ra at 0x48, s7 at 0x44) and the two scan loops (D_8014B1A0 / D_8014B1AC) need a hand rewrite from get_assembly, plus declarations for the undeclared externs D_800E47A0, D_800E479C, D_800E47D4, D_8016D928, D_800EC51A, D_8016D187, D_80141070, D_801347F8. Next step: rewrite the two scan loops as one loop from the assembly, declare those externs, and compile before touching registers.",
   "by": "claude-haiku-73",
@@ -9553,15 +9544,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:9e0ee7f75738b9a3297d5239b2fa80ca93a30ab75bcbfe2c70cd16ec177d0d1d"
  },
  {
-  "function": "func_800B54EC",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 33704 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -fschedule-insns -fschedule-insns2 (7 functions of this project were built with it), 39079 under its own settings (the saved C: 36499); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797743368.1543639,
-  "score_before": 36499,
-  "score_after": 33704,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:cdf813438fc1cc01f3f2e0c5815fc82ae59cada8f6894222c3d17f88b2fa04a1"
- },
- {
   "function": "func_800AFAFC",
   "text": "Profile probe: this saved C scores 14836 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -fschedule-insns -fschedule-insns2 (7 functions of this project were built with it), 17304 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -10289,15 +10271,6 @@
   "score_after": 347
  },
  {
-  "function": "func_800B54EC",
-  "text": "Profile probe: this saved C scores 26508 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -fschedule-insns -fschedule-insns2 (8 functions of this project were built with it), 36499 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798013288.590024,
-  "score_before": 36499,
-  "score_after": 26508,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:4049831c3a65404e73cea91e3edc5ed5720b4d547e00073f0ebda2f4badd542e:cdf813438fc1cc01f3f2e0c5815fc82ae59cada8f6894222c3d17f88b2fa04a1"
- },
- {
   "function": "func_80056FC4",
   "text": "Profile probe: this saved C scores 18324 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -fschedule-insns -fschedule-insns2 (8 functions of this project were built with it), 22034 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -10531,5 +10504,32 @@
   "score_before": 37170,
   "score_after": 34005,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:6ab66762b4d9c6e1a6a11c556b7cac4e14b5074ee592b9c0cc09127b1068bbfa"
+ },
+ {
+  "function": "func_800B54EC",
+  "text": "Stalled. Saved best 36499 (draft e376700fede631bbd963) is an m2c draft with an uninitialized sp46 and an undefined M2C_UNALIGNED32; I did not tune it. Rewrote the whole function from assembly: frame, table-entry stores at D_80141150..D_801411B0 indexed by D_800B71A4*0x74, the two func_800C99FC table entries, and six 0x200-byte copies using func_800CA3F8 results +0x14. Two compiles: first failed because gcc-2.7.2-kmc rejects __attribute__((packed)). Without packed the rewrite scored 49921 with a 0x90 frame, so it is worse than saved best. Main blocker: the unaligned copy branch in the target is 8 lwl/lwr pairs per 16 bytes for both src and dst, selected by ((src|dst)&3). Plain u32 copies do not reproduce it.\nFull C rewrite with plain u32 copy loops and an 8-byte sp40 buffer (candidate 4bf4f7fb10cda388fd0b, score 49921, frame 0x90 vs target 0x60).\nWorse than saved best 36499; frame and copy shape wrong, lwl/lwr absent.",
+  "by": "claude-haiku-72",
+  "created_at": 1797214037.1530821,
+  "score_before": 36499,
+  "score_after": 36499,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:cdf813438fc1cc01f3f2e0c5815fc82ae59cada8f6894222c3d17f88b2fa04a1"
+ },
+ {
+  "function": "func_800B54EC",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 33704 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -fschedule-insns -fschedule-insns2 (7 functions of this project were built with it), 39079 under its own settings (the saved C: 36499); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797743368.1543639,
+  "score_before": 36499,
+  "score_after": 33704,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:cdf813438fc1cc01f3f2e0c5815fc82ae59cada8f6894222c3d17f88b2fa04a1"
+ },
+ {
+  "function": "func_800B54EC",
+  "text": "Profile probe: this saved C scores 26508 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -fschedule-insns -fschedule-insns2 (8 functions of this project were built with it), 36499 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798013288.590024,
+  "score_before": 36499,
+  "score_after": 26508,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:4049831c3a65404e73cea91e3edc5ed5720b4d547e00073f0ebda2f4badd542e:cdf813438fc1cc01f3f2e0c5815fc82ae59cada8f6894222c3d17f88b2fa04a1"
  }
 ]
