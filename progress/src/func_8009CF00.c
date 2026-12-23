@@ -64,7 +64,6 @@ void func_8009CF00(s16 idx) {
     f32 scale;
     PathRec *rec;
     RacerState *self;
-    RacerState *other;
     f32 speed;
     f32 f;
     f32 mag;
@@ -74,10 +73,10 @@ void func_8009CF00(s16 idx) {
     s8 kind;
 
     rec = &gPathRecords[idx];
+    self = &gRacerStates[idx];
     target[0] = rec->dir[0];
     target[1] = rec->dir[1];
     target[2] = rec->dir[2];
-    self = &gRacerStates[idx];
     diff[0] = target[0] - self->body.pos[0];
     diff[1] = target[1] - self->body.pos[1];
     diff[2] = target[2] - self->body.pos[2];
@@ -133,15 +132,15 @@ void func_8009CF00(s16 idx) {
         if (slot == idx) {
             continue;
         }
-        other = &gRacerStates[slot];
-        diff[0] = other->body.pos[0] - pos[0];
-        diff[1] = other->body.pos[1] - pos[1];
-        diff[2] = other->body.pos[2] - pos[2];
+        self = &gRacerStates[slot];
+        diff[0] = self->body.pos[0] - pos[0];
+        diff[1] = self->body.pos[1] - pos[1];
+        diff[2] = self->body.pos[2] - pos[2];
         mulMat3Vec3(diff, local, (&gRacerStates[idx].body)->rot);
         if ((local[0] * local[0]) + (local[2] * local[2]) > 90000.0f) {
             continue;
         }
-        if ((other->kind == 2) && (fabsf(local[0]) < 60.0f) && (fabsf(local[2]) < 200.0f)) {
+        if ((self->kind == 2) && (fabsf(local[0]) < 60.0f) && (fabsf(local[2]) < 200.0f)) {
             clear = 0;
         }
         if (local[2] < 0.0f) {

@@ -640,6 +640,19 @@
    "timeout": 20,
    "function": "func_8006F240",
    "vram": 2147938880
+  },
+  "419152:2148126464": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "function": "func_8009CF00",
+   "vram": 2148126464
   }
  },
  "instructions": "",
@@ -687,7 +700,8 @@
   "local_source_206158431485": "common_local_source_206158431485.h",
   "local_source_206158431570": "common_local_source_206158431570.h",
   "local_source_206158431587": "common_local_source_206158431587.h",
-  "code_80069E10": "common_code_80069E10.h"
+  "code_80069E10": "common_code_80069E10.h",
+  "code_80086C40_066550": "common_code_80086C40_066550.h"
  },
  "functions": {
   "main": {
@@ -5182,8 +5196,8 @@
   },
   "func_8009CF00": {
    "vram": 2148126464,
-   "best_score": 60,
-   "best_by": "manual-5f3ee11b58e2430b"
+   "matched_by": "manual-5f3ee11b58e2430b",
+   "readable": false
   },
   "setRacerTargetFromPoint": {
    "vram": 2148129448,

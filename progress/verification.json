@@ -89996,6 +89996,91 @@
    "vram": 2147938880,
    "unit": "code_80069E10",
    "mode": "rom"
+  },
+  "func_8009CF00": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "bd4c070a71ef58499587cb811fb7490b88dd7c0b"
+   },
+   "symbols_sha256": "b576cb01c070c5b61f3ac59e986cead9e8ee264a1f1bbd41192c15f7dc718752",
+   "recorded_at": 1798029643.689194,
+   "attempt_id": 206158455068,
+   "source_sha256": "f818895ae1b65db750e37387b020b072e81cfcb2878cc4326029aede8d875b43",
+   "header_sha256": "3696d7652fcb16f3c1be0eda7280481006312eced888723a5137599c0afad953",
+   "context_version": 40,
+   "compiler": {
+    "toolchain": "gcc-2.7.2-kmc",
+    "flags": [
+     "-G0",
+     "-mips3",
+     "-mgp32",
+     "-mfp32",
+     "-O2"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "gcc-2.7.2-kmc",
+    "registry_sha256": "4c9219e2e39691732f9af9f01279bf7cf8412b2726422c5d5a88e6586165979c",
+    "install_sha256": "c6bac03886ec74260ab0f44614df86e236f46917e31a7f8acfe28e021e13db98",
+    "executables": {
+     "gcc": "d5040a0455ea435101eb64d23cfc41cd8111c733a6945128d8f25fa6cddac814",
+     "cc1": "8bb09e09f15e44b8fe27c4d232770d999d18c927a07378bfc90f391a5f57ba1f",
+     "as": "4bf2c8fa4d91917186280914f53f3f28c44b49e7507298ed9f22a6e1fbbf0c21"
+    }
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "gcc-2.7.2-kmc",
+     "flags": [
+      "-G0",
+      "-mips3",
+      "-mgp32",
+      "-mfp32",
+      "-O2"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "bd4c070a71ef58499587cb811fb7490b88dd7c0b",
+     "game_code": "NCLE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "effective_command": [
+     "/Users/a/Library/Application Support/decompnet/toolchains/gcc-2.7.2-kmc/gcc",
+     "-B/Users/a/Library/Application Support/decompnet/toolchains/gcc-2.7.2-kmc/",
+     "-c",
+     "-G0",
+     "-mips3",
+     "-mgp32",
+     "-mfp32",
+     "-O2",
+     "-I{include}",
+     "{src}",
+     "-o",
+     "{obj}"
+    ],
+    "language": "c",
+    "context_unit": "",
+    "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
+    "context_sha256": "3696d7652fcb16f3c1be0eda7280481006312eced888723a5137599c0afad953"
+   },
+   "target_sha256": "1e6f9a66f008325019550161c3c213a2e362616bb0e05544ce53ee1e3a4ce651",
+   "relocations_sha256": "b463cad01bc5664ed6090b29740bd47a44e0e2681fe0d3d21466f8f08a781ca5",
+   "vram": 2148126464,
+   "unit": "code_80086C40_066550",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -91268,7 +91353,8 @@
   "a4d63b19c967bddbb333d114120d09547f1a24c05578fbefde2970d58ba24834": "void refreshActorDisplay(void *);\nextern s32 D_800AD578;\ntypedef struct { u8 pad0[0xE]; s16 unkE; u8 pad10[0x1C]; u32 state; } Obj800AAF30;\n/* Actor state handler: in state 0x10 sets the actor's +0xE offset from D_800AD578, then refreshes its display entry. */\ns32 actorStateDisplayHandler(Obj800AAF30 *actor) {\n    switch (actor->state) {\n    case 0x10:\n        actor->unkE = (s32) (D_800AD578 * 0.32f) + 0xC;\n        break;\n    case 0x20:\n        break;\n    case 0x40:\n        break;\n    }\n    refreshActorDisplay(actor);\n    return 1;\n}",
   "0553a81808f63efd47359ec69bd497ad464dcdea26c72b5be09ab70387e9481d": "u8 setActorFlagAndRefresh(void *, s32);\nvoid refreshActorDisplay(void *);\nextern s8 D_80020AC0[];\n\ns32 func_8006E034(void *arg0) {\n    if (setActorFlagAndRefresh(arg0, D_80020AC0[0xA] < 5)) {\n        return 1;\n    }\n    if (*(s32 *)((s8 *)arg0 + 0x2C) & 0xF0) {\n        *(s32 *)((s8 *)arg0 + 0x2C) &= 0xF;\n        *(s16 *)((s8 *)arg0 + 0xE) = 0xA0 - (*(s16 *)((s8 *)arg0 + 0x14) / 2);\n        refreshActorDisplay(arg0);\n    }\n    return 1;\n}\n",
   "90a2d391c029c6ddc7cc19e06a1928d6c6f444b41c7c48b56c193239e31dbff3": "u8 setActorFlagAndRefresh(void *, s32);\nvoid refreshActorDisplay(void *);\nextern s8 D_80020AC0[];\nextern s32 D_800E2B78;\nextern s32 D_800E2B7C;\nextern u8 D_800E2B9C;\n\ns32 func_8006E0B4(void *arg0) {\n    s32 flags;\n\n    if (setActorFlagAndRefresh(arg0, D_80020AC0[0xA] < 5)) {\n        return 1;\n    }\n    switch (*(u32 *)((s8 *)arg0 + 0x2C) & 0xF) {\n    case 1:\n    case 2:\n        if (*(s32 *)((s8 *)arg0 + 0x2C) & 0xF0) {\n            *(s16 *)((s8 *)arg0 + 0xE) = ((*(s32 *)((s8 *)arg0 + 0x2C) & 0xF) == 1 ? 0x82 : 0xBE) - (*(s16 *)((s8 *)arg0 + 0x14) / 2);\n            *(s16 *)((s8 *)arg0 + 0x1C) = 0;\n            *(s16 *)((s8 *)arg0 + 0x20) = 0;\n            *(s16 *)((s8 *)arg0 + 0x1E) = (*(s16 *)((s8 *)arg0 + 0x16) >> 1) - 1;\n            *(s16 *)((s8 *)arg0 + 0x22) = *(s16 *)((s8 *)arg0 + 0x14) - 1;\n            *(s32 *)((s8 *)arg0 + 0x2C) &= 0xF;\n            refreshActorDisplay(arg0);\n            D_800E2B78 = 0x10;\n            D_800E2B7C = 1;\n        }\n        if ((*(s32 *)((s8 *)arg0 + 0x2C) & 0xF) == D_800E2B9C + 1) {\n            if (*(s8 *)((s8 *)arg0 + 0x1A) != 0) {\n                setActorFlagAndRefresh(arg0, 0);\n                *(u8 *)((s8 *)arg0 + 0x18) = 0xFF;\n                D_800E2B78 = 0x10;\n                D_800E2B7C = 1;\n            } else {\n                *(u8 *)((s8 *)arg0 + 0x18) = D_800E2B78 * 8 + 0x7F;\n                D_800E2B78 += D_800E2B7C;\n                if (D_800E2B78 > 0x10) {\n                    D_800E2B78 = 0x10;\n                    D_800E2B7C = -1;\n                } else if (D_800E2B78 < 0) {\n                    D_800E2B78 = 0;\n                    D_800E2B7C = 1;\n                }\n            }\n            refreshActorDisplay(arg0);\n        } else {\n            setActorFlagAndRefresh(arg0, 1);\n        }\n        return 1;\n    }\n    flags = *(s32 *)((s8 *)arg0 + 0x2C);\n    if (flags & 0xF0) {\n        s16 x = ((flags & 0xF) == 9 ? 0x82 : 0xBE) - (*(s16 *)((s8 *)arg0 + 0x14) / 2);\n        *(s16 *)((s8 *)arg0 + 0xE) = x;\n        *(s16 *)((s8 *)arg0 + 0x20) = 0;\n        *(s16 *)((s8 *)arg0 + 0x1C) = *(s16 *)((s8 *)arg0 + 0x16) >> 1;\n        *(s16 *)((s8 *)arg0 + 0x1E) = *(s16 *)((s8 *)arg0 + 0x16) - 1;\n        *(s16 *)((s8 *)arg0 + 0x22) = *(s16 *)((s8 *)arg0 + 0x14) - 1;\n        *(s32 *)((s8 *)arg0 + 0x2C) &= 0xF;\n        refreshActorDisplay(arg0);\n    }\n    return 1;\n}\n",
-  "f2598a91c2f73c3f11ebede8dd6426c7ba2315654bf7c0dad79497c7b50699b4": "u8 handleStartMenuInput(void);\nvoid initSaveSystem(void);\nu8 isCountdownNearEnd(void);\nvoid sendSceneMessage(s32, s32);\nvoid setupMenuView(s32);\nvoid startCountdown(f32);\nvoid updateRacerInputState(void);\nextern s8 D_8007013C;\nextern s32 D_80070144;\nextern s16 D_800E2BB8;\nextern s8 D_800E2BBA;\nextern u16 D_80134834;\nextern s8 D_80141B5C;\nextern s32 D_8014B184;\nextern f32 gLastResetTime;\nextern s32 gPlayMode;\nextern u8 gSavePadStartMask;\nextern u8 gSplitTimingOff;\nextern u32 nextMenuState;\nvoid func_8006F0A8(s16 arg0, u8 arg1);\n\nvoid func_8006F240(void) {\n    u8 reset;\n\n    D_8007013C = 0;\n    reset = gSplitTimingOff == 2;\n    if (D_80070144 != 0) {\n        initSaveSystem();\n        if (gSavePadStartMask != 0) {\n            nextMenuState = 0xE;\n        }\n        D_80070144 = 0;\n    }\n    if (nextMenuState >= 0xF && nextMenuState == D_800E2BB8) {\n        if (isCountdownNearEnd() || handleStartMenuInput()) {\n            switch (nextMenuState) {\n            case 0xF:\n                nextMenuState = 0x12;\n                break;\n            case 0x12:\n                startCountdown(10.0f);\n                nextMenuState = 0x11;\n                break;\n            case 0x11:\n                if (handleStartMenuInput()) {\n                    sendSceneMessage(0, -1);\n                    nextMenuState = 0;\n                }\n                break;\n            }\n        }\n    }\n    if (nextMenuState == 0x11 && isCountdownNearEnd()) {\n        nextMenuState = 0x13;\n    }\n    if (nextMenuState == 0x13 && (D_80134834 & 0xD000)) {\n        nextMenuState = 0x11;\n    }\n    if (reset) {\n        D_80141B5C = 1;\n        func_8006F0A8(D_800E2BB8, 0);\n        D_800E2BB8 = -1;\n        gSplitTimingOff = 0;\n        D_800E2BBA = 0;\n        gLastResetTime = 0;\n        D_8014B184 = 0;\n        gPlayMode = 1;\n    } else if (D_800E2BB8 != nextMenuState) {\n        func_8006F0A8(D_800E2BB8, 0);\n        if (D_800E2BB8 == 0x11) {\n            setupMenuView(1);\n        }\n        if (nextMenuState == 0x11) {\n            startCountdown(10.0f);\n        }\n        D_800E2BB8 = -1;\n        updateRacerInputState();\n        func_8006F0A8(nextMenuState, 1);\n        D_8007013C = nextMenuState == 0x13;\n    } else {\n        func_8006F0A8(D_800E2BB8, 1);\n    }\n}\n"
+  "f2598a91c2f73c3f11ebede8dd6426c7ba2315654bf7c0dad79497c7b50699b4": "u8 handleStartMenuInput(void);\nvoid initSaveSystem(void);\nu8 isCountdownNearEnd(void);\nvoid sendSceneMessage(s32, s32);\nvoid setupMenuView(s32);\nvoid startCountdown(f32);\nvoid updateRacerInputState(void);\nextern s8 D_8007013C;\nextern s32 D_80070144;\nextern s16 D_800E2BB8;\nextern s8 D_800E2BBA;\nextern u16 D_80134834;\nextern s8 D_80141B5C;\nextern s32 D_8014B184;\nextern f32 gLastResetTime;\nextern s32 gPlayMode;\nextern u8 gSavePadStartMask;\nextern u8 gSplitTimingOff;\nextern u32 nextMenuState;\nvoid func_8006F0A8(s16 arg0, u8 arg1);\n\nvoid func_8006F240(void) {\n    u8 reset;\n\n    D_8007013C = 0;\n    reset = gSplitTimingOff == 2;\n    if (D_80070144 != 0) {\n        initSaveSystem();\n        if (gSavePadStartMask != 0) {\n            nextMenuState = 0xE;\n        }\n        D_80070144 = 0;\n    }\n    if (nextMenuState >= 0xF && nextMenuState == D_800E2BB8) {\n        if (isCountdownNearEnd() || handleStartMenuInput()) {\n            switch (nextMenuState) {\n            case 0xF:\n                nextMenuState = 0x12;\n                break;\n            case 0x12:\n                startCountdown(10.0f);\n                nextMenuState = 0x11;\n                break;\n            case 0x11:\n                if (handleStartMenuInput()) {\n                    sendSceneMessage(0, -1);\n                    nextMenuState = 0;\n                }\n                break;\n            }\n        }\n    }\n    if (nextMenuState == 0x11 && isCountdownNearEnd()) {\n        nextMenuState = 0x13;\n    }\n    if (nextMenuState == 0x13 && (D_80134834 & 0xD000)) {\n        nextMenuState = 0x11;\n    }\n    if (reset) {\n        D_80141B5C = 1;\n        func_8006F0A8(D_800E2BB8, 0);\n        D_800E2BB8 = -1;\n        gSplitTimingOff = 0;\n        D_800E2BBA = 0;\n        gLastResetTime = 0;\n        D_8014B184 = 0;\n        gPlayMode = 1;\n    } else if (D_800E2BB8 != nextMenuState) {\n        func_8006F0A8(D_800E2BB8, 0);\n        if (D_800E2BB8 == 0x11) {\n            setupMenuView(1);\n        }\n        if (nextMenuState == 0x11) {\n            startCountdown(10.0f);\n        }\n        D_800E2BB8 = -1;\n        updateRacerInputState();\n        func_8006F0A8(nextMenuState, 1);\n        D_8007013C = nextMenuState == 0x13;\n    } else {\n        func_8006F0A8(D_800E2BB8, 1);\n    }\n}\n",
+  "f818895ae1b65db750e37387b020b072e81cfcb2878cc4326029aede8d875b43": "typedef struct {\n    u8 pad0[6];\n    u8 limit;\n    s8 kind;\n} PathSeg;\n\ntypedef struct {\n    PathSeg *segs;\n    s32 pad4;\n} TrackPath;\n\ntypedef struct {\n    u8 pad0[0x10];\n    f32 speed;\n    f32 dir[3];\n    u8 pad20[4];\n    s16 seg;\n    u8 pad26[2];\n    s16 path;\n    u8 pad2A[0x2C8 - 0x2A];\n} PathRec;\n\ntypedef struct {\n    u8 pad0[0xE4];\n    f32 pos[3];\n    f32 rot[9];\n} Body;\n\ntypedef struct {\n    u8 pad0[0x438];\n    f32 f438;\n    u8 pad43C[0x694 - 0x43C];\n    f32 f694;\n    f32 f698;\n    u8 pad69C[0x724 - 0x69C];\n    Body body;\n    s16 slot;\n    u8 pad83A[0x840 - 0x83A];\n    s8 kind;\n    u8 pad841[0x85D - 0x841];\n    u8 clear;\n    u8 pad85E[0x8B4 - 0x85E];\n} RacerState;\n\nf32 vec3Length(f32 *v);\nvoid mulMat3Vec3(f32 *vec, f32 *out, f32 *mat);\nvoid updateProximityScale(RacerState *viewer, f32 *scaleOut);\n\nextern RacerState gRacerStates[];\nextern PathRec gPathRecords[];\nextern TrackPath gTrackPaths[];\nextern f32 D_800E4CF0[][3];\nextern f32 D_800E4D50[][3];\nextern u8 D_80153278;\nextern s8 gSceneSlotCount;\n\nvoid func_8009CF00(s16 idx) {\n    f32 local[3];\n    f32 diff[3];\n    f32 target[3];\n    f32 pos[3];\n    f32 vel[3];\n    f32 base[3];\n    f32 scale;\n    PathRec *rec;\n    RacerState *self;\n    f32 speed;\n    f32 f;\n    f32 mag;\n    s16 i;\n    s16 slot;\n    s8 clear;\n    s8 kind;\n\n    rec = &gPathRecords[idx];\n    self = &gRacerStates[idx];\n    target[0] = rec->dir[0];\n    target[1] = rec->dir[1];\n    target[2] = rec->dir[2];\n    diff[0] = target[0] - self->body.pos[0];\n    diff[1] = target[1] - self->body.pos[1];\n    diff[2] = target[2] - self->body.pos[2];\n    mulMat3Vec3(diff, local, self->body.rot);\n    if ((self->f698 == 0.0f) || ((speed = self->f438) < 0.1f)) {\n        gRacerStates[idx].clear = 0;\n        local[0] = 0.0f;\n        rec->speed = 100.0f;\n        rec->dir[0] = local[0];\n        rec->dir[1] = local[1];\n        rec->dir[2] = local[2];\n        for (i = 0; i < 3; i++) {\n            D_800E4CF0[idx][i] = 0.0f;\n        }\n        return;\n    }\n    if (speed < gTrackPaths[rec->path].segs[rec->seg].limit * 1.4666667f * 0.5f) {\n        local[0] *= 0.2f;\n        rec->speed = gTrackPaths[rec->path].segs[rec->seg].limit * 1.4666667f * 1.5f;\n        rec->dir[0] = local[0];\n        rec->dir[1] = local[1];\n        rec->dir[2] = local[2];\n        for (i = 0; i < 3; i++) {\n            D_800E4CF0[idx][i] = 0.0f;\n        }\n        gRacerStates[idx].clear = 0;\n        return;\n    }\n    if (local[2] < fabsf(2.0f * local[0])) {\n        rec->dir[0] = local[0];\n        rec->dir[1] = local[1];\n        rec->dir[2] = local[2];\n        for (i = 0; i < 3; i++) {\n            D_800E4CF0[idx][i] = 0.0f;\n        }\n        gRacerStates[idx].clear = 0;\n        return;\n    }\n    mag = (self->f438 * self->f694) / vec3Length(local);\n    vel[0] = local[0] * mag;\n    vel[1] = local[1] * mag;\n    vel[2] = local[2] * mag;\n    base[0] = vel[0];\n    base[1] = vel[1];\n    base[2] = vel[2];\n    pos[0] = gRacerStates[idx].body.pos[0];\n    pos[1] = gRacerStates[idx].body.pos[1];\n    pos[2] = gRacerStates[idx].body.pos[2];\n    clear = 1;\n    scale = 1.0f;\n    for (i = 0; i < gSceneSlotCount; i++) {\n        slot = gRacerStates[i].slot;\n        if (slot == idx) {\n            continue;\n        }\n        self = &gRacerStates[slot];\n        diff[0] = self->body.pos[0] - pos[0];\n        diff[1] = self->body.pos[1] - pos[1];\n        diff[2] = self->body.pos[2] - pos[2];\n        mulMat3Vec3(diff, local, (&gRacerStates[idx].body)->rot);\n        if ((local[0] * local[0]) + (local[2] * local[2]) > 90000.0f) {\n            continue;\n        }\n        if ((self->kind == 2) && (fabsf(local[0]) < 60.0f) && (fabsf(local[2]) < 200.0f)) {\n            clear = 0;\n        }\n        if (local[2] < 0.0f) {\n            continue;\n        }\n        if (fabsf(local[0]) > 8.0f) {\n            continue;\n        }\n        f = 1.0f;\n        if (local[2] < 20.0f) {\n            f = 0.9f;\n        } else if (local[2] < 100.0f) {\n            f = 1.0 - (100.0f - local[2]) * 0.0012500002861023604;\n        }\n        if (f < scale) {\n            scale = f;\n        }\n    }\n    if (D_80153278 != 0) {\n        updateProximityScale(&gRacerStates[idx], &scale);\n    }\n    if (fabsf(vel[0]) * 4.0f < fabsf(vel[2])) {\n        if (vel[0] < 0.0f) {\n            vel[0] += (1.0f - scale) * 8.0f;\n        } else {\n            vel[0] -= (1.0f - scale) * 8.0f;\n        }\n    } else if (scale < 0.9f) {\n        if (vel[0] < 0.0f) {\n            vel[0] = (1.0f - scale) * 4.0f;\n        } else {\n            vel[0] = -(1.0f - scale) * 4.0f;\n        }\n    }\n    kind = gTrackPaths[rec->path].segs[rec->seg].kind;\n    if ((D_800E4CF0[idx][0] == 0.0f) && (D_800E4CF0[idx][2] == 0.0f)) {\n        vel[0] = 0.0f;\n        rec->speed *= 1.0f - (1.0f - scale) * 0.3f;\n    } else if (kind == 5) {\n        vel[0] *= 0.4f;\n    } else if ((kind == 2) || ((D_800E4CF0[idx][0] == 0.0f) && (D_800E4CF0[idx][2] == 0.0f))) {\n        vel[0] = base[0];\n        vel[1] = base[1];\n        vel[2] = base[2];\n        rec->speed *= 1.0f - (1.0f - scale) * 0.3f;\n    } else if (kind == 1) {\n        if ((D_800E4CF0[idx][0] == 0.0f) && (D_800E4CF0[idx][2] == 0.0f)) {\n            vel[0] = base[0];\n            vel[1] = base[1];\n            vel[2] = base[2];\n        } else {\n            vel[0] = base[0] * 0.15f + D_800E4CF0[idx][0] * 0.85f;\n        }\n        rec->speed *= 1.0f - (1.0f - scale) * 0.1f;\n    } else if (kind == 3) {\n        vel[0] = base[0] - D_800E4D50[idx][0];\n        base[0] = D_800E4D50[idx][0];\n        base[1] = D_800E4D50[idx][1];\n        base[2] = D_800E4D50[idx][2];\n    } else if (kind == 4) {\n        vel[0] = base[0] - D_800E4D50[idx][0];\n    } else {\n        vel[0] = vel[0] * 0.5f + D_800E4CF0[idx][0] * 0.5f;\n    }\n    gRacerStates[idx].clear = clear;\n    rec->dir[0] = vel[0];\n    rec->dir[1] = vel[1];\n    rec->dir[2] = vel[2];\n    D_800E4CF0[idx][0] = vel[0];\n    D_800E4CF0[idx][1] = vel[1];\n    D_800E4CF0[idx][2] = vel[2];\n    D_800E4D50[idx][0] = base[0];\n    D_800E4D50[idx][1] = base[1];\n    D_800E4D50[idx][2] = base[2];\n}\n"
  },
  "headers": {
   "b98ab7828f411fd1dc952a2856af3365d27c431f0e9d579e2ba996ed1e87ec37": "/* context.h for CAL SPEED: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n",

@@ -7917,15 +7917,6 @@
   "score_after": 19980
  },
  {
-  "function": "func_8009CF00",
-  "text": "Not matched. Best saved score 23563 (68% match on the saved candidate); my current candidate c3b078d03baef2c0cc4f scores 23803 (773 insns vs 746 target). Remaining mismatch: frame is 0xb0 vs target 0xa0 and spill slots/saved registers are assigned in a different order (target saves $s2 at 0x80, $s5 at 0x8c, $s3 at 0x84, $ra at 0x9c, $fp at 0x98). try_local_repairs on c3b078d03baef2c0cc4f: delay_slot_duplicate 24188, temporary_hoist_pair 24453, stack_argument_record 23883, goto/join variants equal or worse; no improvement. Next step: shrink the frame by 16 bytes (e.g. drop the sp70 scalar into a register, or merge the sp10/sp20 temporaries), then recheck the saved-register order.\nLocal repairs: delay_slot_duplicate, temporary_hoist_pair, stack_argument_record, goto_forward_else, join_tail_arm_split, float_prototype.\nNone improved; best 23803 on this revision vs saved 23563.",
-  "by": "claude-haiku-73",
-  "created_at": 1797215389.770829,
-  "score_before": 29364,
-  "score_after": 23803,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:177d9433a56e0c3f025b753ab2fbda823f4c3bdb133f6094a748447f8da43ef5"
- },
- {
   "function": "setMenuSlotsForState",
   "text": "[Released without compiling it once; notes not checked by a compile.] Released unmeasured: ending this session with the claim unworked. The m2c draft has many goto/block labels and undeclared D_ globals that were not checked. Next step: compile the draft once to measure, then restructure the repeated \"if (D_X != 1) { if (D_X != 2) {} else {...} } else {...}\" blocks into one helper pattern.",
   "by": "claude-haiku-72",
@@ -10531,5 +10522,14 @@
   "created_at": 1798026659.712637,
   "score_before": 347,
   "score_after": 347
+ },
+ {
+  "function": "func_8009CF00",
+  "text": "Not matched. Best saved score 23563 (68% match on the saved candidate); my current candidate c3b078d03baef2c0cc4f scores 23803 (773 insns vs 746 target). Remaining mismatch: frame is 0xb0 vs target 0xa0 and spill slots/saved registers are assigned in a different order (target saves $s2 at 0x80, $s5 at 0x8c, $s3 at 0x84, $ra at 0x9c, $fp at 0x98). try_local_repairs on c3b078d03baef2c0cc4f: delay_slot_duplicate 24188, temporary_hoist_pair 24453, stack_argument_record 23883, goto/join variants equal or worse; no improvement. Next step: shrink the frame by 16 bytes (e.g. drop the sp70 scalar into a register, or merge the sp10/sp20 temporaries), then recheck the saved-register order.\nLocal repairs: delay_slot_duplicate, temporary_hoist_pair, stack_argument_record, goto_forward_else, join_tail_arm_split, float_prototype.\nNone improved; best 23803 on this revision vs saved 23563.",
+  "by": "claude-haiku-73",
+  "created_at": 1797215389.770829,
+  "score_before": 29364,
+  "score_after": 23803,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:177d9433a56e0c3f025b753ab2fbda823f4c3bdb133f6094a748447f8da43ef5"
  }
 ]
