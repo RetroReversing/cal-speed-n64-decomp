@@ -7799,14 +7799,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:ce2d78b8b6dc9d43bd6319072e4bc257e90163c4aae9db992461ef2009b33561"
  },
  {
-  "function": "func_800D00A8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on: released unstarted to end this session. The saved draft (revision 487b3dd2fc63f30894e6) has undeclared globals (D_80134870, D_800EC504, D_801531B0, D_800F9778, D_8001FF68, D_800F977A, D_800F977C, D_800F977E), so it fails to compile. Next step: declare those symbols, then compile_and_diff for a baseline.",
-  "by": "claude-haiku-72",
-  "created_at": 1797215698.680295,
-  "score_before": 62639,
-  "score_after": 62639
- },
- {
   "function": "func_800ABBC0",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session. The saved m2c draft (874c3e8e9b123b5fcfd3) is 6584 bytes with many goto labels that jump into and out of nested switch and if blocks (block_98, block_163, block_233, block_238), plus unresolved temporaries. It needs a full structured rewrite before any compile can be measured. Recorded near-match: score 83794 under -O1 -fschedule-insns -fschedule-insns2; best under own profile: 97723.",
   "by": "claude-haiku-72",
@@ -8485,15 +8477,6 @@
   "score_before": 20,
   "score_after": 20,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:11e0980aa6af10d0cdb524e46e5b065eec2a02d59d224d444664c59f40234119"
- },
- {
-  "function": "func_800D00A8",
-  "text": "Unmatched. Best score now 62439 (revision 2a85b32018a6d24b0f02, from local repair variant 1: staged narrow stores for D_80134410.m0/m4). Still about 740 differing rows; the first mismatch is at the function start: target loads D_80150AB0 with lui/lw into $v0, candidate starts with an lui of D_80020AC0+4 (the D_80020AC0.m4 bound is loaded first in the target order). The m2c draft's switch and repeated float-to-s8 blocks do not match the target's structure. Local repair families tried this round: staged_narrow_store (best), signedness, declaration_order, operand_temporary (no gain), local_width, merge_integer_lifetimes (no gain). Next step: rebuild the head of the function from get_assembly, starting with the var_s0 computation (load D_80150AB0, add 1, compare with D_80020AC0.m4), then the switch jump table, before touching the display-list tails.",
-  "by": "claude-haiku-73",
-  "created_at": 1797225657.2078452,
-  "score_before": 89869,
-  "score_after": 62439,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:e1d77338cece070da92d991c01a1542b61679ec6e6bdd1fb991fe28dd2642f7a"
  },
  {
   "function": "func_800ABBC0",
@@ -10531,5 +10514,22 @@
   "score_before": 39184,
   "score_after": 35888,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:96052b738b8d85e1793126c498dac7be42fbb87f1ced3e8e07b8ad60dcaeada5"
+ },
+ {
+  "function": "func_800D00A8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on: released unstarted to end this session. The saved draft (revision 487b3dd2fc63f30894e6) has undeclared globals (D_80134870, D_800EC504, D_801531B0, D_800F9778, D_8001FF68, D_800F977A, D_800F977C, D_800F977E), so it fails to compile. Next step: declare those symbols, then compile_and_diff for a baseline.",
+  "by": "claude-haiku-72",
+  "created_at": 1797215698.680295,
+  "score_before": 62639,
+  "score_after": 62639
+ },
+ {
+  "function": "func_800D00A8",
+  "text": "Unmatched. Best score now 62439 (revision 2a85b32018a6d24b0f02, from local repair variant 1: staged narrow stores for D_80134410.m0/m4). Still about 740 differing rows; the first mismatch is at the function start: target loads D_80150AB0 with lui/lw into $v0, candidate starts with an lui of D_80020AC0+4 (the D_80020AC0.m4 bound is loaded first in the target order). The m2c draft's switch and repeated float-to-s8 blocks do not match the target's structure. Local repair families tried this round: staged_narrow_store (best), signedness, declaration_order, operand_temporary (no gain), local_width, merge_integer_lifetimes (no gain). Next step: rebuild the head of the function from get_assembly, starting with the var_s0 computation (load D_80150AB0, add 1, compare with D_80020AC0.m4), then the switch jump table, before touching the display-list tails.",
+  "by": "claude-haiku-73",
+  "created_at": 1797225657.2078452,
+  "score_before": 89869,
+  "score_after": 62439,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:e1d77338cece070da92d991c01a1542b61679ec6e6bdd1fb991fe28dd2642f7a"
  }
 ]
