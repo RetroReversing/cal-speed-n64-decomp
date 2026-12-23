@@ -27,7 +27,7 @@ extern SlotRec gSlotPool[];
 extern void *D_80150B38;
 extern IndexedRow racerBodies[];
 
-void func_800CE61C(s32 arg0, s32 arg1, s32 arg2) {
+void emitSlotDisplayList(s32 arg0, s32 arg1, s32 arg2) {
     SlotRec *rec;
     TexInfo *tex;
     f32 v;

@@ -1,7 +1,7 @@
 {
  "format": 3,
- "saved_at": 1798049374.12647,
- "revision": 3381,
+ "saved_at": 1798049432.720239,
+ "revision": 3384,
  "title": "CAL SPEED",
  "platform": "n64",
  "game": {
@@ -4164,13 +4164,12 @@
   "setupActorDisplay": {
    "vram": 2147966524,
    "matched_by": "",
-   "readable": true,
-   "build": "src/code_80069E10_03978C/setupActorDisplay.c"
+   "readable": true
   },
-  "func_80075EE8": {
+  "updateSettingsMenu": {
    "vram": 2147966696,
    "matched_by": "manual-b0762f9adce44eaa",
-   "readable": false
+   "readable": true
   },
   "updateActorPlayerMode": {
    "vram": 2147969396,
@@ -7987,7 +7986,7 @@
    "matched_by": "manual-dfddfeaccf064414",
    "readable": true
   },
-  "func_800CE61C": {
+  "emitSlotDisplayList": {
    "vram": 2148328988,
    "matched_by": "manual-f8fb131cef6c40dd",
    "readable": false
@@ -12446,7 +12445,7 @@
    "status": "open"
   },
   {
-   "name": "func_80075EE8",
+   "name": "updateSettingsMenu",
    "vram": 2147966696,
    "size": 2700,
    "status": "open"
@@ -16394,7 +16393,7 @@
    "status": "open"
   },
   {
-   "name": "func_800CE61C",
+   "name": "emitSlotDisplayList",
    "vram": 2148328988,
    "size": 2712,
    "status": "open"
@@ -21358,6 +21357,12 @@
    "kind": "func"
   },
   {
+   "name": "updateSettingsMenu",
+   "address": 2147966696,
+   "size": 2700,
+   "kind": "func"
+  },
+  {
    "name": "updateActorPlayerMode",
    "address": 2147969396,
    "size": 136,
@@ -21380,6 +21385,12 @@
    "address": 2147970036,
    "size": 52,
    "kind": "func"
+  },
+  {
+   "name": "gSettingsRowCursor",
+   "address": 2147970090,
+   "size": 2,
+   "kind": "data"
   },
   {
    "name": "gSettingsTab",
@@ -26200,6 +26211,12 @@
    "kind": "func"
   },
   {
+   "name": "emitSlotDisplayList",
+   "address": 2148328988,
+   "size": 2712,
+   "kind": "func"
+  },
+  {
    "name": "drawSpriteTiles",
    "address": 2148334456,
    "size": 1328,
@@ -30629,6 +30646,11 @@
    "source": "match"
   },
   {
+   "address": 2147970090,
+   "type": "s16",
+   "source": "match"
+  },
+  {
    "address": 2147970092,
    "type": "s16",
    "source": "match"
@@ -33895,7 +33917,7 @@
   },
   {
    "address": 2148872660,
-   "type": "Vec3",
+   "type": "f32[]",
    "source": "match"
   },
   {

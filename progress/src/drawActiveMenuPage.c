@@ -75,7 +75,7 @@ extern s8 D_80150B2E;
 extern s8 D_80150B2F;
 extern s8 gRaceDifficulty;
 extern s32 gPlayMode;
-void drawActiveMenuPage(void) {
+/* Draws the active menu page: settings rows, color swatches or selectable entries; toggles the blink flag each frame. */ void drawActiveMenuPage(void) {
     char textBuf[0x18];
     s32 rowY;
     s32 colX;

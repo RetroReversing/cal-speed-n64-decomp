@@ -14,7 +14,7 @@ void updateOptionMenu(s32);
 void updateP2SelectMenu(s32);
 void updatePressStartScreen(s32);
 void updateRaceIntro(u8, u8, s16);
-void func_80075EE8(s32);
+void updateSettingsMenu(s32);
 void func_80088ABC(s32);
 void noopOverlayHook(s32);
 extern s16 gActiveMenuScreen;
@@ -52,7 +52,7 @@ extern s16 gActiveMenuScreen;
         updateMenuPageList(active);
         break;
     case 11:
-        func_80075EE8(active);
+        updateSettingsMenu(active);
         break;
     case 12:
         func_800898DC(active);

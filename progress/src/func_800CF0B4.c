@@ -40,7 +40,7 @@ void setYawMatrixFromDir(f32 (*m)[4]);
 void matrixFloatToFixed(f32 (*src)[4], Mtx *dst);
 void updateNearestObjectFlags(s32 view, Vec3 *pos, s32 arg2);
 s32 emitNodeTreeGfx(Gfx **gfx, Node *node, s32 view, s32 depth, s32 arg4, s32 arg5, Pal *pal, s32 arg7);
-void func_800CE61C(s32 view, Body *body, s32 pass);
+void emitSlotDisplayList(s32 view, Body *body, s32 pass);
 void func_80003A50(Mtx *m);
 void guOrtho(Mtx *m, f32 left, f32 right, f32 bottom, f32 top, f32 near, f32 far, f32 scale);
 void guPerspective(Mtx *m, u16 *perspNorm, f32 fovy, f32 aspect, f32 near, f32 far, f32 scale);
@@ -174,12 +174,12 @@ void func_800CF0B4(s32 arg0, Body *arg1) {
         gSlotTable[gRacerSlotRecs[arg0].node].flags |= 0x40000;
         emitNodeTreeGfx(&gGfxWritePtr, &gSlotTable[gRootLinks[arg0]], arg0, 0, 1, 0, NULL, 0);
     }
-    func_800CE61C(arg0, arg1, 0);
+    emitSlotDisplayList(arg0, arg1, 0);
     if (D_8013439C >= 0) {
         D_800F93DC = 1;
         emitNodeTreeGfx(&gGfxWritePtr, &gSlotTable[D_8013439C], arg0, 0, 1, 0, NULL, 1);
         gfxInitDone = -1;
         gSlotTable[gRacerSlotRecs[arg0].node].flags ^= 0x40000;
     }
-    func_800CE61C(arg0, arg1, 1);
+    emitSlotDisplayList(arg0, arg1, 1);
 }

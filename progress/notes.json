@@ -7799,7 +7799,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:74b6b7d6d2f64d8714e526c39afc4cc6aa83742d59019958b83f72cde731e400"
  },
  {
-  "function": "func_800CE61C",
+  "function": "emitSlotDisplayList",
   "text": "[Released without compiling it once; notes not checked by a compile.] No compile attempts this session. Inherited m2c-draft candidate (da29dce0d7ffee1294e9, score 36359) is far from match. Target is a 678-instruction display-list builder (2712 bytes): outer loop over D_801347F4 entries (stride 44) with flag-gated emission blocks, plus a tail block gated on D_8012FD88/var_s4. Draft is dense with M2C_FIELD casts and goto merges. Next step: rewrite outer loop cleanly as a for-loop and verify the emission branches one at a time rather than running local repairs on the draft.",
   "by": "claude-haiku-73",
   "created_at": 1797214177.1211672,
@@ -7832,7 +7832,7 @@
   "score_after": 16902
  },
  {
-  "function": "func_80075EE8",
+  "function": "updateSettingsMenu",
   "text": "[Released without compiling it once; notes not checked by a compile.] Stalled, not matched. The machine draft's frame (-0x48 vs target -0xb0) and the copy loop are the main gaps. The 16-byte copy loop from D_800D46D4 into a 0x50-byte stack block is written as an s32 walk; the target instead uses a 4-word unrolled copy with `addiu $a3,$sp,0x48` as the destination. try_compiler -O3 -funsigned-char gives 27449 (59.3%), not a match. The own-profile best is 29184. The draft also has undeclared D_80150B25-D_80150B28, D_80150B2E, D_800B20C0 and D_80150B33 usages in its compile errors; these need declarations or a fixed extern list. Next step: declare the stack copy block as a struct of 0x50 bytes so the frame matches first.",
   "by": "claude-haiku-72",
   "created_at": 1797214526.183521,
@@ -8612,7 +8612,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:f19645a6f6c5ff157cc44f90095953afbdd4828a5dd462acbb8c755bc4c99884"
  },
  {
-  "function": "func_800CE61C",
+  "function": "emitSlotDisplayList",
   "text": "Measured this session: score 36359 (46.3%), target 678 insns vs draft 655. First mismatch is the prologue: target frame 0x60 with sw $s6 at 0x50 and move $t5,$a0 / move $s6,$a2 at entry; candidate has move $t6,$a0 and sw $fp at 0x58 with move $fp,$a1. So the values carried across the outer loop land in the wrong saved registers. A loop_address_hoist of &D_80022DC4 scored 39609 (worse); do not take it. Target also uses lui $s3,%hi(D_8014B880) 42 times, which suggests the candidate's var_s3/var_s1 base pointers should be recomputed per iteration instead of carried. Next step: keep arg2 in a local live across the outer loop and recompute &D_8014B880 per entry, then re-check the prologue before editing the emission blocks.\nloop_address_hoist of &D_80022DC4 (variant 1, worse at 39609); no-op comment patch to get a measured baseline\nbaseline 36359 unchanged; first mismatch is prologue register/stack assignment for arg0/arg2",
   "by": "claude-haiku-72",
   "created_at": 1797223829.430241,
@@ -8647,7 +8647,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:0c83f78480bf53ce2b76e4255a9620b344c27acaa066dc562c163ba09a91430a"
  },
  {
-  "function": "func_80075EE8",
+  "function": "updateSettingsMenu",
   "text": "Stopped at 28576 (best, revision 555732f2cabe07f7c48f). Stack frame now matches -0xB0 in layout: sp48 declared as s32 sp48[0x14] and sp20 as s32 sp20[0x8] (sp20[0xA] gives -0xB8 and was worse). Remaining diffs are in the body: the 0x50-byte copy loop from D_800D46D4 uses the wrong base register/offset (target keeps sp+0x48 as dest in $a3, ours uses $a2/$a1), and the switch-1/switch-2 bodies and their store patterns (sb to D_80150B2x table) are reordered. Linker warnings also report D_800D4728/D_800D4748 data differs from ROM, which the C does not control. Next step: rewrite the copy loop as explicit unrolled stores from D_800D46D4 into sp+0x48 to fix the register set, then recheck the switch order.\nsp20[0x8] / sp48[0x14] layout; sp20[0xA] and sp48 variants\nframe -0xB0 vs target -0xB0 now matches; body still 367 differing rows; score 28576 (saved best)",
   "by": "claude-haiku-73",
   "created_at": 1797224658.930538,

@@ -23,7 +23,7 @@ extern s16 gMenuItemIndex;
 extern u16 listCursor;
 extern u16 gMenuListIndex[];
 extern s32 nextMenuState;
-extern s16 D_80076C2A;
+extern s16 gSettingsRowCursor;
 extern s16 gSettingsTab;
 extern u8 gSettingsPageActive;
 extern u8 listShown;
@@ -63,15 +63,15 @@ extern s8 gMenuResetPending;
 extern f32 racerBodies[];
 extern s32 gPlayMode;
 
-void func_80075EE8(s32 arg0) {
+/* Runs the settings menu: opens it on first call, handles cursor and value changes from pad input, and redraws the page. */ void updateSettingsMenu(s32 menuOpen) {
     Words10 rect;
-    Words20 spawn;
-    s32 dir;
-    s8 *p;
-    s8 *q;
-    s8 *r;
+    Words20 spawnParams;
+    s32 stepDir;
+    s8 *valuePtr;
+    s8 *valuePtr2;
+    s8 *pageSavePtr;
 
-    if (arg0 == 0) {
+    if (menuOpen == 0) {
         if (D_80078840 != 0) {
             D_80078840 = 0;
             if (D_80078844 != 0) {
@@ -95,10 +95,10 @@ void func_80075EE8(s32 arg0) {
     }
     if (D_80078840 == 0) {
         rect = D_800D469C;
-        spawn = D_800D46D4;
+        spawnParams = D_800D46D4;
         listShown = 1;
         gSettingsPageActive = 1;
-        D_80076C2A = 0;
+        gSettingsRowCursor = 0;
         gSettingsTab = 0;
         D_800E3CF0[0][0] = 1;
         D_800E3CF0[0][3] = D_800E3CF0[0][2] = D_800E3CF0[0][1] = (gPlayMode == 0);
@@ -125,7 +125,7 @@ void func_80075EE8(s32 arg0) {
             noopPlayModeHook(0);
         }
         drawBorderedRect(0x28, 0x28, 0x118, 0xBE, (gPlayMode != 0) ? 0xB0 : 0x60, 0, 0, 0);
-        D_80078848 = spawnActorBatch(0, 0, &spawn, 2);
+        D_80078848 = spawnActorBatch(0, 0, &spawnParams, 2);
         D_80078840 = 1;
     }
     if (screenMode == 5 && gPlayMode == 0) {
@@ -142,108 +142,108 @@ void func_80075EE8(s32 arg0) {
     if (D_80141070 & 0x800) {
         playMenuSound(0x52);
         do {
-            D_80076C2A--;
-            if (D_80076C2A < 0) {
-                D_80076C2A = (gSettingsTab != 0) ? 9 : 8;
+            gSettingsRowCursor--;
+            if (gSettingsRowCursor < 0) {
+                gSettingsRowCursor = (gSettingsTab != 0) ? 9 : 8;
             }
-        } while (D_800E3CF0[gSettingsTab][D_80076C2A] == 0);
+        } while (D_800E3CF0[gSettingsTab][gSettingsRowCursor] == 0);
     } else if (D_80141070 & 0x400) {
         playMenuSound(0x54);
         do {
-            D_80076C2A++;
-            if (D_80076C2A >= (gSettingsTab == 0 ? 9 : 10)) {
-                D_80076C2A = 0;
+            gSettingsRowCursor++;
+            if (gSettingsRowCursor >= (gSettingsTab == 0 ? 9 : 10)) {
+                gSettingsRowCursor = 0;
             }
-        } while (D_800E3CF0[gSettingsTab][D_80076C2A] == 0);
+        } while (D_800E3CF0[gSettingsTab][gSettingsRowCursor] == 0);
     }
     if (D_80141070 & 0x300) {
-        dir = (D_80141070 & 0x200) ? -1 : 1;
+        stepDir = (D_80141070 & 0x200) ? -1 : 1;
         playMenuSound(0x5A);
-        if (D_80076C2A == 0) {
-            gSettingsTab += dir;
+        if (gSettingsRowCursor == 0) {
+            gSettingsTab += stepDir;
             if (gSettingsTab >= 2) {
                 gSettingsTab = 0;
             } else if (gSettingsTab < 0) {
                 gSettingsTab = 1;
             }
         } else if (gSettingsTab == 0) {
-            switch (D_80076C2A) {
+            switch (gSettingsRowCursor) {
                 case 1:
-                    p = &D_80150B20;
-                    *p += dir;
-                    if (*p <= 0) {
-                        *p = 8;
-                    } else if (*p >= 9) {
-                        *p = 1;
+                    valuePtr = &D_80150B20;
+                    *valuePtr += stepDir;
+                    if (*valuePtr <= 0) {
+                        *valuePtr = 8;
+                    } else if (*valuePtr >= 9) {
+                        *valuePtr = 1;
                     }
                     break;
                 case 2:
-                    p = &D_80150B21;
-                    *p = (*p + dir) & 7;
+                    valuePtr = &D_80150B21;
+                    *valuePtr = (*valuePtr + stepDir) & 7;
                     break;
                 case 3:
                     if ((D_800954D4 & 0xF) == 0xF) {
                         D_80150B2B = 2;
                     } else {
-                        p = &D_80150B2B;
-                        *p = (*p == 0);
+                        valuePtr = &D_80150B2B;
+                        *valuePtr = (*valuePtr == 0);
                     }
                     break;
                 case 4:
-                    q = &D_80150B2C;
-                    *q += dir;
-                    if (*q <= 0) {
-                        *q = 4;
+                    valuePtr2 = &D_80150B2C;
+                    *valuePtr2 += stepDir;
+                    if (*valuePtr2 <= 0) {
+                        *valuePtr2 = 4;
                     } else {
-                        if (dir == -1 && *q == 4) {
-                            *q = 3;
+                        if (stepDir == -1 && *valuePtr2 == 4) {
+                            *valuePtr2 = 3;
                         } else {
-                            p = &D_80150B2C;
-                            if (*p >= 5) {
-                                *p = 1;
+                            valuePtr = &D_80150B2C;
+                            if (*valuePtr >= 5) {
+                                *valuePtr = 1;
                             }
                         }
-                        q = &D_80150B2C;
+                        valuePtr2 = &D_80150B2C;
                     }
-                    if (*q == 4 && (D_800954D4 & 0xF) == 0xF) {
-                        *q = 5;
+                    if (*valuePtr2 == 4 && (D_800954D4 & 0xF) == 0xF) {
+                        *valuePtr2 = 5;
                     }
                     break;
                 case 5:
-                    p = &D_80150B2D;
-                    *p += dir;
-                    if (*p < 0) {
-                        *p = 4;
-                    } else if (*p >= 5) {
-                        *p = 0;
+                    valuePtr = &D_80150B2D;
+                    *valuePtr += stepDir;
+                    if (*valuePtr < 0) {
+                        *valuePtr = 4;
+                    } else if (*valuePtr >= 5) {
+                        *valuePtr = 0;
                     }
                     break;
                 case 6:
-                    p = &D_80150B29;
-                    *p += dir;
-                    if (*p < 0) {
-                        *p = 5;
-                    } else if (*p >= 6) {
-                        *p = 0;
+                    valuePtr = &D_80150B29;
+                    *valuePtr += stepDir;
+                    if (*valuePtr < 0) {
+                        *valuePtr = 5;
+                    } else if (*valuePtr >= 6) {
+                        *valuePtr = 0;
                     }
                     break;
                 case 7:
-                    p = &D_80150B2A;
-                    *p += dir;
-                    if (*p < 0) {
-                        *p = 2;
-                    } else if (*p >= 3) {
-                        *p = 0;
+                    valuePtr = &D_80150B2A;
+                    *valuePtr += stepDir;
+                    if (*valuePtr < 0) {
+                        *valuePtr = 2;
+                    } else if (*valuePtr >= 3) {
+                        *valuePtr = 0;
                     }
                     break;
                 case 8:
-                    p = &D_80150B2F;
-                    *p ^= 1;
+                    valuePtr = &D_80150B2F;
+                    *valuePtr ^= 1;
                     break;
             }
             if (gPlayMode != 0) {
                 applyRacerSettings();
-                if (D_80076C2A == 4) {
+                if (gSettingsRowCursor == 4) {
                     setConeRecordPosColor(0x3E4, 0x3E8, gColorTable[D_8013482E][0], gColorTable[D_8013482E][1],
                                           gColorTable[D_8013482E][2], 0xFF, 0);
                     updateZoneBlend(0, racerBodies);
@@ -255,51 +255,51 @@ void func_80075EE8(s32 arg0) {
                 }
             }
         } else if (gSettingsTab == 1) {
-            switch (D_80076C2A) {
+            switch (gSettingsRowCursor) {
                 case 1:
-                    p = &D_80150B22;
-                    *p ^= 1;
+                    valuePtr = &D_80150B22;
+                    *valuePtr ^= 1;
                     break;
                 case 2:
-                    p = &D_80150B23;
-                    *p ^= 1;
+                    valuePtr = &D_80150B23;
+                    *valuePtr ^= 1;
                     break;
                 case 3:
-                    p = &D_80150B24;
-                    *p ^= 1;
+                    valuePtr = &D_80150B24;
+                    *valuePtr ^= 1;
                     break;
                 case 4:
-                    p = &D_80150B25;
-                    *p ^= 1;
+                    valuePtr = &D_80150B25;
+                    *valuePtr ^= 1;
                     break;
                 case 5:
-                    p = &D_80150B26;
-                    *p ^= 1;
+                    valuePtr = &D_80150B26;
+                    *valuePtr ^= 1;
                     break;
                 case 6:
-                    p = &D_80150B27;
-                    *p ^= 1;
+                    valuePtr = &D_80150B27;
+                    *valuePtr ^= 1;
                     break;
                 case 7:
-                    p = &D_80150B28;
-                    *p ^= 1;
+                    valuePtr = &D_80150B28;
+                    *valuePtr ^= 1;
                     break;
                 case 8:
-                    p = &D_80150B2E;
-                    *p ^= 1;
+                    valuePtr = &D_80150B2E;
+                    *valuePtr ^= 1;
                     break;
                 case 9:
-                    gMenuPage += dir;
+                    gMenuPage += stepDir;
                     if (gMenuPage < 0) {
                         gMenuPage = 2;
                     } else if (gMenuPage >= 3) {
                         gMenuPage = 0;
                     }
-                    r = &gSavedMenuPage;
-                    replaceLoadSlot((s8) (*r % 3) + 0x10, gMenuPage % 3 + 0x10);
-                    replaceLoadSlot((s8) (*r % 3) + 0xD, gMenuPage % 3 + 0xD);
+                    pageSavePtr = &gSavedMenuPage;
+                    replaceLoadSlot((s8) (*pageSavePtr % 3) + 0x10, gMenuPage % 3 + 0x10);
+                    replaceLoadSlot((s8) (*pageSavePtr % 3) + 0xD, gMenuPage % 3 + 0xD);
                     gMenuResetPending = 1;
-                    *r = gMenuPage;
+                    *pageSavePtr = gMenuPage;
                     break;
             }
             if (gPlayMode != 0) {
