@@ -3558,9 +3558,10 @@
       "name": "code_80053710/func_80056FC4",
       "target_path": "build/asm/nonmatchings/code_80053710/func_80056FC4.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/code_80053710/func_80056FC4.c"
+      },
+      "base_path": "build/src/code_80053710/func_80056FC4.o"
     },
     {
       "name": "code_80053710/audioSendFrameTask",
@@ -5791,9 +5792,10 @@
       "name": "code_80069E10_035A64/func_8006DDA8",
       "target_path": "build/asm/nonmatchings/code_80069E10_035A64/func_8006DDA8.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/code_80069E10_035A64/func_8006DDA8.c"
+      },
+      "base_path": "build/src/code_80069E10_035A64/func_8006DDA8.o"
     },
     {
       "name": "code_80069E10_035A64/func_8006E034",
@@ -5888,9 +5890,19 @@
       "name": "code_80069E10_035A64/func_8006F0A8",
       "target_path": "build/asm/nonmatchings/code_80069E10_035A64/func_8006F0A8.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/code_80069E10_035A64/func_8006F0A8.c"
+      },
+      "base_path": "build/src/code_80069E10_035A64/func_8006F0A8.o"
+    },
+    {
+      "name": "code_80069E10_035A64/func_8006F240",
+      "target_path": "build/asm/nonmatchings/code_80069E10_035A64/func_8006F240.o",
+      "metadata": {
+        "complete": true,
+        "source_path": "src/code_80069E10_035A64/func_8006F240.c"
+      },
+      "base_path": "build/src/code_80069E10_035A64/func_8006F240.o"
     },
     {
       "name": "code_80069E10_035A64/updatePressStartScreen",
@@ -6162,9 +6174,10 @@
       "name": "code_80069E10_03978C/func_80071E8C",
       "target_path": "build/asm/nonmatchings/code_80069E10_03978C/func_80071E8C.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/code_80069E10_03978C/func_80071E8C.c"
+      },
+      "base_path": "build/src/code_80069E10_03978C/func_80071E8C.o"
     },
     {
       "name": "code_80069E10_03978C/func_800724D8",
@@ -6649,9 +6662,10 @@
       "name": "code_8007AE1C_046BF8/func_8007D638",
       "target_path": "build/asm/nonmatchings/code_8007AE1C_046BF8/func_8007D638.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/code_8007AE1C_046BF8/func_8007D638.c"
+      },
+      "base_path": "build/src/code_8007AE1C_046BF8/func_8007D638.o"
     },
     {
       "name": "code_8007AE1C_046BF8/func_8007DCF4",
@@ -8844,9 +8858,10 @@
       "name": "code_80086C40_06557C/func_8009BF2C",
       "target_path": "build/asm/nonmatchings/code_80086C40_06557C/func_8009BF2C.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/code_80086C40_06557C/func_8009BF2C.c"
+      },
+      "base_path": "build/src/code_80086C40_06557C/func_8009BF2C.o"
     },
     {
       "name": "code_80086C40_065DC4/updateTargetSpeed",
@@ -8888,9 +8903,10 @@
       "name": "code_80086C40_066550/func_8009CF00",
       "target_path": "build/asm/nonmatchings/code_80086C40_066550/func_8009CF00.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/code_80086C40_066550/func_8009CF00.c"
+      },
+      "base_path": "build/src/code_80086C40_066550/func_8009CF00.o"
     },
     {
       "name": "code_80086C40_0670F8/setRacerTargetFromPoint",
@@ -9438,9 +9454,10 @@
       "name": "code_80086C40_06C08C/func_800A2A3C",
       "target_path": "build/asm/nonmatchings/code_80086C40_06C08C/func_800A2A3C.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/code_80086C40_06C08C/func_800A2A3C.c"
+      },
+      "base_path": "build/src/code_80086C40_06C08C/func_800A2A3C.o"
     },
     {
       "name": "code_80086C40_06C488/updateTrackDistances",
@@ -9809,9 +9826,10 @@
       "name": "code_80086C40_071528/func_800A8790",
       "target_path": "build/asm/nonmatchings/code_80086C40_071528/func_800A8790.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/code_80086C40_071528/func_800A8790.c"
+      },
+      "base_path": "build/src/code_80086C40_071528/func_800A8790.o"
     },
     {
       "name": "code_80086C40_0727FC/updatePlayerHudTints",
@@ -9826,9 +9844,10 @@
       "name": "code_80086C40_072AD8/func_800A9488",
       "target_path": "build/asm/nonmatchings/code_80086C40_072AD8/func_800A9488.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/code_80086C40_072AD8/func_800A9488.c"
+      },
+      "base_path": "build/src/code_80086C40_072AD8/func_800A9488.o"
     },
     {
       "name": "code_80086C40_0731A4/func_800A9B54",
@@ -10822,9 +10841,10 @@
       "name": "code_800B5150/solveTyreFriction",
       "target_path": "build/asm/nonmatchings/code_800B5150/solveTyreFriction.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/code_800B5150/solveTyreFriction.c"
+      },
+      "base_path": "build/src/code_800B5150/solveTyreFriction.o"
     },
     {
       "name": "code_800B5150/safeDivideF32",

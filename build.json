@@ -5545,7 +5545,9 @@
    "seg": "code_80053710",
    "vram": 2147839940,
    "rom": 132628,
-   "asm": "asm/nonmatchings/code_80053710/func_80056FC4.s"
+   "asm": "asm/nonmatchings/code_80053710/func_80056FC4.s",
+   "c": "src/code_80053710/func_80056FC4.c",
+   "own": {}
   },
   {
    "name": "audioSendFrameTask",
@@ -7788,7 +7790,11 @@
    "seg": "code_80069E10_035A64",
    "vram": 2147933608,
    "rom": 226296,
-   "asm": "asm/nonmatchings/code_80069E10_035A64/func_8006DDA8.s"
+   "asm": "asm/nonmatchings/code_80069E10_035A64/func_8006DDA8.s",
+   "c": "src/code_80069E10_035A64/func_8006DDA8.c",
+   "own": {
+    ".rodata": 2148346616
+   }
   },
   {
    "name": "func_8006E034",
@@ -7883,7 +7889,20 @@
    "seg": "code_80069E10_035A64",
    "vram": 2147938472,
    "rom": 231160,
-   "asm": "asm/nonmatchings/code_80069E10_035A64/func_8006F0A8.s"
+   "asm": "asm/nonmatchings/code_80069E10_035A64/func_8006F0A8.s",
+   "c": "src/code_80069E10_035A64/func_8006F0A8.c",
+   "own": {
+    ".rodata": 2148347160
+   }
+  },
+  {
+   "name": "func_8006F240",
+   "seg": "code_80069E10_035A64",
+   "vram": 2147938880,
+   "rom": 231568,
+   "asm": "asm/nonmatchings/code_80069E10_035A64/func_8006F240.s",
+   "c": "src/code_80069E10_035A64/func_8006F240.c",
+   "own": {}
   },
   {
    "name": "updatePressStartScreen",
@@ -8154,7 +8173,9 @@
    "seg": "code_80069E10_03978C",
    "vram": 2147950220,
    "rom": 242908,
-   "asm": "asm/nonmatchings/code_80069E10_03978C/func_80071E8C.s"
+   "asm": "asm/nonmatchings/code_80069E10_03978C/func_80071E8C.s",
+   "c": "src/code_80069E10_03978C/func_80071E8C.c",
+   "own": {}
   },
   {
    "name": "func_800724D8",
@@ -8637,7 +8658,11 @@
    "seg": "code_8007AE1C_046BF8",
    "vram": 2147997240,
    "rom": 289928,
-   "asm": "asm/nonmatchings/code_8007AE1C_046BF8/func_8007D638.s"
+   "asm": "asm/nonmatchings/code_8007AE1C_046BF8/func_8007D638.s",
+   "c": "src/code_8007AE1C_046BF8/func_8007D638.c",
+   "own": {
+    ".rodata": 2148361744
+   }
   },
   {
    "name": "func_8007DCF4",
@@ -10824,7 +10849,9 @@
    "seg": "code_80086C40_06557C",
    "vram": 2148122412,
    "rom": 415100,
-   "asm": "asm/nonmatchings/code_80086C40_06557C/func_8009BF2C.s"
+   "asm": "asm/nonmatchings/code_80086C40_06557C/func_8009BF2C.s",
+   "c": "src/code_80086C40_06557C/func_8009BF2C.c",
+   "own": {}
   },
   {
    "name": "updateTargetSpeed",
@@ -10867,7 +10894,11 @@
    "seg": "code_80086C40_066550",
    "vram": 2148126464,
    "rom": 419152,
-   "asm": "asm/nonmatchings/code_80086C40_066550/func_8009CF00.s"
+   "asm": "asm/nonmatchings/code_80086C40_066550/func_8009CF00.s",
+   "c": "src/code_80086C40_066550/func_8009CF00.c",
+   "own": {
+    ".rodata": 2148369656
+   }
   },
   {
    "name": "setRacerTargetFromPoint",
@@ -11409,7 +11440,9 @@
    "seg": "code_80086C40_06C08C",
    "vram": 2148149820,
    "rom": 442508,
-   "asm": "asm/nonmatchings/code_80086C40_06C08C/func_800A2A3C.s"
+   "asm": "asm/nonmatchings/code_80086C40_06C08C/func_800A2A3C.s",
+   "c": "src/code_80086C40_06C08C/func_800A2A3C.c",
+   "own": {}
   },
   {
    "name": "updateTrackDistances",
@@ -11777,7 +11810,11 @@
    "seg": "code_80086C40_071528",
    "vram": 2148173712,
    "rom": 466400,
-   "asm": "asm/nonmatchings/code_80086C40_071528/func_800A8790.s"
+   "asm": "asm/nonmatchings/code_80086C40_071528/func_800A8790.s",
+   "c": "src/code_80086C40_071528/func_800A8790.c",
+   "own": {
+    ".rodata": 2148370528
+   }
   },
   {
    "name": "updatePlayerHudTints",
@@ -11793,7 +11830,9 @@
    "seg": "code_80086C40_072AD8",
    "vram": 2148177032,
    "rom": 469720,
-   "asm": "asm/nonmatchings/code_80086C40_072AD8/func_800A9488.s"
+   "asm": "asm/nonmatchings/code_80086C40_072AD8/func_800A9488.s",
+   "c": "src/code_80086C40_072AD8/func_800A9488.c",
+   "own": {}
   },
   {
    "name": "func_800A9B54",
@@ -12789,7 +12828,9 @@
    "seg": "code_800B5150",
    "vram": 2148241256,
    "rom": 533944,
-   "asm": "asm/nonmatchings/code_800B5150/solveTyreFriction.s"
+   "asm": "asm/nonmatchings/code_800B5150/solveTyreFriction.s",
+   "c": "src/code_800B5150/solveTyreFriction.c",
+   "own": {}
   },
   {
    "name": "safeDivideF32",
@@ -17643,6 +17684,7 @@
   "D_8006ED40": 2147937600,
   "D_8006ED44": 2147937604,
   "D_8006ED48": 2147937608,
+  "D_8006ED4C": 2147937612,
   "D_8006ED50": 2147937616,
   "func_8006F710": 2147940112,
   "func_8006F720": 2147940128,
@@ -20404,6 +20446,7 @@
   "D_80142738": 2148804408,
   "gSfxVoiceIds": 2148804412,
   "gActiveSoundIds": 2148804416,
+  "D_80142740": 2148804416,
   "D_80142756": 2148804438,
   "gObjectRecordCount": 2148804440,
   "gfxViewportMaxY": 2148804444,
