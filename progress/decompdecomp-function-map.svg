@@ -1904,7 +1904,7 @@
 <g><title>func_8006C490: {&#x27;matched&#x27;: 1}</title>
 <rect x="700.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8006D07C: {&#x27;matched&#x27;: 1}</title>
+<g><title>matrixDeterminant4x4: {&#x27;matched&#x27;: 1}</title>
 <rect x="710.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>invertMatrix3x3: {&#x27;matched&#x27;: 1}</title>
@@ -1934,7 +1934,7 @@
 <g><title>runEntryCallbacks: {&#x27;matched&#x27;: 1}</title>
 <rect x="800.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8006DDA8: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateActorAnimState: {&#x27;matched&#x27;: 1}</title>
 <rect x="810.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8006E034: {&#x27;matched&#x27;: 1}</title>
@@ -1964,10 +1964,10 @@
 <g><title>loadSceneForMenu: {&#x27;matched&#x27;: 1}</title>
 <rect x="100.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8006F0A8: {&#x27;matched&#x27;: 1}</title>
+<g><title>runMenuScreen: {&#x27;matched&#x27;: 1}</title>
 <rect x="110.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8006F240: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateMenuFlow: {&#x27;matched&#x27;: 1}</title>
 <rect x="120.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>updatePressStartScreen: {&#x27;matched&#x27;: 1}</title>

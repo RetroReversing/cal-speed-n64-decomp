@@ -1431,7 +1431,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:6e8bef664aa2726e89ba76904e71b0c5a07846215504815bd8797be015a008e2"
  },
  {
-  "function": "func_8006D07C",
+  "function": "matrixDeterminant4x4",
   "text": "Profile probe: this saved C scores 14040 under sn-n64-272-0001-as0004 -G0 -mips3 -O2 -mgas -meb -mhard-float (its target loads a double with `ldc1`, which only the 0004 assembler writes (0001 writes two `lwc1`)), 16090 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1796250712.986363,
@@ -6249,7 +6249,7 @@
   "score_after": 3339
  },
  {
-  "function": "func_8006D07C",
+  "function": "matrixDeterminant4x4",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session (released unworked to stop the session). Machine draft is the candidate (revision 69757c823d8027d9ae13, saved 14040 under sn-n64-272-0001-as0004 per the handoff). Its body is a 3x3-style float determinant over arg0 fields 0x0..0x3C with f32 temps and a nested do{}while(0) wrapper; the first step is to rewrite it as plain expressions with the same operand order, then compile under the function's own compiler. Next step (untested): try_compiler with sn-n64-272-0001-as0004 flags (-G0 -mips3 -O2 -mgas -meb -mhard-float) on the saved C to check the ldc1 note.",
   "by": "claude-haiku-72",
   "created_at": 1797198125.8557,
@@ -6890,6 +6890,14 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:0e29bba3e6730b3e65f02a096b7573e08114af51f8d77f3a520eab1e7754dfd9"
  },
  {
+  "function": "setupRacerPalette",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled by me; released to avoid holding the claim. The handoff draft has undeclared globals (D_800954EC, D_8014FD56, D_8014A908, D_800EAE0C, D_800F8834, D_800E8782, D_800F8820) and uses M2C_UNALIGNED32 which the compiler rejects. Next step: declare the globals in the header, replace M2C_UNALIGNED32 with plain s32 copies, then compile and check the two copy loops (the 0x10-byte block copy into sp28 and into the D_800F8834 target) for the -O1 -fschedule-insns profile noted in the handoff.",
+  "by": "claude-haiku-72",
+  "created_at": 1797205580.2817202,
+  "score_before": 16993,
+  "score_after": 16993
+ },
+ {
   "function": "repelCarFromZone",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on by me; released so the claim does not sit idle. Handoff facts: the machine draft scores 10090 under gcc-2.7.2-kmc -O1 and 11886 under its own profile; the saved C scores 883-1098. The draft declares `void *D_8008197C_arg` with a misplaced alias and uses fabsf/f32 literals, so it needs a clean compile before any diff reading. Next step: compile the saved C as-is under its own profile, then check the float-compare branch chain against the target before changing anything.",
   "by": "claude-haiku-72",
@@ -7084,7 +7092,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:2da9ebb8ac68c5070b64f0a263a7cf70861bc8443bced4b18da0ecb4f246a310"
  },
  {
-  "function": "func_8006F0A8",
+  "function": "runMenuScreen",
   "text": "Blocked by the switch jump table: asm loads from D_800D2D18 (sltiu 0x14 range check, jr). Our C compiles to a 120-insn stub with no table; linker says ROM has no bytes at D_800D2D18 for our data. Needs a data/table extent decision (report_data_region) before the body can be tuned. Also the target's case 0 is a shared tail (jal func_800730A0 then j to common exit), not an early return. Saved best 20715 (source 5b4316bd). Next step (untested): check D_800D2D18 with read_data/report_data_region, then rebuild the switch so its jump table is emitted at that address.",
   "by": "claude-haiku-73",
   "created_at": 1797207174.419232,
@@ -7422,7 +7430,7 @@
   "score_after": 33078
  },
  {
-  "function": "func_8006DDA8",
+  "function": "updateActorAnimState",
   "text": "Best 18985. Boundary evidence: 1356 bytes, no incomplete-end warning. Function is a multi-path state machine on D_80020AC0+0xA with shared tails at E130/E190/E238/E248/E258/E2D8/E2E4. Only the first path is written. Jump table D_800D2AF8 still differs from ROM.",
   "by": "claude-haiku-73",
   "created_at": 1797210553.349206,
@@ -8349,7 +8357,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:c16234a997b1d046544247e63019538f2e0e07e296eed414cbbf4caeb55a113b"
  },
  {
-  "function": "func_8006D07C",
+  "function": "matrixDeterminant4x4",
   "text": "Not matched. The target is the 4x4 determinant (column-0 cofactor expansion, row-major floats at arg0 + r*0x10 + c*4). My clean expression form (A,B,C,D minors, return m00*A - m10*B + m20*C - m30*D, all locals loaded from F(off)) compiled at 14565, worse than saved 11325. The target does not load every field as a float: fields 0x14, 0x28, 0x18, 0x2C, 0x1C, 0x24, 0x38 come in through integer lw then mtc1 (the struct is read as s32 for those), and 0x34, 0x3C, 0x20, 0x30, 0x10 use lwc1. Next step: rebuild the locals with that load mix (lw+mtc1 for the integer-typed fields, lwc1 for the others) and then match the instruction order of the target's mul.s chain from there; the current expression's association already matches the target's products.",
   "by": "claude-haiku-73",
   "created_at": 1797220755.120713,
@@ -8427,6 +8435,15 @@
   "score_before": 2525,
   "score_after": 2525,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:0af869a66c63be00e62c1931cb53c89ef0b7edf85ece2223e6338aa1472293b2"
+ },
+ {
+  "function": "setupRacerPalette",
+  "text": "Best candidate revision 222deef4fe8ff5468d53 (score 13069, 34.6%); the untested sp228[1] variant (3dd65d4db53f7f3be5e1) changes nothing. Changes that helped from the handoff draft: removed M2C_UNALIGNED32 and the m2c field macros, declared the locals as real arrays s32 sp10[6], s32 sp28[128] (the 0x200 table copy from D_80141BC8 into sp28 with the end at sp28+0x200), and the copy-back to D_800F8834 target. Frame: target is 0x248 with buffer at sp+0x28 and the saved regs at sp+0x230..0x244. Ours with sp10[6] and sp228[2] is 0x250; sp10[4] puts the buffer at 0x20 (worse); sp228[8] is 0x268. Remaining diff: the target copies the 0x200 table with lwl/lwr pairs (unaligned loads), so the source reads through an unaligned/packed type or memcpy, not plain s32 loads; the first copy also differs in order (andi $v0,$v0,3 alignment test before the loop). Next step: make the first copy a packed struct or memcpy-shaped copy of 0x200 bytes and check that the frame drops by 8 (it is one 8-byte slot too big).",
+  "by": "claude-haiku-73",
+  "created_at": 1797222067.052286,
+  "score_before": 16993,
+  "score_after": 13069,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:a3fe339a0bdbd93fb6ced2eb2df1c979de6c55753a016ca7337eb002da8b80d8"
  },
  {
   "function": "updateWheelSuspension",
@@ -9493,6 +9510,15 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:d8b9d9166b6f95487d1f6b5c2c4834f5293d55f6f7f3fea3a101a1d38a8b8437"
  },
  {
+  "function": "setupRacerPalette",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 16381 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -fschedule-insns -fschedule-insns2 (7 functions of this project were built with it), 18368 under its own settings (the saved C: 13069); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797743312.719776,
+  "score_before": 13069,
+  "score_after": 16381,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:a3fe339a0bdbd93fb6ced2eb2df1c979de6c55753a016ca7337eb002da8b80d8"
+ },
+ {
   "function": "updateImpactSensor",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 4011 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 7077 under its own settings (the saved C: 4356); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -10410,7 +10436,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:4049831c3a65404e73cea91e3edc5ed5720b4d547e00073f0ebda2f4badd542e:f9ef44604be349f9f3d31452a5f388304fd239cb2448e33a4d2d9af73f4bd12d"
  },
  {
-  "function": "func_8006DDA8",
+  "function": "updateActorAnimState",
   "text": "Boundary: the extent holds three functions. The first ends at 0x8006E030 (jr $ra; addiu $sp,0x18); full prologues start at 0x8006E034 and 0x8006E0B4. Releasing to apply split_end at 0x8006E034, then reclaiming the first part (163 insns).",
   "by": "manual-0956ab07c7374601",
   "created_at": 1798000983.697801,
@@ -10490,7 +10516,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:4049831c3a65404e73cea91e3edc5ed5720b4d547e00073f0ebda2f4badd542e:bf61ebe6eed0c64bf341428d31ae7901e53623bd100f38d7d88937e2ad1e909a"
  },
  {
-  "function": "func_8006F0A8",
+  "function": "runMenuScreen",
   "text": "Cannot get closer: the remaining 171 rows are a second function (func_8006F240, own prologue at 0x8006F240, calls func_8006F0A8 three times) inside this extent. Releasing to apply split_end at 0x8006F240; the first 102 instructions already match exactly.",
   "by": "manual-76252aad0ae8472a",
   "created_at": 1798024776.895949,
@@ -10580,31 +10606,5 @@
   "score_before": 12033,
   "score_after": 12033,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:4049831c3a65404e73cea91e3edc5ed5720b4d547e00073f0ebda2f4badd542e:8052e7840702dc4451c377b0a27003aa7f5323a2877ceb9d0863d8f883cfb599"
- },
- {
-  "function": "setupRacerPalette",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled by me; released to avoid holding the claim. The handoff draft has undeclared globals (D_800954EC, D_8014FD56, D_8014A908, D_800EAE0C, D_800F8834, D_800E8782, D_800F8820) and uses M2C_UNALIGNED32 which the compiler rejects. Next step: declare the globals in the header, replace M2C_UNALIGNED32 with plain s32 copies, then compile and check the two copy loops (the 0x10-byte block copy into sp28 and into the D_800F8834 target) for the -O1 -fschedule-insns profile noted in the handoff.",
-  "by": "claude-haiku-72",
-  "created_at": 1797205580.2817202,
-  "score_before": 16993,
-  "score_after": 16993
- },
- {
-  "function": "setupRacerPalette",
-  "text": "Best candidate revision 222deef4fe8ff5468d53 (score 13069, 34.6%); the untested sp228[1] variant (3dd65d4db53f7f3be5e1) changes nothing. Changes that helped from the handoff draft: removed M2C_UNALIGNED32 and the m2c field macros, declared the locals as real arrays s32 sp10[6], s32 sp28[128] (the 0x200 table copy from D_80141BC8 into sp28 with the end at sp28+0x200), and the copy-back to D_800F8834 target. Frame: target is 0x248 with buffer at sp+0x28 and the saved regs at sp+0x230..0x244. Ours with sp10[6] and sp228[2] is 0x250; sp10[4] puts the buffer at 0x20 (worse); sp228[8] is 0x268. Remaining diff: the target copies the 0x200 table with lwl/lwr pairs (unaligned loads), so the source reads through an unaligned/packed type or memcpy, not plain s32 loads; the first copy also differs in order (andi $v0,$v0,3 alignment test before the loop). Next step: make the first copy a packed struct or memcpy-shaped copy of 0x200 bytes and check that the frame drops by 8 (it is one 8-byte slot too big).",
-  "by": "claude-haiku-73",
-  "created_at": 1797222067.052286,
-  "score_before": 16993,
-  "score_after": 13069,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:a3fe339a0bdbd93fb6ced2eb2df1c979de6c55753a016ca7337eb002da8b80d8"
- },
- {
-  "function": "setupRacerPalette",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 16381 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -fschedule-insns -fschedule-insns2 (7 functions of this project were built with it), 18368 under its own settings (the saved C: 13069); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797743312.719776,
-  "score_before": 13069,
-  "score_after": 16381,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:a3fe339a0bdbd93fb6ced2eb2df1c979de6c55753a016ca7337eb002da8b80d8"
  }
 ]

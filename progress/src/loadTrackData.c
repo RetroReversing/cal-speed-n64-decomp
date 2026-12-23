@@ -22,7 +22,7 @@ void updateTrackSlots(void);
 void computeVertexBounds(void);
 void computeTrackSegmentTimes(void);
 
-extern char *D_801410E4;
+extern char *gTrackDataDefaults;
 extern TrackSlot *gTrackSlotTable;
 extern TrackHeader gTrackPointCount;
 extern u16 gBoundsVertCount;
@@ -40,7 +40,7 @@ extern void *D_8012B7A8[2];
     s16 entry;
     s16 component;
 
-    cursor = D_801410E4 + 0x32C;
+    cursor = gTrackDataDefaults + 0x32C;
     memcpy(&gTrackPointCount, cursor, sizeof(TrackHeader));
     cursor += sizeof(TrackHeader);
     gTrackSlotTable = (TrackSlot *) cursor;

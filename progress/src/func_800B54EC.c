@@ -33,7 +33,7 @@ void clearSlotTreeFlags(s32, s32, s32);
 s32 findAssetIndexByName(void *, s8, s8, s32);
 void *findAssetInBanks(void *, void *, s8, s8, s32);
 void func_800CBA38(s16, void *);
-extern s32 D_800B71A4;
+extern s32 sMenuSlotCount;
 extern f32 gIdentityBasis[];
 extern s32 gAssetNamePlate3;
 extern s32 gAssetNamePlate4;
@@ -45,7 +45,7 @@ extern s32 D_800DBDA8;
 extern s32 D_800DBDB0;
 extern s32 D_800DBDB8;
 extern u8 gBankCount;
-extern Entry D_80141140[];
+extern Entry sMenuSlots[];
 
 s32 func_800B54EC(f32 *pos) {
     f32 mat[9];
@@ -57,36 +57,36 @@ s32 func_800B54EC(f32 *pos) {
     void *pool;
     s16 obj;
 
-    if (D_800B71A4 >= 10) {
+    if (sMenuSlotCount >= 10) {
         return -1;
     }
-    D_80141140[D_800B71A4].unk10 = 0;
-    D_80141140[D_800B71A4].unk68 = 1;
-    D_80141140[D_800B71A4].unk6C = 0;
-    D_80141140[D_800B71A4].unk70 = 0;
+    sMenuSlots[sMenuSlotCount].unk10 = 0;
+    sMenuSlots[sMenuSlotCount].unk68 = 1;
+    sMenuSlots[sMenuSlotCount].unk6C = 0;
+    sMenuSlots[sMenuSlotCount].unk70 = 0;
     copyMatrix3x3(gIdentityBasis, mat);
     rotateMatrixY(3.1415927f, mat);
-    copyMatrix3x3(mat, D_80141140[D_800B71A4].matA);
-    copyMatrix3x3(mat, D_80141140[D_800B71A4].matB);
-    D_80141140[D_800B71A4].pos[0] = pos[0];
-    D_80141140[D_800B71A4].pos[1] = pos[1];
-    D_80141140[D_800B71A4].pos[2] = pos[2];
-    D_80141140[D_800B71A4].slot = acquireSlot(5, 1);
-    D_80141140[D_800B71A4].group = getSlotGroup(D_80141140[D_800B71A4].slot);
-    if (D_800B71A4 == 0) {
+    copyMatrix3x3(mat, sMenuSlots[sMenuSlotCount].matA);
+    copyMatrix3x3(mat, sMenuSlots[sMenuSlotCount].matB);
+    sMenuSlots[sMenuSlotCount].pos[0] = pos[0];
+    sMenuSlots[sMenuSlotCount].pos[1] = pos[1];
+    sMenuSlots[sMenuSlotCount].pos[2] = pos[2];
+    sMenuSlots[sMenuSlotCount].slot = acquireSlot(5, 1);
+    sMenuSlots[sMenuSlotCount].group = getSlotGroup(sMenuSlots[sMenuSlotCount].slot);
+    if (sMenuSlotCount == 0) {
         loadPlateAndLanguageAssets();
     }
     pool = allocPoolSlot();
-    obj = spawnSlot(findAssetIndexByName(&D_800DBD74, (s8) D_80141140[D_800B71A4].group, (s8) D_80141140[D_800B71A4].group, 1), pool, 1, -1, 0x40);
-    D_80141140[D_800B71A4].objA = obj;
-    setObjectPosAndGetMatrix(obj, pos, D_80141140[D_800B71A4].matB);
-    clearSlotTreeFlags(D_80141140[D_800B71A4].objA, 1, 3);
+    obj = spawnSlot(findAssetIndexByName(&D_800DBD74, (s8) sMenuSlots[sMenuSlotCount].group, (s8) sMenuSlots[sMenuSlotCount].group, 1), pool, 1, -1, 0x40);
+    sMenuSlots[sMenuSlotCount].objA = obj;
+    setObjectPosAndGetMatrix(obj, pos, sMenuSlots[sMenuSlotCount].matB);
+    clearSlotTreeFlags(sMenuSlots[sMenuSlotCount].objA, 1, 3);
     pool = allocPoolSlot();
-    obj = spawnSlot(findAssetIndexByName(&D_800DBD84, (s8) D_80141140[D_800B71A4].group, (s8) D_80141140[D_800B71A4].group, 1), pool, 1, -1, 0x2040);
-    D_80141140[D_800B71A4].objB = obj;
-    setObjectPosAndGetMatrix(obj, pos, D_80141140[D_800B71A4].matA);
-    clearSlotTreeFlags(D_80141140[D_800B71A4].objB, 1, 3);
-    group = D_80141140[D_800B71A4].group;
+    obj = spawnSlot(findAssetIndexByName(&D_800DBD84, (s8) sMenuSlots[sMenuSlotCount].group, (s8) sMenuSlots[sMenuSlotCount].group, 1), pool, 1, -1, 0x2040);
+    sMenuSlots[sMenuSlotCount].objB = obj;
+    setObjectPosAndGetMatrix(obj, pos, sMenuSlots[sMenuSlotCount].matA);
+    clearSlotTreeFlags(sMenuSlots[sMenuSlotCount].objB, 1, 3);
+    group = sMenuSlots[sMenuSlotCount].group;
     src = *(Blk200 **) ((char *) findAssetInBanks(&D_800DBD94, &assetIndex, 0, (s8) (gBankCount - 1), 1) + 0x14);
     dst = *(Blk200 **) ((char *) findAssetInBanks(&D_800DBDA0, &assetIndex, (s8) group, (s8) group, 1) + 0x14);
     *dst = *src;
@@ -104,6 +104,6 @@ s32 func_800B54EC(f32 *pos) {
     color.g = 0x78;
     color.b = 0x78;
     color.a = 0xFF;
-    func_800CBA38(D_80141140[D_800B71A4].objB, &color);
-    return D_800B71A4++;
+    func_800CBA38(sMenuSlots[sMenuSlotCount].objB, &color);
+    return sMenuSlotCount++;
 }

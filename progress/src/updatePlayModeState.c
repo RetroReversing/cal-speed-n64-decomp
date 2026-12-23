@@ -21,7 +21,7 @@ void clearRaceStartFlags();
 void updatePakCheckState();
 void updateMenuFrame();
 s32 func_8005D1C8();
-s32 func_8006F240();
+s32 updateMenuFlow();
 s32 updateChoiceBoxes();
 s32 updateAnimGroups();
 f32 computeRaceTimeLimit();
@@ -54,7 +54,7 @@ f32 randomFloat(f32);
 s32 resetFrameTiming();
 s32 func_800D00A8();
 extern s32 osTvType;
-extern u8 D_8007013C;
+extern u8 gMenuFrameHold;
 extern s8 D_8007B87C;
 extern u8 gPlayerTintFades;
 extern u8 secondPlayerSlot;
@@ -98,7 +98,7 @@ extern u32 gPlayMode;
     }
     switch (gPlayMode) {
     case 0:
-        func_8006F240();
+        updateMenuFlow();
         break;
     case 1:
         gPlayerTintFades = 0;
@@ -215,7 +215,7 @@ loop_13:
             updateZoneBlend(1, racerBodies + 0x30);
         }
     }
-    if (D_8007013C == 0) {
+    if (gMenuFrameHold == 0) {
         freeFinishedActors();
         stopActiveSoundRecords();
         updateAnimGroups();
