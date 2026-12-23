@@ -3597,7 +3597,7 @@
   "score_after": 15685
  },
  {
-  "function": "func_800596FC",
+  "function": "sampleKeyAnim",
   "text": "Profile probe: this saved C scores 9390 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O3 -funsigned-char (23 functions of this project were built with it), 10570 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1796501812.741806,
@@ -6864,7 +6864,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:77db233d62f255998a9a954aa52420c903407f6690cd6483125052c9193aa438"
  },
  {
-  "function": "func_800596FC",
+  "function": "sampleKeyAnim",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; no compile of my own beyond the probe. try_compiler with gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O3 -funsigned-char on the handoff draft scores 9390 (62.6%), so the profile hint does not close it. The diff shows the copy loops are typed wrong: the target copies the 0x10-byte blocks as integer lw/sw words (the first field is moved as an integer, not via lwc1/swc1), and the loop bound is compared against a pointer 0x24 past the block. The float ops use a double constant D_800D2478 loaded through a fresh lui/ldc1 at each use in the candidate, while the target keeps it in a register. Next step: rewrite the first copy loop as word copies with an explicit u32 cast on the first element, then recheck the bound (block end = base + 0x24) before touching the float arithmetic.",
   "by": "claude-haiku-72",
   "created_at": 1797205454.6722188,
@@ -7057,7 +7057,7 @@
   "score_after": 19953
  },
  {
-  "function": "func_80094D00",
+  "function": "initDefaultSaveData",
   "text": "Started from m2c draft (own profile 18612). Local repairs: variant 2 (sp2C=0 moved into the func_80002A34 call argument) gives 18522, which is saved as revision bd0c2ec76d112a4f8ccc. Target frame is 0x58 and the draft has 0x60 (extra spill). Many byte-level globals (D_8014FE14..D_8014FE19, D_8014B7A0..AF, D_80168F70 array). Calls func_8009558C, which has no matched C yet. Not attempted a rewrite. Next step: rebuild the D_8014B7A0..AF block as a single byte array and set the first store block before the first loop, then compare frame size.",
   "by": "claude-haiku-72",
   "created_at": 1797206570.933554,
@@ -8419,7 +8419,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:1a4dda4bc02f9faf6637043ade0bf998b4819f02aeaf074b2bd52fd9eafa1790"
  },
  {
-  "function": "func_800596FC",
+  "function": "sampleKeyAnim",
   "text": "Not worked through. My one compile here was a partial stub I wrote by mistake (scores 23643, only 32 of 251 instructions); the saved best 9390 is the kept attempt. The target is a 0x48-frame float routine: saves $f20..$f30 and ra, does a key search over 0x34-byte records (u16 time at +0, f32 values at +4..+0x64), then either copies the last key (4 words per step) or evaluates a cubic/Hermite-style blend with f64 intermediates (constants D_800D2470, D_800D2478, D_800D2480). Next step: write a full body from the m2c draft's arithmetic (revision 00fea08c382fb9e353ed), keeping the f64 evaluation order of its temporaries, and judge with compile_and_diff. Do not compile a partial body; the score is not comparable to a full one.",
   "by": "claude-haiku-73",
   "created_at": 1797221544.746787,

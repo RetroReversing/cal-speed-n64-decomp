@@ -40,15 +40,17 @@ extern SaveRec gPendingSaveRecData[];
 extern s16 gPendingSaveSlots[];
 extern s16 gPendingSaveRecs[];
 extern u8 D_800D73D8[];
-extern PlayerRec D_800954D0[];
+extern PlayerRec gPlayerTintFades[];
 extern s16 gDisplayMode;
 extern s8 D_800EC8A0;
 extern s32 D_80142738;
 
-void func_80094D00(void) {
-    u8 buf[16];
-    s32 i;
-    s32 j;
+/* Resets game state to factory defaults: the reset preset, default presets,
+ * game flags, and the two pending save records with their player links. */
+void initDefaultSaveData(void) {
+    u8 nameBuf[16];
+    s32 slot;
+    s32 textIdx;
 
     updateControllerInputs();
     gResetPresets.c[0] = 0;
@@ -57,8 +59,8 @@ void func_80094D00(void) {
     gResetPresets.c[3] = 7;
     gResetPresets.c[4] = 8;
     gResetPresets.c[5] = 2;
-    for (i = 0; i < 4; i++) {
-        gDefaultPresets[i] = gResetPresets;
+    for (slot = 0; slot < 4; slot++) {
+        gDefaultPresets[slot] = gResetPresets;
     }
     resetGameFlags();
     gMenuResetPending = 0;
@@ -81,28 +83,28 @@ void func_80094D00(void) {
     D_8014B7A0[13] = 1;
     D_8014B7A0[14] = 1;
     D_8014B7A0[15] = 1;
-    for (i = 0; i < 2; i++) {
-        gPendingSaveSlots[i] = -1;
-        gPendingSaveRecs[i] = 0;
-        sprintfFormat(buf, D_800D73D8, i + 1);
-        copyString(gPendingSaveRecData[i].name, buf);
-        gPendingSaveRecData[i].flags |= 1;
-        markSaveRange((s32) &gPendingSaveRecData[i].flags, 1);
-        gPendingSaveRecData[i].flags &= ~2;
-        markSaveRange((s32) &gPendingSaveRecData[i].flags, 1);
-        gPendingSaveRecData[i].bits &= ~0x1F;
-        markSaveRange((s32) &gPendingSaveRecData[i].bits, 4);
-        gPendingSaveRecData[i].bits = (gPendingSaveRecData[i].bits & ~0x100000) | 0x100000;
-        markSaveRange((s32) &gPendingSaveRecData[i].bits, 4);
-        gPendingSaveRecData[i].b12 &= 0xF0;
-        markSaveRange((s32) &gPendingSaveRecData[i].b12, 1);
-        for (j = 0; j < 5; j++) {
-            resetTextBuffer(&gPendingSaveRecData[i], j);
+    for (slot = 0; slot < 2; slot++) {
+        gPendingSaveSlots[slot] = -1;
+        gPendingSaveRecs[slot] = 0;
+        sprintfFormat(nameBuf, D_800D73D8, slot + 1);
+        copyString(gPendingSaveRecData[slot].name, nameBuf);
+        gPendingSaveRecData[slot].flags |= 1;
+        markSaveRange((s32) &gPendingSaveRecData[slot].flags, 1);
+        gPendingSaveRecData[slot].flags &= ~2;
+        markSaveRange((s32) &gPendingSaveRecData[slot].flags, 1);
+        gPendingSaveRecData[slot].bits &= ~0x1F;
+        markSaveRange((s32) &gPendingSaveRecData[slot].bits, 4);
+        gPendingSaveRecData[slot].bits = (gPendingSaveRecData[slot].bits & ~0x100000) | 0x100000;
+        markSaveRange((s32) &gPendingSaveRecData[slot].bits, 4);
+        gPendingSaveRecData[slot].b12 &= 0xF0;
+        markSaveRange((s32) &gPendingSaveRecData[slot].b12, 1);
+        for (textIdx = 0; textIdx < 5; textIdx++) {
+            resetTextBuffer(&gPendingSaveRecData[slot], textIdx);
         }
-        gPendingSaveRecData[i].preset = gResetPresets;
-        initWindowFlagMask(&gPendingSaveRecData[i]);
-        resetWindowRecords(&gPendingSaveRecData[i]);
-        D_800954D0[i].rec = &gPendingSaveRecData[i];
+        gPendingSaveRecData[slot].preset = gResetPresets;
+        initWindowFlagMask(&gPendingSaveRecData[slot]);
+        resetWindowRecords(&gPendingSaveRecData[slot]);
+        gPlayerTintFades[slot].rec = &gPendingSaveRecData[slot];
     }
     initSlotFlags(0, -1);
     gDisplayMode = -1;

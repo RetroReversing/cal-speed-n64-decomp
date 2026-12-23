@@ -1,7 +1,7 @@
 {
  "format": 3,
- "saved_at": 1798045922.747841,
- "revision": 3320,
+ "saved_at": 1798046063.196607,
+ "revision": 3323,
  "title": "CAL SPEED",
  "platform": "n64",
  "game": {
@@ -2650,17 +2650,15 @@
    "readable": true,
    "build": "src/code_80053710/buildLookAtMatrix.c"
   },
-  "func_800596FC": {
+  "sampleKeyAnim": {
    "vram": 2147849980,
    "matched_by": "manual-0484982ca31c4ac3",
-   "readable": false,
-   "build": "src/code_80053710/func_800596FC.c"
+   "readable": true
   },
   "updateAnimObject": {
    "vram": 2147850984,
    "matched_by": "manual-cf1567a5a89b48c9",
-   "readable": true,
-   "build": "src/code_80053710/updateAnimObject.c"
+   "readable": true
   },
   "noopDebugAssert": {
    "vram": 2147851912,
@@ -5348,10 +5346,10 @@
    "readable": true,
    "build": "src/code_80086C40_05DF68/cancelStaleMenuTimer.c"
   },
-  "func_80094D00": {
+  "initDefaultSaveData": {
    "vram": 2148093184,
    "matched_by": "manual-8bcc5b3149584167",
-   "readable": false
+   "readable": true
   },
   "resetGameFlags": {
    "vram": 2148094176,
@@ -5604,8 +5602,7 @@
   "resetGameSubsystems": {
    "vram": 2148115056,
    "matched_by": "autopilot",
-   "readable": true,
-   "build": "src/code_80086C40_0638C0/resetGameSubsystems.c"
+   "readable": true
   },
   "initRacerPhysics": {
    "vram": 2148115200,
@@ -10929,7 +10926,7 @@
    "status": "open"
   },
   {
-   "name": "func_800596FC",
+   "name": "sampleKeyAnim",
    "vram": 2147849980,
    "size": 1004,
    "status": "open"
@@ -13703,7 +13700,7 @@
    "status": "open"
   },
   {
-   "name": "func_80094D00",
+   "name": "initDefaultSaveData",
    "vram": 2148093184,
    "size": 992,
    "status": "open"
@@ -19639,6 +19636,12 @@
    "kind": "func"
   },
   {
+   "name": "sampleKeyAnim",
+   "address": 2147849980,
+   "size": 1004,
+   "kind": "func"
+  },
+  {
    "name": "updateAnimObject",
    "address": 2147850984,
    "size": 928,
@@ -22745,6 +22748,12 @@
    "address": 2148093108,
    "size": 0,
    "kind": "data"
+  },
+  {
+   "name": "initDefaultSaveData",
+   "address": 2148093184,
+   "size": 992,
+   "kind": "func"
   },
   {
    "name": "resetGameFlags",
@@ -30105,7 +30114,7 @@
   },
   {
    "address": 2148095184,
-   "type": "PlayerPad[]",
+   "type": "PlayerRec[]",
    "source": "match"
   },
   {

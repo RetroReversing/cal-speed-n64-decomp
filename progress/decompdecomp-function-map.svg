@@ -1322,7 +1322,7 @@
 <g><title>buildLookAtMatrix: {&#x27;matched&#x27;: 1}</title>
 <rect x="360.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800596FC: {&#x27;matched&#x27;: 1}</title>
+<g><title>sampleKeyAnim: {&#x27;matched&#x27;: 1}</title>
 <rect x="370.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>updateAnimObject: {&#x27;matched&#x27;: 1}</title>
@@ -2702,7 +2702,7 @@
 <g><title>cancelStaleMenuTimer: {&#x27;matched&#x27;: 1}</title>
 <rect x="160.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80094D00: {&#x27;matched&#x27;: 1}</title>
+<g><title>initDefaultSaveData: {&#x27;matched&#x27;: 1}</title>
 <rect x="170.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>resetGameFlags: {&#x27;matched&#x27;: 1}</title>
