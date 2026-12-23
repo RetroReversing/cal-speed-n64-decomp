@@ -7807,15 +7807,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:5f7193053bad12519f48d9505c908b83707458023871a628e6c42b862e83da88"
  },
  {
-  "function": "func_800724D8",
-  "text": "Compiled the m2c draft cleaned to declared externs (rev 627a38d58a52224869ea): score 34005, 754 insns on both sides. The draft is still structurally wrong. The target computes the table bases as `addiu $v0,$v0,%lo(D_80141160)` then adds offsets (0x390, 0x39C, 0x3A8) in registers, while our build folds the offsets into the symbol (%lo(D_801414F0)), so the arg-register and base-pointer usage differ throughout. The earlier fold-in behaviour also differs at the top: the target starts with `addiu $s1,$zero,9` then loads D_800E3C90 via lui/addiu, and ours loads it later. Next step: make D_80141160 a `char *` base local (e.g. `char *base = D_80141160;`) and write the offsets as `base + 0x390` etc., so the compiler keeps the base in a register; then compile_and_diff to re-measure before touching registers.\nm2c draft with declared externs compiled as-is\nscore 34005; base-pointer folding of D_80141160 offsets differs from target",
-  "by": "claude-haiku-72",
-  "created_at": 1797215066.5384161,
-  "score_before": 37170,
-  "score_after": 34005,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:6ab66762b4d9c6e1a6a11c556b7cac4e14b5074ee592b9c0cc09127b1068bbfa"
- },
- {
   "function": "func_8006C490",
   "text": "Not matched; no measured diff. The m2c draft (3052 bytes, a 4x4 float matrix-style routine: reads 16 floats from arg0, writes 16 to arg1, spills ~70 f32 temps to sp4..sp22C) does not compile as-is: a 1-line-per-declaration rewrite with `= 0.0f` initializers hit 'parse error before f32' on the declaration lines, and the uninitialised temps (temp_ft5, temp_fs0, temp_fs5) are used before assignment. A correct compile needs the declarations reworked first. The 3KB size means exact register allocation across ~700 float ops will take many iterations. Next step: fix the declaration block (single declaration per name, no initializers), get one compiling measurement, then check the first mismatch to see whether the expression order (cofactor pairs) matches.\nCompiled a re-declared version of the m2c draft: parse error on declaration lines (gcc 2.7.2 rejected the block), so no measurement.\nCompile error only; no score.",
   "by": "claude-haiku-73",
@@ -10531,5 +10522,14 @@
   "score_before": 32501,
   "score_after": 25976,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:80811c070756a7cd306d1fbca8dcef0583c31b4e1bf2a3afe3768e4e8acc4e67"
+ },
+ {
+  "function": "func_800724D8",
+  "text": "Compiled the m2c draft cleaned to declared externs (rev 627a38d58a52224869ea): score 34005, 754 insns on both sides. The draft is still structurally wrong. The target computes the table bases as `addiu $v0,$v0,%lo(D_80141160)` then adds offsets (0x390, 0x39C, 0x3A8) in registers, while our build folds the offsets into the symbol (%lo(D_801414F0)), so the arg-register and base-pointer usage differ throughout. The earlier fold-in behaviour also differs at the top: the target starts with `addiu $s1,$zero,9` then loads D_800E3C90 via lui/addiu, and ours loads it later. Next step: make D_80141160 a `char *` base local (e.g. `char *base = D_80141160;`) and write the offsets as `base + 0x390` etc., so the compiler keeps the base in a register; then compile_and_diff to re-measure before touching registers.\nm2c draft with declared externs compiled as-is\nscore 34005; base-pointer folding of D_80141160 offsets differs from target",
+  "by": "claude-haiku-72",
+  "created_at": 1797215066.5384161,
+  "score_before": 37170,
+  "score_after": 34005,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:6ab66762b4d9c6e1a6a11c556b7cac4e14b5074ee592b9c0cc09127b1068bbfa"
  }
 ]
