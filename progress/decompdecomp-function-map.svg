@@ -3560,7 +3560,7 @@
 <g><title>buildChannelCurveTable: {&#x27;matched&#x27;: 1}</title>
 <rect x="620.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800BAFE8: {&#x27;matched&#x27;: 1}</title>
+<g><title>setupRacerPalette: {&#x27;matched&#x27;: 1}</title>
 <rect x="630.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>adjustTintChannel: {&#x27;matched&#x27;: 1}</title>
@@ -3590,7 +3590,7 @@
 <g><title>deactivateRacerSlot: {&#x27;matched&#x27;: 1}</title>
 <rect x="720.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800BC450: {&#x27;matched&#x27;: 1}</title>
+<g><title>setupActiveRacers: {&#x27;matched&#x27;: 1}</title>
 <rect x="730.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>allocSoundRecord: {&#x27;matched&#x27;: 1}</title>

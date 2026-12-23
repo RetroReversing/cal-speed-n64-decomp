@@ -115,7 +115,7 @@ void func_80055E84(void);
 void func_80056268(s32);
 void initRacerStates(void);
 void func_800C98E0(void);
-void func_800BC450(void);
+void setupActiveRacers(void);
 void func_8007B880(void);
 void func_8007D4B4(s16);
 void func_80081E78(void);
@@ -267,7 +267,7 @@ u8 func_80093678(u8 arg0, u8 arg1) {
             func_8009F194(0, gRacerStates[i].slot);
         }
     }
-    func_800BC450();
+    setupActiveRacers();
     func_8007B880();
     for (i = 0; i < 8; i++) {
         func_8007D4B4(i);

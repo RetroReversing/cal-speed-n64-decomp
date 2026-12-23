@@ -11,7 +11,7 @@ void forwardSlotRecordValue(s16, void *);
 void copyRecordWord(s16, s32 *);
 void setSlotEntryValue(s16, s32, s32);
 s32 setupSlotRecord(s32, s16, s32, s32, s16, s16, u8);
-void func_800BAFE8(s16, u8, u8);
+void setupRacerPalette(s16, u8, u8);
 s32 getSlotFlags(s16);
 void setSlotFlags(s32, s32);
 extern s8 D_8007D3BC[];
@@ -56,7 +56,7 @@ void setupRacerSlotParts(s16 racer, s16 arg1, u8 withLamps) {
     if (withLamps) {
         colorWord.c = D_800DD2F0;
         lampColor = colorWord.w;
-        func_800BAFE8(racer, D_8012C023[racer * 0x8B4], D_8012C023[racer * 0x8B4 + 1]);
+        setupRacerPalette(racer, D_8012C023[racer * 0x8B4], D_8012C023[racer * 0x8B4 + 1]);
         if (gColorIndex >= 14 && gColorIndex < 16) {
             lampColor = (lampColor & 0x00FFFFFF) | 0xA0000000;
             lampColor = (lampColor & 0xFF00FFFF) | 0xA00000;

@@ -14,7 +14,7 @@ void initRacerSlots(s16);
 void initRacerRecord(s16);
 s32 spawnObjectAtOrigin(u16, s32, s32, s32);
 AssetEntry *findAssetInBanks(void *, s16 *, s8, s8, s32);
-extern u8 D_800DD470[];
+extern u8 sCarPaletteName[];
 extern RacerRoot gRacerSlotRoots[];
 extern s8 D_800EAE00;
 extern s16 D_800EB7DE;
@@ -25,25 +25,28 @@ extern u8 gBankCount;
 extern Blk200 gSoundBankBlock;
 extern s32 gPlayMode;
 
-void func_800BC450(void) {
-    s16 sp18;
-    s16 i;
-    s16 j;
+/* Sets up the racers in play: outside play mode 2 it loads the car palette bank
+ * first. Each active racer gets its slot parts and records, and its 0x30 objects
+ * are spawned. The car palette load slot is released once the racers are set up. */
+void setupActiveRacers(void) {
+    s16 bankIdx;
+    s16 racerIdx;
+    s16 objIdx;
     RacerRoot *root;
 
     if (gPlayMode != 2) {
         activateLoadSlotById(0xA);
         acquireSlot(0x19, 0);
-        gSoundBankBlock = *findAssetInBanks(D_800DD470, &sp18, 0, gBankCount - 1, 1)->data;
+        gSoundBankBlock = *findAssetInBanks(sCarPaletteName, &bankIdx, 0, gBankCount - 1, 1)->data;
     }
-    for (i = 0; i < 8; i++) {
-        if (gActorSlots[i].f0 != 0) {
+    for (racerIdx = 0; racerIdx < 8; racerIdx++) {
+        if (gActorSlots[racerIdx].f0 != 0) {
             if (gPlayMode == 2) {
                 setAnimFrameAsset(0, D_800EB7DE, gLoadValues);
                 D_800EAE00 = 1;
             }
-            setupRacerSlotParts(i, (gPlayMode != 2) ? 3 : 1, 1);
-            initRacerSlots(i);
+            setupRacerSlotParts(racerIdx, (gPlayMode != 2) ? 3 : 1, 1);
+            initRacerSlots(racerIdx);
             if (gPlayMode == 2) {
                 setRacerSlotState(D_800EB7DE + 0x15, 0, 0);
             }
@@ -53,12 +56,12 @@ void func_800BC450(void) {
         releaseLoadSlotsOfType(0x19);
         finishCurrentLoadSlot();
     }
-    for (i = 0; i < 8; i++) {
-        if (gActorSlots[i].f0 != 0) {
-            root = &gRacerSlotRoots[i];
-            initRacerRecord(i);
-            for (j = 0; j < 0x30; j++) {
-                root->objs[j] = spawnObjectAtOrigin(D_800F862A, 3, -1, 0x50300);
+    for (racerIdx = 0; racerIdx < 8; racerIdx++) {
+        if (gActorSlots[racerIdx].f0 != 0) {
+            root = &gRacerSlotRoots[racerIdx];
+            initRacerRecord(racerIdx);
+            for (objIdx = 0; objIdx < 0x30; objIdx++) {
+                root->objs[objIdx] = spawnObjectAtOrigin(D_800F862A, 3, -1, 0x50300);
             }
             root->flag = 0;
         }

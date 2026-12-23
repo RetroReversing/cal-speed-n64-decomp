@@ -1,7 +1,7 @@
 {
  "format": 3,
- "saved_at": 1798046283.266932,
- "revision": 3326,
+ "saved_at": 1798046798.455413,
+ "revision": 3329,
  "title": "CAL SPEED",
  "platform": "n64",
  "game": {
@@ -5571,8 +5571,7 @@
   "formatTimerDigits": {
    "vram": 2148113872,
    "matched_by": "manual-6be4744f84e64b70",
-   "readable": false,
-   "build": "src/code_80086C40_063420/formatTimerDigits.c"
+   "readable": true
   },
   "setupActorCallbacks": {
    "vram": 2148114608,
@@ -5915,8 +5914,7 @@
   "updateSlotScales": {
    "vram": 2148140112,
    "matched_by": "manual-09ae2822fda44d53",
-   "readable": false,
-   "build": "src/code_80086C40_069AA0/updateSlotScales.c"
+   "readable": true
   },
   "clearSerialCounter": {
    "vram": 2148140880,
@@ -7019,11 +7017,10 @@
    "readable": true,
    "build": "src/code_800B5150/buildChannelCurveTable.c"
   },
-  "func_800BAFE8": {
+  "setupRacerPalette": {
    "vram": 2148249576,
    "matched_by": "manual-9aebc9cd21dd4e80",
-   "readable": false,
-   "build": "src/code_800B5150/func_800BAFE8.c"
+   "readable": true
   },
   "adjustTintChannel": {
    "vram": 2148250376,
@@ -7051,8 +7048,7 @@
   "func_800BB9F0": {
    "vram": 2148252144,
    "matched_by": "manual-3c7163f4e7884292",
-   "readable": false,
-   "build": "src/code_800B5150/func_800BB9F0.c"
+   "readable": false
   },
   "updateRacerSlotTree": {
    "vram": 2148253844,
@@ -7078,10 +7074,10 @@
    "readable": true,
    "build": "src/code_800B5150/deactivateRacerSlot.c"
   },
-  "func_800BC450": {
+  "setupActiveRacers": {
    "vram": 2148254800,
    "matched_by": "manual-a1e257e1b0594cff",
-   "readable": false
+   "readable": true
   },
   "allocSoundRecord": {
    "vram": 2148255564,
@@ -15410,7 +15406,7 @@
    "status": "open"
   },
   {
-   "name": "func_800BAFE8",
+   "name": "setupRacerPalette",
    "vram": 2148249576,
    "size": 800,
    "status": "open"
@@ -15470,7 +15466,7 @@
    "status": "open"
   },
   {
-   "name": "func_800BC450",
+   "name": "setupActiveRacers",
    "vram": 2148254800,
    "size": 764,
    "status": "open"
@@ -24694,6 +24690,12 @@
    "kind": "func"
   },
   {
+   "name": "setupRacerPalette",
+   "address": 2148249576,
+   "size": 800,
+   "kind": "func"
+  },
+  {
    "name": "adjustTintChannel",
    "address": 2148250376,
    "size": 224,
@@ -24739,6 +24741,12 @@
    "name": "deactivateRacerSlot",
    "address": 2148254668,
    "size": 132,
+   "kind": "func"
+  },
+  {
+   "name": "setupActiveRacers",
+   "address": 2148254800,
+   "size": 764,
    "kind": "func"
   },
   {
@@ -26437,6 +26445,12 @@
    "name": "kAssetNameFormat",
    "address": 2148389868,
    "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "sCarPaletteName",
+   "address": 2148390000,
+   "size": 0,
    "kind": "data"
   },
   {
@@ -30153,7 +30167,7 @@
   },
   {
    "address": 2148095212,
-   "type": "SaveRef[]",
+   "type": "Save *",
    "source": "match"
   },
   {
@@ -30784,6 +30798,11 @@
   {
    "address": 2148389868,
    "type": "s32",
+   "source": "match"
+  },
+  {
+   "address": 2148390000,
+   "type": "u8[]",
    "source": "match"
   },
   {
@@ -31948,7 +31967,7 @@
   },
   {
    "address": 2148712476,
-   "type": "ActorSlot[]",
+   "type": "IndexedRow[]",
    "source": "match"
   },
   {
@@ -32028,7 +32047,7 @@
   },
   {
    "address": 2148746168,
-   "type": "u16[]",
+   "type": "s16",
    "source": "match"
   },
   {
@@ -32238,7 +32257,7 @@
   },
   {
    "address": 2148801480,
-   "type": "u8[]",
+   "type": "Blk200",
    "source": "match"
   },
   {
@@ -32383,7 +32402,7 @@
   },
   {
    "address": 2148837640,
-   "type": "s32[2][21]",
+   "type": "s32[]",
    "source": "match"
   },
   {

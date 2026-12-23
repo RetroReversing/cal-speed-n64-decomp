@@ -6735,7 +6735,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:0d6e2bd22f0afa9cac05d17dad008eaf39fae06076417888edc076e246f9a83a"
  },
  {
-  "function": "func_800BC450",
+  "function": "setupActiveRacers",
   "text": "Not compiled as a real attempt: my first test dropped the M2C_DEFINES preamble (M2C_UNK, M2C_FIELD) and the unaligned-copy branch, so it failed to build. Start from the saved draft (7852 under -O1 -fschedule-insns -fschedule-insns2, 8737 under the function's own profile). The structure has a copy loop with two variants (aligned/unaligned source check on (var_a2 | &D_80141BC8) & 3) that the draft keeps, and two 8-iteration loops keyed on D_8012C01C[i].f0. Next step: restore the preamble and the unaligned branch, then compare the loop-exit blocks.\na simplified copy loop without the unaligned branch and without the M2C preamble\ncompile error (undeclared M2C_UNK); not measured",
   "by": "claude-haiku-73",
   "created_at": 1797204403.548308,
@@ -6890,7 +6890,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:0e29bba3e6730b3e65f02a096b7573e08114af51f8d77f3a520eab1e7754dfd9"
  },
  {
-  "function": "func_800BAFE8",
+  "function": "setupRacerPalette",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled by me; released to avoid holding the claim. The handoff draft has undeclared globals (D_800954EC, D_8014FD56, D_8014A908, D_800EAE0C, D_800F8834, D_800E8782, D_800F8820) and uses M2C_UNALIGNED32 which the compiler rejects. Next step: declare the globals in the header, replace M2C_UNALIGNED32 with plain s32 copies, then compile and check the two copy loops (the 0x10-byte block copy into sp28 and into the D_800F8834 target) for the -O1 -fschedule-insns profile noted in the handoff.",
   "by": "claude-haiku-72",
   "created_at": 1797205580.2817202,
@@ -8437,7 +8437,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:0af869a66c63be00e62c1931cb53c89ef0b7edf85ece2223e6338aa1472293b2"
  },
  {
-  "function": "func_800BAFE8",
+  "function": "setupRacerPalette",
   "text": "Best candidate revision 222deef4fe8ff5468d53 (score 13069, 34.6%); the untested sp228[1] variant (3dd65d4db53f7f3be5e1) changes nothing. Changes that helped from the handoff draft: removed M2C_UNALIGNED32 and the m2c field macros, declared the locals as real arrays s32 sp10[6], s32 sp28[128] (the 0x200 table copy from D_80141BC8 into sp28 with the end at sp28+0x200), and the copy-back to D_800F8834 target. Frame: target is 0x248 with buffer at sp+0x28 and the saved regs at sp+0x230..0x244. Ours with sp10[6] and sp228[2] is 0x250; sp10[4] puts the buffer at 0x20 (worse); sp228[8] is 0x268. Remaining diff: the target copies the 0x200 table with lwl/lwr pairs (unaligned loads), so the source reads through an unaligned/packed type or memcpy, not plain s32 loads; the first copy also differs in order (andi $v0,$v0,3 alignment test before the loop). Next step: make the first copy a packed struct or memcpy-shaped copy of 0x200 bytes and check that the frame drops by 8 (it is one 8-byte slot too big).",
   "by": "claude-haiku-73",
   "created_at": 1797222067.052286,
@@ -9474,7 +9474,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:17a7e39884aae7c3f15ac16526076d5a55d9c2015535d709a312a7cd35e2be01"
  },
  {
-  "function": "func_800BC450",
+  "function": "setupActiveRacers",
   "text": "Profile probe: this saved C scores 7852 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -fschedule-insns -fschedule-insns2 (7 functions of this project were built with it), 8737 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797743311.3767161,
@@ -9510,7 +9510,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1a7ee5595bae6678737a5fe115ad68ed8c310b38d282178e0b86b8dc76a83527:d8b9d9166b6f95487d1f6b5c2c4834f5293d55f6f7f3fea3a101a1d38a8b8437"
  },
  {
-  "function": "func_800BAFE8",
+  "function": "setupRacerPalette",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 16381 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -fschedule-insns -fschedule-insns2 (7 functions of this project were built with it), 18368 under its own settings (the saved C: 13069); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797743312.719776,
@@ -10359,7 +10359,7 @@
   "score_after": 0
  },
  {
-  "function": "func_800BC450",
+  "function": "setupActiveRacers",
   "text": "Matched 0 at the first compile with a typed rewrite: the 0x200-byte copy is a byte-record assignment (gSoundBankBlock = *asset->data, Blk200 = u8[0x200], so GCC emits the run-time alignment test), s16 for counters, ActorSlot 0x8B4 bytes, RacerRoot 0xE8 (objs[0x30] at 0x14, flag at 0xD4); findAssetInBanks really takes a fifth argument (sw 1, 0x10($sp)). Repair request 1797982701-238c.",
   "by": "manual-a1e257e1b0594cff",
   "created_at": 1797982869.046267,
