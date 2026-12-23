@@ -19,7 +19,7 @@ typedef struct {
 
 void playMenuSound(s32);
 s32 absInt(s32);
-void func_80071E8C(s32, s32, s32);
+void drawMenuLabelGlyphs(s32, s32, s32);
 void enterTwoPlayerMode(void);
 void copyPlatePalettes(s32, s32, s32);
 s32 getSlotGroup(s32);
@@ -127,12 +127,12 @@ s32 func_800724D8(s32 arg0, s32 arg1, s32 arg2, s32 *arg3) {
         for (i = 0; i < 10; i++) {
             if (i < arg2) {
                 if (sMenuSlots[i].state == 0) {
-                    func_80071E8C(i, arg3[i], sMenuSlots[i].flip);
+                    drawMenuLabelGlyphs(i, arg3[i], sMenuSlots[i].flip);
                     sMenuSlots[i].state = 2;
                     sMenuSlots[i].timer = 12;
                     sMenuSlots[i].delay = absInt(D_80076C28 - i) * 6;
                 } else {
-                    func_80071E8C(i, arg3[i], sMenuSlots[i].flip == 0);
+                    drawMenuLabelGlyphs(i, arg3[i], sMenuSlots[i].flip == 0);
                     if (sMenuSlots[i].flip == 1) {
                         sMenuSlots[i].flip = 0;
                     } else {
