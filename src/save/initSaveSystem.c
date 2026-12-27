@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 extern u8 gMainThread[];
 extern s8 gSaveEnabled;
 extern s8 gSaveErrorDialogOpen;
@@ -53,3 +53,4 @@ void initSaveSystem(void) {
     }
     gSaveEnabled = 1;
 }
+

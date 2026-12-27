@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 void markSaveRange(s32, s32);
 void setSaveEntryBits(void *, s32, s32, s32);
 typedef struct { s32 w[4]; } SaveEntry;

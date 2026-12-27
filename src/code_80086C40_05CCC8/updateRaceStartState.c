@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 typedef struct {
     u8 pad0[0x43C];
     s16 h43C;
@@ -284,3 +284,4 @@ void func_80081E78(void);
     gRaceStartInitDone = 0;
     return 1;
 }
+

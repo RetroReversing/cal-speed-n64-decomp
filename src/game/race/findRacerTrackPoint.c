@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 typedef struct {
     s16 x, y, z;
 } Vec3s;
@@ -122,3 +122,4 @@ extern s16 gTrackStartTable[][0x28];
     *outSlot = slot;
     *outIndex = index;
 }
+

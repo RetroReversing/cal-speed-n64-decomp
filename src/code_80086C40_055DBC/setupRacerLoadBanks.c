@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 typedef struct {
     u8 slot;
     u8 pad[3];
@@ -159,3 +159,4 @@ void setupRacerLoadBanks(s32 arg0) {
         gSlotAssetBanks[i] = gSlotAssetBanks[0];
     }
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -26,3 +26,4 @@ void DMATransferData(s32, s32, s32); /* matched callee */
         DMATransferData(M2C_FIELD(stream, s32 *, 0) + (M2C_FIELD(stream, s32 *, 0x10) * (M2C_FIELD(stream, s32 *, 8))), M2C_FIELD(stream, s32 *, 4), ((u32) ((M2C_FIELD(stream, s32 *, 8)) + 0xF) >> 4) * 0x10);
     }
 }
+

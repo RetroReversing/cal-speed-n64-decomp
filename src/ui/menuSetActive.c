@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -23,3 +23,4 @@ M2C_UNK menuSetState(s32, M2C_UNK, M2C_UNK);       /* extern */
 /* Sets the menu active flag (low byte of active) by calling menuSetState with pad 0 and mode 0. */ void menuSetActive(s32 active) {
     menuSetState(active & 0xFF, 0, 0);
 }
+

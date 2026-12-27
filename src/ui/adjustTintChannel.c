@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 extern s32 gTintPalette[];
 
 /* Adds a delta to one 5-bit colour channel (1 red, 2 green, 3 blue) of a tint palette entry, clamped to 0..31. */ void adjustTintChannel(s32 index, s32 channel, s32 delta) {
@@ -39,3 +39,4 @@ extern s32 gTintPalette[];
     }
     gTintPalette[index] = (r << 11) | (g << 6) | (b << 1) | 1;
 }
+

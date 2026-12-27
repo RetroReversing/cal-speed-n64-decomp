@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 void applyValueByMode(s16, s16, s32);
 s16 getCenteredTextX(s32, s32);
 u8 setActiveEntryIndex(u8);
@@ -50,3 +50,4 @@ extern s32 gCreditsScrollY;
         gCreditsScrollY--;
     }
 }
+

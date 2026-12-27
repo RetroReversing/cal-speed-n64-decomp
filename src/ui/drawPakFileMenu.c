@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 typedef struct {
     s32 value;
     u8 pad4[6];
@@ -142,3 +142,4 @@ extern s32 nextMenuState;
     applyValueByMode(getCenteredTextX(D_800B2D94[gMenuPage][0], x), nextMenuState == 0xE ? 0xCF : 0xCA, D_800B2D94[gMenuPage][0]);
     applyValueByMode(getCenteredTextX(D_800B2D98[gMenuPage][0], x), nextMenuState == 0xE ? 0xD7 : 0xD2, D_800B2D98[gMenuPage][0]);
 }
+

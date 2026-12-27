@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 extern f32 gMsgSignal;
 extern s8 gMusicVolumeLevel;
 
@@ -15,3 +15,4 @@ s32 getMusicVolume(void) {
     result = scaled * gMsgSignal;
     return result;
 }
+

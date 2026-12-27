@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 s32 setActiveEntryIndex(s32 index);
 s16 getRightAlignedTextX(s32 text, s32 rightX);
 void applyValueByMode(s16 value, s16 param, s32 index);

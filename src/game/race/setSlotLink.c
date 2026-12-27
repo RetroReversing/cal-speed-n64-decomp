@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 s16 findLinkChainTail(s16, s32);
 extern s16 gRootLinks[];
 typedef struct { u16 f0; u8 pad[54]; } Slot_8015B48E;

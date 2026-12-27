@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -23,3 +23,4 @@ extern void *gSaveSlots;
 /* Stores value at offset 0x40A of the object whose pointer sits at offset 0x3FF of gSaveSlots (called through a table). */ void setLookupObjectByte(s8 value) {
     M2C_FIELD((gSaveSlots + M2C_FIELD(gSaveSlots, s8 *, 0x3FF)), s8 *, 0x40A) = value;
 }
+

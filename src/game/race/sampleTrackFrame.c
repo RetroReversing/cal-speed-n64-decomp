@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 #define FLD(p, o) (*(f32 *)((u8 *)(p) + (o)))
 void lerpVec3(f32 *, f32 *, f32, f32 *);
 void transformVecDelta();
@@ -92,3 +92,5 @@ extern u16 *D_8014276C;
 
   transformVecDelta(curvedPos, outFrame, inPos, outPos);
 }
+
+

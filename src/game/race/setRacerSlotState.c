@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 typedef struct { s32 value; s8 pad[0xD4]; s32 slots[4]; } SlotRoot;
 extern SlotRoot gRacerSlotRoots;
 s32 setSlotTreeFlags();

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 s32 queueSoundCommand();
 typedef struct { s16 x_0; s16 x_2; char pad_4[2]; } Rec_D_801347A0;
@@ -39,3 +39,4 @@ extern s32 D_8014FD48;
         listPtr -= 2;
     } while (i >= 0);
 }
+

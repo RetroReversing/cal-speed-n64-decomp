@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -64,3 +64,4 @@ typedef struct {
     (((Rec_func_80001060_arg1 *) msg)->m0) = NULL;
     (((Rec_func_80001060_arg1 *) msg)->m4) = (s32) ((((Rec_func_80001060_arg1 *) msg)->m8) & 3);
 }
+

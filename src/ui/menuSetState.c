@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 typedef struct { s32 w[40]; } Blk40;
 
 void releaseHeldActorAndSlot(void);
@@ -124,3 +124,4 @@ extern s16 D_8016D174;
     }
     return gMenuButtonPressed;
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 extern f64 D_800D2460;
 extern f64 D_800D2468;
 f32 sqrtf(f32);

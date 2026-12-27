@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 float cosineF(float);
 float sinf(float);
 void setTransformMatrix(f32 *, s32);
@@ -139,3 +139,4 @@ extern ObjEntry gObjectEntries[];
         break;
     }
 }
+

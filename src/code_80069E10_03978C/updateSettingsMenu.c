@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 typedef struct { s32 w[10]; } Words10;
 typedef struct { s32 w[20]; } Words20;
 
@@ -315,3 +315,4 @@ extern s32 gPlayMode;
         D_800E3D04 = 0;
     }
 }
+

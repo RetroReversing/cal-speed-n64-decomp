@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 typedef struct {
     u32 w0;
     u32 w1;
@@ -85,3 +85,4 @@ void patchChainedRows(s32 arg0, s32 arg1);
         }
     } while ((u32) depth < 10);
 }
+

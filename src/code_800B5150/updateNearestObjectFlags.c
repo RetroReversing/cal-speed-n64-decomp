@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 typedef struct {
     s32 w0;
     char pad4[0x34];
@@ -138,3 +138,4 @@ void updateNearestObjectFlags(s32 arg0, f32 *pos, s32 forceVisible) {
         }
     }
 }
+

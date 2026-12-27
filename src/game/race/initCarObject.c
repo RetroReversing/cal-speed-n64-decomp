@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 typedef struct {
     f32 mtx[9];
     f32 a;
@@ -352,3 +352,4 @@ extern u8 gSoundBankBlock[];
                            gSaveSlots->levels[carIndex].levelB);
     setSlotRecordWord(obj->slots[0], &gCarSoundState);
 }
+

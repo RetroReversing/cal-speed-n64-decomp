@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 /* Writes a time as one digit per byte into digits. Mode 'c' writes a 3-digit count capped at 999; mode 'f' writes mm:ss.cc as six digits. Returns the digit count, or 0 for an unknown mode. */ s32 formatTimerDigits(f32 seconds, s8 *digits, u8 mode) {
     u32 value;
     u32 minutes;
@@ -35,3 +35,4 @@
     }
     return 0;
 }
+

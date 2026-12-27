@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 typedef union { struct { unsigned int w0; unsigned int w1; } words; long long align; } Gfx;
 extern Gfx *gfxDLPtr;
 extern volatile s32 gfxModeFlags;
@@ -163,3 +163,4 @@ void loadSpriteTexture(s32 texAddr, u16 texFormat, u16 texSize, u16 width, u16 h
         gLastTextureRectKey = rectMode;
     }
 }
+

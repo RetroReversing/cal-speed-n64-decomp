@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 extern s32 gMenuPage;
 extern s32 D_800B3568[];
 extern s32 D_800B3574[];

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 void unpackTimeWord(void *, u32 *, u32 *, u32 *);
 
 /* Walks up to five sorted 16-byte records from table and returns the index of the first one not below (keyA, keyB, keyC), or of the first empty record; returns -1 for an all-zero key or when the table is full. */

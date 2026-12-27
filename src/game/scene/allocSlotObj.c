@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 void setSlotObjEntries(SlotObjRec *obj, s32 entryCount, f32 *posTable, s16 itemId, s32 *valuePtr, u16 setFlags);
 extern s32 gSlotPoolCount;
 extern s32 gSlotPoolHighWater;

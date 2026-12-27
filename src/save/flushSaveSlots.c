@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 typedef struct { s32 w[0x5DC / 4]; } Rec;
 typedef struct { u8 hdr[0x5A0]; Rec recs[5]; u8 pad[0x14]; } Slot;
 void writeSaveSlotToPak(s32 i);
@@ -34,3 +34,4 @@ void flushSaveSlots(s8 mode) {
         }
     }
 }
+

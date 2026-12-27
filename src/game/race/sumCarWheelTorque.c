@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 typedef struct { f32 x, y, z; } Vec3f;
 
 typedef struct {
@@ -93,3 +93,4 @@ typedef struct {
     car->torque.y = car->extra.y + car->torque.y;
     car->torque.z = car->extra.z + car->torque.z;
 }
+

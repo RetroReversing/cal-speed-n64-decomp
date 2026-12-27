@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 extern volatile f32 gGameTime;
 extern f32 gTimeMark;
 
@@ -10,3 +10,4 @@ extern f32 gTimeMark;
     gTimeMark = 0.0f;
     return gGameTime;
 }
+

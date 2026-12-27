@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK ;
@@ -50,3 +50,4 @@ M2C_FIELD ( entry , s16 * , 0x1E ) = ( s16 ) ( M2C_FIELD ( entry , u16 * , 0x10 
 }
 while ( 0 ) ;
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 extern s32 gRecordCount;
 typedef struct { s16 x_0; char pad_2[54]; } Rec_D_8015B48E;
@@ -29,3 +29,4 @@ break;
 block_7:
     return -1;
 }
+

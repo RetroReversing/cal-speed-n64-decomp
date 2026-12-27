@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -23,3 +23,4 @@ s16 allocSlot(M2C_UNK, s32, M2C_UNK, s16, s32); /* extern */
 /* Allocates a slot owned by owner 0 (system) with kind 3 and flag bits 0x300 set in extra, and returns the slot index. */ s16 allocSystemSlot(s32 value, s16 link, s32 extra) {
     return allocSlot(0, value, 3, link, extra | 0x300);
 }
+

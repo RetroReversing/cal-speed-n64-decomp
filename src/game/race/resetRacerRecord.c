@@ -1,5 +1,5 @@
-#include "common_local_source_206158431144.h"
-
+#include "decompdecomp_sync_b98ab7828f411fd1dc95.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 extern s32 nextSpawnSlot;
 extern f32 gGameTime;
@@ -66,3 +66,4 @@ typedef struct {
     (((Rec_func_8009ACDC_arg1 *) arg1)->m13D) = -1;
     (((Rec_func_8009ACDC_arg1 *) arg1)->m113) = -1;
 }
+

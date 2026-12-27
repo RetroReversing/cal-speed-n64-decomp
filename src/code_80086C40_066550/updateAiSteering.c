@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 typedef struct {
     u8 pad0[6];
     u8 limit;
@@ -218,3 +218,4 @@ extern s8 gSceneSlotCount;
     gAiPrevBaseVel[racerIdx][1] = baseVel[1];
     gAiPrevBaseVel[racerIdx][2] = baseVel[2];
 }
+

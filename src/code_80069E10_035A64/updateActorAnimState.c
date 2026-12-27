@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 u8 setActorFlagAndRefresh(void *, s32);
 void refreshActorDisplay(void *);
 extern s8 D_80020AC0[];
@@ -81,3 +81,4 @@ extern s8 sActorPulseTarget;
     }
     return 1;
 }
+

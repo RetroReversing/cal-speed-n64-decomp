@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 /* adapted from similar verified C in readViCounter in BLUES BROTHERS 2000 (matched), with its names changed by decompdecomp */
 /* identical to func_80039AD0 in PENNY RACERS (matched), with its names changed by decompdecomp */
 s32 __osDisableInt(void);

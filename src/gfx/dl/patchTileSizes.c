@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 typedef struct { u32 w0; u32 w1; } Gw;
 
 /* Walks a display list and patches each texture tile-size command (0xF2). A non-negative argument
@@ -63,3 +63,4 @@ void patchTileSizes(Gw *dl, s32 ulS, s32 ulT, s32 lrS, s32 lrT) {
         }
     }
 }
+

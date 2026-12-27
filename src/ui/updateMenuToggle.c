@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 void playMenuSound(s32);
 void menuHandleToggleInput(s8 *, s32, s32, s32);
 void func_80068730(s32);
@@ -22,3 +22,4 @@ extern u16 gPadButtons;
         menuHandleToggleInput(&deleteConfirmToggle, 0x13, 0x13, 0x13);
     }
 }
+

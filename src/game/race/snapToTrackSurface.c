@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 void copyMatrix3x3(f32 *, f32 *);
 f32 normalizeVec3(f32 *);
 s32 findQuadNode(s32, s32, s32, s16 *, void *);
@@ -87,3 +87,4 @@ extern s32 gQuadNodePool;
     }
     return NULL;
 }
+

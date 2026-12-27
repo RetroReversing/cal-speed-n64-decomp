@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 f32 randomFloat(f32);
 void updateRacerTransform(void *);
 void syncSlotPositions(void);
@@ -39,3 +39,4 @@ extern u8 gSplitTimingOff;
     }
     syncSlotPositions();
 }
+

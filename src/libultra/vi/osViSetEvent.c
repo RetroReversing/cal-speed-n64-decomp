@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 /* identical to osViSetEvent in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800BA250 in ALL STAR TENNIS '99 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osViSetEvent in TWINE (local match library) (matched), with its names changed by decompdecomp */
@@ -31,3 +31,4 @@ extern void *__osViCurr;
     M2C_FIELD(__osViCurr, s16 *, 2) = retraceCount;
     __osRestoreInt(prevIntState);
 }
+

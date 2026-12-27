@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 typedef struct { u32 w0; u32 w1; } Gfx;
 typedef struct { s32 tc; u8 col[4]; } VtxAttr;
 typedef struct { f32 x; f32 y; f32 z; VtxAttr a; } SrcVtx;
@@ -358,3 +358,4 @@ void emitSlotDisplayList(s32 racerIdx, s32 arg1, s32 pass) {
         }
     }
 }
+

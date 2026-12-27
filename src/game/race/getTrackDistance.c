@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 f32 sqrtf(f32);
 void getNextTrackEntry(s32 slot, s32 index, s32 *outSlot, s32 *outIndex);
 typedef struct { s16 x, y, z; } TrackPoint;

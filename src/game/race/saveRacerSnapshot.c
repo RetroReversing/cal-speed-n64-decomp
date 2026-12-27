@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 void copyMatrix3x3(f32 *src, f32 *dst);
 void wrapRecordToRect(void *rec, void *rect);
 extern f64 gSnapshotScaleA;
@@ -120,3 +120,4 @@ extern Racer gRacerStates[];
     }
     racer->m7EC = racer->m848;
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 typedef struct { u8 rom; u8 b1; s8 active; u8 b3; s32 addr; s32 size; } LoadSlot;
 void initRacerColorZones(void);
 void clearSlotStateAndReset(void);
@@ -236,3 +236,4 @@ extern s32 gPlayMode;
     resolveTrackAssets(1);
     return 1;
 }
+

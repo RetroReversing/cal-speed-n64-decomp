@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 typedef struct {
     s16 x;
     s16 y;
@@ -206,3 +206,4 @@ void resolveWheelTrackContact(Car *car, u16 *segment, Arg *contact) {
         contact->data = NULL;
     }
 }
+

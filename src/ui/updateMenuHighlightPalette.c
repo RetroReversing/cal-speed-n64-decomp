@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 typedef struct { s32 r; s32 g; s32 b; } Rgb;
 typedef struct { u8 pad[0x14]; u16 *pal; } PalEntry;
 PalEntry *findAssetInBanks(void *name, char *buf, s32 arg2, s8 arg3, s32 arg4);

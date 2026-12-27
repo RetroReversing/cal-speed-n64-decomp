@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 u8 handleStartMenuInput(void);
 void initSaveSystem(void);
 u8 isCountdownNearEnd(void);
@@ -83,3 +83,4 @@ void runMenuScreen(s16 arg0, u8 arg1);
         runMenuScreen(gActiveMenuScreen, 1);
     }
 }
+

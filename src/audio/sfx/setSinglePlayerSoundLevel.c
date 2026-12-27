@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 void setSoundSlotParams(s32, s16, s16);
 void stopSoundInSlots(s32);
 extern s16 playerCount;
@@ -17,3 +17,4 @@ char __repair_stack_padding[8];
     }
     setSoundSlotParams(0x37, slotParam, slotVolume);
 }
+

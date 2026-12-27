@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 typedef struct { u8 b[0x200]; } Blk200;
 
 typedef struct {
@@ -79,3 +79,4 @@ void setupRacerPalette(s16 racer, u8 tintA, u8 tintB) {
     *gLoadBlocks[racer].palette = palette;
     setSlotRecordWord(gSlotRecords[racer].f0, (s32) &gLoadBlocks[racer]);
 }
+

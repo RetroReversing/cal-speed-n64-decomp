@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 f32 modfF(f32, f32 *);
 /* Approximates tan(angle) in radians: reduces the angle to the first quadrant, then evaluates a rational polynomial, flipping the sign for odd quadrants. */ f32 tanRadians(f32 angle)
 {
@@ -42,3 +42,4 @@ f32 modfF(f32, f32 *);
   }
   return numer / denom;
 }
+

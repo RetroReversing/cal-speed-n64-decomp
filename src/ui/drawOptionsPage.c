@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 s16 getCenteredTextX(s32, s16);
 s16 getRightAlignedTextX(s32, s32);
 s16 getActiveEntryAdvance(void);
@@ -46,3 +46,4 @@ extern s32 nextMenuState;
         applyValueByMode(getCenteredTextX(D_800B2D98[gMenuPage][0], labelX), 0xD2, D_800B2D98[gMenuPage][0]);
     }
 }
+

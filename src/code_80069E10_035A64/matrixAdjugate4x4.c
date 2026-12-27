@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 /* Writes the adjugate (cofactor transpose, not divided by the determinant) of the 4x4 row-major matrix src into dst. */ void matrixAdjugate4x4(f32 *src, f32 *dst) {
     f32 m00 = src[0];
     f32 m01 = src[1];
@@ -51,3 +51,4 @@
     dst[15] = m00 * m11 * m22 + m01 * m12 * m20 + m02 * m10 * m21
         - m02 * m11 * m20 - m00 * m12 * m21 - m01 * m10 * m22;
 }
+

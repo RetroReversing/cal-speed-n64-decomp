@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 /* identical to func_8005DC90 in SPACE INVADERS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8001C8C0 in WCW / nWo  REVENGE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800124C0 in WCW BACKSTAGE (local match library) (matched), with its names changed by decompdecomp */
@@ -117,3 +117,4 @@ void __osRestoreInt(u32);
   threadListHead = thread;
   __osRestoreInt(savedInt);
 }
+

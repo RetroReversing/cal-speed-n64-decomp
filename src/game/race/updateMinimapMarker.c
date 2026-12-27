@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 typedef struct {
     u8 pad0[0xE];
     s16 x;
@@ -145,3 +145,4 @@ draw:
     refreshActorDisplay(marker);
     return 1;
 }
+

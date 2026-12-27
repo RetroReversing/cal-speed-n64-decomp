@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 s32 strcmp(u8 *, u8 *);
 extern s32 *D_800E1AA8[];
 extern s32 gTrackedSlotCount;
@@ -23,3 +23,4 @@ extern s32 gTrackedSlotCount;
     }
     return NULL;
 }
+

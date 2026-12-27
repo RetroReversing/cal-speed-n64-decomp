@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -21,3 +21,4 @@ extern f32 m2c_fbits;
 /* Dot product of a 3-float vector with row 1 (elements 3..5) of a row-major 3x3 float matrix. */ f32 dotVec3MtxRow1(void *vec, void *mtx) {
     return (M2C_FIELD(vec, f32 *, 0) * M2C_FIELD(mtx, f32 *, 0xC)) + (M2C_FIELD(vec, f32 *, 4) * M2C_FIELD(mtx, f32 *, 0x10)) + (M2C_FIELD(vec, f32 *, 8) * M2C_FIELD(mtx, f32 *, 0x14));
 }
+

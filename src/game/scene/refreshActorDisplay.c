@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -25,3 +25,4 @@ M2C_UNK setDisplayEntryBit4(u16, u8);                     /* extern */
     setDisplayEntryState(M2C_FIELD(actor, u16 *, 0x34), M2C_FIELD(actor, s8 *, 0x1A), M2C_FIELD(actor, u8 *, 0x18), M2C_FIELD(actor, u16 *, 0x12));
     setDisplayEntryBit4(M2C_FIELD(actor, u16 *, 0x34), M2C_FIELD(actor, u8 *, 0x19));
 }
+

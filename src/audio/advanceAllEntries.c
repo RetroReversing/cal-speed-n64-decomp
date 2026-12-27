@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 s32 advanceEntry(s32 *, f32);                  /* extern */
 extern s32 gEntryTable;
@@ -18,3 +18,4 @@ extern s32 gEntryTable;
         entry += 0x1C;
     } while (remaining != -1);
 }
+

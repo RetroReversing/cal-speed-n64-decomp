@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -53,3 +53,4 @@ extern IndexedRow gTrackPaths[];
     nodeAfterNext = gTrackPaths[M2C_FIELD(pos, s16 *, 0x28)].m0 + ((s32) (getNextSegmentIndex(nextSegment, M2C_FIELD(pos, s16 *, 0x28)) << 0x10) >> 0xD);
     M2C_FIELD(pos, f32 *, 8) = (f32) (((f32) (M2C_FIELD(nodeAfterNext, s16 *, 0) - M2C_FIELD(node, s16 *, 0)) * segDir[1]) - ((f32) (M2C_FIELD(nodeAfterNext, s16 *, 4) - M2C_FIELD(node, s16 *, 4)) * segDir[0]));
 }
+

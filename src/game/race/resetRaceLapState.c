@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 extern s32 D_800E3DA0;
 extern s8 D_800E3DA9;
 extern s8 gColorIndex;
@@ -19,3 +19,4 @@ extern u8 D_80150B20;
     D_800E3DA9 = 0;
     gLapCountCopy = gLapCount;
 }
+

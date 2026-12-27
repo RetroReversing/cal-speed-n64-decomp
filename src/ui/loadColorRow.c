@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 void ensureTimingInit(void);
 void updateCachedBytes(s32 arg0, u8 arg1, u8 arg2, u8 arg3, u8 arg4);
 extern u8 gColorRowsReady;
@@ -46,3 +46,4 @@ void loadColorRow(s32 rowIdx) {
         updateCachedBytes(1, gColorRows[rowIdx].m4, gColorRows[rowIdx].m5, gColorRows[rowIdx].m6, gColorRows[rowIdx].m7);
     }
 }
+

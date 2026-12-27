@@ -1,5 +1,5 @@
-#include "common_local_source_206158430702.h"
-
+#include "decompdecomp_sync_b98ab7828f411fd1dc95.h"
+#line 1 "func.c"
 void markSaveRange(s32, s32);
 s32 randomUpTo(s32);
 
@@ -58,3 +58,4 @@ s32 randomUpTo(s32);
         break;
     }
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 void refreshActorDisplay(void *actor);
 void rotateMatrixZ(f32 angle, void *matrix);
 extern f64 D_800D2D90;
@@ -35,3 +35,4 @@ extern Entry56 gObjectEntries[];
     }
     return 1;
 }
+

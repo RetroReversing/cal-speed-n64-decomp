@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
 typedef struct { u32 w0; u32 w1; } Gfx;
 typedef struct { s32 m[4][4]; } Mtx;
@@ -217,3 +217,4 @@ s32 emitNodeTreeGfx(Gfx **gfxOut, Node *node, s32 racerIdx, s32 depth, s32 paren
     *gfxOut = gfx;
     return count;
 }
+

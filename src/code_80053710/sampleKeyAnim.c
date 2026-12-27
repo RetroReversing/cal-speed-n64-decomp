@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 void *memset(void *dst, int value, unsigned int count);
 
 typedef struct {
@@ -114,3 +114,4 @@ void sampleKeyAnim(KeyAnim *anim, f32 time, Key *keys, KeyVals *out) {
         out->v[ch] = key0->vals.v[ch] * h00 + key1->vals.v[ch] * h01 + tanIn * h10 + tanOut * h11;
     }
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 s32 copyRecordWord(s16, s32 *, s32);
 typedef struct { u16 f0; u8 pad[114]; } Slot_8014114A;
 extern Slot_8014114A D_8014114A[];
@@ -18,3 +18,4 @@ extern Slot_8014114A D_8014114A[];
     packedWord[0] |= 0xFF;
     copyRecordWord(D_8014114A[itemIndex].f0, &packedWord[0], itemIndex);
 }
+

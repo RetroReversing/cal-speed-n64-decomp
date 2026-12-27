@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 void *findAssetInBanks(void *, void *, s8, s8, s32);
 void *memcpy(void *, const void *, u32);
 extern u8 sBrightPalName[], sDarkPalName[], sPlate1Name[], sPlate2Name[], sPlate5Name[], sPlate6Name[], sPlate3Name[], sPlate4Name[];

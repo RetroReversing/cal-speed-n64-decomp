@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 typedef struct { s8 c[6]; } Six;
 extern u8 gPresetDirtyFlags[];
 extern u16 gPresetLookup[];
@@ -42,3 +42,4 @@ void markSaveRange(s32, s32);
         }
     }
 }
+

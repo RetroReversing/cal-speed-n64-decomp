@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 typedef struct { f32 x, y, z; } Vec3f;
 typedef struct { s16 x, y, z; } Vec3s;
 typedef struct {
@@ -243,3 +243,4 @@ measure:
         rec->unk144 = rec->unk144 + getTrackDistance(gTrackMarkerSegment.segs[st->unk84E].start, index) + proj;
     }
 }
+

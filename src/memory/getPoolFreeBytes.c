@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 /* identical to func_80008A30 in Milos_Astro_Lanes (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8008B44C in SHADOWGATE64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80074D64 in PPG CHEMICAL X (local match library) (matched), with its names changed by decompdecomp */
@@ -19,3 +19,4 @@ extern s32 gPoolTopPtr;
 /* Returns the bytes left between the pool allocation pointer and the pool top. */ s32 getPoolFreeBytes(void) {
     return gPoolTopPtr - gPoolAllocPtr;
 }
+

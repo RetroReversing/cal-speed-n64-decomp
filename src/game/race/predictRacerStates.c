@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 typedef struct {
     u8 pad0[0x40];
     f32 angles[3];          /* 0x40 */
@@ -82,3 +82,4 @@ extern u8 gSlotKindTable[][7];
         }
     }
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 void updateRacerSlotTree(s16, u8, s32);
 void updateRacerVisuals(s16);
 extern u8 D_80134460[];

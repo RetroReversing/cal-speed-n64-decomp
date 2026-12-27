@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 typedef struct { f32 x, y, z; } VtxPos;
 extern VtxPos gVertexFrames[][28];
 extern s32 gVertexBlockIndices[25][3];
@@ -44,3 +44,4 @@ void updateVertexBlocks(void) {
     }
     copyVertexBlocks(blockVerts);
 }
+

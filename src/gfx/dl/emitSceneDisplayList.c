@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 typedef struct { u32 w0; u32 w1; } Gfx;
 typedef struct { f32 x; f32 y; f32 z; s32 tc; u8 col[4]; } SrcVtx;
 typedef struct { s16 x; s16 y; s16 z; u16 flag; s32 tc; u8 col[4]; } OutVtx;
@@ -186,3 +186,4 @@ extern ScissorRect gScissorRect;
         drawSpriteTiles(&gDisplayEntries[i]);
     }
 }
+

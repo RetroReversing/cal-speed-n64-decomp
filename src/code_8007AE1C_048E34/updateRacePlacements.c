@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 typedef struct {
     f32 pos[3];                /* 0x0 */
     u8 padC[0xA8 - 0xC];

@@ -1,5 +1,5 @@
-#include "common_local_source_206158430610.h"
-
+#include "decompdecomp_sync_b98ab7828f411fd1dc95.h"
+#line 1 "func.c"
 extern s32 gMusicCmdQueue[];
 extern volatile u16 gMusicCmdQueueHead;
 extern u16 gMusicCmdQueueTail;
@@ -11,3 +11,4 @@ void enqueueMessage(s32 message) {
         gMusicCmdQueueHead = (gMusicCmdQueueHead + 1) & 0xF;
     }
 }
+

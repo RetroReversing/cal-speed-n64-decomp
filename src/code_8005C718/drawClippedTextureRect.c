@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 extern s32 D_8001FF68;
 extern s32 gfxViewportMinY;
 extern s32 gfxViewportMaxX;
@@ -94,3 +94,4 @@ void drawClippedTextureRect(s32 left, s32 top, s32 right, s32 bottom, s32 texS, 
         }
     }
 }
+

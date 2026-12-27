@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 /* Binary-searches a sorted array of count elements of the given size for key, ordering by compare (negative, zero or positive as in qsort); returns the matching element's address, or 0 if absent. */
 u32 binarySearch(s32 key, u32 base, u32 count, s32 size, s32 (*compare)(s32, u32)) {
     u32 half;

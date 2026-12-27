@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 typedef struct {
     s16 x, y, z, w;
 } Vec4s;
@@ -64,3 +64,4 @@ extern IndexedRow gTrackSegmentTable[];
     }
     return pointIdx;
 }
+

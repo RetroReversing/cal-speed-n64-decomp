@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -20,3 +20,4 @@ M2C_UNK updateCachedBytes(M2C_UNK, s32, s32, s32, s32); /* extern */
     updateCachedBytes(0, r0 & 0xFF, g0 & 0xFF, b0 & 0xFF, 0xFF);
     updateCachedBytes(1, r1 & 0xFF, g1 & 0xFF, b1 & 0xFF, 0xFF);
 }
+

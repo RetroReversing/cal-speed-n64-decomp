@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 typedef struct {
     u16 pointCount;
     s16 *rawPoints;
@@ -97,3 +97,4 @@ extern void *D_8012B7A8[2];
     computeVertexBounds();
     computeTrackSegmentTimes();
 }
+

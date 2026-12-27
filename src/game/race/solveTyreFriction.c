@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 typedef struct {
     u8 pad0[0x3F4];
     f32 x3F4;
@@ -260,3 +260,4 @@ extern f64 D_800DC0C0;
     tyre->x58 -= 56;
     tyre->x44 = __repair_phase_f / tyre->x4;
 }
+

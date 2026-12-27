@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 void sprintfFormat(char *dest, char *fmt, ...);
 s16 findAssetIndexByName(char *, s8, s8, s32);
 extern s32 gAnimPrefixTable[];

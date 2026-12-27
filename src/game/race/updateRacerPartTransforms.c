@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 void copyMatrix3x3(void *, void *);
 void scaleMatrix3x3(f32 *, f32 *, f32);
 s32 getObjectByIndex(s16);
@@ -46,3 +46,4 @@ extern s8 D_800F6106;
         }
     }
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 void computeTrackPosition(void *obj, void *pos);
 extern volatile f32 gGameTime;
 typedef struct { char pad0[0x20]; f32 m20; char pad24[0x2]; s16 m26; } Rec;
@@ -14,3 +14,4 @@ char __repair_stack_padding[8];
     gGameTime;
     computeTrackPosition(racer, rec);
 }
+

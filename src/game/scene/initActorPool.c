@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 extern s32 gActorFreeStack;
 extern s32 gActorPoolUsed;
 extern s32 gActorPoolEnd;

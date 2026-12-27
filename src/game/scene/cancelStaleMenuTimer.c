@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 extern s16 D_800D8C40;
 extern f32 gGameTime;
 extern u8 D_800F8E04;
@@ -21,3 +21,4 @@ extern s16 playerCount;
         } while (i < playerCount);
     }
 }
+

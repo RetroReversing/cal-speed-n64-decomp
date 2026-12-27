@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 extern u8 gSlotGroup[];
 extern u8 gSlotState[];
 extern s8 gDlPatchMode;

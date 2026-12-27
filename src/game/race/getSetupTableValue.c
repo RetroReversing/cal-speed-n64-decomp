@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -30,3 +30,4 @@ extern f32 D_8007D47C;
     temp_fv1 = *(&D_8007D188 + tableIndex);
     return (*(&D_8007D088 + tableIndex) + ((temp_fv1 - temp_fv1) * 31.0559f)) * D_8007D47C;
 }
+

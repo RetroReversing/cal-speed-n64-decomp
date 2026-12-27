@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 /* Maps the absolute value to a roughly logarithmic bucket from 0 to 10, with each bucket covering about a doubling of magnitude. */ s32 getMagnitudeBucket(s32 value) {
     s32 magnitude;
@@ -37,3 +37,4 @@
     }
     return 2;
 }
+

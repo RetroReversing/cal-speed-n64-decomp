@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -23,3 +23,4 @@ extern M2C_UNK D_8015B4B0;
 /* Copies the word at src into entry index of the 14-byte-stride table at D_8015B4B0. */ void copyRecordWord(s16 index, s32 *src) {
     *(&D_8015B4B0 + index * 0xe) = *src;
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -44,3 +44,4 @@ void mulMat3Vec3(void *, void *, void *); /* matched callee */
     M2C_FIELD(obj, f32 *, 0x120) = (f32) (M2C_FIELD(obj, f32 *, 0x120) + rotated[1]);
     M2C_FIELD(obj, f32 *, 0x124) = (f32) (M2C_FIELD(obj, f32 *, 0x124) + rotated[2]);
 }
+

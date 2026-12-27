@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 s32 func_8000B470();
 s32 func_8000BD40();
 s32 initSaveSlotDefaults();
@@ -32,3 +32,4 @@ extern s8 saveSlotStatus[];
     initSaveSlotDefaults(slot);
     return 0;
 }
+

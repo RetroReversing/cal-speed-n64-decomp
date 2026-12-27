@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 float cosineF(float);
 float sinf(float);
 
@@ -31,3 +31,4 @@ float sinf(float);
     out[2] = (sinY * cosZ) + (sinYSinX * sinZ);
     out[5] = (sinY * sinZ) - (sinYSinX * cosZ);
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 typedef struct { s32 lo; s32 hi; } Range;
 extern Range gColorValueTable[][5];
 extern s32 gColorKeyCount;
@@ -20,3 +20,4 @@ extern s8 gColorIndex;
     }
     return 0;
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 void playMenuSound();
 u8 setActiveEntryIndex();
 s16 getCenteredTextX();
@@ -169,3 +169,4 @@ extern IndexedRow D_800B2DAC[];
         setMenuItemHighlight(gMainMenuItem, 1);
     }
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 extern s32 gMenuPage;
 extern char gMenuPageSecondaryEntries[];
 extern char D_800B36DC[];
@@ -16,3 +16,4 @@ s32 drawMenuEntries(s32, char *, char *);
     }
     drawMenuEntries(0x6B, entryText, gMenuPageSecondaryEntries + gMenuPage * 12);
 }
+

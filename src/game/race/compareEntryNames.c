@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -23,3 +23,4 @@ M2C_UNK strcmp(s32, s32);                    /* extern */
 /* Compares two name-keyed entries by their name strings (stored at offset 4), for use as a binarySearch comparator. */ void compareEntryNames(s32 key, s32 entry) {
     strcmp(key + 4, entry + 4);
 }
+

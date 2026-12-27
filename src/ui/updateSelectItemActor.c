@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 void setActorFrameRect(void *, s32, s32, s32);
 u8 setActorFlagAndRefresh(void *, s32);
 extern s32 p2Choice;
@@ -58,3 +58,4 @@ extern s8 gDefaultPresets[][6];
     }
     return 1;
 }
+

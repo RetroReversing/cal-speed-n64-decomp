@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 void setConeAxis(s32, f32, f32 *);
 extern f64 D_800DD610;
 extern s32 gNextEntryIndex;
@@ -18,3 +18,4 @@ extern s32 gNextEntryIndex;
     axis[2] = 1.0f;
     setConeAxis(0, clampedScale, axis);
 }
+

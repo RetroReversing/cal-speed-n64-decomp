@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 void *addObjectRecord(void);
 extern void *gSurfaceStatePtr;
 extern u8 sSurfaceSoundIds[];
@@ -31,3 +31,4 @@ extern void tickAnimPlaybackTimed(void);
         *(s16 *)(rec + 0x64) = (s8)soundId;
     }
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 u8 setActiveEntryIndex();
 s16 getCenteredTextX();
 s16 getActiveEntryAdvance();
@@ -86,3 +86,4 @@ extern s32 gPlayMode;
         break;
     }
 }
+

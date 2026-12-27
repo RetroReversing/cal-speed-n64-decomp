@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 extern s32 D_800E8858;
 extern s32 D_800E885C;
 extern s32 D_800E8860;
@@ -29,3 +29,4 @@ extern void updateRacerFourthPart(void);
     *(s32 *)(racer + 0x7C) = racerIndex;
     *(s32 *)(racer + 0x78) = *(s32 *)((u8 *)&D_800E8864 + tableOffset);
 }
+

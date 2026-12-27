@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -35,3 +35,4 @@ f32 vec3InvLength(void *vec) {
 /* Returns the length of the vector (x, y, z). */ f32 vec3LengthXYZ(f32 x, f32 y, f32 z) {
     return sqrtf(x * x + y * y + z * z);
 }
+

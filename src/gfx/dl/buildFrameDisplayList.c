@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 typedef struct { u32 w0, w1; } Gfx;
 typedef struct {
     char pad0[0x180];
@@ -176,3 +176,4 @@ s32 dialogSetMode(s32);
     gfxStartFrame();
     initOverrideState();
 }
+

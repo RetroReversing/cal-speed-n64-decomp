@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 extern char gTrackPathHeaders[];
 extern char gTrackPaths[];
 
@@ -26,3 +26,4 @@ extern char gTrackPaths[];
     }
     return (s16)bestIndex;
 }
+

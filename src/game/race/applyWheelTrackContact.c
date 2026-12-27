@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 f32 vec3Length(f32 *);
 void mulMat3Vec3(f32 *, f32 *, f32 *);
 f32 dotVec3MtxRow1(f32 *, f32 *);
@@ -188,3 +188,4 @@ typedef struct { u8 pad0[0xB8]; Vec3 vel[4]; } Obj;
         arg2[2] = arg1[2];
     }
 }
+

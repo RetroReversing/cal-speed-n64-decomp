@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 s32 startVoiceSound();
 extern f32 D_800F7798;
@@ -15,3 +15,4 @@ extern f32 D_8016E150;
     D_800F7798 = 0.8f;
     D_8016E150 = 0.3f;
 }
+

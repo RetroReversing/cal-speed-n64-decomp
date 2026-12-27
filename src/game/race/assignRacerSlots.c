@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 f32 randomFloat(f32);
 typedef struct {
     u8 color;
@@ -70,3 +70,4 @@ void assignRacerSlots(void) {
         slot->color = gColorIndex;
     }
 }
+

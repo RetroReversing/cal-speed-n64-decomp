@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -19,3 +19,4 @@ typedef s32 M2C_UNK32;
     M2C_FIELD(out, f32 *, 4) = (f32) ((M2C_FIELD(vec, f32 *, 0) * M2C_FIELD(mat, f32 *, 4)) + (M2C_FIELD(vec, f32 *, 4) * M2C_FIELD(mat, f32 *, 0x10)) + (M2C_FIELD(vec, f32 *, 8) * M2C_FIELD(mat, f32 *, 0x1C)));
     M2C_FIELD(out, f32 *, 8) = (f32) ((M2C_FIELD(vec, f32 *, 0) * M2C_FIELD(mat, f32 *, 8)) + (M2C_FIELD(vec, f32 *, 4) * M2C_FIELD(mat, f32 *, 0x14)) + (M2C_FIELD(vec, f32 *, 8) * M2C_FIELD(mat, f32 *, 0x20)));
 }
+

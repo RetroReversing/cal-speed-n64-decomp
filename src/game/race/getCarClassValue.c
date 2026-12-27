@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 extern s8 gCarClassTable[];
 extern f32 gCarBaseValues[];
 extern f32 gClassValueOffsets[];
@@ -12,3 +12,4 @@ f32 getCarClassValue(s32 unused, s32 car) {
     if (value < 0.0f) { value = 0.0f; }
     return value;
 }
+

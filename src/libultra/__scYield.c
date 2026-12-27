@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 /* adapted from similar verified C in __scYield in ARMYMEN SARGE 2 (matched), with its names changed by decompdecomp */
 /* identical to __scYield in ARMYMENAIRCOMBAT (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __scYield in ALL STAR TENNIS '99 (local match library) (matched), with its names changed by decompdecomp */
@@ -28,3 +28,4 @@ M2C_UNK setRspYieldSignal(void *);                      /* extern */
         setRspYieldSignal(task);
     }
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 /* draft from the matched look-alike setSlotRecordWordAt4 (100% similar), tried by autopilot */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -24,3 +24,4 @@ extern M2C_UNK D_8015B4A4;
 /* Stores a 32-bit value in the slot's entry in the slot table (called through a table). */ void setSlotWord(s16 slot, s32 value) {
     *(&D_8015B4A4 + slot * 0xe) = value;
 }
+

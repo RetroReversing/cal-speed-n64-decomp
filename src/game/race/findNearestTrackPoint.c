@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 typedef struct {
     s16 x, y, z;
 } Vec3s;
@@ -62,3 +62,4 @@ void findNearestTrackPoint(s32 ownSlot, u8 side, Vec3s *pos, s32 *outSlot, s32 *
         }
     }
 }
+

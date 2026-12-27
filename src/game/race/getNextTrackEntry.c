@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 extern u16 gTrackHeader;
 extern s32 gTrackSlots;
 extern s16 gTrackStartIndex;
@@ -28,3 +28,4 @@ extern Slot_8016A166 gTrackStartTable[];
         *outSlot = -1;
     }
 }
+

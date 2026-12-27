@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 extern s32 D_800B71A8;
 extern u8 D_800DBDCC[], D_800DBDD8[], D_800DBDE4[], D_800DBDEC[], D_800DBDF4[], D_800DBDFC[], D_800DBE04[], D_800DBE0C[], D_800DBE14[], D_800DBE20[], D_800DBE28[], D_800DBE34[], D_800DBE40[], D_800DBE48[], D_800DBE54[], D_800DBE5C[], D_800DBE64[], D_800DBE6C[], D_800DBE74[], D_800DBE7C[], D_800DBE80[];
 extern s32 D_801411A8;
@@ -309,3 +309,4 @@ void drawStackedRows(void);
         break;
     }
 }
+

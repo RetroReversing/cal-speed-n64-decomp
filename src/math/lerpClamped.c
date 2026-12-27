@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 /* Linearly interpolates from (x0, y0) to (x1, y1) at x, returning the end value when x lies outside the range. */ f32 lerpClamped(f32 x0, f32 x1, f32 y0, f32 y1, f32 x) {
     f32 span;
     f32 slope;
@@ -26,3 +26,4 @@
     slope = (y0 - y1) / span;
     return (slope * x) + (y0 - (slope * x0));
 }
+

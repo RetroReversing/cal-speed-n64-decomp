@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 typedef struct { u8 b[0x800]; } Blk800;
 typedef struct { s8 b; u8 pad[0x67]; } Rec68;
 
@@ -84,3 +84,4 @@ extern Rec68 D_80141147[];
         }
     }
 }
+

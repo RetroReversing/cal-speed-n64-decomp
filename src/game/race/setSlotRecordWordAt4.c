@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -23,3 +23,4 @@ extern M2C_UNK D_8015B4A8;
 /* Writes value into the 32-bit field 4 bytes before the slot record word for slotIndex. */ void setSlotRecordWordAt4(s16 slotIndex, s32 value) {
     *(&D_8015B4A8 + slotIndex * 0xe) = value;
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 typedef struct {
     f32 pad0[3];
     f32 unkC;
@@ -37,3 +37,4 @@ typedef struct {
     coeffs->unk3C = coeffs->unk34 * coeffs->unk34 * coeffs->unk34 * 0.021598272f;
     coeffs->unk30 = coeffs->unk28 * 3.0f;
 }
+

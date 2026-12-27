@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 typedef struct { u8 r, g, b, a; } RGBA8;
 typedef union { RGBA8 c; s32 w; } ColorWord;
 typedef struct {
@@ -77,3 +77,4 @@ void setupRacerSlotParts(s16 racer, s16 arg1, u8 withLamps) {
         root->lamp[3] = -1;
     }
 }
+

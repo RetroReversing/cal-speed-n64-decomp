@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 s32 stepLevelFromInput();
 s32 updateFadeWeight();
@@ -47,3 +47,4 @@ D_8009550B = D_8014158D;
         setSlotValue(1, 1);
     }
 }
+

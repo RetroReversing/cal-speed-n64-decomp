@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 s16 findRawTrackLink(s16 segment);
 s16 findSlotTrackLink(s16 segment, s16 slot);
 s16 findSlotCrossing(s16 segment, s16 slot);
@@ -50,3 +50,4 @@ void buildSegmentLinks(s16 mode) {
     }
     updateTrackDistances();
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 f32 sqrtf(f32);
 /* Scales a 3-vector to length scale (w = 1); falls back to +X when the input is zero. Returns the original length. */ f32 normalizeVec3Scaled(f32 *vec, f32 scale) {
     f32 length;
@@ -17,3 +17,4 @@ f32 sqrtf(f32);
     vec[3] = 1.0f;
     return length;
 }
+

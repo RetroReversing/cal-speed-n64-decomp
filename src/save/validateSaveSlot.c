@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 typedef struct { s32 a; s32 b; } __attribute__((packed)) Pk8;
 typedef struct { u8 sum; u8 data[5]; } Item6;
 typedef struct { u8 sum; u8 data[0x17]; } Item18;
@@ -142,3 +142,4 @@ u8 validateSaveSlot(s32 slot, u8 repair) {
     }
     return bad;
 }
+

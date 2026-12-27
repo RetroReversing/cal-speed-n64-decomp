@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 typedef struct {
     s32 w[10];
 } Rec40;
@@ -103,3 +103,4 @@ void dialogInit();
         applyValueByMode(0xBC, j * 10 + 0x3C, row[j].v[gMenuRowSel[j] + 1]);
     }
 }
+

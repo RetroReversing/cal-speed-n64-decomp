@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 f32 sqrtf(f32);
 f32 getBankEntryFloat(s32);
 void calcObjectWorldPos(f32 *, s32);

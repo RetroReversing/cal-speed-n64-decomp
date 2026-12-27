@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
+#line 1 "func.c"
 /* Rotates rows 0 and 1 of a row-major 3x3 matrix by an angle given as sinA and cosA, i.e. a rotation about the Z axis. */ void rotateMatrixZSinCos(f32 sinA, f32 cosA, f32 *matrix) {
     f32 temp;
 
@@ -13,3 +13,4 @@
     matrix[5] = matrix[5] * cosA + matrix[2] * sinA;
     matrix[2] = temp;
 }
+
