@@ -18,7 +18,7 @@ typedef struct {
     OSMesgQueue *evtQueue;
 } OSDevMgr;
 
-extern u16 viRetraceCountdown;
+extern u16 gViRetraceCountdown;
 extern u32 viRetraceTotal, viLastCount;
 extern u64 viCountTotal;
 void *__osViGetCurrent(void);
@@ -29,7 +29,7 @@ void osRecvMesg(OSMesgQueue *, void *, s32);
 void osSendMesg(OSMesgQueue *, OSMesg, s32);
 
 /* VI manager thread. Blocks on the event queue; each VI retrace (message 13)
-   swaps the VI context, counts down viRetraceCountdown and notifies the current
+   swaps the VI context, counts down gViRetraceCountdown and notifies the current
    context's queue when it reaches zero. Retrace and cycle counters are updated
    on each retrace. Timer messages (14) go to the OS timer code. */
 void viMgrMain(void *mgr_arg) {
@@ -41,9 +41,9 @@ void viMgrMain(void *mgr_arg) {
     OSDevMgr *q;
 
     mgr = mgr_arg;
-    viRetraceCountdown = ((__OSViContext *)__osViGetCurrent())->retraceCount;
-    if (!viRetraceCountdown) {
-        viRetraceCountdown = 1;
+    gViRetraceCountdown = ((__OSViContext *)__osViGetCurrent())->retraceCount;
+    if (!gViRetraceCountdown) {
+        gViRetraceCountdown = 1;
     }
     first = 0;
     q = mgr;
@@ -52,12 +52,12 @@ void viMgrMain(void *mgr_arg) {
         switch (*msg) {
         case 13:
             __osViSwapContext();
-            if (--viRetraceCountdown == 0) {
+            if (--gViRetraceCountdown == 0) {
                 ctx = __osViGetCurrent();
                 if (ctx->msgq) {
                     osSendMesg(ctx->msgq, ctx->msg, 0);
                 }
-                viRetraceCountdown = ctx->retraceCount;
+                gViRetraceCountdown = ctx->retraceCount;
             }
             viRetraceTotal++;
             if (first) {

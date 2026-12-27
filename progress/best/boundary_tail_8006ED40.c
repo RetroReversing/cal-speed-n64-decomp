@@ -1,3 +1,4 @@
+/* its saved C fitted to the target by autopilot */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -16,9 +17,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-/* Warning: missing "jr $ra" in last block of boundary_tail_8006ED40 (initial). */
-
 void boundary_tail_8006ED40(void) {
     s32 saved_reg_ra;
-    M2C_FIELD(saved_reg_ra, s64 *, -1) = (s64) saved_reg_ra;
+
 }

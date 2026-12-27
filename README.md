@@ -32,7 +32,7 @@ A native build of the game (Windows, Linux, macOS) needs these steps. The game's
 <!-- decompdecomp:port:end -->
 
 A matching decompilation of CAL SPEED for the Nintendo 64, started with [decompdecomp](https://github.com/RetroReversing/decompdecomp).
-1267 of 1466 functions are C that compiles to exactly the original code; the rest are still assembly.
+1292 of 1496 functions are C that compiles to exactly the original code; the rest are still assembly.
 `build.py` rebuilds the game from this tree and checks it against your original, byte for byte.
 
 Want to start your own decompilation? Follow [RetroReversing's AI-assisted N64 decompilation guide](https://www.retroreversing.com/ai-assisted-n64-decompilation).

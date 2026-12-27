@@ -33,10 +33,10 @@ s32 findAssetIndexByName(char *name, s32 a1, s8 bank, s32 a3);
 s32 dialogGetOrSetMode(s32);
 
 extern s32 gPlayerTintModes[];
-extern s32 gPlayer1Character[];
+extern s32 gPlayerCharacters[];
 extern s32 gPlayerSetupPending[];
 extern char D_800AAF08[];
-extern char gIdentityBasis[];
+extern char gIdentityMatrix3x3[];
 extern const Vec3 kPlayerStartPos[];
 extern s32 D_800D87BC;
 extern char D_800E4F18[];
@@ -44,7 +44,7 @@ extern char D_800E4F20[];
 extern ClampObj gPlayerWedgeObjs[];
 extern ClampObj gPlayerClampObjs[][4];
 extern s16 gAnimGroupCount;
-extern u8 gBankCount;
+extern u8 gAssetBankCount;
 extern s16 playerCount;
 extern Xform gTransformMatrix[];
 
@@ -87,8 +87,8 @@ extern Xform gTransformMatrix[];
             gPlayerWedgeObjs[i].pos.z = pos.z = kPlayerStartPos[i].z;
             side = (i == 0) ? -1 : 1;
             slot = allocPoolSlot();
-            copyMatrix3x3(gIdentityBasis, gPlayerWedgeObjs[i].basis);
-            id = spawnSlot(findAssetIndexByName("WEDGENICHIMEN", 0, gBankCount - 1, 1), slot, 1, -1, 0x40);
+            copyMatrix3x3(gIdentityMatrix3x3, gPlayerWedgeObjs[i].basis);
+            id = spawnSlot(findAssetIndexByName("WEDGENICHIMEN", 0, gAssetBankCount - 1, 1), slot, 1, -1, 0x40);
             gPlayerWedgeObjs[i].id = id;
             setObjectPosAndGetMatrix(id, &pos, gPlayerWedgeObjs[i].basis);
             for (j = 0; j < 4; j++) {
@@ -115,14 +115,14 @@ extern Xform gTransformMatrix[];
                 }
                 slot = allocPoolSlot();
                 if (gPlayerSetupPending[i] != 0) {
-                    copyMatrix3x3(gIdentityBasis, gPlayerClampObjs[i][j].basis);
+                    copyMatrix3x3(gIdentityMatrix3x3, gPlayerClampObjs[i][j].basis);
                     rotateMatrixY(j * 1.5707964f, gPlayerClampObjs[i][j].basis);
                 }
-                id = spawnSlot(findAssetIndexByName("CLAMPLNICHIMEN", 0, gBankCount - 1, 1), slot, 1, -1, 0x40);
+                id = spawnSlot(findAssetIndexByName("CLAMPLNICHIMEN", 0, gAssetBankCount - 1, 1), slot, 1, -1, 0x40);
                 gPlayerClampObjs[i][j].id = id;
                 setObjectPosAndGetMatrix(id, &gPlayerClampObjs[i][j].pos, gPlayerClampObjs[i][j].basis);
                 slot = allocPoolSlot();
-                id = spawnSlot(findAssetIndexByName("CLAMPRNICHIMEN", 0, gBankCount - 1, 1), slot, 1, -1, 0x40);
+                id = spawnSlot(findAssetIndexByName("CLAMPRNICHIMEN", 0, gAssetBankCount - 1, 1), slot, 1, -1, 0x40);
                 gPlayerClampObjs[i][j].id2 = id;
                 setObjectPosAndGetMatrix(id, &gPlayerClampObjs[i][j].pos, gPlayerClampObjs[i][j].basis);
                 if (gPlayerSetupPending[i] != 0) {
@@ -131,7 +131,7 @@ extern Xform gTransformMatrix[];
                 }
             }
             if (gPlayerSetupPending[i] != 0) {
-                gPlayer1Character[i] = 0;
+                gPlayerCharacters[i] = 0;
                 gPlayerSetupPending[i] = 0;
             }
             gPlayerTintModes[i] = 0;

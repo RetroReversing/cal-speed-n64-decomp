@@ -6,7 +6,7 @@ s32 __osSiRawStartDma();
 s32 pfsLock();
 s32 pfsUnlock();
 extern char gFrameSwapTicks[];
-extern char D_80020110[];
+extern char gRaceTimingBlock[];
 
 /* Starts a controller read: under the PFS lock, if no read is pending it packs the read request, starts the PIF write DMA and waits on mq for it; then it starts the read DMA, marks the read as pending and returns the DMA result. */ s32 osContStartReadData(s32 mq) {
     s32 result;

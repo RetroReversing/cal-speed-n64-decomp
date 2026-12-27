@@ -6,7 +6,7 @@ s32 __osSiRawStartDma();
 s32 pfsLock();
 s32 pfsUnlock();
 extern char gFrameSwapTicks[];
-extern char D_80020110[];
+extern char gRaceTimingBlock[];
 
 /* Starts a controller query. If a previous query is still pending, it drains the reply first, then starts a new query on the SI bus and clears the pending flag. */ s32 osContStartQuery(s32 mq) {
     s32 ret;
