@@ -1,14 +1,14 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { s32 value; s32 parts[4]; s8 pad[0xC4]; s32 slots[4]; } SlotRoot;
 typedef struct { s32 slot; s8 pad[0x1AE]; s8 b1B2; s8 pad2[0x115]; } RacerRec;
 typedef struct { s8 mode; s8 pad[0x8B3]; } ModeRec;
 extern SlotRoot gRacerSlotRoots[];
 extern RacerRec gRacerSlotRecs[];
-extern ModeRec gRacerModes[];
+extern ModeRec gRacerStatusRecords[];
 extern s8 D_8007D3BC[][21];
 extern s32 gSlotEntryValues[];
-extern u16 gSlotDefaultFrame;
+extern u16 gSlotDefaultAnimFrame;
 u16 getAnimFrameEntry();
 s32 setSlotTreeFlags();
 s32 clearSlotTreeFlags();
@@ -24,11 +24,11 @@ void updateRacerSlotTree(s16 racerIndex, u8 frameIdx, u8 showParts) {
     setSlotAnimFrame((s16) gRacerSlotRoots[racerIndex].value, getAnimFrameEntry(racerIndex, frameIdx));
     gRacerSlotRecs[racerIndex].slot = gRacerSlotRoots[racerIndex].value;
     for (i = 0; i < 4; i++) {
-        setSlotAnimFrame((s16) gRacerSlotRoots[racerIndex].parts[i], gSlotDefaultFrame);
+        setSlotAnimFrame((s16) gRacerSlotRoots[racerIndex].parts[i], gSlotDefaultAnimFrame);
     }
     row = (s8 *) D_8007D3BC;
     slot = (s16) gRacerSlotRoots[racerIndex].parts[0];
-    if (gRacerModes[racerIndex].mode == 2) {
+    if (gRacerStatusRecords[racerIndex].mode == 2) {
         row += (racerIndex + 1) * 21;
     }
     setSlotEntryValue(slot, gSlotEntryValues[row[frameIdx]], -1);

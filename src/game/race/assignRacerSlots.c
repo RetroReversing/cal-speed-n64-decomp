@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 f32 randomFloat(f32);
 typedef struct {
     u8 color;
@@ -11,12 +11,12 @@ typedef struct {
 extern u8 gColorIndex;
 extern s16 D_80134350;
 extern s16 playerCount;
-extern s32 gRandomRacerIds;
+extern s32 gRacerSelectMode;
 extern RacerSlot gRacerSlotEntries[];
 extern s8 gDebugCounter;
 extern volatile u16 gRacerSlotCount;
 
-/* Assigns each of the 8 racer slots its id, colour and kind: human players take the first ids, AI racers fill the rest, shuffled when gRandomRacerIds is set. */
+/* Assigns each of the 8 racer slots its id, colour and kind: human players take the first ids, AI racers fill the rest, shuffled when gRacerSelectMode is set. */
 void assignRacerSlots(void) {
     s32 i;
     s32 j;
@@ -32,7 +32,7 @@ void assignRacerSlots(void) {
     }
     gRacerSlotCount = playerCount + humanId;
     for (i = 0, slot = gRacerSlotEntries; i < 8; i++, slot++) {
-        if ((gRandomRacerIds == 1) && (i < (s16) gRacerSlotCount) && (gDebugCounter > 0)) {
+        if ((gRacerSelectMode == 1) && (i < (s16) gRacerSlotCount) && (gDebugCounter > 0)) {
             slot->flags = 0xB0;
             if (i < playerCount) {
                 slot->kind = 8;
@@ -44,7 +44,7 @@ void assignRacerSlots(void) {
             slot->kind = 8;
             slot->flags = 0xB0;
         } else if (i < (s16) gRacerSlotCount) {
-            if (gRandomRacerIds == 1) {
+            if (gRacerSelectMode == 1) {
                 for (;;) {
                     randomId = (u32) randomFloat((s16) gRacerSlotCount);
                     slot->id = randomId;
@@ -70,4 +70,3 @@ void assignRacerSlots(void) {
         slot->color = gColorIndex;
     }
 }
-

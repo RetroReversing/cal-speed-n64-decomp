@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* adapted from similar verified C in osSetThreadPri in V-RALLY-PAL (matched), with its names changed by decompdecomp */
 s32 __osEnqueueAndYield();
 s32 __osEnqueueThread();
@@ -48,4 +48,3 @@ typedef struct OSThreadRec {
     }
     __osRestoreInt(saved_mask);
 }
-

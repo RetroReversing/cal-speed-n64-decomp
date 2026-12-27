@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -23,4 +23,3 @@ M2C_UNK acquireSlot(M2C_UNK, M2C_UNK);            /* extern */
 /* Loads slot 0x1F through acquireSlot with no flags. */ void preloadSlot1F(void) {
     acquireSlot(0x1F, 0);
 }
-

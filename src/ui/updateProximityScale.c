@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 #endif
 void mulMat3Vec3();
 void mulMat3Vec3();
-extern char gRacerColorZones[];
+extern char gTrackZones[];
 
 /* For each active slot (4 of them, 0x174 bytes apart) that lies in front of the viewer within 200 units and 14 units to the side, lowers *scaleOut toward that slot's distance-based scale (0.8 near, falling to 1.0 at 200). */ void updateProximityScale(void *viewer, f32 *scaleOut) {
     f32 v[3];
@@ -31,7 +31,7 @@ extern char gRacerColorZones[];
     i = 0;
     off = 0;
     do {
-        slot = gRacerColorZones + i * 0x174;
+        slot = gTrackZones + i * 0x174;
         if (slot[0x92] & 1) {
             v[0] = *(f32 *)(slot + 0x28) - *(f32 *)((char *)viewer + 0x808);
             v[1] = *(f32 *)(slot + 0x2C) - *(f32 *)((char *)viewer + 0x80C);
@@ -54,4 +54,3 @@ extern char gRacerColorZones[];
         off += 0x174;
     } while (i < 4);
 }
-

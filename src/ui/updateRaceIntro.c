@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 s32 acquireSlot(s32, s32);
 void activateEnabledRows(void);
 void clearRaceStartFlags(void);
@@ -25,7 +25,7 @@ typedef struct { u8 pad0[0x18]; u8 unk18; } Actor6F808;
 extern u8 D_800E2BBA, D_801347F8, D_800F85A1, D_800F93D2, D_800F93D3, D_800F8DF8, D_8014A752, gSplitTimingOff;
 extern u8 D_800701A8, D_800701A9;
 extern s8 D_800F779C;
-extern s32 D_8016D928, gRandomRacerIds, D_80141584, D_80141E00;
+extern s32 D_8016D928, gRacerSelectMode, D_80141584, D_80141E00;
 extern Actor6F808 *D_800E2BAC, *D_800E2BA8;
 extern u8 D_800D2D98[], D_800D2D80[];
 
@@ -41,7 +41,7 @@ void updateRaceIntro(u8 active, u8 withSound, s16 slot) {
             gSplitTimingOff = 1;
             D_801347F8 = 0;
             if (D_8016D928 != 6) {
-                gRandomRacerIds = 0;
+                gRacerSelectMode = 0;
                 if (D_800F85A1 != 0) {
                     D_800F85A1 = 0;
                     if (++D_800F779C >= 0x10) {

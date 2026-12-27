@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 extern char gEntryPool[];
 extern char gChainEntryPool[];
 void *findFreePoolEntry(void);
@@ -87,4 +87,3 @@ dec:
     }
     return entry;
 }
-

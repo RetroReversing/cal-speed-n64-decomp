@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -24,14 +24,14 @@ M2C_UNK acquireSlot(M2C_UNK, M2C_UNK);            /* extern */
 s32 spawnActorBatch(M2C_UNK, M2C_UNK, M2C_UNK *, M2C_UNK); /* extern */
 extern M2C_UNK D_800AAAF8;
 extern s32 gHudTintObj;
-extern s32 gRandomRacerIds;
+extern s32 gRacerSelectMode;
 
-/* Resets the scene state, acquires the standard slots (4, 7, 10 and 25), selects the mode-specific slot from gRandomRacerIds, and spawns the scene's actor batch into gHudTintObj. */ void initSceneSlots(void) {
+/* Resets the scene state, acquires the standard slots (4, 7, 10 and 25), selects the mode-specific slot from gRacerSelectMode, and spawns the scene's actor batch into gHudTintObj. */ void initSceneSlots(void) {
     M2C_UNK var_a0;
 
     resetSceneState(1);
     acquireSlot(4, 0);
-    if (gRandomRacerIds == 1)
+    if (gRacerSelectMode == 1)
     {
       setupMenuView(1);
     }
@@ -44,4 +44,3 @@ extern s32 gRandomRacerIds;
     acquireSlot(0x19, 0);
     gHudTintObj = spawnActorBatch(0, 0, &D_800AAAF8, 9);
 }
-

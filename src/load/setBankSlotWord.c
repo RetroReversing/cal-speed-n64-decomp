@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b98ab7828f411fd1dc95.h"
-#line 1 "func.c"
+#include "common_local_source_206158431305.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -20,13 +20,12 @@ extern f32 m2c_fbits;
 
 void *findAssetInBanks(M2C_UNK *, M2C_UNK *, M2C_UNK, s8, s32); /* extern */
 extern M2C_UNK D_800DBD48;
-extern u8 gBankCount;
+extern u8 gAssetBankCount;
 
 /* Stores a 16-bit value in entry 0 or 1 of the table at +0x14 of the bank record for the current bank; entries of 2 or more are ignored. */ void setBankSlotWord(s32 entry, s32 value) {
     M2C_UNK slotIndex;
 
     if (entry < 2) {
-        *(s16 *)((entry * 2) + M2C_FIELD(findAssetInBanks(&D_800DBD48, &slotIndex, 0, (s8) (gBankCount - 1), 1), s32 *, 0x14)) = value;
+        *(s16 *)((entry * 2) + M2C_FIELD(findAssetInBanks(&D_800DBD48, &slotIndex, 0, (s8) (gAssetBankCount - 1), 1), s32 *, 0x14)) = value;
     }
 }
-

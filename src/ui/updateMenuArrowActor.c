@@ -1,12 +1,12 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 void refreshActorDisplay(void *);
 u8 setActorFlagAndRefresh(void *, s32);
 extern s32 rowHeight;
 extern s32 gMaxVisibleRows;
 extern u8 gMenuMovedUp;
 extern u8 gMenuMovedDown;
-extern s16 slotCount;
+extern s16 saveSlotListCount;
 extern s16 gSaveEntryCount;
 extern s16 gMenuItemCount;
 extern s16 firstVisibleRow;
@@ -78,8 +78,8 @@ s32 updateMenuArrowActor(ArrowActor *arrow) {
         hide = 0;
         if (playerCount == 1
             || (screenState != 0 && screenState != 5 && screenState != 2)
-            || (screenState == 0 && (visibleRowCount >= slotCount - 2 || (firstVisibleRow == 0 && kind == 3)
-                                     || (firstVisibleRow == slotCount - visibleRowCount && kind == 4)))
+            || (screenState == 0 && (visibleRowCount >= saveSlotListCount - 2 || (firstVisibleRow == 0 && kind == 3)
+                                     || (firstVisibleRow == saveSlotListCount - visibleRowCount && kind == 4)))
             || (screenState == 5 && gSaveEntryVisibleCount >= gSaveEntryCount)
             || (screenState == 2 && gMenuWindowSize >= gMenuItemCount)) {
             hide = 1;
@@ -87,8 +87,8 @@ s32 updateMenuArrowActor(ArrowActor *arrow) {
     } else {
         hide = 0;
         if ((screenState != 0 && screenState != 5 && screenState != 2)
-            || (screenState == 0 && (visibleRowCount >= slotCount - 2 || (firstVisibleRow == 0 && kind == 1)
-                                     || (firstVisibleRow == slotCount - visibleRowCount && kind == 2)))
+            || (screenState == 0 && (visibleRowCount >= saveSlotListCount - 2 || (firstVisibleRow == 0 && kind == 1)
+                                     || (firstVisibleRow == saveSlotListCount - visibleRowCount && kind == 2)))
             || (screenState == 5 && gSaveEntryVisibleCount >= gSaveEntryCount)
             || (screenState == 2 && gMenuWindowSize >= gMenuItemCount)) {
             hide = 1;

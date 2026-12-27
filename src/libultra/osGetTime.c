@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_800818B0 in monopoly (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osGetTime in O.D.T (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osGetTime in NHL 99 (local match library) (matched), with its names changed by decompdecomp */
@@ -632,4 +632,3 @@ extern OSDevMgr D_80079990;
     __osRestoreInt(oldIntMask);
     return viCount + elapsedCount;
 }
-

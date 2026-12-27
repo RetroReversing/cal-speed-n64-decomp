@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct {
     s16 id;
     u8 name[0x5D6];
@@ -38,4 +38,3 @@ extern s16 gPendingSaveSlots[];
         gSplitTimingOff = 2;
     }
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -22,7 +22,7 @@ void osCreateMesgQueue(void *, s32, s32); /* matched callee */
 s32 osRecvMesg(void *, void *, s32); /* matched callee */
 void osScAddClient(void *, void *, s32); /* matched callee */
 M2C_UNK pollRumblePaks(s32);                         /* extern */
-extern M2C_UNK gScheduler;
+extern M2C_UNK gSchedulerState;
 extern M2C_UNK gRacerReadyBlock;
 extern M2C_UNK gPakMsgQueue;
 extern M2C_UNK gPakMsgBuf;
@@ -34,7 +34,7 @@ extern s32 gPlayMode;
     s32 playFlag;
 
     osCreateMesgQueue(&gPakMsgQueue, (s32) &gPakMsgBuf, 1);
-    osScAddClient(&gScheduler, scClient, (s32) &gPakMsgQueue);
+    osScAddClient(&gSchedulerState, scClient, (s32) &gPakMsgQueue);
 loop_1:
     osRecvMesg(&gPakMsgQueue, msg, 1);
     playFlag = 0;
@@ -44,4 +44,3 @@ loop_1:
     pollRumblePaks(playFlag);
     goto loop_1;
 }
-

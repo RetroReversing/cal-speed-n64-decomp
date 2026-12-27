@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK rdpEnableModes(M2C_UNK, s32);                /* extern */
-extern u16 gRdpPrimDepth;
+extern u16 gRdpCachedPrimDepth;
 extern void *gfxDLPtr;
 
 /* Emits a G_SETPRIMDEPTH display list command when the depth changes, then enables the matching RDP mode. */ void rdpSetPrimDepth(u16 primDepth) {
@@ -23,13 +23,12 @@ extern void *gfxDLPtr;
     void *dl;
 
     depthWord = primDepth & 0xFFFF;
-    if (gRdpPrimDepth != depthWord) {
+    if (gRdpCachedPrimDepth != depthWord) {
         dl = gfxDLPtr;
-        gRdpPrimDepth = primDepth;
+        gRdpCachedPrimDepth = primDepth;
         gfxDLPtr = dl + 8;
         M2C_FIELD(dl, s32 *, 0) = 0xEE000000;
         M2C_FIELD(dl, s32 *, 4) = (s32) (depthWord << 0x10);
     }
     rdpEnableModes(0x10, depthWord);
 }
-

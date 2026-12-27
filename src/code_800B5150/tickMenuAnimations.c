@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct MenuSlot {
     u8 pad0[0xA];
     s16 objA;
@@ -76,4 +76,3 @@ extern MenuSlot sMenuSlots[];
     }
     return busy;
 }
-

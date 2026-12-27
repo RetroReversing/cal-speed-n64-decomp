@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 extern s8 *gSaveSlots;
 extern s16 gDisplayMode;
 typedef struct { s32 idx[8]; u32 key[8]; } SortBuf;
@@ -46,4 +46,3 @@ extern SortBuf standingsSortBuf;
         }
     }
 }
-

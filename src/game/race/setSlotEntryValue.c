@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -18,12 +18,12 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern char gSlotTable[];
+extern char gSceneNodePool[];
 
 /* Sets one entry of a slot to value. A negative index sets all four entries. */ void setSlotEntryValue(s16 slot, s32 value, s32 index) {
     void *entry;
 
-    entry = (slot * 0x38) + gSlotTable;
+    entry = (slot * 0x38) + gSceneNodePool;
     if (index < 0) {
         M2C_FIELD(entry, s32 *, 0x14) = value;
         M2C_FIELD(entry, s32 *, 0x18) = value;
@@ -33,4 +33,3 @@ extern char gSlotTable[];
     }
     M2C_FIELD(((index * 4) + entry), s32 *, 0x14) = value;
 }
-

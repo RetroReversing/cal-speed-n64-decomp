@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 void stopSoundsById(s32 soundId);
 void playMenuSound(s32 soundCmd);
 f32 soundIdOrDefault(u16 id, f32 fallback);

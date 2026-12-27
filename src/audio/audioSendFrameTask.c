@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -25,7 +25,7 @@ s32 osSendMesg();
 extern char gRspBootCodeEnd[];
 extern char func_80015400[];
 extern char D_8001B140[];
-extern char gScheduler[];
+extern char gSchedulerState[];
 extern s32 D_80058188;
 extern u32 D_801347FC;
 extern s32 D_8014FE1C;
@@ -112,7 +112,6 @@ typedef struct {
     t->yield_data_size = 0;
     t->dram_stack = 0;
     t->dram_stack_size = 0;
-    osSendMesg(getSchedulerMsgQueue(gScheduler), t, 1);
+    osSendMesg(getSchedulerMsgQueue(gSchedulerState), t, 1);
     return 1;
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 extern char gRacerRecords[];
 
 typedef struct {
@@ -70,4 +70,3 @@ void trackRacerEdge(Seg *edge, s16 racerIndex, s32 pointIndex, s32 edgeKind) {
         edge->dist = distSq;
     }
 }
-

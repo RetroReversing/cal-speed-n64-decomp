@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { u8 rom; u8 b1; s8 active; u8 b3; s32 addr; s32 size; } LoadSlot;
 s32 getPoolFreeBytes(void);
 void snapshotPoolAllocPtr(void);
@@ -19,7 +19,7 @@ extern s32 D_800E46C8;
 extern s32 D_800E46D0;
 extern s8 gColorIndex;
 extern u8 D_800F8DF8;
-extern volatile u8 gBankCount;
+extern volatile u8 gAssetBankCount;
 extern u8 gSceneHookActive;
 extern u8 gSplitTimingOff;
 extern s32 gPlayMode;
@@ -56,32 +56,32 @@ s32 reserveTrackLoadSlots(void) {
     if (getPoolFreeBytes() < poolNeed) {
         return 0;
     }
-    gBankCount;
+    gAssetBankCount;
     D_800E46B8 = findFreeLoadSlot();
     loadSlot = &gLoadSlots[D_800E46B8];
     loadSlot->rom = gColorIndex + 0x3E;
-    loadSlot->b1 = gBankCount++;
+    loadSlot->b1 = gAssetBankCount++;
     loadSlot->active = 0;
     loadSlot->size = ALIGN16(romBlockSizes[loadSlot->rom]);
     loadSlot->addr = allocPoolBlock(loadSlot->size, 0);
     D_800E46C0 = findFreeLoadSlot();
     loadSlot = &gLoadSlots[D_800E46C0];
     loadSlot->rom = gColorIndex + 0x4E;
-    loadSlot->b1 = gBankCount++;
+    loadSlot->b1 = gAssetBankCount++;
     loadSlot->active = 0;
     loadSlot->size = ALIGN16(romBlockSizes[loadSlot->rom]);
     loadSlot->addr = allocPoolBlock(loadSlot->size, 0);
     D_800E46C8 = findFreeLoadSlot();
     loadSlot = &gLoadSlots[D_800E46C8];
     loadSlot->rom = gColorIndex + 0x5E;
-    loadSlot->b1 = gBankCount++;
+    loadSlot->b1 = gAssetBankCount++;
     loadSlot->active = 0;
     loadSlot->size = ALIGN16(romBlockSizes[loadSlot->rom]);
     loadSlot->addr = allocPoolBlock(loadSlot->size, 0);
     D_800E46D0 = findFreeLoadSlot();
     loadSlot = &gLoadSlots[D_800E46D0];
     loadSlot->rom = gColorIndex + 0x6E;
-    loadSlot->b1 = gBankCount++;
+    loadSlot->b1 = gAssetBankCount++;
     loadSlot->active = 0;
     loadSlot->size = ALIGN16(romBlockSizes[loadSlot->rom]);
     loadSlot->addr = allocPoolBlock(loadSlot->size, 0);

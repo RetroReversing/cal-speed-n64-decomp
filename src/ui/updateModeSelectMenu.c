@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -34,7 +34,7 @@ extern u16 buttonsPressed;
 extern s32 menuSelection;
 extern s8 D_801410D8;
 extern s16 playerCount;
-extern s32 gRandomRacerIds;
+extern s32 gRacerSelectMode;
 extern s32 nextMenuState;
 extern s8 gMirrorMode;
 extern s8 gSplitTimingOff;
@@ -84,7 +84,7 @@ extern s8 gSplitTimingOff;
                     if (playerCount == 1) {
                         setMenuSlotEntry(2, 4, 0xC);
                     }
-                    gRandomRacerIds = 0;
+                    gRacerSelectMode = 0;
                     menuExitRequested = 1;
                     return;
                 case 1:
@@ -94,11 +94,11 @@ extern s8 gSplitTimingOff;
                     if (playerCount == 1) {
                         setMenuSlotEntry(2, 4, 0xC);
                     }
-                    gRandomRacerIds = 2;
+                    gRacerSelectMode = 2;
                     menuExitRequested = 1;
                     return;
                 case 2:
-                    gRandomRacerIds = 1;
+                    gRacerSelectMode = 1;
                     D_801410D8 = 0;
                     menuOpen = 0;
                     nextMenuState = 0xC;
@@ -131,4 +131,3 @@ extern s8 gSplitTimingOff;
         }
     }
 }
-

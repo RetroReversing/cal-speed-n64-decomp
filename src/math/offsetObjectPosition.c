@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_80039DB0 in MarioTennis (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80068320 in MISSION IMPOSSIBLE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800F6E38 in ITF 2000 (matched), with its names changed by decompdecomp */
@@ -26,4 +26,3 @@ extern f32 m2c_fbits;
     M2C_FIELD(obj, f32 *, 0x34) = (f32) (M2C_FIELD(obj, f32 *, 0x34) + dy);
     M2C_FIELD(obj, f32 *, 0x38) = (f32) (M2C_FIELD(obj, f32 *, 0x38) + dz);
 }
-

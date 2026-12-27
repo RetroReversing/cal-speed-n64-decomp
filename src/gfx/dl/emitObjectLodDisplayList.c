@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { u32 w0; u32 w1; } Gfx;
 typedef struct { u8 pad[0x10]; u8 first; u8 last; u8 pad2[2]; void *tlut; } Pal;
 typedef struct { f32 x; f32 y; f32 z; } Vec3;
@@ -34,7 +34,7 @@ f32 vec3LengthXYZ(f32 x, f32 y, f32 z);
 void emitPaletteLoad(Gfx **arg0, Pal *arg1);
 void loadTextureTiles(Gfx **arg0, void *arg1, void *arg2, s32 arg3, s32 arg4);
 extern u8 gfxGeometryModeSet;
-extern PoolTable gSlotItemTable[];
+extern PoolTable gAssetBankItems[];
 extern s32 gTlutMode;
 extern f32 D_80134360;
 extern PoolTable gBankTable[];
@@ -92,7 +92,7 @@ extern IndexedRow racerBodies[];
                     loadTextureTiles(&gfx, arg1->tex[level], tbl, arg1->m24, arg1->m28);
                 } else if (lod->e[level].flags & 0x8000) {
                     item = lod->e[level].item;
-                    loadTextureTiles(&gfx, (u8 *) gSlotItemTable[item >> 10].ptr + (item & 0x3FF) * 32, tbl, arg1->m24, arg1->m28);
+                    loadTextureTiles(&gfx, (u8 *) gAssetBankItems[item >> 10].ptr + (item & 0x3FF) * 32, tbl, arg1->m24, arg1->m28);
                 }
             }
             if ((lod->e[level].flags & 4) || (arg1->flags & 0x2000)) {
@@ -140,4 +140,3 @@ extern IndexedRow racerBodies[];
     *arg0 = gfx;
     return ret;
 }
-

@@ -1,8 +1,8 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 extern u16 gTrackHeader;
 extern s32 gTrackSlots;
-extern s16 gTrackFirstSegment;
+extern s16 gTrackStartIndex;
 typedef struct { s16 f0; u8 pad[78]; } Slot_8016A166;
 extern Slot_8016A166 gTrackStartTable[];
 
@@ -22,10 +22,9 @@ extern Slot_8016A166 gTrackStartTable[];
     if (index != gTrackHeader - 1) {
         *outIndex = index + 1;
     } else {
-        *outIndex = gTrackStartTable[gTrackFirstSegment].f0;
+        *outIndex = gTrackStartTable[gTrackStartIndex].f0;
     }
     if (outSlot != NULL) {
         *outSlot = -1;
     }
 }
-

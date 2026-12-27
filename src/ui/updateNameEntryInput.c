@@ -1,10 +1,10 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 void playMenuSound(s32);
 void markSaveRange(s32, s32);
 s32 func_80068730(s32);
 s32 playMenuButtonSound(u16);
-extern u8 *nameCharset;
+extern u8 *gNameCharset;
 extern s32 menuMode;
 typedef struct { u16 f0; u8 pad[46]; } Slot_800954D2;
 extern Slot_800954D2 buttonsPressed[];
@@ -132,7 +132,7 @@ void updateNameEntryInput(void) {
                 }
                 *(nameBuf + nameLength + 2) = 0x20;
             } else {
-                *(nameBuf + nameLength + 2) = nameCharset[nameCursor];
+                *(nameBuf + nameLength + 2) = gNameCharset[nameCursor];
             }
             nameLength += 1;
             *(nameBuf + nameLength + 2) = 0;

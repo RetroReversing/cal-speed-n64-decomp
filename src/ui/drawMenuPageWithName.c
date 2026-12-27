@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 s32 strcmp(u8 *s1, u8 *s2);
 void sprintfFormat(u8 *dest, u8 *fmt, ...);
 void drawMenuLists(s32 arg0, s32 *arg1, s32 *arg2, s32 *arg3, u8 arg4);
@@ -17,7 +17,7 @@ extern s16 D_800E218E;
 extern s16 gSaveEntryIndices[];
 typedef struct { s16 id; u8 name[0x5DA]; } SaveRec;
 typedef struct { u8 pad[0x5A0]; SaveRec recs[5]; u8 pad2[0x2300 - 0x5A0 - 5 * 0x5DC]; } SaveSlot;
-extern SaveSlot saveSlotBuffers[];
+extern SaveSlot gSaveSlotBuffers[];
 extern u8 D_800E2455;
 extern s32 nextMenuState;
 
@@ -28,7 +28,7 @@ extern s32 nextMenuState;
 
     for (i = 0; gMenuPageItems[gMenuPage][i] != NULL; i++) {
         if (strcmp(gMenuPageItems[gMenuPage][i], gMenuNamePlaceholder) == 0) {
-            sprintfFormat(nameBuf, saveSlotBuffers[menuCursorIndex].recs[gSaveEntryIndices[D_800E218E]].name);
+            sprintfFormat(nameBuf, gSaveSlotBuffers[menuCursorIndex].recs[gSaveEntryIndices[D_800E218E]].name);
             if (nextMenuState != 0xE) {
                 fitMenuText(nameBuf, nameBuf, (gMenuPageItems[gMenuPage][i + 1] != NULL) ? 0x82 : 0x7A);
             }
@@ -43,4 +43,3 @@ extern s32 nextMenuState;
     itemList[i] = NULL;
     drawMenuLists((D_800E2455 == 0 || gDeleteConfirmOpen != 0) ? 0x5F : 0x7A, (s32 *)itemList, 0, gMenuToggleValues[gMenuPage], deleteConfirmToggle);
 }
-

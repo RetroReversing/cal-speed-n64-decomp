@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct {
     u16 *data;
     s32 index;
@@ -20,7 +20,7 @@ typedef struct {
 void *findQuadNode(void *node, s16 x, s16 z, s16 *quadrantOut, s32 arg4);
 void applyWheelContactForce(Car *car, Arg *arg);
 void checkQuadTrackSegments(Car *car, void *node, s16 quadrant, Arg *arg);
-extern Arg gEmptyContactArg;
+extern Arg gEmptyContactArgTemplate;
 
 /* Finds the quad-tree node under each wheel and runs its track segments once per distinct node and quadrant,
  * then applies the wheel contact force if a segment supplied one. */
@@ -39,7 +39,7 @@ void updateWheelContacts(Car *car) {
     s32 *cell;
 
     nodeCount = 0;
-    contactArg = gEmptyContactArg;
+    contactArg = gEmptyContactArgTemplate;
     for (i = 0; i < 4; i++) {
         wheelPos[i] = &car->p284[i];
         wheelCell[i][0] = (wheelPos[i]->x < 0.0f) ? (s32) (wheelPos[i]->x - 0.99f) : (s32) wheelPos[i]->x;
@@ -70,4 +70,3 @@ void updateWheelContacts(Car *car) {
         applyWheelContactForce(car, &contactArg);
     }
 }
-

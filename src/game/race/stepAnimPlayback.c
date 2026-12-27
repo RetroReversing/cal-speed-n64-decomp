@@ -1,13 +1,13 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 s32 expireTimedPlayback(s32, void *, f32);
 void copyMatrix3x3();
 void setSlotAnimFrame();
 s32 getSlotFlags();
 void setSlotFlags();
 s32 releaseSoundRecord();
-extern char gIdentityBasis[];
-extern char gAnimFrameTable[];
+extern char gIdentityMatrix3x3[];
+extern char gAnimAssetIds[];
 
 /* Advances an animation playback by one frame step: when enabled, moves the frame index (wrapping at the clip length), flips the ping-pong bit and loads the new frame's data. Returns the playback result from expireTimedPlayback. */
 s32 stepAnimPlayback(void *player, s32 enable, f32 rate, s32 applyChange) {
@@ -35,10 +35,10 @@ s32 stepAnimPlayback(void *player, s32 enable, f32 rate, s32 applyChange) {
     *(s16 *)((s8 *)anim + 0x50) = (s16) ((u16) *(s16 *)((s8 *)anim + 0x50) ^ 1);
     nextFrame = *(u16 *)((s8 *)anim + 0x62) + *(s32 *)((s8 *)player + 4);
     if (nextFrame != *(s16 *)((s8 *)anim + 0x52)) {
-        setSlotAnimFrame(*(s16 *)((s8 *)anim + 6), (u16) *((u16 *)gAnimFrameTable + nextFrame));
+        setSlotAnimFrame(*(s16 *)((s8 *)anim + 6), (u16) *((u16 *)gAnimAssetIds + nextFrame));
         if (applyChange & 0xFF) {
             setSlotFlags(*(s32 *)((s8 *)anim + 4), getSlotFlags(*(s16 *)((s8 *)anim + 6)) & 0xFFFF7FFF);
-            copyMatrix3x3(gIdentityBasis, (s8 *)anim + 8);
+            copyMatrix3x3(gIdentityMatrix3x3, (s8 *)anim + 8);
         }
         *(s16 *)((s8 *)anim + 0x52) = nextFrame;
     }

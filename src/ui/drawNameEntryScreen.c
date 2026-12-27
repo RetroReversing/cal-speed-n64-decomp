@@ -1,9 +1,9 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 s16 getCenteredTextX(s32, s32);
 void applyValueByMode(s16, s16, s32);
 void loadColorRow(s32);
-extern u8 *nameCharset;
+extern u8 *gNameCharset;
 extern u8 gNameSpaceLabel[];
 extern u8 gNameDeleteLabel[];
 extern u8 gNameEndLabel[];
@@ -35,7 +35,7 @@ void drawNameEntryScreen(void) {
     loadColorRow(3);
     applyValueByMode(getCenteredTextX(nameBuf + 2, 0xA5), 0x7A, nameBuf + 2);
     do {
-        charBuf[0] = *(nameCharset + charIdx);
+        charBuf[0] = *(gNameCharset + charIdx);
         loadColorRow(((nameCursor == charIdx) ? 0x13 : 0) | 1);
         applyValueByMode(getCenteredTextX((s32)charBuf, (s16)(colX + 6)), (s16)rowY, (s32)charBuf);
         colX += 0xC;

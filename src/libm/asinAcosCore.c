@@ -1,8 +1,8 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 f32 sqrtf(f32);
 extern f32 gArcOffsetsPos[];
-extern f32 gArcOffsetsNeg[];
+extern f32 gAsinAcosNegOffsets[];
 
 /* Shared core of asinF and acosF: a rational-polynomial arcsine of |x| (half-angle form above 0.5), then
  * the offset tables are applied by sign of x. wantAcos selects acos (non-zero) or asin (zero). */
@@ -31,7 +31,7 @@ f32 asinAcosCore(f32 x, s32 wantAcos) {
     }
     if (wantAcos != 0) {
         if (x < 0.0) {
-            value = (gArcOffsetsNeg[half] + value) + gArcOffsetsNeg[half];
+            value = (gAsinAcosNegOffsets[half] + value) + gAsinAcosNegOffsets[half];
         } else {
             value = (gArcOffsetsPos[half] - value) + gArcOffsetsPos[half];
         }
@@ -43,4 +43,3 @@ f32 asinAcosCore(f32 x, s32 wantAcos) {
     }
     return value;
 }
-

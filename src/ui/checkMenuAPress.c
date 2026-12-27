@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to pollMenuConfirmButton (matched), with its names changed by decompdecomp */
 extern u16 playMenuButtonSound(u16);
 typedef struct { u16 f0; u8 pad[46]; } Slot_800954D2;
@@ -17,4 +17,3 @@ extern u16 gPadButtons;
         gMenuButtonPressed = 1;
     }
 }
-

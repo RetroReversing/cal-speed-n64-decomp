@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -19,11 +19,10 @@ extern f32 m2c_fbits;
 #endif
 
 void refreshActorDisplay(void *); /* matched callee */
-extern s16 currentDisplayGroup;
+extern s16 gOptionsPageGroup;
 
-/* Sets the actor's display byte at +0x18 to 0xFF when its group nibble (+0x2C >> 4) matches currentDisplayGroup, else 0x80, then refreshes its display entry. */ s32 updateActorDisplayState(void *actor) {
-    M2C_FIELD(actor, s8 *, 0x18) = (s8) (-(currentDisplayGroup == (((u32) M2C_FIELD(actor, u32 *, 0x2C) >> 4) & 0xF)) | 0x80);
+/* Sets the actor's display byte at +0x18 to 0xFF when its group nibble (+0x2C >> 4) matches gOptionsPageGroup, else 0x80, then refreshes its display entry. */ s32 updateActorDisplayState(void *actor) {
+    M2C_FIELD(actor, s8 *, 0x18) = (s8) (-(gOptionsPageGroup == (((u32) M2C_FIELD(actor, u32 *, 0x2C) >> 4) & 0xF)) | 0x80);
     refreshActorDisplay(actor);
     return 1;
 }
-

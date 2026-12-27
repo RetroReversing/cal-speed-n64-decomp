@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 extern f64 D_800D2AC0;
 /* Inverts the 3x3 row-major float matrix src into dst. Writes the adjugate, then scales it by
  * 1/determinant. Returns 0 when the matrix is singular (dst then holds the unscaled adjugate). */
@@ -37,4 +37,3 @@ s32 invertMatrix3x3(void *src, void *dst) {
     }
     return ok;
 }
-

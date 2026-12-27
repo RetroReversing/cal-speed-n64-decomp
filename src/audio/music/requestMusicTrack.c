@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 s32 getSeqpState(void *);
 void alSeqpPlay(s32);
 void stopMusicWhenIdle(void);
@@ -65,4 +65,3 @@ extern Rec_D_80022B20 gMainThread;
     }
     return 0;
 }
-

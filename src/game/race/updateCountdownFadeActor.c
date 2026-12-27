@@ -1,11 +1,11 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 void refreshActorDisplay(void *);
 u8 setActorFlagAndRefresh(void *, s32);
 extern f32 gGameTime;
 extern f32 D_800F85A4;
 extern s16 playerCount;
-extern s32 gRandomRacerIds;
+extern s32 gRacerSelectMode;
 
 typedef struct {
     char pad0[0x4];
@@ -35,7 +35,7 @@ typedef struct {
     timeUp = timeLeft < 0.0f;
     blinkOff = blinkFrac < 0.5f;
     hideFlag = timeUp | blinkOff;
-    if ((u32) (gRandomRacerIds - 2) < 2U) {
+    if ((u32) (gRacerSelectMode - 2) < 2U) {
         actor->m28 = 0;
         setActorFlagAndRefresh(actor, 1);
         return 1;
@@ -63,4 +63,3 @@ typedef struct {
     }
     return 1;
 }
-

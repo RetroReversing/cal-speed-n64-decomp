@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 s32 allocPoolBlock();
 s32 acquireSlot();
 s32 findAssetIndexByName();
@@ -7,7 +7,7 @@ extern char D_800D4CD8[];
 extern char D_800D4CE4[];
 extern char D_800D4CF4[];
 extern char D_800D4D00[];
-extern u8 gBankCount;
+extern u8 gAssetBankCount;
 extern char gColorZoneSkins[];
 extern char D_8014B6F8[];
 extern char D_8014B6F9[];
@@ -28,10 +28,10 @@ void loadVehicleFrames(void) {
     acquireSlot(0x3A, 0);
     acquireSlot(0x3B, 0);
     acquireSlot(0x3C, 0);
-    droneFrameId = findAssetIndexByName(D_800D4CD8, 0, (s8) (gBankCount - 1), 1);
-    oilTruckFrameId = findAssetIndexByName(D_800D4CE4, 0, (s8) (gBankCount - 1), 1);
-    windowFrameId = findAssetIndexByName(D_800D4CF4, 0, (s8) (gBankCount - 1), 1);
-    truckFrameId = findAssetIndexByName(D_800D4D00, 0, (s8) (gBankCount - 1), 1);
+    droneFrameId = findAssetIndexByName(D_800D4CD8, 0, (s8) (gAssetBankCount - 1), 1);
+    oilTruckFrameId = findAssetIndexByName(D_800D4CE4, 0, (s8) (gAssetBankCount - 1), 1);
+    windowFrameId = findAssetIndexByName(D_800D4CF4, 0, (s8) (gAssetBankCount - 1), 1);
+    truckFrameId = findAssetIndexByName(D_800D4D00, 0, (s8) (gAssetBankCount - 1), 1);
     slot = 0;
     row = 0;
     do {

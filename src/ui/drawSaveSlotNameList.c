@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct {
     s16 id;
     char name[0x5DA];
@@ -20,7 +20,7 @@ s16 getActiveEntryAdvance(void);
 void loadColorRow(s32);
 void applyValueByMode(s16 value, s16 param, s32 index);
 
-extern u8 saveSlotBuffers[];
+extern u8 gSaveSlotBuffers[];
 extern s32 gMenuPage;
 extern MenuTitles D_800B2D28[];
 extern char *D_800B2D40[];
@@ -64,7 +64,7 @@ extern s16 gSaveEntryVisibleCount;
             if (visibleIdx >= gSaveEntryCount) {
                 visibleIdx -= gSaveEntryCount;
             }
-            slotPtr = &((SaveSlot *) (saveSlotBuffers + 0x5A0))[menuCursorIndex];
+            slotPtr = &((SaveSlot *) (gSaveSlotBuffers + 0x5A0))[menuCursorIndex];
             record = &slotPtr->records[gSaveEntryIndices[visibleIdx]];
             loadColorRow(D_800E218E == visibleIdx ? 0x13 : 1);
             applyValueByMode(getCenteredTextX((s32) record->name, labelX), rowY, (s32) record->name);
@@ -81,4 +81,3 @@ extern s16 gSaveEntryVisibleCount;
         }
     }
 }
-

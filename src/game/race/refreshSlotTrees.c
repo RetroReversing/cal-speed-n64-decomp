@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 void setSlotTreeFlags(s32, s32, s32);
 void clearSlotTreeFlags(s32, s32, s32);
 extern s32 sMenuSlotCount;
@@ -35,4 +35,3 @@ if (i >= 0) goto __repair_rows;
         }
     }
 }
-

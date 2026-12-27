@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 extern char D_80130350[];
 extern s32 D_80142088;
 extern s32 D_80142714;
@@ -13,7 +13,7 @@ struct Ent {
     s16 f;
     s32 h[9];
 };
-extern struct Ent gSlotTable[];
+extern struct Ent gSceneNodePool[];
 
 #define Q(x) ((s16) (s32) ((x) * 16.0f))
 
@@ -24,7 +24,7 @@ extern struct Ent gSlotTable[];
 
     vtxOff = D_80142088;
     vtx = (s16 *) (D_80130350 + vtxOff * 16);
-    gSlotTable[slot].a |= 0x380000 | (vtxOff << 22);
+    gSceneNodePool[slot].a |= 0x380000 | (vtxOff << 22);
     nextOff = vtxOff + 8;
     D_80142088 = nextOff;
     if (D_80142714 < nextOff) {
@@ -62,4 +62,3 @@ extern struct Ent gSlotTable[];
     vtx[1] = Q(hi[1]);
     vtx[2] = Q(hi[2]);
 }
-

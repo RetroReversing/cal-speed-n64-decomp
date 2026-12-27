@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 void osScAddClient();
 void osCreateMesgQueue();
 s32 osRecvMesg();
@@ -13,16 +13,16 @@ s32 osInvalICache();
 extern char D_1CD60[];
 extern s32 osTvType;
 extern char D_8001E600[];
-extern char gScheduler[];
+extern char gSchedulerState[];
 extern char D_8001FF68[];
 extern f32 gConeAngleDeg;
-extern char D_80020078[];
-extern char D_800200B8[];
-extern char D_800200E0[];
-extern char D_800200F8[];
+extern char gMainMsgQueue[];
+extern char gFrameRequestMsgBuf[];
+extern char gFrameRequestQueue[];
+extern char gDmaDoneQueue[];
 extern char D_800211D8[];
-extern char D_80022B08[];
-extern char saveSlotBuffers[];
+extern char gAuxMsgQueue[];
+extern char gSaveSlotBuffers[];
 extern char D_800D23F0[];
 extern char gPakMutexQueue[];
 extern char D_8016E1C0[];
@@ -39,22 +39,21 @@ extern char D_800DD620[];
 
     setFpuControl(0x01000E00);
     gConeAngleDeg = 90.0f;
-    osCreateMesgQueue(D_800200F8, D_800211D8, 8);
-    osCreateMesgQueue(D_80022B08, D_8001E600, 8);
-    osCreateMesgQueue(D_80020078, D_8001FF68, 0x3C);
-    osCreateMesgQueue(D_800200E0, D_800200B8, 8);
+    osCreateMesgQueue(gDmaDoneQueue, D_800211D8, 8);
+    osCreateMesgQueue(gAuxMsgQueue, D_8001E600, 8);
+    osCreateMesgQueue(gMainMsgQueue, D_8001FF68, 0x3C);
+    osCreateMesgQueue(gFrameRequestQueue, gFrameRequestMsgBuf, 8);
     if (osTvType == 1) {
         schedTvMode = 2;
     } else {
         schedTvMode = (-(osTvType != 0) & 0x1E) | 0x10;
     }
-    scInit(gScheduler, saveSlotBuffers, 0xE, schedTvMode, 1);
-    osScAddClient(gScheduler, &schedClient, D_80020078);
+    scInit(gSchedulerState, gSaveSlotBuffers, 0xE, schedTvMode, 1);
+    osScAddClient(gSchedulerState, &schedClient, gMainMsgQueue);
     osInvalICache(initDisplayConfig, data_800D23F0 - initDisplayConfig);
     osInvalDCache(D_800D23F0, D_800DD620 - D_800D23F0);
-    osPiStartDma(dmaBuf, 0, 0, D_1CD60, D_80053710, D_A6C70 - D_1CD60, D_800200F8);
+    osPiStartDma(dmaBuf, 0, 0, D_1CD60, D_80053710, D_A6C70 - D_1CD60, gDmaDoneQueue);
     bzero(gPakMutexQueue, D_8016E1C0 - gPakMutexQueue);
-    osRecvMesg(D_800200F8, 0, 1);
+    osRecvMesg(gDmaDoneQueue, 0, 1);
     mainThreadLoop(arg0);
 }
-

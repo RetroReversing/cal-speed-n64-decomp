@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 void playMenuSound(s32);
 void queueMessage40(void);
 void probeControllerPaks(void);
@@ -12,7 +12,7 @@ s32 updateChoiceBoxes(s32);
 s32 updateRacerVisuals(s8);
 void updateWobbleTables(f32);
 extern f32 gFrameDeltaSec;
-extern u8 gPlayerInputs[][0x30];
+extern u8 gLeadRows[][0x30];
 extern f32 gGameTime;
 extern s8 D_800F85A1;
 typedef struct { s16 id; char pad[0x8B2]; } SlotRec;
@@ -34,7 +34,7 @@ extern s32 gPlayMode;
     }
     updateWobbleTables(gFrameDeltaSec);
     for (playerIdx = 0; playerIdx < playerCount; playerIdx++) {
-        if (D_80151C02[gPlayerInputs[playerIdx][0]][0] != 1) {
+        if (D_80151C02[gLeadRows[playerIdx][0]][0] != 1) {
             if (gPlayMode != 0) {
                 queueMessage40();
                 resetSlotState();
@@ -58,4 +58,3 @@ extern s32 gPlayMode;
     }
     D_800F85A1 = 1;
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -22,7 +22,7 @@ void playMenuSound(s32);
 void markSaveRange(s32, s32);
 M2C_UNK initSaveSlotList();
 M2C_UNK func_80068730(M2C_UNK);
-extern M2C_UNK saveSlotBuffers;
+extern M2C_UNK gSaveSlotBuffers;
 extern s32 menuMode;
 typedef struct { u16 f0; u8 pad[46]; } Slot_800954D2;
 extern Slot_800954D2 buttonsPressed[];
@@ -59,7 +59,7 @@ extern u16 gPadButtons;
     if (padButtonsNow & 0x8000) {
         playMenuSound(0x58);
         if (deleteConfirmToggle != 0) {
-            __base_D_80023600 = &saveSlotBuffers;
+            __base_D_80023600 = &gSaveSlotBuffers;
             slotRecord = (menuCursorIndex * 0x2300) + ((char *)__base_D_80023600 + 0x5A0) + (*(s16 *) ((u8 *) gSaveEntryIndices + (D_800E218E * 2)) * 0x5DC);
             M2C_FIELD(slotRecord, u8 *, 1) = (u8) (M2C_FIELD(slotRecord, u8 *, 1) & 0xFE);
             markSaveRange((s32) (slotRecord + 1), 1);
@@ -90,4 +90,3 @@ block_19:
         func_80068730(nextMenuState);
     }
 }
-

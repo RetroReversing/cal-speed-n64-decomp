@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { s32 v; } __attribute__((packed)) U4;
 typedef struct { f32 x; f32 y; } Vec2f;
 s32 findAssetByName();
@@ -8,7 +8,7 @@ extern Vec2f D_800B4F0C[];
 extern s32 D_800B501C[][3];
 extern char D_800DBD48[];
 extern char D_800DBD50[];
-extern u8 gBankCount;
+extern u8 gAssetBankCount;
 extern s32 gVertexBlockPtrs[];
 typedef struct { f32 x, y, z; s16 s, t; s32 pad; } VtxRec;
 typedef struct { u8 hdr[8]; VtxRec v[3]; } Blk;
@@ -22,7 +22,7 @@ typedef struct { u8 hdr[8]; VtxRec v[3]; } Blk;
 
     *(U4 *) &tmp = *(U4 *) D_800DBD50;
     loadFlags = tmp;
-    findAssetByName(D_800DBD48, &assetId, 0, (s8) (gBankCount - 1), 1);
+    findAssetByName(D_800DBD48, &assetId, 0, (s8) (gAssetBankCount - 1), 1);
     for (blockIdx = 0; blockIdx < 25; blockIdx++) {
         gVertexBlockPtrs[blockIdx] = allocSlotObj(3, 0, assetId, &loadFlags, 0x203);
         for (vtxIdx = 0; vtxIdx < 3; vtxIdx++) {
@@ -31,4 +31,3 @@ typedef struct { u8 hdr[8]; VtxRec v[3]; } Blk;
         }
     }
 }
-

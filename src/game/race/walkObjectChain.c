@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 void vec2Length(f32, f32);
 extern void *gObjectPool;
 
@@ -20,4 +20,3 @@ loop:
         goto loop;
     }
 }
-

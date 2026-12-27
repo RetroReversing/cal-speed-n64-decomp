@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -21,15 +21,14 @@ extern f32 m2c_fbits;
 void refreshActorDisplay(void *); /* matched callee */
 M2C_UNK resetActorAsset(void *);                      /* extern */
 s32 findAssetByName(s32, void *, M2C_UNK, s8, s32);   /* extern */
-extern u8 gBankCount;
+extern u8 gAssetBankCount;
 
 /* Stores the asset name on an actor; when load is set it looks up the matching asset, otherwise it clears the asset, then refreshes the actor's display. */ void setActorAsset(void *actor, s32 name, s32 load) {
     M2C_FIELD(actor, s32 *, 0) = name;
     if (load != 0) {
-        M2C_FIELD(actor, s32 *, 8) = findAssetByName(M2C_FIELD(actor, s32 *, 0), actor + 0xC, 0, (s8) (gBankCount - 1), 1);
+        M2C_FIELD(actor, s32 *, 8) = findAssetByName(M2C_FIELD(actor, s32 *, 0), actor + 0xC, 0, (s8) (gAssetBankCount - 1), 1);
     } else {
         resetActorAsset(actor);
     }
     refreshActorDisplay(actor);
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 void refreshActorDisplay(void *);
 u8 setActorFlagAndRefresh(void *, s32);
 void setActorFrameRect(void *, s32, s32, s32);
@@ -9,7 +9,7 @@ typedef struct {
 typedef struct { u8 pad0; s8 unk1; s8 unk2; u8 pad3[0x2C5]; } Player6FE6C;
 extern u8 D_80070140[];
 extern s16 D_800EC51A;
-extern s32 gRandomRacerIds, D_800B20C0;
+extern s32 gRacerSelectMode, D_800B20C0;
 extern Player6FE6C carSlots[];
 extern s8 D_80020ACA;
 
@@ -21,7 +21,7 @@ extern s8 D_80020ACA;
     slotIndex = (actor->unk2C >> 8) & 0xF;
     slotKind = actor->unk2C & 0xF;
     D_80070140[slotIndex] = 0;
-    if (slotIndex >= D_800EC51A || (u32) (gRandomRacerIds - 2) < 2) {
+    if (slotIndex >= D_800EC51A || (u32) (gRacerSelectMode - 2) < 2) {
     reset:
         setActorFlagAndRefresh(actor, 1);
         actor->unk28 = 0;
@@ -60,4 +60,3 @@ extern s8 D_80020ACA;
     refreshActorDisplay(actor);
     return 1;
 }
-

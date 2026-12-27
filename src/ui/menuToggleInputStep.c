@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 void menuHandleToggleButtons();
 extern u16 gPadButtons;
 
@@ -7,4 +7,3 @@ extern u16 gPadButtons;
     (void)*(volatile unsigned short *)&gPadButtons;
     menuHandleToggleButtons();
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 s32 menuHandleToggleInput(void *, s32, s32, s32);
 extern s32 deleteConfirmToggle;
 extern s32 gPadButtons;
@@ -8,4 +8,3 @@ extern s32 gPadButtons;
     *(volatile u16 *)&gPadButtons;
     menuHandleToggleInput(&deleteConfirmToggle, 0x13, 0x13, 0x13);
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -20,7 +20,7 @@ void *getObjectByIndex();
 s32 setPoolEntryValue();
 extern char gRacerFrontScales[];
 extern char gRacerRearScales[];
-extern char fixedAssetIndices[];
+extern char fixedAssetBankIndices[];
 extern u16 gNameIdTable;
 extern u16 D_800F8628;
 extern char gRacerStates[];
@@ -70,7 +70,7 @@ extern s32 gMainLoopFrames;
         M2C_FIELD(partObject, f32 *, 0x28) = (f32) ((M2C_FIELD(partRecord, f32 *, 0xC4) + partOffset) - (partScale * 0.835f));
         M2C_FIELD(partObject, f32 *, 0x2C) = (f32) ((M2C_FIELD(partRecord, f32 *, 0xC8) - partOffset) + 0.9f);
         clearSlotTreeFlags(M2C_FIELD(racer, s32 *, 8), 0, 3);
-        assetIndex = ((gMainLoopFrames & 3) * 2) + fixedAssetIndices;
+        assetIndex = ((gMainLoopFrames & 3) * 2) + fixedAssetBankIndices;
         setPoolEntryValue(gNameIdTable, -1, *assetIndex);
         setPoolEntryValue(D_800F8628, -1, *assetIndex);
         return;
@@ -78,4 +78,3 @@ extern s32 gMainLoopFrames;
     setSlotTreeFlags(M2C_FIELD(racer, s32 *, 8), 0, 3);
     M2C_FIELD(racer, s32 *, 4) = -1;
 }
-

@@ -1,7 +1,7 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
-extern u8 saveSlotBuffers;
-extern u8 gSaveBlockBitmap[];
+#include "common.h"
+
+extern u8 gSaveSlotBuffers;
+extern u8 gSaveDirtyBlockBitmap[];
 
 /* Scans the dirty-block bitmap for one save slot's blocks: outPtr gets the first dirty block, outOffset its offset within the slot, and outSize the dirty size in bytes; returns nonzero if any block is dirty. */ s32 findDirtySaveBlock(s32 slot, void **outPtr, s32 *outSize, s32 *outOffset) {
     u8 done;
@@ -13,14 +13,14 @@ extern u8 gSaveBlockBitmap[];
     done = 0;
     *outSize = 0;
     for (byteIdx = 0; byteIdx < 0x8C; byteIdx++) {
-        if (gSaveBlockBitmap[byteIdx] == 0) {
+        if (gSaveDirtyBlockBitmap[byteIdx] == 0) {
             continue;
         }
-        slotBase = &saveSlotBuffers + 0x10;
+        slotBase = &gSaveSlotBuffers + 0x10;
         for (bit = 0; bit < 8; bit++) {
             blockIdx = (byteIdx * 8) + bit;
             if (blockIdx >= (u32)(slot * 0x118) && blockIdx < (u32)((slot + 1) * 0x118)) {
-                if (((s32)gSaveBlockBitmap[byteIdx] >> bit) & 1) {
+                if (((s32)gSaveDirtyBlockBitmap[byteIdx] >> bit) & 1) {
                     if (*outSize == 0) {
                         *outPtr = (void *)((byteIdx << 8) + (s32)(slotBase + (bit * 0x20)));
                         *outSize = 1;

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 s32 emptySceneHook();
 s32 setActorFlagAndRefresh();
 extern u8 gDebugEnabled;
@@ -18,4 +18,3 @@ s32 updateActorDebugFlag(void *actor) {
     }
     return 1;
 }
-

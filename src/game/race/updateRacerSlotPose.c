@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -39,7 +39,7 @@ extern char gRacerStates[];
 typedef struct { u16 a[0x45A]; } RacerWord;
 extern RacerWord D_8012BE50[];
 extern char gRacerRecords[];
-extern char gSlotTable[];
+extern char gSceneNodePool[];
 
 typedef struct { f32 x, y, z; } Vec3f;
 typedef struct { u8 pad0[0xC0]; Vec3f pts[4]; u8 padF0[0xF8 - 0xF0]; s16 f8; u8 padFA[0x2B9 - 0xFA]; s8 b2B9; s8 b2BA; s8 b2BB; u8 pad2BC[0x2C8 - 0x2BC]; } RacerRec;
@@ -152,6 +152,6 @@ void updateRacerSlotPose(void *slot, s16 mode) {
         }
         setObjectPosAndGetMatrix(M2C_FIELD(slot, s16 *, 0xA), pos, mtx);
         tableOff = M2C_FIELD(slot, s32 *, 8) * 0x38;
-        *(s32 *)(gSlotTable + tableOff) = *(s32 *)(gSlotTable + tableOff) & ~0xC00;
+        *(s32 *)(gSceneNodePool + tableOff) = *(s32 *)(gSceneNodePool + tableOff) & ~0xC00;
     }
 }

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 s32 getNextTrackSegment();
 f32 getTrackDistance();
 extern f32 gTrackLengthBeforeMarker;
@@ -41,4 +41,3 @@ extern Slot gTrackStartTable[];
         } while (i < limit[3]);
     }
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -23,7 +23,7 @@ s32 rdpEnableModes();
 extern s32 gTextureLutMode;
 extern s32 gfxBufferIndex;
 extern s32 gfxViewportMinY;
-extern s16 gRdpPrimDepth;
+extern s16 gRdpCachedPrimDepth;
 extern s32 gLastTextureRectKey;
 extern s32 D_800F94A4;
 extern s32 gfxViewportMaxX;
@@ -49,7 +49,7 @@ typedef struct { s32 f0; s32 f4; s32 f8; s32 fC; s32 f10; s32 f14; } GfxDLWords;
         gfxModeFlags = 0;
         gfxViewportMinX = 0;
         gfxViewportMinY = 0;
-        gRdpPrimDepth = 0;
+        gRdpCachedPrimDepth = 0;
         M2C_FIELD(&func_8005D000, u8 *, 3) = 0xFF;
         gLastTextureAddr = 0;
         nextIndex = gfxBufferIndex + 1;
@@ -75,4 +75,3 @@ typedef struct { s32 f0; s32 f4; s32 f8; s32 fC; s32 f10; s32 f14; } GfxDLWords;
         rdpEnableModes(1);
     }
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 
 f32 sqrtf(f32);
 void multiplyVec3ByMat3(void *, void *, void *);
-extern M2C_UNK racerAiRecords;
+extern M2C_UNK gRacerAiRecords;
 
 /* Corrects the car's pitch when its front and rear wheels are unevenly compressed, then lifts the body along its up axis by the mean compression. */
 void correctCarGroundContact(void *car) {
@@ -40,7 +40,7 @@ void correctCarGroundContact(void *car) {
         }
     }
 
-    if (*(M2C_UNK32 *)((s8 *)&racerAiRecords + M2C_FIELD(car, s16 *, 0x838) * 0x2C8) != 0) {
+    if (*(M2C_UNK32 *)((s8 *)&gRacerAiRecords + M2C_FIELD(car, s16 *, 0x838) * 0x2C8) != 0) {
         frontSum = frontSum * 0.5f;
         rearSum = rearSum * 0.5f;
         imbalance = 0.0f;

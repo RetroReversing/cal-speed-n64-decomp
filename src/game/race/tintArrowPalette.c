@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -21,7 +21,7 @@ extern f32 m2c_fbits;
 M2C_UNK sprintfFormat(M2C_UNK *, M2C_UNK *, s32);   /* extern */
 void *findAssetInBanks(M2C_UNK *, M2C_UNK *, M2C_UNK, s8, s32); /* extern */
 extern M2C_UNK gArrowNameFormat;
-extern u8 gBankCount;
+extern u8 gAssetBankCount;
 
 /* Shifts the colours of one arrow's RGB5A1 palette: darkens or brightens every entry by a fixed amount per channel, depending on dim. */ void tintArrowPalette(s32 arrowIdx, s32 dim) {
     u8 arrowName[0x8];
@@ -36,7 +36,7 @@ extern u8 gBankCount;
     u32 blue;
 
     sprintfFormat(arrowName, &gArrowNameFormat, arrowIdx);
-    palette = M2C_FIELD(findAssetInBanks(arrowName, arrowInfo, 0, (s8) (gBankCount - 1), 1), s32 *, 0x14);
+    palette = M2C_FIELD(findAssetInBanks(arrowName, arrowInfo, 0, (s8) (gAssetBankCount - 1), 1), s32 *, 0x14);
     color = palette + 2;
     do {
         red = (u16) *color >> 0xB;
@@ -61,4 +61,3 @@ extern u8 gBankCount;
         color += 1;
     } while ((s32) color < (palette + 0x1E));
 }
-

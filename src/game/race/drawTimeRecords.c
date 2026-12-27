@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 struct BatchActor;
 
 typedef struct ActorSpawn {
@@ -98,4 +98,3 @@ s32 drawTimeRecords(s32 show, s32 trackIndex, s32 highlightRowA, s32 highlightRo
     }
     return 0;
 }
-

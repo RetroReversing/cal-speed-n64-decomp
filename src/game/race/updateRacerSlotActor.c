@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -21,7 +21,7 @@ void refreshActorDisplay();
 void setActorFrameRect();
 s32 setActorFlagAndRefresh();
 extern s16 gAnimGroupCount;
-extern s32 gRandomRacerIds;
+extern s32 gRacerSelectMode;
 extern u8 D_8014B180;
 extern volatile u16 gRacerSlotCount;
 extern s32 gPlayMode;
@@ -51,7 +51,7 @@ s32 updateRacerSlotActor(void *actor) {
     packedState = temp;
     frame = packedState & 0xF;
     slot = (packedState >> 8) & 0xF;
-    if ((slot >= gAnimGroupCount) || ((s16) gRacerSlotCount < 2) || ((u32) (gRandomRacerIds - 2) < 2U)) {
+    if ((slot >= gAnimGroupCount) || ((s16) gRacerSlotCount < 2) || ((u32) (gRacerSelectMode - 2) < 2U)) {
         M2C_FIELD(actor, s32 *, 0x28) = 0;
         return setActorFlagAndRefresh(actor, 1) & 0xFF;
     }

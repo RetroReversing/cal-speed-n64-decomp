@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b98ab7828f411fd1dc95.h"
-#line 1 "func.c"
+#include "common_local_source_206158430585.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -30,25 +30,24 @@ extern s32 gSfxVoiceIds;
 
 /* Stops the playing sound effects whose id is sfxId (or all of them when sfxId is 0x7FFF). Does nothing while the two sound-disable flags are set. */ void stopSfxById(s32 sfxId) {
     s32 *slot;
-    s32 slotCount;
+    s32 saveSlotListCount;
     s16 slotSfxId;
 
     if ((gSfxMuted == 0) && (gAllSfxStopped == 0)) {
-        slotCount = 0;
+        saveSlotListCount = 0;
         if (sfxId == 0x7FFF) {
             stopAllSfx();
             return;
         }
         slot = gSfxSlots;
         do {
-            slotCount += 1;
+            saveSlotListCount += 1;
             slotSfxId = (*(s16 *)((s8 *)slot + 2));
             if (slotSfxId == sfxId) {
                 setSndpStopVoice(gSndPlayer, *(s16 *)(((*(s16 *)((s8 *)slot + 0)) * 2) + gSfxVoiceIds));
                 alSndpStop(gSndPlayer);
             }
             (s8 *)slot += 8;
-        } while (slotCount < 0x10);
+        } while (saveSlotListCount < 0x10);
     }
 }
-

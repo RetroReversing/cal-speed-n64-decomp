@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct Client {
     struct Client *next;
     void *msgQ;
@@ -35,11 +35,11 @@ u64 osGetTime(void);
 s32 osJamMesg(void *, void *, s32);
 extern s32 osTvType;
 extern u64 frameStartTime;
-extern s32 D_8001F860;
+extern s32 gDisplayModeValue;
 extern s32 gMenuListIndex;
-extern volatile s32 D_8001FCC0;
-extern volatile s32 D_8001FCC8;
-extern volatile s32 D_80020110;
+extern volatile s32 gDisplayYScale;
+extern volatile s32 gFrameElapsedTicks;
+extern volatile s32 gRaceTimingBlock;
 extern f32 gGameTimeShadow;
 extern Rec_80020ACC *gDisplayConfig;
 extern volatile s32 gRacerReadyBlock;
@@ -70,7 +70,7 @@ extern volatile s32 gRacerReadyBlock;
             scHandleTaskDone(sc);
             break;
         case 0x29C:
-            D_8001FCC8 = osGetTime() - frameStartTime;
+            gFrameElapsedTicks = osGetTime() - frameStartTime;
             __scHandleRDP(sc);
             break;
         case 0x29E:
@@ -91,12 +91,12 @@ extern volatile s32 gRacerReadyBlock;
             }
             break;
         case 0x29D:
-            gDisplayConfig->m30 = D_80020110;
-            gDisplayConfig->m2C = D_8001FCC0;
-            gDisplayConfig->m44 = D_80020110;
-            gDisplayConfig->m40 = D_8001FCC0;
-            gRacerReadyBlock = D_80020110;
-            D_8001F860 = D_8001FCC0;
+            gDisplayConfig->m30 = gRaceTimingBlock;
+            gDisplayConfig->m2C = gDisplayYScale;
+            gDisplayConfig->m44 = gRaceTimingBlock;
+            gDisplayConfig->m40 = gDisplayYScale;
+            gRacerReadyBlock = gRaceTimingBlock;
+            gDisplayModeValue = gDisplayYScale;
             for (client = sc->clientList; client != 0; client = client->next) {
                 osJamMesg(client->msgQ, (u8 *) sc + 0x20, 1);
             }
@@ -104,4 +104,3 @@ extern volatile s32 gRacerReadyBlock;
         }
     }
 }
-

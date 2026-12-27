@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 s32 getSlotChild(s16);
 volatile unsigned int getSlotSibling(s32);
 s32 alwaysTrueVoiceCheck(u16, s32, s32, s32);
@@ -44,5 +44,3 @@ extern Slot_8015B48C slotTable[];
     while (cur != (-1));
   }
 }
-
-

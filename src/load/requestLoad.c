@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -20,7 +20,7 @@ extern f32 m2c_fbits;
 
 s32 osRecvMesg(void *, void *, s32); /* matched callee */
 M2C_UNK osSendMesg(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
-extern M2C_UNK gLoadDoneQueue;
+extern M2C_UNK gLoadDoneMesgQueue;
 extern M2C_UNK gLoadMesgQueue;
 extern s8 gLoadRequest;
 extern s8 D_800E4765;
@@ -31,7 +31,7 @@ extern s8 *D_800E476C;
 /* Waits for the previous load to finish, stores the new request id and output pointers, clears their results and posts a request message to the load queue. */ void requestLoad(s32 requestId, s8 flag, s8 *statusOut, s8 *resultOut) {
     M2C_UNK doneMsg;
 
-    osRecvMesg(&gLoadDoneQueue, &doneMsg, 1);
+    osRecvMesg(&gLoadDoneMesgQueue, &doneMsg, 1);
     gLoadRequest = requestId;
     D_800E4765 = flag;
     D_800E4768 = statusOut;
@@ -45,4 +45,3 @@ extern s8 *D_800E476C;
     }
     osSendMesg(&gLoadMesgQueue, 0, 1);
 }
-

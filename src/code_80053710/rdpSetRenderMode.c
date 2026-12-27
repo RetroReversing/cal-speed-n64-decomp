@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef union { struct { unsigned int w0; unsigned int w1; } words; long long force_structure_alignment; } Gfx;
 #define PKT(a, b) { Gfx *_g = (Gfx *)(gfxDLPtr++); _g->words.w0 = (a); _g->words.w1 = (b); }
 extern Gfx *gfxDLPtr;
@@ -75,4 +75,3 @@ extern s32 gfxRenderMode;
     }
     gfxRenderMode = renderMode;
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to drawMenuPageLabels (matched), with its names changed by decompdecomp */
 extern s32 gMenuPage;
 extern char gMenuPageSecondaryEntries[];
@@ -17,4 +17,3 @@ s32 drawMenuEntries(s32, char *, char *);
     }
     drawMenuEntries(0x6B, labels, gMenuPageSecondaryEntries + gMenuPage * 12);
 }
-

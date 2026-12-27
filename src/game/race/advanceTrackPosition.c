@@ -1,10 +1,10 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 extern u16 gTrackHeader[];
 extern s32 gTrackSlots;
 typedef struct { u16 f0; u8 pad[6]; } Slot_80153258;
 extern Slot_80153258 gTrackPathHeaders[];
-extern s16 gTrackFirstSegment;
+extern s16 gTrackStartIndex;
 typedef struct { s16 m0; char pad2[0x4E]; } IndexedRow;
 extern IndexedRow gTrackStartTable[];
 typedef struct { s16 cur; u8 pad[0x2C]; s16 start[1][40]; } TrackStarts;
@@ -23,12 +23,12 @@ typedef struct { s16 cur; u8 pad[0x2C]; s16 start[1][40]; } TrackStarts;
         *outOffset = offset + delta;
         if (slotMode != 0) {
             while (*outOffset >= gTrackHeader[0]) {
-                startIndexPtr = &gTrackFirstSegment;
+                startIndexPtr = &gTrackStartIndex;
                 *outOffset = *outOffset - gTrackHeader[0] + gTrackStartTable[*startIndexPtr].m0;
             }
         } else {
             while (*outOffset >= gTrackPathHeaders[segment].f0) {
-                starts = (TrackStarts *) &gTrackFirstSegment;
+                starts = (TrackStarts *) &gTrackStartIndex;
                 startRow = starts->start[0];
                 remainder = *outOffset - gTrackPathHeaders[segment].f0;
                 rowOffset = starts->cur * 80;
@@ -46,4 +46,3 @@ typedef struct { s16 cur; u8 pad[0x2C]; s16 start[1][40]; } TrackStarts;
         advanceTrackPosition(slotMode, *(s8 *)(slot + 4), *(u16 *)(slot + 6), delta - slotLength + offset, outSegment, outOffset);
     }
 }
-

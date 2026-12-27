@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 extern void (**sSlotCallbackTable)(s32, s32);
 extern s32 sSlotCallbackCount;
 
@@ -11,4 +11,3 @@ void invokeSlotCallback(s32 slot) {
         }
     }
 }
-

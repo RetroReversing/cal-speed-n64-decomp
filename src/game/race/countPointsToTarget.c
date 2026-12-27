@@ -1,10 +1,10 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 extern u16 gTrackHeader;
 extern s32 gTrackSlots;
 typedef struct { u16 f0; u8 pad[6]; } Slot_80153258;
 extern Slot_80153258 gTrackPathHeaders[];
-extern s16 gTrackFirstSegment;
+extern s16 gTrackStartIndex;
 typedef struct { s16 m0; char pad2[0x4E]; } IndexedRow;
 extern IndexedRow gTrackStartTable[];
 typedef struct { u8 pad0[4]; s8 next; u8 pad5; u16 start; u8 pad8[2]; u16 count; u8 padC[4]; } TrackSlot;
@@ -26,14 +26,14 @@ typedef struct { s16 cur; u8 pad[0x2C]; s16 start[1][40]; } TrackStarts;
     s16 *startRow2;
 
     if (kind == 0) {
-        starts = (TrackStarts *) &gTrackFirstSegment;
+        starts = (TrackStarts *) &gTrackStartIndex;
         rowOff = segment * 80;
         startRow = starts->start[0];
         segStart = *(s16 *) ((u8 *) (startRow + pathIndex) + rowOff);
         if (segStart < startIndex) {
             dist = gTrackPathHeaders[pathIndex].f0 - startIndex + segStart;
-            if (segment >= gTrackFirstSegment) {
-                rowOff = gTrackFirstSegment * 80;
+            if (segment >= gTrackStartIndex) {
+                rowOff = gTrackStartIndex * 80;
                 dist -= *(s16 *) ((u8 *) (startRow + pathIndex) + rowOff);
             }
             return dist;
@@ -44,14 +44,14 @@ typedef struct { s16 cur; u8 pad[0x2C]; s16 start[1][40]; } TrackStarts;
         entry = gTrackStartTable[segment].m0;
         if (entry < startIndex) {
             e = gTrackHeader - startIndex + entry;
-            if (segment >= gTrackFirstSegment) {
-                e -= gTrackStartTable[gTrackFirstSegment].m0;
+            if (segment >= gTrackStartIndex) {
+                e -= gTrackStartTable[gTrackStartIndex].m0;
             }
             return e;
         }
         return entry - startIndex;
     }
-    starts = (TrackStarts *) &gTrackFirstSegment;
+    starts = (TrackStarts *) &gTrackStartIndex;
     rowOff2 = segment * 80;
     startRow2 = &starts->start[0][4];
     x = *(s16 *) ((u8 *) (startRow2 + pathIndex) + rowOff2);

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 u8 *copyTaggedString(u8 *dst, const u8 *src) {
     u8 *out;
     s32 tagValue;

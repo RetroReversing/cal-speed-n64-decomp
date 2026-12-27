@@ -1,6 +1,6 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
-extern f32 lagOffset[];
+#include "common.h"
+
+extern f32 speedLagOffset[];
 extern f32 lagVelocity[];
 extern s8 D_80141B5D;
 f32 sqrtf(f32);
@@ -18,7 +18,7 @@ void updateSpeedLag(void *car, f32 speed) {
     targetSpeed = speed * 1.05f;
     idx = *(s16 *)((s8 *)car + 0x83A);
     if (D_80141B5D < 2 && (*(s8 *)((s8 *)car + 0x4E0) == 0x28 || *(s8 *)((s8 *)car + 0x53C) == 0x28)) {
-        lagOffset[idx] = 0.0f;
+        speedLagOffset[idx] = 0.0f;
         lagVelocity[idx] = 0.0f;
     } else {
         f32 vx = *(f32 *)((s8 *)car + 0x23C);
@@ -32,9 +32,9 @@ void updateSpeedLag(void *car, f32 speed) {
         newVel = lagVelocity[idx] + lagRate * 0.183f;
         lagVelocity[idx] = newVel;
         if (newVel < -0.75f) {
-            lagOffset[idx] -= (newVel + 0.75f) / 4.0f;
+            speedLagOffset[idx] -= (newVel + 0.75f) / 4.0f;
         } else {
-            lagOffset[idx] = 0.0f;
+            speedLagOffset[idx] = 0.0f;
         }
     }
     if (lagVelocity[idx] < 0.0f) {
@@ -42,12 +42,11 @@ void updateSpeedLag(void *car, f32 speed) {
     } else if (lagVelocity[idx] > 1.0f) {
         lagVelocity[idx] = 1.0f;
     }
-    if (lagOffset[idx] < 0.0f) {
-        lagOffset[idx] = 0.0f;
-    } else if (lagOffset[idx] > 1.0f) {
-        lagOffset[idx] = 1.0f;
+    if (speedLagOffset[idx] < 0.0f) {
+        speedLagOffset[idx] = 0.0f;
+    } else if (speedLagOffset[idx] > 1.0f) {
+        speedLagOffset[idx] = 1.0f;
     }
     *(f32 *)((s8 *)car + 0x71C) = lagVelocity[idx];
-    *(f32 *)((s8 *)car + 0x718) = lagOffset[idx];
+    *(f32 *)((s8 *)car + 0x718) = speedLagOffset[idx];
 }
-

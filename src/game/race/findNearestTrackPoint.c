@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct {
     s16 x, y, z;
 } Vec3s;
@@ -16,7 +16,7 @@ typedef struct {
 
 extern u16 gTrackHeader[];
 extern Vec3s *gRawTrackPoints;
-extern u8 trackSlotCount[];
+extern u8 gTrackSlotCount[];
 extern TrackSlot *gTrackSlots;
 
 /* Finds the track point nearest to pos among the raw track points and the other track slots, skipping
@@ -39,7 +39,7 @@ void findNearestTrackPoint(s32 ownSlot, u8 side, Vec3s *pos, s32 *outSlot, s32 *
             *outIndex = i;
         }
     }
-    for (slotIdx = 0; slotIdx < trackSlotCount[0]; slotIdx++) {
+    for (slotIdx = 0; slotIdx < gTrackSlotCount[0]; slotIdx++) {
         if (slotIdx == ownSlot) {
             continue;
         }
@@ -62,4 +62,3 @@ void findNearestTrackPoint(s32 ownSlot, u8 side, Vec3s *pos, s32 *outSlot, s32 *
         }
     }
 }
-

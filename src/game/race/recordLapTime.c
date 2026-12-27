@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -20,12 +20,11 @@ extern f32 m2c_fbits;
 
 M2C_UNK formatTimerDigits(f32, void *, M2C_UNK);        /* extern */
 f32 getTimeSinceMark();                                /* extern */
-extern u8 gSlotTimerDigits[];
+extern u8 gSlotTimerText[];
 extern f32 gGameTime;
-extern f32 gSlotTimerExpiry[];
+extern f32 gLapSlotExpiryTime[];
 
 /* Records the time since the mark for a lap slot: sets the slot's 3-second expiry and writes the elapsed time as mm:ss.cc digits. */ void recordLapTime(s32 slot) {
-    gSlotTimerExpiry[slot] = gGameTime + 3.0f;
-    formatTimerDigits(getTimeSinceMark(), (slot * 8) + gSlotTimerDigits, 0x66);
+    gLapSlotExpiryTime[slot] = gGameTime + 3.0f;
+    formatTimerDigits(getTimeSinceMark(), (slot * 8) + gSlotTimerText, 0x66);
 }
-

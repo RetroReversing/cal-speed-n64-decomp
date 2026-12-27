@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 extern u64 gRspUcode[];
 extern u64 gRspUcodeData[];
 typedef struct { u32 w0, w1; } Gfx;
@@ -44,15 +44,15 @@ extern u64 gRspBootCode[];
 extern u64 gRspBootCodeEnd[];
 extern u64 gRspYieldData[];
 extern u64 gRspBootCodeEnd[];
-extern u8 D_80020078[];
+extern u8 gMainMsgQueue[];
 extern Gfx *gGfxWritePtr;
-extern u64 saveSlotBuffers[];
+extern u64 gSaveSlotBuffers[];
 extern u64 gRspDramStack[];
 extern s32 gGfxTasksPending;
 typedef struct { s32 a, b, c, d, e; } Info5;
 extern Info5 D_8008A948;
 extern u64 frameStartTime;
-extern Sched gScheduler;
+extern Sched gSchedulerState;
 extern s32 gMenuListIndex;
 extern volatile u16 gPendingRdpTasks;
 extern s32 D_8014B788;
@@ -103,23 +103,22 @@ void submitGfxTask(Task *task) {
     }
     t->task.ucode = gRspUcode;
     t->task.ucode_data = gRspUcodeData;
-    t->task.output_buff = saveSlotBuffers + 0x25110 / 8;
-    t->task.output_buff_size = saveSlotBuffers + 0x2D110 / 8;
+    t->task.output_buff = gSaveSlotBuffers + 0x25110 / 8;
+    t->task.output_buff_size = gSaveSlotBuffers + 0x2D110 / 8;
     t->task.yield_data_ptr = gRspYieldData;
     t->task.yield_data_size = 0xC00;
     t->flags = 0x63;
-    t->msgQ = D_80020078;
+    t->msgQ = gMainMsgQueue;
     t->next = 0;
     t->msg = &task->msgbuf;
     t->framebuffer = task->fb;
     D_8015318C = osGetTime() - frameStartTime;
-    osStopThread(&gScheduler.thread);
+    osStopThread(&gSchedulerState.thread);
     gPendingRdpTasks += 1;
-    osStartThread(&gScheduler.thread);
-    osSendMesg(&gScheduler.cmdQ, t, 1);
+    osStartThread(&gSchedulerState.thread);
+    osSendMesg(&gSchedulerState.cmdQ, t, 1);
     if (gMenuListIndex == 0) {
-        osJamMesg(&gScheduler.pad[0x40], 0x29E, 1);
+        osJamMesg(&gSchedulerState.pad[0x40], 0x29E, 1);
     }
     updateStickTrim();
 }
-

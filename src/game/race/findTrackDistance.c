@@ -1,9 +1,8 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
 
 extern u16 gTrackHeader[];
 extern s32 gTrackSlots;
-extern s16 gTrackFirstSegment;
+extern s16 gTrackStartIndex;
 typedef struct { s16 m0; char pad2[0x4E]; } IndexedRow;
 extern IndexedRow gTrackStartTable[];
 /* Converts a segment and position into a distance along the track, relative to refPosition. A negative segment wraps the distance around the lap; otherwise it recurses into the slot's segment. */ void findTrackDistance(s32 segment, s32 position, s32 refPosition, s32 *outSegment, s32 *outDistance) {
@@ -14,7 +13,7 @@ extern IndexedRow gTrackStartTable[];
         delta = position - refPosition;
         *outSegment = segment;
         *outDistance = delta;
-        startIndexPtr = &gTrackFirstSegment;
+        startIndexPtr = &gTrackStartIndex;
         if (position < gTrackStartTable[*startIndexPtr].m0) {
             if (delta < 0) *outDistance = 0;
         } else if (delta < gTrackStartTable[*startIndexPtr].m0) {
@@ -35,4 +34,3 @@ extern IndexedRow gTrackStartTable[];
         findTrackDistance(*(s8 *)slot, *(u16 *)(slot + 2), refPosition - position, outSegment, outDistance);
     }
 }
-

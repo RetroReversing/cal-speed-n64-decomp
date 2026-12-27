@@ -1,11 +1,11 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 extern s8 *gSaveSlots;
-extern u8 gColorMapMode0[];
+extern u8 gColorCycleTable0[];
 extern u8 gColorMapMode1[];
-extern u8 gColorMapMode2[];
-extern u8 gColorMapMode3[];
-extern u8 gColorMapMode4[];
+extern u8 gColorCycleTable2[];
+extern u8 gColorCycleTable3[];
+extern u8 gColorCycleTable4[];
 extern u8 gColorIndex;
 extern s16 gDisplayMode;
 
@@ -16,7 +16,7 @@ void updateColorIndexFromLookup(void) {
     case 0:
         {
             s8 *lookup = gSaveSlots;
-            u8 *row = &gColorMapMode0[lookup[0x3FF] * 33];
+            u8 *row = &gColorCycleTable0[lookup[0x3FF] * 33];
             gColorIndex = row[lookup[0x3FE]];
         }
         break;
@@ -30,20 +30,19 @@ void updateColorIndexFromLookup(void) {
     case 2:
         {
             s8 *lookup = gSaveSlots;
-            u8 *row = &gColorMapMode2[lookup[0x425] * 33];
+            u8 *row = &gColorCycleTable2[lookup[0x425] * 33];
             gColorIndex = row[lookup[0x424]];
         }
         break;
     case 3:
-        gColorIndex = gColorMapMode3[gSaveSlots[0x43A]];
+        gColorIndex = gColorCycleTable3[gSaveSlots[0x43A]];
         break;
     case 4:
         {
             s8 *lookup = gSaveSlots;
-            u8 *row = &gColorMapMode4[lookup[0x524] * 33];
+            u8 *row = &gColorCycleTable4[lookup[0x524] * 33];
             gColorIndex = row[lookup[0x523]];
         }
         break;
     }
 }
-

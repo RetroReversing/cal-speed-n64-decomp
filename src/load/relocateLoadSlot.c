@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct {
     s32 unk0;
     s32 unk4;
@@ -50,11 +50,11 @@ typedef struct {
 } LoadSlot;
 
 extern LoadSlot gLoadSlots[];
-extern volatile u8 gBankCount;
+extern volatile u8 gAssetBankCount;
 extern s16 playerCount;
 extern s8 gMirrorMode;
 extern PoolTable gPoolBlockTable[];
-extern ItemTable gSlotItemTable[];
+extern ItemTable gAssetBankItems[];
 extern EntryTable gBankTable[];
 
 /* Assigns a bank group to a load slot if needed, then rebases its data tables from the block's load address. */ void relocateLoadSlot(s32 slot) {
@@ -66,8 +66,8 @@ extern EntryTable gBankTable[];
 
     flags = 0;
     if (gLoadSlots[slot].group < 0) {
-        gLoadSlots[slot].group = gBankCount++;
-        if (gBankCount >= 16) {
+        gLoadSlots[slot].group = gAssetBankCount++;
+        if (gAssetBankCount >= 16) {
         }
     }
     if (playerCount == 1) {
@@ -87,12 +87,11 @@ extern EntryTable gBankTable[];
             relocateDisplayList(gPoolBlockTable[group].groups[i].sub[j].data, block, -1, gMirrorMode != 0, flags);
         }
     }
-    for (i = 0; i < gSlotItemTable[group].count; i++) {
-        gSlotItemTable[group].items[i].data += block;
+    for (i = 0; i < gAssetBankItems[group].count; i++) {
+        gAssetBankItems[group].items[i].data += block;
     }
     for (i = 0; i < gBankTable[group].count; i++) {
         gBankTable[group].entries[i].data += block;
     }
     updateSlotGroups(slot);
 }
-

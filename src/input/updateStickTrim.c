@@ -1,6 +1,6 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
-extern short gStickTrimLimitX;
+#include "common.h"
+
+extern short gScissorInsetX;
 extern short gStickTrimX;
 extern short gStickTrimLimitY;
 extern short gStickTrimY;
@@ -19,8 +19,8 @@ extern volatile u8 gPadStickY[];
     offset = 0;
     do {
         if ((*padButtons & 0x20) && (*padButtons & 0x10)) {
-            if (gStickTrimLimitX != 0) {
-                gStickTrimX = -clampScaledValue((s8) gPadStickX[offset], (s8) gPadStickRangeX[offset] * 0.95f, gStickTrimLimitX);
+            if (gScissorInsetX != 0) {
+                gStickTrimX = -clampScaledValue((s8) gPadStickX[offset], (s8) gPadStickRangeX[offset] * 0.95f, gScissorInsetX);
             }
             if (gStickTrimLimitY != 0) {
                 gStickTrimY = clampScaledValue((s8) gPadStickY[offset], (s8) gPadStickRangeY[offset] * 0.95f, gStickTrimLimitY);
@@ -30,4 +30,3 @@ extern volatile u8 gPadStickY[];
         padButtons++;
     } while (offset < 8);
 }
-

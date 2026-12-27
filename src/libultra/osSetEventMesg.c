@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to osSetEventMesg in O.D.T (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osSetEventMesg in NHL 99 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osSetEventMesg in NFL QBC '99 (local match library) (matched), with its names changed by decompdecomp */
@@ -46,4 +46,3 @@ extern char gEventMesgTable[];
     M2C_FIELD(entry, s32 *, 4) = msg;
     __osRestoreInt(prevIntState);
 }
-

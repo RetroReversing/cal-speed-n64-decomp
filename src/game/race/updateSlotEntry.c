@@ -1,12 +1,12 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 void setSlotAnimFrame();
 s32 getAnimFrameEntry();
 s32 setSlotFlagBit();
 s32 setSlotTreeFlags();
 extern u8 D_8012C022[];
 extern char gRacerRecords[];
-extern char gSlotTable[];
+extern char gSceneNodePool[];
 extern char slotTable[];
 extern s32 gPlayMode;
 
@@ -51,6 +51,5 @@ void updateSlotEntry(void *slot, s32 flags) {
         }
     } while (0);
     slotOff = *(s32 *)((char *)slot + 8) * 0x38;
-    *(s32 *)(gSlotTable + slotOff) &= ~0xC00;
+    *(s32 *)(gSceneNodePool + slotOff) &= ~0xC00;
 }
-

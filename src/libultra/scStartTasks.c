@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 void func_80004510(void);
 u64 osGetTime(void);
 void osSpTaskLoad(void *);

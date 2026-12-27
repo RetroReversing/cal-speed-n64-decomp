@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct {
     u8 flag;
     u8 pad1[3];
@@ -47,11 +47,11 @@ extern void *D_800EB7E0;
 extern PoolBuf gSlots[];
 extern Channel gRacerDisplayStates[];
 extern s16 gLastRacerSlot;
-extern s16 gLastRacerArg1;
-extern s16 gLastRacerArg2;
+extern s16 gLastRacerSlotArg1;
+extern s16 gLastRacerSlotArg2;
 extern s16 gLastRacerModel;
 extern s16 D_800F8622[];
-extern s16 gLoadValues[];
+extern s16 gSlotAssetBanks[];
 extern u8 D_8014FD79[][7];
 extern u8 gRacerSlotRoots[];
 extern s32 D_80151AE4[];
@@ -93,8 +93,8 @@ void initSoundSystem(s32 fullInit, s32 buildNameTables) {
                 gRacerDisplayStates[i].w30 = -1;
                 gRacerDisplayStates[i].f34 = -1.0f;
                 gRacerDisplayStates[i].f38 = -1.0f;
-                gLastRacerArg2 = -1;
-                gLastRacerArg1 = -1;
+                gLastRacerSlotArg2 = -1;
+                gLastRacerSlotArg1 = -1;
                 gLastRacerSlot = -1;
                 gLastRacerModel = 0;
             }
@@ -103,7 +103,7 @@ void initSoundSystem(s32 fullInit, s32 buildNameTables) {
             }
         } else {
             for (i = 0; i < 0x15; i++) {
-                setAnimFrameAsset(i, D_8014FD79[i][0], gLoadValues[i]);
+                setAnimFrameAsset(i, D_8014FD79[i][0], gSlotAssetBanks[i]);
             }
             memset(gRacerSlotRoots, 0, 0x2610);
         }

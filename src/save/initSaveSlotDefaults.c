@@ -1,9 +1,9 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { s32 a; s32 b; } __attribute__((packed)) Pk8;
 extern Pk8 gDefaultSaveName;
-extern char saveSlotBuffers[];
-extern char saveSlotLoaded[];
+extern char gSaveSlotBuffers[];
+extern char gSaveSlotLoaded[];
 extern s8 D_80142710;
 extern s8 D_8016D187;
 void freeSaveBlocks(void *, s32);
@@ -17,19 +17,19 @@ void initSaveSlotDefaults(s32 slot) {
     /* Resets one save slot to its defaults: clears the slot's data, writes the
        default name, marks it as in use and dirty, writes the settings out, then
        clears the flag byte in each of the five records and frees the slot's blocks. */
-    memset(saveSlotBuffers + 0x10 + (slot * 0x2300), 0, 0x2300);
-    *(Pk8 *)(saveSlotBuffers + 0x11 + (slot * 0x2300)) = gDefaultSaveName;
-    saveSlotBuffers[0x19 + (((slot * 35) << 8))] = 1;
-    saveSlotLoaded[slot] = 0;
+    memset(gSaveSlotBuffers + 0x10 + (slot * 0x2300), 0, 0x2300);
+    *(Pk8 *)(gSaveSlotBuffers + 0x11 + (slot * 0x2300)) = gDefaultSaveName;
+    gSaveSlotBuffers[0x19 + (((slot * 35) << 8))] = 1;
+    gSaveSlotLoaded[slot] = 0;
     D_8016D187 = 1;
     D_80142710 = 1;
     writeSettingsToSaveSlot(slot);
     i = 4;
     recordOffset = (slot * 0x2300) + 0x1770;
     do {
-        saveSlotBuffers[0x5A1 + recordOffset] = 0;
+        gSaveSlotBuffers[0x5A1 + recordOffset] = 0;
         i -= 1;
         recordOffset -= 0x5DC;
     } while (i >= 0);
-    freeSaveBlocks(saveSlotBuffers + 0x10 + (slot * 0x2300), 0x2300);
+    freeSaveBlocks(gSaveSlotBuffers + 0x10 + (slot * 0x2300), 0x2300);
 }

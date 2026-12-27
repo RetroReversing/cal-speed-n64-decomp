@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -24,11 +24,11 @@ M2C_UNK dialogInit();                            /* extern */
 extern volatile u16 gPendingRdpTasks;
 extern u8 trackLoadEnabled;
 extern s8 D_800E46D4;
-extern M2C_UNK gSlotItemTable;
-extern s8 gBankCount;
+extern M2C_UNK gAssetBankItems;
+extern s8 gAssetBankCount;
 extern M2C_UNK gBankTable;
 extern M2C_UNK gPoolBlockTable;
-extern M2C_UNK gSlotAuxTable;
+extern M2C_UNK gBankNameIndexTable;
 
 /* Resets the scene: waits for the hardware flag at 0x80001400, clears the four 0x200-byte tables and the dialog and related state, and runs extra reset steps depending on the low byte of resetMode. */ void resetSceneState(s32 resetMode) {
     s32 modeByte;
@@ -37,7 +37,7 @@ extern M2C_UNK gSlotAuxTable;
     do {
 
     } while (gPendingRdpTasks != 0);
-    gBankCount = 0;
+    gAssetBankCount = 0;
     modeByte = resetMode & 0xFF;
     if (modeByte != 0) {
         resetSceneVars();
@@ -46,12 +46,11 @@ extern M2C_UNK gSlotAuxTable;
     pruneSceneEntries();
     initActorPool();
     memset(&gPoolBlockTable, 0, 0x200);
-    memset(&gSlotAuxTable, 0, 0x200);
-    memset(&gSlotItemTable, 0, 0x200);
+    memset(&gBankNameIndexTable, 0, 0x200);
+    memset(&gAssetBankItems, 0, 0x200);
     memset(&gBankTable, 0, 0x200);
     if ((modeByte == 0) && (trackLoadEnabled != 0)) {
         resetBankState();
     }
     D_800E46D4 = 0;
 }
-

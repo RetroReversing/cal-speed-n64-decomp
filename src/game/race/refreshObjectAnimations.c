@@ -1,10 +1,10 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 void setSlotAnimFrame();
 s32 getSlotFlags(s16);
 void setSlotFlags();
 s32 setSlotTreeFlags();
-extern u16 gAnimFrameTable[];
+extern u16 gAnimAssetIds[];
 extern s16 gObjectRecordCount;
 
 typedef struct {
@@ -27,7 +27,7 @@ void refreshObjectAnimations(void) {
 
     for (index = 0, record = gObjectRecords; index < gObjectRecordCount; index++, record++) {
         if (record->id >= 0 && record->unk52 >= 0) {
-            setSlotAnimFrame((s16) record->id, gAnimFrameTable[record->anim]);
+            setSlotAnimFrame((s16) record->id, gAnimAssetIds[record->anim]);
             anim = record->anim;
             if (anim == 0x6D || anim == 0x73 || anim == 0x79 || anim == 0x90 || anim == 0x81 || anim == 0x88 ||
                 anim == 0x97 || anim == 0x9D || anim == 0xA6 || anim == 0xB7 || anim == 0xAF) {
@@ -39,4 +39,3 @@ void refreshObjectAnimations(void) {
         }
     }
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -30,12 +30,12 @@ extern s32 womanFadeCycle;
 extern char assetNameWoman1[];
 extern u8 womanFadingOut;
 extern s32 womanAssetData;
-extern u8 gBankCount;
+extern u8 gAssetBankCount;
 extern s8 gTurboActive;
 extern u32 gPlayMode;
 extern char D_A6C70[];
 typedef struct { s32 *p; s32 a; s32 b; s32 c; s32 d; } Blk;
-extern Blk womanFadeState;
+extern Blk gWomanFadeState;
 
 /* Drives the woman's palette fade for one frame: fades in on first call, greys the palette for turbo, fades the actor out, and returns 1 once it is done. */
 s32 updateWomanFadeActor(void *actor) {
@@ -49,16 +49,16 @@ s32 updateWomanFadeActor(void *actor) {
     u8 fadeLevel;
 
     if (M2C_FIELD(actor, s32 *, 0x2C) == 0) {
-        womanFadeState.p = (s32 *) D_A6C70;
+        gWomanFadeState.p = (s32 *) D_A6C70;
         savedValue = (*(s32 **)((u8 *)actor + 8))[6];
-        womanFadeState.b = 0x1000;
-        womanFadeState.c = 0;
-        womanFadeState.d = 0;
-        womanFadeState.a = savedValue;
+        gWomanFadeState.b = 0x1000;
+        gWomanFadeState.c = 0;
+        gWomanFadeState.d = 0;
+        gWomanFadeState.a = savedValue;
         *((u8 *)actor + 0x18) = 0xFF;
         setActorFlagAndRefresh(actor, NULL);
         refreshActorDisplay(actor);
-        womanAssetData = M2C_FIELD(findAssetInBanks(assetNameWoman1, &assetIndex, 0, (s8) (gBankCount - 1), 1), s32 *, 0x14);
+        womanAssetData = M2C_FIELD(findAssetInBanks(assetNameWoman1, &assetIndex, 0, (s8) (gAssetBankCount - 1), 1), s32 *, 0x14);
         entryIndex = 0xF8;
         paletteEntry = womanAssetData + 0x1F0;
         do {
@@ -72,7 +72,7 @@ s32 updateWomanFadeActor(void *actor) {
         {
 {
 s32 *cyclePtr = &womanFadeCycle;
-womanFadeState.c = (*cyclePtr);
+gWomanFadeState.c = (*cyclePtr);
 }
 setActorFlagAndRefresh(actor, 1);
 return 1;
@@ -98,7 +98,7 @@ return 1;
         }
 {
 s32 *cyclePtr = &womanFadeCycle;
-womanFadeState.c = (*cyclePtr);
+gWomanFadeState.c = (*cyclePtr);
 }
         setActorFlagAndRefresh(actor, 1);
         return 1;

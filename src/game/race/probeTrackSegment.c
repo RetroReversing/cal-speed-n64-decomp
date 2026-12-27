@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct {
     s16 x;
     s16 y;
@@ -97,4 +97,3 @@ s32 probeTrackSegment(u16 *segment, f32 *probePos, f32 *probePos2, f32 *localPos
     }
     return 1;
 }
-

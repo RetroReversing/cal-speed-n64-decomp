@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 s32 readPakFileStates(s16, char *);
 s16 getPakFreeBlocks(s16);
 extern u16 gPadButtons;
@@ -54,4 +54,3 @@ s16 __block_upd1;
     }
     gMenuWindowSize = visibleCount;
 }
-

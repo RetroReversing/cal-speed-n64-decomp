@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_8005D3F0 in SPACE INVADERS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80016400 in WCW BACKSTAGE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80094B70 in Virtual Pool 64 (local match library) (matched), with its names changed by decompdecomp */
@@ -147,4 +147,3 @@ extern void osStartThread(OSThread *);
     __osRestoreInt(savedInterruptMask);
     return 0;
 }
-

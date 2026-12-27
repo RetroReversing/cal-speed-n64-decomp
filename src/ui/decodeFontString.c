@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 extern u8 sFontToAsciiTable[];
 
 /* Converts count font codes from codes into ASCII in out via sFontToAsciiTable, turns zero bytes inside the text into spaces, and returns the length without trailing zeros. */ s32 decodeFontString(u8 *out, u8 *codes, s32 count) {
@@ -24,4 +24,3 @@ extern u8 sFontToAsciiTable[];
     }
     return length;
 }
-

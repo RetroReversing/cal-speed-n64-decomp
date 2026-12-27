@@ -1,15 +1,15 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 void *memcpy(void *, const void *, u32);
 u8 *copyBoundedString(u8 *, u8 *, s32);
 s32 binarySearch(u8 *, s32, s32, s32, s32 *);
-extern u8 gBankCount;
+extern u8 gAssetBankCount;
 extern s32 compareShortNames;
 typedef struct {
     s32 m0;
     s32 m4;
 } IndexedRow;
-extern IndexedRow gSlotAuxTable[];
+extern IndexedRow gBankNameIndexTable[];
 typedef struct {
     s32 a;
     s32 b;
@@ -29,16 +29,15 @@ extern DefaultName D_800DD5A0;
         copyBoundedString(nameBuf, name, 0x10);
     }
     if (start < 0) start = 0;
-    if (end < 0 || end >= gBankCount) {
-        end = gBankCount - 1;
+    if (end < 0 || end >= gAssetBankCount) {
+        end = gAssetBankCount - 1;
     }
     for (i = start; i <= end; i++) {
-        foundAddr = binarySearch(nameBuf, gSlotAuxTable[i].m0, gSlotAuxTable[i].m4, 0x18, &compareShortNames);
+        foundAddr = binarySearch(nameBuf, gBankNameIndexTable[i].m0, gBankNameIndexTable[i].m4, 0x18, &compareShortNames);
         if (foundAddr != 0) break;
     }
     if (foundAddr == 0) {
         return -1;
     }
-    return (-((foundAddr - gSlotAuxTable[i].m0) * 0x55555555) >> 3) | (i << 0xA);
+    return (-((foundAddr - gBankNameIndexTable[i].m0) * 0x55555555) >> 3) | (i << 0xA);
 }
-

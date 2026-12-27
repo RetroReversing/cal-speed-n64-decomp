@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -18,8 +18,8 @@ extern f32 m2c_fbits;
 #endif
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 
-extern char saveSlotBuffers[];
-extern char gSaveBlockBitmap[];
+extern char gSaveSlotBuffers[];
+extern char gSaveDirtyBlockBitmap[];
 
 /* Sets (or clears, when freeBlocks is nonzero) the allocation bit of each 32-byte save block covering [addr, addr + size). */ void markSaveBlocks(u32 addr, s32 size, s32 freeBlocks) {
   u32 byteIdx;
@@ -28,29 +28,29 @@ extern char gSaveBlockBitmap[];
   u32 block;
   void *bufEnd;
   u32 temp;
-  temp = (u32) ((char *)saveSlotBuffers + 0x10);
+  temp = (u32) ((char *)gSaveSlotBuffers + 0x10);
   if (addr >= temp)
   {
-    bufEnd = (char *)saveSlotBuffers + 0x8C10;
+    bufEnd = (char *)gSaveSlotBuffers + 0x8C10;
     if (addr < (u32) bufEnd)
     {
       endAddr = addr + size;
       if ((u32) bufEnd >= endAddr)
       {
-        block = (u32) ((s32)addr - (s32)((char *)saveSlotBuffers + 0x10)) >> 5;
-        lastBlock = (u32) ((s32)endAddr - (s32)(((char *)saveSlotBuffers + 0x10) + 1)) >> 5;
+        block = (u32) ((s32)addr - (s32)((char *)gSaveSlotBuffers + 0x10)) >> 5;
+        lastBlock = (u32) ((s32)endAddr - (s32)(((char *)gSaveSlotBuffers + 0x10) + 1)) >> 5;
         if (lastBlock >= block)
         {
           do
           {
             if (freeBlocks & 0xFF)
             {
-              *(gSaveBlockBitmap + (block >> 3)) = *(gSaveBlockBitmap + (block >> 3)) & ~(1 << (block & 7));
+              *(gSaveDirtyBlockBitmap + (block >> 3)) = *(gSaveDirtyBlockBitmap + (block >> 3)) & ~(1 << (block & 7));
             }
             else
             {
               byteIdx = block >> 3;
-              *(gSaveBlockBitmap + byteIdx) = *(gSaveBlockBitmap + byteIdx) | (1 << (block & 7));
+              *(gSaveDirtyBlockBitmap + byteIdx) = *(gSaveDirtyBlockBitmap + byteIdx) | (1 << (block & 7));
             }
             block += 1;
           }
@@ -60,5 +60,3 @@ extern char gSaveBlockBitmap[];
     }
   }
 }
-
-

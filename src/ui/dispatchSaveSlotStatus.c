@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 u16 func_80068730(s32);
 extern u8 gDeleteConfirmOpen;
 extern s8 deleteConfirmToggle;
@@ -49,4 +49,3 @@ void dispatchSaveSlotStatus(s32 slot) {
         func_80068730(dialog);
     }
 }
-

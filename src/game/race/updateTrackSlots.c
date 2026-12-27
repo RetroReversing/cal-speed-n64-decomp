@@ -1,8 +1,8 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 s32 findTrackSegment(s32, s32, s32 *, s32);
 s32 findNearestTrackPoint(s32, s32, s32, s32 *, s32 *);
-extern u8 trackSlotCount;
+extern u8 gTrackSlotCount;
 extern s32 gTrackSlots;
 /* Refreshes each track slot: the two edge points from findNearestTrackPoint (the second one
    at the far end of the slot's span) and the slot's value from findTrackSegment. */
@@ -24,7 +24,7 @@ void updateTrackSlots(void)
   void *nearSlot;
 
   index = 0;
-  if (index < ((s32) trackSlotCount))
+  if (index < ((s32) gTrackSlotCount))
   {
     do
     {
@@ -59,6 +59,6 @@ void updateTrackSlots(void)
       }
       index += 1;
     }
-    while (index < ((s32) trackSlotCount));
+    while (index < ((s32) gTrackSlotCount));
   }
 }

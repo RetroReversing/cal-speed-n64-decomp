@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct SoundRec {
     struct SoundRec *next;
     s32 count;
@@ -32,7 +32,7 @@ typedef struct {
 void setSlotAnimFrame();
 void releaseSoundRecord(SoundRec *rec, u8 unlink);
 extern volatile f32 gGameTime;
-extern u16 gAnimFrameTable[];
+extern u16 gAnimAssetIds[];
 extern RacerRec gRacerRecords[];
 extern ObjEntry gObjectEntries[];
 
@@ -58,7 +58,7 @@ void updateEffectRecord(SoundRec *effect, s16 isActive) {
                 gObjectEntries[effect->slot].obj->y += racer->vy * dt;
                 gObjectEntries[effect->slot].obj->z += racer->vz * dt;
             }
-            setSlotAnimFrame((s16)effect->slot, gAnimFrameTable[(s16)animIndex]);
+            setSlotAnimFrame((s16)effect->slot, gAnimAssetIds[(s16)animIndex]);
             return;
         }
     }

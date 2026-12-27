@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 void sendSoundStopCommand(s32); /* matched callee */
 typedef struct { s16 id; s16 active; s16 pad; } SoundSlot;
 extern SoundSlot gSoundSlots[];
@@ -17,4 +17,3 @@ extern SoundSlot gSoundSlots[];
         slot += 1;
     } while (slot < 0xC);
 }
-

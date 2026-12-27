@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -24,7 +24,7 @@ M2C_UNK setSoundSlotLevel(M2C_UNK, M2C_UNK, s32);       /* extern */
 M2C_UNK setSoundSlotLevelAlt(M2C_UNK, M2C_UNK, s32);       /* extern */
 extern u8 func_800954D0;
 
-/* Stops sound 0x1D, then reapplies the four sound command/channel updates using whether mode differs from the global gPlayerInputs. */ void refreshSoundChannels(s32 mode) {
+/* Stops sound 0x1D, then reapplies the four sound command/channel updates using whether mode differs from the global gLeadRows. */ void refreshSoundChannels(s32 mode) {
     s32 modeChanged;
 
     stopSoundsById(0x1D);
@@ -34,4 +34,3 @@ extern u8 func_800954D0;
     setSoundSlotLevel(0, 0, modeChanged);
     setSoundSlotLevelAlt(0, 0, modeChanged);
 }
-

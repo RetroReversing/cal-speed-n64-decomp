@@ -1,6 +1,6 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
-extern u8 saveSlotBuffers[];
+#include "common.h"
+
+extern u8 gSaveSlotBuffers[];
 extern u16 gPadButtons;
 extern s32 rowHeight;
 extern s32 gMaxVisibleRows;
@@ -31,7 +31,7 @@ void buildSaveEntryList(void)
   off = menuCursorIndex * 0x2300;
   do
   {
-    t = *((u8 *) ((saveSlotBuffers + 0x5A1) + off));
+    t = *((u8 *) ((gSaveSlotBuffers + 0x5A1) + off));
     if ((t & 1) && (!(t & 2)))
     {
       gSaveEntryIndices[gSaveEntryCount] = i;
@@ -47,4 +47,3 @@ void buildSaveEntryList(void)
   if (c) { r = gMaxVisibleRows; if (i < r) r = i; }
   gSaveEntryVisibleCount = r; }
 }
-

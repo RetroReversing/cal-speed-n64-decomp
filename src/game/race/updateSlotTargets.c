@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct {
     s16 id;
     s16 idx;
@@ -33,7 +33,7 @@ extern SceneSlot gSceneSlots[];
 extern RacerRec gRacerRecords[];
 extern f32 gEaseMultiplier[];
 extern s8 gColorIndex;
-extern s32 gRandomRacerIds;
+extern s32 gRacerSelectMode;
 extern u8 gSplitTimingOff;
 extern s8 gTurboActive;
 extern s8 gSpeedLockActive;
@@ -84,7 +84,7 @@ extern u8 D_8016D924;
     f32 cur;
 
     for (i = 0; i < gSceneSlotCount; i++) {
-        if (gRandomRacerIds == 1) {
+        if (gRacerSelectMode == 1) {
             place[gSceneSlots[i].id] = gRacerRecords[gSceneSlots[i].id].place;
         } else {
             place[gSceneSlots[i].id] = gRacerRecords[gSceneSlots[i].id].place;
@@ -331,4 +331,3 @@ extern u8 D_8016D924;
         }
     }
 }
-

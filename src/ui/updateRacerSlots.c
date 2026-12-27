@@ -1,10 +1,10 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 f32 randomFloat(f32);
 void updateRacerTransform(void *);
 void syncSlotPositions(void);
-extern f32 gSlotShuffleTime[];
-extern u8 gPlayerInputs[];
+extern f32 gRacerSlotShuffleTime[];
+extern u8 gLeadRows[];
 extern u8 gRacerRecords[];
 extern s16 gAnimGroupCount;
 extern f32 gGameTime;
@@ -17,7 +17,7 @@ extern u8 gSplitTimingOff;
     f32 elapsed;
 
     for (racerIndex = 0; racerIndex < gAnimGroupCount; racerIndex++) {
-        slotEntry = gPlayerInputs + racerIndex * 0x30;
+        slotEntry = gLeadRows + racerIndex * 0x30;
         racerRec = gRacerRecords + racerIndex * 0x2C8;
         if (gSplitTimingOff == 0) {
             if (*(u16 *)(slotEntry + 2) & *(s16 *)(slotEntry + 0x16)) {
@@ -27,9 +27,9 @@ extern u8 gSplitTimingOff;
             }
         } else {
             elapsed = gGameTime;
-            elapsed -= gSlotShuffleTime[racerIndex];
-            if ((elapsed > 6.0f) || (gGameTime < gSlotShuffleTime[racerIndex])) {
-                gSlotShuffleTime[racerIndex] = gGameTime;
+            elapsed -= gRacerSlotShuffleTime[racerIndex];
+            if ((elapsed > 6.0f) || (gGameTime < gRacerSlotShuffleTime[racerIndex])) {
+                gRacerSlotShuffleTime[racerIndex] = gGameTime;
                 racerRec[0x2BB] = racerRec[0x2BA];
                 racerRec[0x2BA] = (s8) randomFloat(3.0f);
                 *(f32 *)(racerRec + 0x2BC) = -1.0f;
@@ -39,4 +39,3 @@ extern u8 gSplitTimingOff;
     }
     syncSlotPositions();
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -20,9 +20,9 @@ extern f32 m2c_fbits;
 void refreshActorDisplay(void *); /* matched callee */
 extern s32 gPlayer1PaletteBank;
 extern s32 gPlayer2PaletteBank;
-extern s32 gPlayer1Character;
+extern s32 gPlayerCharacters;
 extern s32 gPlayer2Character;
-extern s32 gPlayer1TintTable;
+extern s32 gPlayerTintTable;
 extern s32 gPlayer2TintTable;
 extern void *gHudTintObj;
 extern s16 playerCount;
@@ -39,9 +39,9 @@ void updatePlayerHudTints(void) {
     s16 *tintField;
 
     if (gPlayer1PaletteBank == 0) {
-        paletteIndex = *(&gPlayer1TintTable + gPlayer1Character * 0x11) % 21;
+        paletteIndex = *(&gPlayerTintTable + gPlayerCharacters * 0x11) % 21;
     } else {
-        paletteIndex = (*(&gPlayer1TintTable + gPlayer1Character * 0x11) % 21) + 0x15;
+        paletteIndex = (*(&gPlayerTintTable + gPlayerCharacters * 0x11) % 21) + 0x15;
     }
     if (playerCount == 1) {
         baseLevel = (*(s16 *)((s8 *)gHudTintObj + 0xE)) + 5;
@@ -73,4 +73,3 @@ void updatePlayerHudTints(void) {
         refreshActorDisplay(gHudTintObj + 0x200);
     }
 }
-

@@ -1,11 +1,11 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 void setActorFrameIndex(void *actor, s32 index);
 u8 setActorFlagAndRefresh(void *actor, s32 value);
 extern s8 gColorIndex;
 extern s8 D_8012C02D[];
 extern s16 playerCount;
-extern s32 gRandomRacerIds;
+extern s32 gRacerSelectMode;
 extern s16 gLapCount;
 extern u8 D_8014AC79;
 extern u8 D_8014B7A0[];
@@ -19,7 +19,7 @@ extern u8 D_8014B7A0[];
     actorWord = *(u32 *)((u8 *)racerActor + 0x2C);
     racerIndex = (actorWord >> 8) & 0xF;
     actorMode = actorWord & 0xF;
-    if (((playerCount == 1) & (racerIndex != 0)) || (gRandomRacerIds == 3)) {
+    if (((playerCount == 1) & (racerIndex != 0)) || (gRacerSelectMode == 3)) {
         *(s32 *)((u8 *)racerActor + 0x28) = 0;
         setActorFlagAndRefresh(racerActor, 1);
     } else if (D_8014B7A0[gColorIndex] == 0) {
@@ -40,4 +40,3 @@ extern u8 D_8014B7A0[];
     }
     return 1;
 }
-

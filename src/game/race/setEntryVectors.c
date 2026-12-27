@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct {
     f32 v0[3];
     f32 v1[3];
@@ -21,4 +21,3 @@ extern Entry gSceneLights[];
     }
     gSceneLights[index].s = value;
 }
-

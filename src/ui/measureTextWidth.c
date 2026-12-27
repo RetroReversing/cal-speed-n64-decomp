@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct {
     s16 left;
     s16 unk2;
@@ -94,4 +94,3 @@ s32 measureTextWidth(u8 *text) {
     }
     return width - font->spacing;
 }
-

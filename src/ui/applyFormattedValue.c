@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef char *va_list;
 #define va_start(ap, last) (ap = (va_list) __builtin_next_arg(last))
 #define va_end(ap)
@@ -16,4 +16,3 @@ void applyFormattedValue(s16 x, s16 y, const char *fmt, ...) {
     vsprintfCore(buf, fmt, args);
     applyValueByMode(x, y, buf);
 }
-

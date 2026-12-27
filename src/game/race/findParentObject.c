@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 extern s32 gRecordCount;
 typedef struct { s16 v[28]; } Rec_D_8015B490;
 extern Rec_D_8015B490 gRecordLinks[];
@@ -26,4 +26,3 @@ extern Rec_D_8015B490 gRecordLinks[];
     }
     return -1;
 }
-

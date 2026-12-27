@@ -1,11 +1,11 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 s32 markSaveRange();
-extern char saveSlotBuffers[];
+extern char gSaveSlotBuffers[];
 
 inline static char *saveSlotBase(s32 slotOffset)
 {
-  return slotOffset + (((char *) saveSlotBuffers) + 0x5A0);
+  return slotOffset + (((char *) gSaveSlotBuffers) + 0x5A0);
 }
 
 /* Clears the in-use bit of one save entry in a slot, then marks its save blocks. */
@@ -20,7 +20,7 @@ void clearSaveEntryFlag(s32 slot, s32 entry)
   flagOffset = entryOffset + slotOffset;
   do
   {
-    *((saveSlotBuffers + 0x5A1) + flagOffset) = (*((saveSlotBuffers + 0x5A1) + flagOffset)) & 0xFE;
+    *((gSaveSlotBuffers + 0x5A1) + flagOffset) = (*((gSaveSlotBuffers + 0x5A1) + flagOffset)) & 0xFE;
     markSaveRange((saveSlotBase(slotOffset) + entryOffset) + 1, 1);
   }
   while (0);

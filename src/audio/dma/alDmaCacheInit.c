@@ -1,12 +1,12 @@
-#include "decompdecomp_sync_b98ab7828f411fd1dc95.h"
-#line 1 "func.c"
+#include "common_local_source_206158430622.h"
+
 void alLink(void *, void **);
 s32 alHeapAlloc(void *, s32, s32);
 extern void *gDmaCachePool;
 extern s32 D_801427CC;
 extern s32 D_801427D8;
 extern u8 gDmaCacheInited;
-extern void **gDmaCacheFree;
+extern void **gDmaCacheFreeList;
 extern s32 gDmaCacheUsed;
 extern s32 gAudioHeap;
 extern s32 getDmaCacheAddr;
@@ -22,7 +22,7 @@ extern s32 getDmaCacheAddr;
         n = 0;
         pool = (void **)&gDmaCachePool;
         gDmaCacheUsed = 0;
-        gDmaCacheFree = pool;
+        gDmaCacheFreeList = pool;
         head = pool;
         node = head + 5;
         off = 0;

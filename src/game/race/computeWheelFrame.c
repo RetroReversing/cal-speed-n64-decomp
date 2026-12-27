@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 float cosineF(float);
 float sinf(float);
 void mulMat3Vec3(void *, void *, void *);

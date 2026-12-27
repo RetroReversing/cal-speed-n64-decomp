@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct {
     u8 slot;
     u8 pad[3];
@@ -18,7 +18,7 @@ typedef struct {
 
 extern LoadEntry gLoadEntries[];
 extern LoadSlot gLoadSlots[];
-extern s16 gLoadValues[];
+extern s16 gSlotAssetBanks[];
 extern s16 playerCount;
 void requestLoad(s32 requestId, s8 flag, s8 *statusOut, s8 *resultOut);
 void assignLoadBlock(s16 arg0, s16 arg1, s32 arg2);
@@ -54,7 +54,7 @@ s32 requestLoadById(s16 id, s16 kind, s8 *statusOut) {
     }
     loadSlot = &gLoadSlots[gLoadEntries[index].slot];
     loadSlot->kind = kind + 0x29;
-    gLoadValues[id] = loadSlot->value;
+    gSlotAssetBanks[id] = loadSlot->value;
     loadSlot->state = 0;
     requestLoad(gLoadEntries[index].slot, 1, (s8 *)&gLoadEntries[index].flag, statusOut);
     assignLoadBlock(id, kind, gLoadEntries[index].arg);

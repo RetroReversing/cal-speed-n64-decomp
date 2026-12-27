@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -23,7 +23,7 @@ s32 osRecvMesg(void *, void *, s32); /* matched callee */
 M2C_UNK loadSlotData(s32, s32);                    /* extern */
 M2C_UNK relocateLoadSlot(u8);                          /* extern */
 M2C_UNK osSendMesg(M2C_UNK *, M2C_UNK, M2C_UNK);    /* extern */
-extern M2C_UNK gLoadDoneQueue;
+extern M2C_UNK gLoadDoneMesgQueue;
 extern M2C_UNK gLoadRomAddrs;
 extern M2C_UNK gLoadSlots;
 extern M2C_UNK gLoadMesgQueue;
@@ -32,7 +32,7 @@ extern M2C_UNK gLoadRequest;
 extern s8 *D_800E4768;
 extern s8 *D_800E476C;
 
-/* Thread entry for resource loads: waits for a load request, reads the ROM block described by gLoadSlots[request id], and signals the done flags and gLoadDoneQueue. */ void loadRequestThread(void) {
+/* Thread entry for resource loads: waits for a load request, reads the ROM block described by gLoadSlots[request id], and signals the done flags and gLoadDoneMesgQueue. */ void loadRequestThread(void) {
     M2C_UNK msg;
     void *entry;
 
@@ -52,9 +52,8 @@ for (;;)
     if (M2C_FIELD(&gLoadRequest, s32 *, 8) != 0) {
         *D_800E476C = 1;
     }
-    osSendMesg(&gLoadDoneQueue, 0, 1);
+    osSendMesg(&gLoadDoneMesgQueue, 0, 1);
     continue;
 break;
 }
 }
-

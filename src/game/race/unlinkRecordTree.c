@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 s16 findRecordIndex(s16);
 s16 findRecordByLinkSlot(s16, s16);
 extern s16 gRootLinks[];
@@ -61,4 +61,3 @@ void unlinkRecordTree(s16 recIndex, u8 releaseLink, s32 releaseChildren) {
         gRecordCount = recIndex;
     }
 }
-

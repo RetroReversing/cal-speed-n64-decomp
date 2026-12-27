@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 void stopSoundInSlots(s32);
 s32 setSoundSlotParams(s32, s16, s32);
 extern s16 gChannelVolumes[];
@@ -34,4 +34,3 @@ extern s32 gSfxVolumeParams;
         return setSoundSlotParams(soundFlags, gChannelVolumes[channel], scaledLevel);
     }
 }
-

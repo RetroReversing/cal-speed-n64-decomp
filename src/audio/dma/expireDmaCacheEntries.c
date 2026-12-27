@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -21,11 +21,11 @@ extern f32 m2c_fbits;
 void alLink(void *, void **); /* matched callee */
 s32 osRecvMesg(void *, void *, s32); /* matched callee */
 M2C_UNK alUnlink(void **);                     /* extern */
-extern u32 gDmaCacheAgeLimit;
+extern u32 gDmaCacheAgeClock;
 extern M2C_UNK gDmaCacheUsed;
 extern M2C_UNK gDmaMsgQueue;
 
-/* Drains arg0 messages from the DMA queue, then sorts the used DMA cache entries by age against gDmaCacheAgeLimit. */ /* Drains arg0 messages from the DMA queue, then retires cache entries whose age has passed gDmaCacheAgeLimit, moving them to the free list. */ void expireDmaCacheEntries(s32 arg0) {
+/* Drains arg0 messages from the DMA queue, then sorts the used DMA cache entries by age against gDmaCacheAgeClock. */ /* Drains arg0 messages from the DMA queue, then retires cache entries whose age has passed gDmaCacheAgeClock, moving them to the free list. */ void expireDmaCacheEntries(s32 arg0) {
     u8 msg[0x10];
     s32 i;
     void **nextEntry;
@@ -42,7 +42,7 @@ extern M2C_UNK gDmaMsgQueue;
     if (entry != NULL) {
         do {
             nextEntry = M2C_FIELD(entry, void ***, 0);
-            if ((u32) (M2C_FIELD(entry, s32 *, 0xC) + 1) < (u32) gDmaCacheAgeLimit) {
+            if ((u32) (M2C_FIELD(entry, s32 *, 0xC) + 1) < (u32) gDmaCacheAgeClock) {
                 if (M2C_FIELD(&gDmaCacheUsed, void ***, 0) == entry) {
                     M2C_FIELD(&gDmaCacheUsed, void ***, 0) = nextEntry;
                 }
@@ -62,4 +62,3 @@ block_11:
         } while (entry != NULL);
     }
 }
-

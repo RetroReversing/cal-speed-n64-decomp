@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -32,7 +32,7 @@ extern s16 D_80134350;
 extern u8 gAnimEnabled;
 extern u8 D_80141110;
 extern u8 D_8014156F;
-extern s32 gRandomRacerIds;
+extern s32 gRacerSelectMode;
 extern s32 nextMenuState;
 extern u8 gMirrorMode;
 extern s16 gLapCount;
@@ -66,15 +66,15 @@ void applyRacerSettings(void) {
 
     if (gPlayMode != 0) {
         if (D_8014B7A0[gColorIndex] != 0) {
-            gLapCount = (gRandomRacerIds == 1) ? 3 : (s8) D_80150B20;
+            gLapCount = (gRacerSelectMode == 1) ? 3 : (s8) D_80150B20;
         } else {
             gLapCount = 1;
         }
     } else {
-        gLapCount = (gRandomRacerIds == 1) ? 3 : (s8) D_80150B20;
+        gLapCount = (gRacerSelectMode == 1) ? 3 : (s8) D_80150B20;
     }
     do {
-        D_80134350 = ((gRandomRacerIds == 2) || (gRandomRacerIds == 3)) ? 0 : ((gRandomRacerIds == 1) ? 7 : (s8) D_80150B21);
+        D_80134350 = ((gRacerSelectMode == 2) || (gRacerSelectMode == 3)) ? 0 : ((gRacerSelectMode == 1) ? 7 : (s8) D_80150B21);
         a = 0;
         if ((gPlayMode != 2) && ((gPlayMode != 0) || (nextMenuState == 0x13))) {
             a = D_80150B2B;
@@ -89,13 +89,13 @@ void applyRacerSettings(void) {
         }
     } while (0);
     gRaceDifficulty = b;
-    if (gRandomRacerIds == 1) {
+    if (gRacerSelectMode == 1) {
         c = 2;
     } else {
         c = D_80150B2A[0];
     }
     D_8012FD80 = c;
-    D_800F8030 = ((gSplitTimingOff != 0) || (gRandomRacerIds == 2) || (gRandomRacerIds == 3)) ? 0 : ((gRandomRacerIds == 1) ? 1 : D_80150B35);
+    D_800F8030 = ((gSplitTimingOff != 0) || (gRacerSelectMode == 2) || (gRacerSelectMode == 3)) ? 0 : ((gRacerSelectMode == 1) ? 1 : D_80150B35);
     gPriorityBiasEnabled = D_80150B2F;
     D_800F8251 = D_80150B22;
     gAnimEnabled = D_80150B23;

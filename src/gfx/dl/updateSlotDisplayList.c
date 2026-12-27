@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b98ab7828f411fd1dc95.h"
-#line 1 "func.c"
+#include "common_local_source_206158430989.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 s32 walkDisplayList();
 extern char gLoadSlots[];
@@ -18,4 +18,3 @@ extern s32 clearSetTileCmdPair;
         walkDisplayList(dl, 1, callback);
     }
 }
-

@@ -1,9 +1,9 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 extern s32 findAssetByName();
 extern s32 fixedAssetNames[];
-extern char fixedAssetIndices[];
-extern u8 gBankCount;
+extern char fixedAssetBankIndices[];
+extern u8 gAssetBankCount;
 
 /* Looks up each of the six fixed asset names in the current bank and stores the resulting asset index. */ void resolveFixedAssetIndices(void) {
     s32 count;
@@ -17,15 +17,14 @@ extern u8 gBankCount;
     count = 0;
     flag = 1;
     nameSlot = fixedAssetNames;
-    outEntry = fixedAssetIndices;
+    outEntry = fixedAssetBankIndices;
     do {
         name = *nameSlot;
         nameSlot++;
-        maxBank = (s8)(gBankCount - 1);
+        maxBank = (s8)(gAssetBankCount - 1);
         outIndex = outEntry;
         outEntry += 2;
         count++;
         findAssetByName(name, outIndex, 0, maxBank, flag);
     } while (count < 6);
 }
-

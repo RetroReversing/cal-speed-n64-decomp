@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct {
     s16 x, y, z;
 } Vec3s;
@@ -16,7 +16,7 @@ extern f64 kPi;
 extern u16 gTrackHeader;
 extern Vec3s *gRawTrackPoints;
 extern TrackSlot *gTrackSlots;
-extern s16 gTrackFirstSegment;
+extern s16 gTrackStartIndex;
 extern s16 gTrackStartTable[][0x28];
 
 f32 cosineF(f32);
@@ -66,9 +66,9 @@ void buildTrackPointMatrix(s32 segment, s32 pointIndex, f32 *matrix) {
         point[1] = rawPoint->y;
         point[2] = rawPoint->z;
         if (pointIndex == gTrackHeader - 1) {
-            tangent[0] = gRawTrackPoints[gTrackStartTable[gTrackFirstSegment][0]].x - rawPoint->x;
-            tangent[1] = gRawTrackPoints[gTrackStartTable[gTrackFirstSegment][0]].y - rawPoint->y;
-            tangent[2] = gRawTrackPoints[gTrackStartTable[gTrackFirstSegment][0]].z - rawPoint->z;
+            tangent[0] = gRawTrackPoints[gTrackStartTable[gTrackStartIndex][0]].x - rawPoint->x;
+            tangent[1] = gRawTrackPoints[gTrackStartTable[gTrackStartIndex][0]].y - rawPoint->y;
+            tangent[2] = gRawTrackPoints[gTrackStartTable[gTrackStartIndex][0]].z - rawPoint->z;
         } else {
             tangent[0] = rawPoint[1].x - rawPoint->x;
             tangent[1] = rawPoint[1].y - rawPoint->y;

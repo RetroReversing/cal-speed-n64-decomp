@@ -1,10 +1,10 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 s16 findRawTrackLink(s16 segment);
 s16 findSlotTrackLink(s16 segment, s16 slot);
 s16 findSlotCrossing(s16 segment, s16 slot);
 void updateTrackDistances(void);
-extern u8 trackSlotCount[];
+extern u8 gTrackSlotCount[];
 extern s16 gTrackSegmentCount;
 typedef struct {
     f32 x;
@@ -41,7 +41,7 @@ void buildSegmentLinks(s16 mode) {
             }
         } else if (mode == 0) {
             segmentLinks[segment][0] = findRawTrackLink(segment);
-            for (link = 0; link < trackSlotCount[0]; link++) {
+            for (link = 0; link < gTrackSlotCount[0]; link++) {
                 gTrackSegmentTable[segment].links[link + 5] = findSlotCrossing(segment, link);
             }
         } else if (mode < 5) {
@@ -50,4 +50,3 @@ void buildSegmentLinks(s16 mode) {
     }
     updateTrackDistances();
 }
-

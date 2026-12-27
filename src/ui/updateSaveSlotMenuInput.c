@@ -1,11 +1,11 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 void playMenuSound(s32);
 void playMenuButtonSound(s32);
 void func_80068730(s32);
 typedef struct { u8 b0; u8 flags; u8 rest[2]; s32 data[0x176]; } SaveEntry;
 typedef struct { u8 hdr[0x5A0]; SaveEntry e[5]; u8 pad[0x14]; } SaveSlot;
-extern SaveSlot saveSlotBuffers[];
+extern SaveSlot gSaveSlotBuffers[];
 extern SaveEntry gPendingSaveRecData[];
 extern u8 gDeleteConfirmOpen;
 extern s32 menuMode;
@@ -13,7 +13,7 @@ extern u8 buttonsPressed[];
 extern u8 gSaveSlots[];
 extern s8 gMenuMovedUp;
 extern s8 gMenuMovedDown;
-extern s16 slotCount;
+extern s16 saveSlotListCount;
 extern s16 selectedSlot;
 extern s16 menuCursorIndex;
 extern s16 slotOrder[];
@@ -47,7 +47,7 @@ void updateSaveSlotMenuInput(void) {
             playMenuSound(0x52);
             if (selectedSlot > 0) {
                 selectedSlot--;
-                if (slotCount > visibleRowCount) {
+                if (saveSlotListCount > visibleRowCount) {
                     if (gSelectedRowOnScreen == 0) {
                         if (firstVisibleRow > 0) {
                             firstVisibleRow--;
@@ -62,11 +62,11 @@ void updateSaveSlotMenuInput(void) {
             gMenuMovedUp = 1;
         } else if (pressed & 0x400) {
             playMenuSound(0x54);
-            if (selectedSlot < slotCount - 1) {
+            if (selectedSlot < saveSlotListCount - 1) {
                 selectedSlot++;
-                if (visibleRowCount < slotCount) {
+                if (visibleRowCount < saveSlotListCount) {
                     if (gSelectedRowOnScreen == visibleRowCount - 1) {
-                        if (firstVisibleRow < slotCount - 1) {
+                        if (firstVisibleRow < saveSlotListCount - 1) {
                             firstVisibleRow++;
                         }
                     } else {
@@ -78,13 +78,13 @@ void updateSaveSlotMenuInput(void) {
         }
     }
     buttons = *(u16 *)(buttonsPressed + padIndex * 0x30);
-    if ((buttons & 0x9000) && slotCount != 0 && gDeleteConfirmOpen == 0) {
+    if ((buttons & 0x9000) && saveSlotListCount != 0 && gDeleteConfirmOpen == 0) {
         playMenuButtonSound(buttons);
         if (menuCursorIndex == gPendingSaveSlots[padIndex ^ 1] && slotOrder[selectedSlot] == gPendingSaveRecs[padIndex ^ 1]) {
             func_80068730(0x15);
             return;
         }
-        gPendingSaveRecData[padIndex] = *(saveSlotBuffers[menuCursorIndex].e + slotOrder[selectedSlot]);
+        gPendingSaveRecData[padIndex] = *(gSaveSlotBuffers[menuCursorIndex].e + slotOrder[selectedSlot]);
         pad = padIndex;
         entries = gPendingSaveRecData;
         do {

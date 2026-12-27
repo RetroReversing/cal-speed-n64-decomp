@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 s32 drawCursorNumber();
 s32 drawMenuLists();
@@ -21,4 +21,3 @@ extern u8 D_800E2455;
     }
     drawMenuLists(headerId, (gMenuPage * 0xC) + D_800B328C, (gMenuPage * 0x14) + D_800B32B0, (gMenuPage * 8) + D_800B2A58, (s32) deleteConfirmToggle);
 }
-

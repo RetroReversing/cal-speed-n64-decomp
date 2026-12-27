@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 void setRacerPriority();
 s32 alwaysTrueCheck(s32 arg0);
 s32 updateCarFrame();
@@ -11,7 +11,7 @@ extern f32 spinThresholds[];
 extern s32 gRaceTime;
 extern s8 gPriorityBiasEnabled;
 extern char gRacerStates[];
-extern char racerAiRecords[];
+extern char gRacerAiRecords[];
 extern s32 gPlayMode;
 
 /* Per-frame update for one racer: clamps the frame delta, derives the racer's
@@ -35,7 +35,7 @@ void updateRacerFrame(s32 racerIndex, f32 frameTime) {
 
     racer = (racerIndex * 0x8B4) + gRacerStates;
     dt = frameTime - *(f32 *)((char *)racer + 0x6FC);
-    aiRecord = *(void **)(racerAiRecords + (racerIndex * 0x2C8));
+    aiRecord = *(void **)(gRacerAiRecords + (racerIndex * 0x2C8));
     if (dt > 0.1f) {
         dt = 0.1f;
     }

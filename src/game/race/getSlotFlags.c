@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* draft from the matched look-alike getObjectByIndex (100% similar), tried by autopilot */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -19,9 +19,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK gSlotTable;
+extern M2C_UNK gSceneNodePool;
 
 /* Returns the 32-bit flags word of the slot table entry for slotIndex (14-byte records). */ s32 getSlotFlags(s16 slotIndex) {
-    return *(&gSlotTable + slotIndex * 0xe);
+    return *(&gSceneNodePool + slotIndex * 0xe);
 }
-

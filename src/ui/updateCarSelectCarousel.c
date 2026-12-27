@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 void playMenuSound();
 void setVertexAnimPlaying();
 void copyMatrix3x3();
@@ -19,8 +19,8 @@ extern u16 buttonsPressed;
 extern char D_800B1E80[];
 extern char D_800B1E90[];
 extern s32 D_800B20B0;
-extern char gIdentityBasis[];
-extern u8 gBankCount;
+extern char gIdentityMatrix3x3[];
+extern u8 gAssetBankCount;
 extern s32 nextMenuState;
 extern s32 gCarouselFocusIndex;
 extern char gCarouselEntries[];
@@ -67,7 +67,7 @@ void updateCarSelectCarousel(s32 arg0) {
         s32 temp_v0_a1;
         acquireSlot(6, 0);
         acquireSlot(0xC, 0);
-        copyMatrix3x3(gIdentityBasis, basis);
+        copyMatrix3x3(gIdentityMatrix3x3, basis);
         rotateVectorPair(-0.78539816f, basis);
         rotateMatrixZ(1.5707964f, basis);
         i = 0;
@@ -77,7 +77,7 @@ void updateCarSelectCarousel(s32 arg0) {
             slotName = D_800B1E80 + i * 0x14;
             copyMatrix3x3(basis, D_80169B40 + (i << 6));
             scaleMatrix3x3((f32 *)(D_80169B40 + (i << 6)), (f32 *)(D_80169B40 + (i << 6)), *(f32 *)(D_800B1E90 + i * 0x14));
-            temp_v0_a1 = findAssetIndexByName(slotName, 0, (s8)(gBankCount - 1), 1);
+            temp_v0_a1 = findAssetIndexByName(slotName, 0, (s8)(gAssetBankCount - 1), 1);
             *(s16 *)(D_80169B40 - 0x10 + (i << 6)) = spawnSlot(temp_v0_a1, poolSlot, 1, -1, 0x40);
             *(s32 *)(D_80169B6C + slotOff) = 2;
             *(s32 *)(D_80169B64 + slotOff) = 0;

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -58,21 +58,21 @@ s32 emitSceneDisplayList();
 extern s32 osTvType;
 extern u8 gMenuFrameHold;
 extern s8 D_8007B87C;
-extern u8 gPlayerInputs;
+extern u8 gLeadRows;
 extern u8 secondPlayerSlot;
 extern char D_800D7370[];
 extern char D_800D7378[];
 extern s16 gAnimGroupCount;
 extern f32 gGameTime;
 extern u8 D_800F8030;
-extern s16 gMenuCursorPending;
+extern s16 gCountdownPending;
 extern u8 D_8012FD80;
 extern u8 D_8013482D;
 extern f32 gMenuTimerStart;
 extern s8 D_801410D0;
 extern s8 D_80141580;
 extern s16 playerCount;
-extern s32 gRandomRacerIds;
+extern s32 gRacerSelectMode;
 extern s8 D_80141DD0;
 extern s16 D_80141DD2;
 extern s32 nextMenuState;
@@ -103,7 +103,7 @@ extern u32 gPlayMode;
         updateMenuFlow();
         break;
     case 1:
-        gPlayerInputs = 0;
+        gLeadRows = 0;
         updateColorSelectScreen();
         break;
     case 2:
@@ -131,7 +131,7 @@ extern u32 gPlayMode;
             resetSlotFlags();
             updateColorAnimations(1);
             if (D_80141580 != 0) {
-                gMenuCursorPending = -1;
+                gCountdownPending = -1;
                 startCountdown(2.5f);
                 D_80141580 = 0;
             }
@@ -150,7 +150,7 @@ loop_13:
         }
         break;
     case 9:
-        if (gRandomRacerIds == 2) {
+        if (gRacerSelectMode == 2) {
             countdown = 999.0f;
             startCountdown(countdown);
         } else if (D_800F8030 != 0) {
@@ -184,7 +184,7 @@ loop_13:
                 playMenuSound(0x401F);
             }
         } else if (isCountdownNearEnd() & 0xFF) {
-            if ((D_80141DD0 != 0) && ((D_80151C02[gPlayerInputs].f0 == 0) || ((playerCount >= 2) && (D_80151C02[secondPlayerSlot].f0 == 0)))) {
+            if ((D_80141DD0 != 0) && ((D_80151C02[gLeadRows].f0 == 0) || ((playerCount >= 2) && (D_80151C02[secondPlayerSlot].f0 == 0)))) {
                 timer = gGameTime;
                 threshold = 0.08f;
                 if (osTvType != 0) {
@@ -197,7 +197,7 @@ loop_13:
             gSpeedLockActive = 1;
             playMenuSound(0x1F);
         }
-        if ((D_80151C02[gPlayerInputs].f0 != 0) || ((playerCount >= 2) && (D_80151C02[secondPlayerSlot].f0 != 0))) {
+        if ((D_80151C02[gLeadRows].f0 != 0) || ((playerCount >= 2) && (D_80151C02[secondPlayerSlot].f0 != 0))) {
             updateChoiceBoxes(1);
         }
         break;
@@ -228,4 +228,3 @@ loop_13:
         updateMenuFrame();
     }
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -23,4 +23,3 @@ extern f32 m2c_fbits;
     *seconds = ((u32) M2C_FIELD(packed, u32 *, 0xC) >> 0xE) & 0xFFF;
     *hundredths = M2C_FIELD(packed, u32 *, 0xC) & 0x3FFF;
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct {
     f32 x, y, z;
 } Vec3f;
@@ -45,7 +45,7 @@ void setRecordFlagBits(void *record, s32 mask);
 void clearRecordFlagBits(void *record, s32 mask);
 void releaseWheelSprayEffect(void *slot);
 void setSlotObjEntries(void *arg0, s32 arg1, f32 *arg2, s16 arg3, s32 *arg4, u16 arg5);
-extern s32 gRecordDrawParams[];
+extern s32 gRecordDrawValue[];
 extern u8 gRecordAlpha[];
 extern RacerState gRacerStates[];
 extern RacerRecord gRacerRecords[];
@@ -150,6 +150,5 @@ void updateRacerRecord(RacerTask *task, s16 active) {
     } else {
         setRecordFlagBits(task->slot, 3);
     }
-    setSlotObjEntries(task->slot, 4, (f32 *) &cornerBuf, -2, gRecordDrawParams, 0);
+    setSlotObjEntries(task->slot, 4, (f32 *) &cornerBuf, -2, gRecordDrawValue, 0);
 }
-

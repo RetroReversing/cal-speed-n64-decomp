@@ -1,9 +1,9 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 f32 modfF(f32, f32 *);                      /* extern */
 extern f64 D_800D2458;
-extern f32 gEntryLastStep;
+extern f32 gLastEntryProgressStep;
 
 typedef struct {
     char pad0[0x10];
@@ -27,7 +27,7 @@ typedef struct {
     } else {
         rateScale = 1.0f;
     }
-    temp_fv0 = (((Rec_func_80059170_arg0 *) arg0)->m10) + gEntryLastStep;
+    temp_fv0 = (((Rec_func_80059170_arg0 *) arg0)->m10) + gLastEntryProgressStep;
     outValue = temp_fv0 / rateScale;
     (((Rec_func_80059170_arg0 *) arg0)->m10) = temp_fv0;
     if (((((Rec_func_80059170_arg0 *) arg0)->m14)) & 2) {
@@ -76,4 +76,3 @@ block_17:
 block_21:
     return outValue;
 }
-

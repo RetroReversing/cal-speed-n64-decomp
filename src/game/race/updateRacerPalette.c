@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 extern u8 gRacerPaletteDisabled;
 extern char gRacerPaletteTable[];
 extern u16 gRacerBasePalette[];
@@ -28,4 +28,3 @@ extern char gRacerRecords[];
         }
     }
 }
-

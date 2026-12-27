@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -15,11 +15,10 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK resetSlotTables();                            /* extern */
-extern M2C_UNK func_8007CB64;
+extern M2C_UNK gRacerFinishData;
 
 /* Clears the two flag bytes at offsets 0x20 and 0x21 of the slot state block, then resets the slot tables. */ void clearSlotStateAndReset(void) {
-    M2C_FIELD(&func_8007CB64, s8 *, 0x20) = 0;
-    M2C_FIELD(&func_8007CB64, s8 *, 0x21) = 0;
+    M2C_FIELD(&gRacerFinishData, s8 *, 0x20) = 0;
+    M2C_FIELD(&gRacerFinishData, s8 *, 0x21) = 0;
     resetSlotTables();
 }
-

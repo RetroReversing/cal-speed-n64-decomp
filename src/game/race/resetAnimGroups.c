@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 void releaseWheelSprayEffect(s16 *);
 extern s16 gAnimGroupCount;
 

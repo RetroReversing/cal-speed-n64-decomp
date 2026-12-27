@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct {
     u8 pad[0x10];
     u16 w;
@@ -19,7 +19,7 @@ typedef struct {
     s16 pad6;
 } SlotObj;
 
-extern SlotBank gSlotItemTable[];
+extern SlotBank gAssetBankItems[];
 extern s8 gMirrorMode;
 
 /* Stores the object's count, flags and item id, then fills each entry's size from the item's width and height and its position and value from the input tables. */ void setSlotObjEntries(SlotObj *obj, s32 entryCount, f32 *posTable, s16 itemId, s32 *valuePtr, u16 setFlags) {
@@ -41,7 +41,7 @@ extern s8 gMirrorMode;
     }
     id = obj->id;
     if (id >= 0) {
-        item = gSlotItemTable[id >> 10].items + (id & 0x3FF);
+        item = gAssetBankItems[id >> 10].items + (id & 0x3FF);
     } else {
         item = NULL;
     }
@@ -98,4 +98,3 @@ extern s8 gMirrorMode;
         }
     }
 }
-

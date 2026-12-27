@@ -1,9 +1,9 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { s16 id; char pad[0x8B2]; } SlotRec;
 extern SlotRec gSceneSlots[];
 typedef struct { s8 m0; char pad1[0x8B3]; } KindRow;
-extern KindRow gRacerModes[];
+extern KindRow gRacerStatusRecords[];
 extern s16 playerCount;
 extern f32 gCountdownTotal;
 extern s8 gTurboActive;
@@ -32,12 +32,12 @@ extern s8 gSceneSlotCount;
             lastPlaceIdx++;
             placeIds[lastPlaceIdx] = otherIdx;
             placeTimes[lastPlaceIdx] = D_80151C04[otherIdx][0];
-            if (gRacerModes[otherIdx].m0 == 2) {
+            if (gRacerStatusRecords[otherIdx].m0 == 2) {
                 finishedCount++;
             }
         }
     }
-    if (gRacerModes[racerIdx].m0 == 2 && playerCount == finishedCount && gTurboActive == 0) {
+    if (gRacerStatusRecords[racerIdx].m0 == 2 && playerCount == finishedCount && gTurboActive == 0) {
         gTurboActive = 1;
         gCountdownTotal = 1.0f;
     }
@@ -62,4 +62,3 @@ extern s8 gSceneSlotCount;
         D_80151C01[placeIds[i]][0] = i;
     }
 }
-

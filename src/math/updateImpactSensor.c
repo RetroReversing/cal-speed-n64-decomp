@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 f32 sqrtf(f32);
 extern f32 gGameTime;
 
@@ -51,4 +51,3 @@ extern SensorRow gRacerSubEntries[];
         gRacerSubEntries[racer].s[sensorIdx].time = gGameTime;
     }
 }
-

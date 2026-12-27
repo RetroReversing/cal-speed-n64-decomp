@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -22,17 +22,16 @@ f32 getCountdownRemaining(void);
 void updateMenuCursorSound(s32 active);
 extern f32 gTimeMark;
 extern volatile f32 gGameTime;
-extern s16 gMenuCursorPending;
+extern s16 gCountdownPending;
 extern s32 gPlayMode;
 
 /* Ticks the race countdown: stores the whole seconds left, plays the cursor sound while running, and switches play mode to 9 once it reaches zero. */ void updateRaceCountdown(void) {
     s16 secondsLeft;
     secondsLeft = (s32) (getCountdownRemaining() + 0.999f);
-    gMenuCursorPending = secondsLeft;
+    gCountdownPending = secondsLeft;
     updateMenuCursorSound(secondsLeft >= 0);
-    if (gMenuCursorPending <= 0) {
+    if (gCountdownPending <= 0) {
         gPlayMode = 9;
         gTimeMark = gGameTime;
     }
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { f32 x, y, z; } Vec3f;
 typedef struct {
     u8 *model;                 /* 0x000 */
@@ -66,4 +66,3 @@ void multiplyVec3ByMat3(void *, void *, void *);
         racer->prevPoint[wheelIdx].z = racer->point[wheelIdx].z;
     }
 }
-

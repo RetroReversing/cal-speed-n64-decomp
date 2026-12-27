@@ -1,9 +1,9 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 extern s32 gTextureLutMode;
 extern s32 gfxBufferIndex;
 extern s32 gfxViewportMinY;
-extern u16 gRdpPrimDepth;
+extern u16 gRdpCachedPrimDepth;
 extern s64 gLastTextureRectKey;
 extern s32 gfxViewportMaxX;
 extern s32 gLastPaletteData;
@@ -55,7 +55,7 @@ typedef struct {
     oldMaxX = saved->maxX;
     oldMaxY = saved->maxY;
     oldModeFlags = gfxModeFlags;
-    oldPrimDepth = gRdpPrimDepth;
+    oldPrimDepth = gRdpCachedPrimDepth;
     oldV20 = gLastTextureRectKey;
     oldColorDirty = gLastPaletteData;
     saved->minX = scratch;
@@ -70,7 +70,7 @@ typedef struct {
     saved->modeFlags = oldModeFlags;
     gfxViewportMinX = oldMinX;
     gfxViewportMinY = oldMinY;
-    gRdpPrimDepth = saved->primDepth;
+    gRdpCachedPrimDepth = saved->primDepth;
     saved->primDepth = oldPrimDepth;
     gfxViewportMaxX = oldMaxX;
     gfxViewportMaxY = oldMaxY;
@@ -95,4 +95,3 @@ typedef struct {
     *bytePtr = saved->b38;
     saved->b38 = savedByte;
 }
-

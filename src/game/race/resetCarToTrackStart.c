@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { f32 x, y, z; } Vec3f;
 typedef struct { s16 x, y, z; } Vec3s;
 typedef struct {
@@ -62,7 +62,7 @@ s32 getNextTrackSegment(s16 segment);
 void buildTrackPointMatrix(s32 segment, s32 pointIndex, f32 *matrix);
 extern Vec3f gCarCenterOffsets[];
 extern f32 gColorCenterOffsets[];
-extern f32 gRacerTimerValues[];
+extern f32 gRacerTimestamps[];
 extern volatile f32 gGameTime;
 extern s8 gColorIndex;
 typedef struct { Vec3s *points; } RawPointsRef;
@@ -100,9 +100,9 @@ void resetCarToTrackStart(Racer *racer, u8 resetToStart) {
     slotIdx = racer->pathSlot;
     record = &gRacerRecords[slotIdx];
     if ((gSlotKindTable[slotIdx][0] ^ 8) == 0) {
-        timer = gRacerTimerValues[racer->timerSlot];
+        timer = gRacerTimestamps[racer->timerSlot];
         if (timer + 8.0f < gGameTime || gGameTime < timer) {
-            gRacerTimerValues[racer->timerSlot] = gGameTime;
+            gRacerTimestamps[racer->timerSlot] = gGameTime;
         }
     }
     if (gSplitTimingOff != 0) {
@@ -169,4 +169,3 @@ void resetCarToTrackStart(Racer *racer, u8 resetToStart) {
     updateCarState(racer);
     setRacerRowFlags(slotIdx);
 }
-

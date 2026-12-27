@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -26,7 +26,7 @@ M2C_UNK initRacerPhysics(void *);                      /* extern */
 M2C_UNK placeRacerPoints(void *);                      /* extern */
 M2C_UNK copyMatrix3x3(M2C_UNK *, void *);           /* extern */
 extern u8 secondPlayerSlot;
-extern M2C_UNK gIdentityBasis;
+extern M2C_UNK gIdentityMatrix3x3;
 extern s16 playerCount;
 extern u8 func_800954D0;
 
@@ -72,7 +72,7 @@ extern u8 func_800954D0;
     M2C_FIELD(racer, f32 *, 0x38) = zero;
     M2C_FIELD(racer, f32 *, 0x3C) = zero;
     M2C_FIELD(racer, f32 *, 0x45C) = zero;
-    copyMatrix3x3(&gIdentityBasis, racer + 0x324);
+    copyMatrix3x3(&gIdentityMatrix3x3, racer + 0x324);
     initRacerPhysics(racer);
     resetRacerScaleState(racer);
     placeRacerPoints(racer);
@@ -86,4 +86,3 @@ extern u8 func_800954D0;
         resetRacerSlot(variant);
     }
 }
-

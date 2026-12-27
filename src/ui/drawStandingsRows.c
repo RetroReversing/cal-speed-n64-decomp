@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 u8 setActiveEntryIndex(u8);
 void applyValueByMode(s16, s16, s32);
 void sprintfFormat(void *arg0, void *arg1, ...);
@@ -88,4 +88,3 @@ extern SortBuf standingsSortBuf;
         rowY += 10;
     }
 }
-

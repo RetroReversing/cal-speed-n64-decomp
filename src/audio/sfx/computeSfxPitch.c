@@ -1,11 +1,11 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 extern s32 sSfxBaseRates;
 extern s32 sSfxSlotIds;
-extern f32 gSfxPitch;
+extern f32 gLastSfxPitch;
 extern s32 gSoundSlotPitch;
 
-/* Computes the playback pitch for sfxIndex on voice into *pitch: 1.0 for sound id 0x23, otherwise the voice's pitch divided by the base rate, capped at 2.0. Also stores the result in gSfxPitch. */ void computeSfxPitch(f32 *pitch, s32 sfxIndex, s32 voice) {
+/* Computes the playback pitch for sfxIndex on voice into *pitch: 1.0 for sound id 0x23, otherwise the voice's pitch divided by the base rate, capped at 2.0. Also stores the result in gLastSfxPitch. */ void computeSfxPitch(f32 *pitch, s32 sfxIndex, s32 voice) {
     f32 ratio;
     s32 byteOffset;
 
@@ -19,6 +19,5 @@ extern s32 gSoundSlotPitch;
             *pitch = 2.0f;
         }
     }
-    gSfxPitch = *pitch;
+    gLastSfxPitch = *pitch;
 }
-

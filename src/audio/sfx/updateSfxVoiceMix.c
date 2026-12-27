@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -34,7 +34,7 @@ extern char gSoundSlotFade[];
 extern char gSfxSlots[];
 extern s32 gSfxVoiceIds;
 extern s32 gVoiceSoundBase;
-extern char gSfxEventFlags[];
+extern char gSfxGroupActive[];
 
 /* Refreshes volume, pitch and FX mix on every playing sound effect voice while sound effects are not muted or stopped, for each of the eight voices and their two channels. */ void updateSfxVoiceMix(void) {
     s32 vol;
@@ -62,7 +62,7 @@ extern char gSfxEventFlags[];
             do { voiceIdx = 0; } while (0);
             do {
                 if (*(s32 *)voiceBase != 0) {
-                    if (*(s32 *)(gSfxEventFlags + voiceIdx) != 0) {
+                    if (*(s32 *)(gSfxGroupActive + voiceIdx) != 0) {
                         sfxLookupLevels(&vol, &pan, var_s5 >> 0x10);
                         do { chan = 0; } while (0);
                         sp24 = voiceBase;
@@ -105,4 +105,3 @@ extern char gSfxEventFlags[];
         }
     }
 }
-

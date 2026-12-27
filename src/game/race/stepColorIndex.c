@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 extern void *gSaveSlots;
 extern s8 gColorIndex;
 
@@ -20,4 +20,3 @@ extern s8 gColorIndex;
     } while (!((*(u16 *)((u8 *)gSaveSlots + 0x1C) >> colorIdx) & 1));
     return colorIdx;
 }
-

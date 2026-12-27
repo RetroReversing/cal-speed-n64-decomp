@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 void playMenuSound(s32);
 void pakMutexLock(void);
 void pakMutexUnlock(void);
@@ -12,7 +12,7 @@ typedef struct { u16 f0; u8 pad[46]; } Slot_800954D2;
 extern Slot_800954D2 buttonsPressed[];
 extern s16 menuCursorIndex;
 extern s32 padIndex;
-extern s32 pakFileNo;
+extern s32 gPakFileNo;
 extern s8 saveSlotStatus[];
 extern u16 gPadButtons;
 
@@ -24,7 +24,7 @@ extern u16 gPadButtons;
     if (pressed & 0x8000) {
         playMenuSound(0x58);
         pakMutexLock();
-        updatePakSaveSlotStatus(menuCursorIndex, pakFileNo);
+        updatePakSaveSlotStatus(menuCursorIndex, gPakFileNo);
         pakMutexUnlock();
         if (saveSlotStatus[menuCursorIndex] == 0) {
             selectSaveSlot();

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -34,7 +34,7 @@ extern char D_800D2DF0[];
 extern void *D_800E2BD0;
 extern s32 D_800E2BD4;
 extern void *D_800E2BD8;
-extern u8 gBankCount;
+extern u8 gAssetBankCount;
 extern s32 gPlayMode;
 
 /**
@@ -51,7 +51,7 @@ s32 pauseConfirmUpdate(s32 arg0) {
         drawBorderedRect(0, 0, 0x140, 0xF0, 0x80, 0, 0, 0);
         D_800E2BD0 = spawnActorBatch(0, 0, D_800D2DA0, 2);
         D_800E2BD4 = -1;
-        temp_v1 = M2C_FIELD(findAssetInBanks(D_800D2DF0, &sp20, 0, (s8) (gBankCount - 1), 1), s32 **, 0x14);
+        temp_v1 = M2C_FIELD(findAssetInBanks(D_800D2DF0, &sp20, 0, (s8) (gAssetBankCount - 1), 1), s32 **, 0x14);
         M2C_FIELD(temp_v1, u16 *, 2) = 0xFFFF;
         D_800E2BD8 = temp_v1;
         M2C_FIELD(temp_v1, u16 *, 4) = 0x8421;
@@ -108,4 +108,3 @@ block_9:
     }
     return var_v0;
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct {
     s32 w[10];
 } Rec40;
@@ -15,7 +15,7 @@ extern u8 D_800954D1[];
 extern u8 buttonsPressed[];
 extern s8 gColorPageActive;
 extern s8 listShown;
-extern u8 gMenuOpen;
+extern u8 menuPageListOpen;
 extern s32 gMenuActor;
 extern s32 gMenuRowSel[];
 extern s32 gMenuPage;
@@ -49,8 +49,8 @@ void dialogInit();
     MenuEntry *row;
 
     if (arg0 == 0) {
-        if (gMenuOpen != 0) {
-            gMenuOpen = 0;
+        if (menuPageListOpen != 0) {
+            menuPageListOpen = 0;
             if (gMenuActor != 0) {
                 freeActor(gMenuActor);
                 gMenuActor = 0;
@@ -68,14 +68,14 @@ void dialogInit();
         func_80082C60(0);
         return;
     }
-    if (gMenuOpen == 0) {
+    if (menuPageListOpen == 0) {
         sp20 = D_800D466C;
         if (gPlayMode == 0) {
             setupMenuView(1);
             noopPlayModeHook(0);
         }
         drawBorderedRect(0x28, 0x28, 0x118, 0xBE, (gPlayMode == 0) ? 0x60 : 0xB0, 0, 0, 0);
-        gMenuOpen = 1;
+        menuPageListOpen = 1;
     }
     i = 0;
     do {
@@ -103,4 +103,3 @@ void dialogInit();
         applyValueByMode(0xBC, j * 10 + 0x3C, row[j].v[gMenuRowSel[j] + 1]);
     }
 }
-

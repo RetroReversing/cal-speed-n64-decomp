@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct {
     s16 x, y, z;
 } Vec3s;
@@ -23,7 +23,7 @@ typedef struct {
 s32 resolveTrackPosition(s32 slot, s32 offset, s32 *outSlot, s32 *outOffset, u8 skipWalk);
 extern u16 gTrackHeader[];
 extern Vec3s *gRawTrackPoints;
-extern u8 trackSlotCount[];
+extern u8 gTrackSlotCount[];
 extern TrackSlot *gTrackSlots;
 extern s16 gTrackStartTable[][0x28];
 
@@ -53,7 +53,7 @@ extern s16 gTrackStartTable[][0x28];
         }
     }
     if (best > 1600.0f) {
-        for (j = 0; j < trackSlotCount[0]; j++) {
+        for (j = 0; j < gTrackSlotCount[0]; j++) {
             for (i = 0; i < gTrackSlots[j].count; i++) {
                 dx = gTrackSlots[j].points[i].x - x;
                 dy = gTrackSlots[j].points[i].y - y;
@@ -122,4 +122,3 @@ extern s16 gTrackStartTable[][0x28];
     *outSlot = slot;
     *outIndex = index;
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -21,12 +21,11 @@ extern f32 m2c_fbits;
 M2C_UNK osCreateMesgQueue(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
 M2C_UNK osSendMesg(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
 extern s8 gLoadLockReady;
-extern M2C_UNK gLoadSlotQueue;
+extern M2C_UNK gLoadSlotLockQueue;
 extern M2C_UNK D_800DD658;
 
 /* Marks the load slot lock as ready and posts its first token to the lock queue. */ void initLoadSlotLock(void) {
     gLoadLockReady = 1;
-    osCreateMesgQueue(&gLoadSlotQueue, &D_800DD658, 1);
-    osSendMesg(&gLoadSlotQueue, 0, 0);
+    osCreateMesgQueue(&gLoadSlotLockQueue, &D_800DD658, 1);
+    osSendMesg(&gLoadSlotLockQueue, 0, 0);
 }
-

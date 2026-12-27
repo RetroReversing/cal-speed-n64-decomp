@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 void *memcpy(void *, const void *, u32);
 
 typedef struct {
@@ -38,7 +38,7 @@ extern char D_800D7398[];
 extern char gSkyAssetName[];
 extern s16 gAnimGroupCount;
 extern f32 prevRacerX[];
-extern u8 gBankCount;
+extern u8 gAssetBankCount;
 extern f32 effectScrollV[];
 extern s16 playerCount;
 extern GroupSet effectGroupSets[];
@@ -74,7 +74,7 @@ void initRacerEffectGroups(void) {
     } else {
         count = gAnimGroupCount;
     }
-    findAssetByName(gSkyAssetName, &assetRef, 0, (s8)(gBankCount - 1), 1);
+    findAssetByName(gSkyAssetName, &assetRef, 0, (s8)(gAssetBankCount - 1), 1);
     for (i = 0; i < count; i++) {
         effectScrollU[i] = effectScrollV[i] = 0.0f;
         prevRacerX[i] = racerBodies[i].pos.x;
@@ -93,4 +93,3 @@ void initRacerEffectGroups(void) {
         }
     }
 }
-

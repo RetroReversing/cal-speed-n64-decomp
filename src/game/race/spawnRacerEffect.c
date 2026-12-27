@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct SoundRec {
     struct SoundRec *next;
     s32 count;
@@ -42,11 +42,11 @@ void setSlotAnimFrame();
 s32 setSlotTreeFlags(s32 slot, s32 mode, s32 flags);
 void clearSlotTreeFlags(s32 slot, s32 mode, s32 flagGroup);
 void updateEffectRecord();
-extern char gIdentityBasis[];
+extern char gIdentityMatrix3x3[];
 extern f64 D_800DD480;
 extern SlotRing gRacerSlotRoots[];
 extern f32 gGameTime;
-extern u16 gAnimFrameTable[];
+extern u16 gAnimAssetIds[];
 extern RacerRec gRacerRecords[];
 extern char D_8015B488[];
 extern RacerTable D_8012BE50[];
@@ -84,16 +84,16 @@ void spawnRacerEffect(s16 racerIdx, s32 effectKind, u8 flagBits) {
         }
         if (effectKind == 4 || effectKind == 5) {
             rec->flags = 0x4D;
-            setSlotAnimFrame((s16) rec->slot, gAnimFrameTable[0x4D]);
+            setSlotAnimFrame((s16) rec->slot, gAnimAssetIds[0x4D]);
         } else if (kind == 1) {
             rec->flags = 0x5D;
-            setSlotAnimFrame((s16) rec->slot, gAnimFrameTable[0x5D]);
+            setSlotAnimFrame((s16) rec->slot, gAnimAssetIds[0x5D]);
         } else if (speed >= 0x3C) {
             rec->flags = 0x3D;
-            setSlotAnimFrame((s16) rec->slot, gAnimFrameTable[0x3D]);
+            setSlotAnimFrame((s16) rec->slot, gAnimAssetIds[0x3D]);
         } else {
             rec->flags = 0x2D;
-            setSlotAnimFrame((s16) rec->slot, gAnimFrameTable[0x2D]);
+            setSlotAnimFrame((s16) rec->slot, gAnimAssetIds[0x2D]);
         }
         n = 0;
         if (effectKind == 4) {
@@ -119,7 +119,7 @@ void spawnRacerEffect(s16 racerIdx, s32 effectKind, u8 flagBits) {
                 }
             }
         }
-        setObjectPosAndGetMatrix((s16) rec->slot, vec, gIdentityBasis);
+        setObjectPosAndGetMatrix((s16) rec->slot, vec, gIdentityMatrix3x3);
         pushActiveSoundRecord(rec);
     }
 }

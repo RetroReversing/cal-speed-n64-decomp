@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 void playMenuSound(s32);
 void updateRacePlaces(s16, f32);
 void recordSplitTime(s16);
@@ -14,7 +14,7 @@ extern u8 D_800F8030;
 extern f32 D_800F85A4;
 extern u8 D_800F93D3;
 extern s8 D_801347F8;
-extern s32 gRandomRacerIds;
+extern s32 gRacerSelectMode;
 extern f32 gCountdownTotal;
 extern s16 gLapCount;
 extern u8 gSplitTimingOff;
@@ -26,7 +26,7 @@ extern s16 gSlotIndex;
 extern u8 gTrackSegmentTable[];
 extern s8 D_8016D924;
 extern s32 gPlayMode;
-extern char func_8007CB64[];
+extern char gRacerFinishData[];
 
 /* Per-frame checkpoint update for one racer (racer is the racer's state block, with the
  * segment fields at +0x84C..+0x850). When the racer reaches the finish segment it plays the
@@ -59,7 +59,7 @@ void updateRacerCheckpoint(void *racer) {
     crossed = 0;
     if (*(s16 *)(p + 0x84E) == gTrackMarkerSegment) {
         if (*(u8 *)(p + 0x84C) != 0) {
-            crossed = gRandomRacerIds != 3;
+            crossed = gRacerSelectMode != 3;
             *(u8 *)(p + 0x84D) += 1;
         }
     }
@@ -78,9 +78,9 @@ void updateRacerCheckpoint(void *racer) {
             if ((s8) minLapsLeft == 1) {
                 soundId = -0x7F59;
             } else if (*(s8 *)(p + 0x84D) == gLapCount && *(s8 *)(record + 0x102) != -1) {
-                func_8007CB64[0x20 + racerIdx] = 1;
+                gRacerFinishData[0x20 + racerIdx] = 1;
                 soundId = 0x7FFF;
-                *(f32 *)(func_8007CB64 + racerIdx * 4) = gGameTime;
+                *(f32 *)(gRacerFinishData + racerIdx * 4) = gGameTime;
             }
         }
         if (gSplitTimingOff == 0 || D_800F93D3 != 0) {
@@ -94,7 +94,7 @@ void updateRacerCheckpoint(void *racer) {
         if (finalLapFlag && D_800E3DA9 == 0) {
             D_800E3DA9 = 1;
         }
-        if ((u32) (gRandomRacerIds - 2) >= 2U) {
+        if ((u32) (gRacerSelectMode - 2) >= 2U) {
             newSegCount = *(u8 *)(record + 0x2B7) + 1;
             *(u8 *)(record + 0x2B7) = newSegCount;
             segCount = (s8) newSegCount;

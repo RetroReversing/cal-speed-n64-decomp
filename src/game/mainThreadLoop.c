@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef void *OSMesg;
 typedef u64 OSTime;
 
@@ -9,7 +9,7 @@ extern s32 D_8001F808;
 extern volatile u8 D_8001E624;
 extern s32 D_8001FF4C;
 extern volatile u8 gGfxTaskIndex;
-extern volatile s32 D_80020110;
+extern volatile s32 gRaceTimingBlock;
 extern s16 gRacerReady;
 extern u8 D_80020120;
 extern volatile u8 D_80020148;
@@ -20,14 +20,14 @@ extern s32 lastFrameTime;
 extern s32 osTvType;
 extern u64 frameStartTime;
 extern s32 gMenuListIndex;
-extern volatile s32 D_8001FCC0;
-extern u8 D_80020078[];
+extern volatile s32 gDisplayYScale;
+extern u8 gMainMsgQueue[];
 extern s32 D_800200A8;
-extern u8 D_800200E0[];
+extern u8 gFrameRequestQueue[];
 typedef struct { u8 pad[0x2C]; s32 f2C; s32 f30; u8 pad34[0xC]; s32 f40; s32 f44; } Rec_ACC;
 extern Rec_ACC *gDisplayConfig;
-extern u8 gLoadDoneQueue[];
-extern u8 D_80022E00[];
+extern u8 gLoadDoneMesgQueue[];
+extern u8 gGameEntryThread[];
 extern u32 gGfxTasksPending;
 extern s32 D_800553D0;
 extern u8 D_800F5F50[];
@@ -76,8 +76,8 @@ void probeControllerPaks(void);
     }
     callNoopFrameHook();
     osCreateThread(D_800F5F50, 8, loadRequestThread, NULL, &gfxViewportMinX, 3);
-    osCreateMesgQueue(gLoadDoneQueue, D_80020078 + 0x3C, 1);
-    osSendMesg(gLoadDoneQueue, NULL, 1);
+    osCreateMesgQueue(gLoadDoneMesgQueue, gMainMsgQueue + 0x3C, 1);
+    osSendMesg(gLoadDoneMesgQueue, NULL, 1);
     osStartThread(D_800F5F50);
     osCreateThread(D_8014A758, 9, musicThreadMain, NULL, gSfxSlots, 7);
     osStartThread(D_8014A758);
@@ -86,23 +86,23 @@ void probeControllerPaks(void);
     gfxStartFrame();
     D_801410F0 = 0xABF;
     if (D_8001F808 == 0) {
-        osStartThread(D_80022E00);
+        osStartThread(gGameEntryThread);
     }
     do {
-        osRecvMesg(D_80020078, &mesg, 1);
+        osRecvMesg(gMainMsgQueue, &mesg, 1);
     } while (*(s16 *) mesg != 0xABE);
     D_8001E624 = 0;
     osCreateThread(gSaveThread, 2, pakPollThread, NULL, &gFrameCount, 8);
     endGfxDisplayList();
     D_800200A8 = D_8001FF4C;
     for (;;) {
-        osRecvMesg(D_80020078, &mesg, 1);
+        osRecvMesg(gMainMsgQueue, &mesg, 1);
         switch (*(s16 *) mesg) {
         case 4:
-            gDisplayConfig->f30 = D_80020110;
-            gDisplayConfig->f2C = D_8001FCC0;
-            gDisplayConfig->f44 = D_80020110;
-            gDisplayConfig->f40 = D_8001FCC0;
+            gDisplayConfig->f30 = gRaceTimingBlock;
+            gDisplayConfig->f2C = gDisplayYScale;
+            gDisplayConfig->f44 = gRaceTimingBlock;
+            gDisplayConfig->f40 = gDisplayYScale;
             func_8000A080(1);
             gRacerReady = 0;
             probeControllerPaks();
@@ -124,7 +124,7 @@ void probeControllerPaks(void);
                 }
                 buildFrameDisplayList(&gGfxTasks[(s8) gGfxTaskIndex]);
                 D_80020148 = 1;
-                osSendMesg(D_800200E0, &D_801410F0, 1);
+                osSendMesg(gFrameRequestQueue, &D_801410F0, 1);
                 D_8001F804++;
             }
             gVsyncsSinceFrame++;
@@ -144,4 +144,3 @@ void probeControllerPaks(void);
         }
     }
 }
-

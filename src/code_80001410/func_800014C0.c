@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 #define BUF 348
 #define MAXFRACT 39
 #define DEFPREC 6
@@ -41,7 +41,7 @@ void *func_80002A60(void *, s32, s32);
 #define SARG() (flags & LONGINT ? va_arg(ap, s32) : flags & SHORTINT ? (s32) (s16) va_arg(ap, s32) : (s32) va_arg(ap, s32))
 #define UARG() (flags & LONGINT ? va_arg(ap, u32) : flags & SHORTINT ? (u32) (u16) va_arg(ap, s32) : (u32) va_arg(ap, u32))
 
-/* Core of the printf family: walks fmt, expands each conversion into buf and copies the result to str; returns the length of the resulting string. */ /* Core of the printf family: walks fmt, expands each conversion into buf and copies the result to str; returns the length written. */ s32 func_800014C0(u8 *str, u8 *fmt0, va_list ap) {
+/* Core of the printf family: walks fmt, expands each conversion into buf and copies the result to str; returns the length of the resulting string. */ /* Core of the printf family: walks fmt, expands each conversion into buf and copies the result to str; returns the length written. */ s32 vsprintfCore(u8 *str, u8 *fmt0, va_list ap) {
     u8 *fmt;
     s32 ch;
     s32 n;
@@ -352,4 +352,3 @@ done:
     *str = '\0';
     return func_8000E0D8(start);
 }
-

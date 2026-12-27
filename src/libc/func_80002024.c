@@ -1,12 +1,12 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 f64 modfD(f64 x, f64 *iptr);
 void *roundDecimalDigits(f64 value, s32 *exponent, void *bufStart, u8 *digitEnd, u8 digitChar, u8 *signChar);
 char *writeExponent();
 
 /* Formats a double for printf %f/%e/%g: writes its decimal digits into the buffer ending at
  * bufEnd and returns the digit count. Handles the sign, rounding and the exponent for e/g. */
-s32 func_80002024(f64 value, s32 precision, s32 printFlags, u8 *signOut, s32 fmtChar, u8 *bufStart, u8 *bufEnd) {
+s32 formatFloatForPrintf(f64 value, s32 precision, s32 printFlags, u8 *signOut, s32 fmtChar, u8 *bufStart, u8 *bufEnd) {
     u8 *src;
     u8 *out;
     f64 fraction;
@@ -163,4 +163,3 @@ eformat:
     }
     return out - bufStart;
 }
-

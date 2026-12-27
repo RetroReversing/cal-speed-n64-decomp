@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -20,20 +20,19 @@ extern f32 m2c_fbits;
 
 s32 osRecvMesg(void *, void *, s32); /* matched callee */
 M2C_UNK osSendMesg(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
-extern M2C_UNK gLoadDoneQueue;
+extern M2C_UNK gLoadDoneMesgQueue;
 
 /* Checks the load-done queue for a finished load; if wait is set and nothing is ready, blocks for one. Re-posts the message so the next check sees it, and returns 1 when a load is done. */ s32 pollLoadDone(s32 wait) {
     M2C_UNK msg;
 
-    if (osRecvMesg(&gLoadDoneQueue, &msg, 0) == -1) {
+    if (osRecvMesg(&gLoadDoneMesgQueue, &msg, 0) == -1) {
         if (wait == 0) {
             return 0;
         }
-        osRecvMesg(&gLoadDoneQueue, &msg, 1);
+        osRecvMesg(&gLoadDoneMesgQueue, &msg, 1);
         goto block_4;
     }
 block_4:
-    osSendMesg(&gLoadDoneQueue, 0, 1);
+    osSendMesg(&gLoadDoneMesgQueue, 0, 1);
     return 1;
 }
-

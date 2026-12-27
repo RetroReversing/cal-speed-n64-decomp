@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 extern unsigned short listCursor;
 void playMenuSound();
 void releaseHeldActorAndSlot();
@@ -13,7 +13,7 @@ extern u16 gMenuCardCursor;
 extern s8 listShown;
 extern u8 listInitialized;
 extern u8 screenMode;
-extern char gIdentityBasis[];
+extern char gIdentityMatrix3x3[];
 extern f32 D_800E2C40;
 extern f32 D_800E2C44;
 extern f32 D_800E2C48;
@@ -82,7 +82,7 @@ centredLeftX += edgeX; edgeX = centredLeftX;
         listInitialized = 1;
         D_800E2C44 = D_800E2C48 = 0.0f;
         D_800E2C40 = -5.0f;
-        copyMatrix3x3(gIdentityBasis, D_800E2C50);
+        copyMatrix3x3(gIdentityMatrix3x3, D_800E2C50);
         return 0;
     }
     updatePakSaveSlots(1);
@@ -141,4 +141,3 @@ centredLeftX += edgeX; edgeX = centredLeftX;
     }
     return var_v0;
 }
-

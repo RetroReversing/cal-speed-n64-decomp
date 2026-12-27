@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 extern u8 gSlotKindTable[];
 extern u16 gSkidMaskLevels[];
 f32 vec3Length(void *);
@@ -73,4 +73,3 @@ f32 vec3Length(void *);
         *(s8 *)(racer + 0x6A0) = 1;
     }
 }
-

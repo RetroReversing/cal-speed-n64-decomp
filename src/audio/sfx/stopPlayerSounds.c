@@ -1,12 +1,12 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 extern s32 clearSoundSlot(s32 *);
 extern s32 clearPlayerSoundSlots(s16);
 extern s32 setSinglePlayerSoundLevel(s16, s16);
 extern void setSoundSlotLevel(s16, s16, s32);
 extern void setSinglePlayerSoundLevelAlt(s16, s16);
 extern void setSoundSlotLevelAlt(s16, s16, s32);
-extern u8 gPlayerInputs;
+extern u8 gLeadRows;
 extern u8 secondPlayerSlot;
 extern s32 gLeadSoundSlot;
 extern s32 gSecondSoundSlot;
@@ -15,7 +15,7 @@ extern s32 gEngineSoundLevels;
 
 /* Stops the sounds of one player: the lead and second player also get their sound channels cleared. */
 void stopPlayerSounds(s16 player) {
-    if (player == gPlayerInputs) {
+    if (player == gLeadRows) {
         clearSoundSlot(&gLeadSoundSlot);
         setSoundSlotLevel(0, 0, 0);
         setSinglePlayerSoundLevel(0, 0);
@@ -26,9 +26,8 @@ void stopPlayerSounds(s16 player) {
         setSoundSlotLevelAlt(0, 0, 1);
     }
     clearSoundSlot(&gEngineSoundLevels);
-    if (player == gPlayerInputs) {
+    if (player == gLeadRows) {
         setSinglePlayerSoundLevelAlt(0, 0);
     }
     clearPlayerSoundSlots(player);
 }
-

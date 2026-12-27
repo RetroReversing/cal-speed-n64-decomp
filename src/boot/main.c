@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -24,7 +24,7 @@ M2C_UNK osCreateThread(M2C_UNK *, M2C_UNK, M2C_UNK *, s32, M2C_UNK *, s32); /* e
 M2C_UNK osInitialize();                             /* extern */
 extern s32 osTvType;
 extern s32 gMenuListIndex;
-extern M2C_UNK gLoadDoneQueue;
+extern M2C_UNK gLoadDoneMesgQueue;
 extern M2C_UNK gMainThread;
 extern M2C_UNK bootThreadEntry;
 
@@ -46,7 +46,6 @@ loop_1:
         romAddr += 4;
     } while (wordIndex < 0x10U);
     gMenuListIndex = 1;
-    osCreateThread(&gMainThread, 1, &bootThreadEntry, threadArg, &gLoadDoneQueue, 2);
+    osCreateThread(&gMainThread, 1, &bootThreadEntry, threadArg, &gLoadDoneMesgQueue, 2);
     osStartThread(&gMainThread);
 }
-

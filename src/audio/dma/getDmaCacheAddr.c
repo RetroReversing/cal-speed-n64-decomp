@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct DmaLink {
     struct DmaLink *next;
     struct DmaLink *prev;
@@ -17,10 +17,10 @@ void alUnlink(void *);
 s32 osPiStartDma(void *, s32, s32, u32, void *, u32, void *);
 s32 osVirtualToPhysical(void *);
 extern DmaBuffer *gDmaCacheUsed;
-extern DmaBuffer *gDmaCacheFree;
-extern u32 gDmaCacheAgeLimit;
+extern DmaBuffer *gDmaCacheFreeList;
+extern u32 gDmaCacheAgeClock;
 extern s32 gDmaIoMessageIndex;
-extern u8 gDmaIoMessages[][0x18];
+extern u8 gDmaIoMessagePool[][0x18];
 extern u8 gDmaMsgQueue[];
 
 /* Returns the physical address of a ROM range. If a cached 0x800-byte block covers the range it is
@@ -40,7 +40,7 @@ s32 getDmaCacheAddr(s32 romAddr, s32 length) {
         if (buffer->startAddr > romAddr) {
             break;
         } else if (endAddr <= bufferEnd) {
-            buffer->lastFrame = gDmaCacheAgeLimit;
+            buffer->lastFrame = gDmaCacheAgeClock;
             bufPtr = buffer->ptr + romAddr - buffer->startAddr;
             return osVirtualToPhysical(bufPtr);
         }
@@ -49,7 +49,7 @@ s32 getDmaCacheAddr(s32 romAddr, s32 length) {
     }
 
     {
-        DmaBuffer **freeHead = &gDmaCacheFree;
+        DmaBuffer **freeHead = &gDmaCacheFreeList;
         buffer = *freeHead;
         *freeHead = (DmaBuffer *)buffer->node.next;
     }
@@ -73,9 +73,8 @@ s32 getDmaCacheAddr(s32 romAddr, s32 length) {
     offset = romAddr & 0x1;
     romAddr -= offset;
     buffer->startAddr = romAddr;
-    buffer->lastFrame = gDmaCacheAgeLimit;
-    osPiStartDma(&gDmaIoMessages[gDmaIoMessageIndex++], 0, 0, (u32)romAddr, bufPtr, 0x800, &gDmaMsgQueue);
+    buffer->lastFrame = gDmaCacheAgeClock;
+    osPiStartDma(&gDmaIoMessagePool[gDmaIoMessageIndex++], 0, 0, (u32)romAddr, bufPtr, 0x800, &gDmaMsgQueue);
 
     return osVirtualToPhysical(bufPtr) + offset;
 }
-

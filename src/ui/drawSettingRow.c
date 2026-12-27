@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 s16 measureTextWidth();
 s16 getRightAlignedTextX();
 s32 loadColorRow();
@@ -30,4 +30,3 @@ extern u16 D_800E3D08[];
     applyValueByMode((s16) (x + 0xC), pos[1], value);
     *(s32 *)pos += 0xA;
 }
-

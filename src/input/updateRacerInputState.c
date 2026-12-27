@@ -1,6 +1,6 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
-extern char gScheduler[];
+#include "common.h"
+
+extern char gSchedulerState[];
 extern u8 D_80082E40;
 extern s32 D_80082E3C;
 extern signed char D_80020ACA;
@@ -13,7 +13,7 @@ typedef struct {
     u16 pressed;
     u8 pad8[0x28];
 } PlayerInput;
-extern PlayerInput gPlayerInputs[];
+extern PlayerInput gLeadRows[];
 extern u8 D_800E3DB8[];
 extern u8 D_800E3DC8[][16];
 extern u16 gPadPressedEdges[];
@@ -38,7 +38,7 @@ void updateFadeWeight();
 
     if (D_80082E40 != 0) {
         D_80082E40 = 0;
-        D_80082E3C = *(s32 *)(gScheduler + 0x27C);
+        D_80082E3C = *(s32 *)(gSchedulerState + 0x27C);
     }
     D_800F8252 = 0;
     D_800F8C10 = 0;
@@ -48,7 +48,7 @@ void updateFadeWeight();
     D_80141070 = 0;
     for (padIdx = 0; padIdx < 4; padIdx++) {
         if (gPadButtons[padIdx] != 0) {
-            D_80082E3C = *(s32 *)(gScheduler + 0x27C);
+            D_80082E3C = *(s32 *)(gSchedulerState + 0x27C);
         }
         D_80134834[padIdx] = gPadPressedEdges[padIdx];
         gPadPressedEdges[padIdx] = 0;
@@ -76,7 +76,7 @@ void updateFadeWeight();
             D_80141BC0 |= D_800E3DBC[padIdx];
         }
     }
-    player = gPlayerInputs;
+    player = gLeadRows;
     for (padIdx = 0; padIdx < playerCount; padIdx++, player++) {
         u8 *racer = gRacerStates + player->racer * 0x8B4;
         player->held = (player->controller != 5) ? D_80134834[player->controller] : 0;
@@ -87,4 +87,3 @@ void updateFadeWeight();
         }
     }
 }
-

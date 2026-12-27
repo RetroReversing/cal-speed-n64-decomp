@@ -1,9 +1,9 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 void sendSoundStopCommand(s32);
 extern s32 gSfxLayerVoices[];
 extern s32 gVoiceSoundBase[2];
-extern s32 gSfxEventFlags[2];
+extern s32 gSfxGroupActive[2];
 
 /* Stops the sound voices of every active voice group, then clears that group's base and event flag. */ void stopVoiceSlots(void) {
     s32 group;
@@ -19,8 +19,7 @@ extern s32 gSfxEventFlags[2];
                 }
             }
             gVoiceSoundBase[group] = 0;
-            gSfxEventFlags[group] = 0;
+            gSfxGroupActive[group] = 0;
         }
     }
 }
-

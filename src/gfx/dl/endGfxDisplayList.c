@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 extern s32 gfxBufferIndex;
 extern void *gfxDLPtr;
 extern char gfxDLBuffers[];
@@ -19,4 +19,3 @@ extern char gfxDLBuffers[];
     gfxDLPtr = NULL;
     return bufferStart;
 }
-

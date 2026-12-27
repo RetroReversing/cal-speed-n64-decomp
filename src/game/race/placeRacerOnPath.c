@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { s16 x, y, z, pad; } PathPoint;
 typedef struct { PathPoint *points; s32 pad; } PathTable;
 typedef struct {

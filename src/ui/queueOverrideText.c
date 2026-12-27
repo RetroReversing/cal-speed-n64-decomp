@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 void setOverrideDefaults(u8 *colors, f32 *level, s16 *offsetX, s16 *offsetY, u8 *activeIndex);
 s32 getBlockLength(u8 *text);
 void func_8000E0FC(void *dst, void *src, s32 len);
@@ -89,4 +89,3 @@ void queueOverrideText(u8 *text) {
         gOverrideCmdLen += textLen;
     }
 }
-

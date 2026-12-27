@@ -1,11 +1,11 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { u8 rom; u8 b1; s8 active; u8 b3; s32 addr; s32 size; } LoadSlot;
 extern LoadSlot gLoadSlots[];
 extern s32 gCurrentLoadSlot;
-extern s32 sLoadSlotBase;
-extern s32 sPrevAllocPtr;
-extern s32 sPrevTopPtr;
+extern s32 sActiveLoadSlotBase;
+extern s32 sSavedPoolAllocPtr;
+extern s32 sSavedPoolTopPtr;
 extern s32 sPrevLastTopBlock;
 extern s32 gPoolLastTopBlock;
 extern s32 gPoolTopPtr;
@@ -22,13 +22,12 @@ extern s32 gPoolAllocPtr;
     prevTopPtr = gPoolTopPtr;
     prevLastTopBlock = gPoolLastTopBlock;
 gCurrentLoadSlot = slot;
-sLoadSlotBase = addr;
-sPrevAllocPtr = prevAllocPtr;
+sActiveLoadSlotBase = addr;
+sSavedPoolAllocPtr = prevAllocPtr;
 gPoolAllocPtr = addr;
-sPrevTopPtr = prevTopPtr;
+sSavedPoolTopPtr = prevTopPtr;
 sPrevLastTopBlock = prevLastTopBlock;
     slotEnd = addr + ((LoadSlot *)((u8 *)gLoadSlots + slotOffset))->size;
     gPoolLastTopBlock = slotEnd;
     gPoolTopPtr = slotEnd;
 }
-

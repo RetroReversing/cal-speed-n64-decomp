@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -21,16 +21,15 @@ extern f32 m2c_fbits;
 M2C_UNK copyMatrix3x3(M2C_UNK *, void *);           /* extern */
 s16 spawnSlot(s32, void *, s16, M2C_UNK, s32);  /* extern */
 void *allocPoolSlot();                              /* extern */
-extern M2C_UNK gIdentityBasis;
+extern M2C_UNK gIdentityMatrix3x3;
 
 /* Creates an object of objType at the origin with an identity basis and returns the init result. */ s16 spawnObjectAtOrigin(s32 objType, s16 arg1, M2C_UNK arg2, s32 arg3) {
     void *obj;
 
     obj = allocPoolSlot();
-    copyMatrix3x3(&gIdentityBasis, obj);
+    copyMatrix3x3(&gIdentityMatrix3x3, obj);
     M2C_FIELD(obj, s32 *, 0x24) = 0;
     M2C_FIELD(obj, s32 *, 0x28) = 0;
     M2C_FIELD(obj, s32 *, 0x2C) = 0;
     return spawnSlot(objType, obj, arg1, arg2, arg3);
 }
-

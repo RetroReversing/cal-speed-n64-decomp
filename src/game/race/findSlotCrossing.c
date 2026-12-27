@@ -1,7 +1,6 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
 
-extern u8 trackSlotCount;
+extern u8 gTrackSlotCount;
 extern s32 gTrackSlots;
 
 typedef struct {
@@ -24,7 +23,7 @@ extern IndexedRow gTrackSegmentTable[];
     u8 isFirst;
 
     isFirst = 1;
-    if (slot >= trackSlotCount) {
+    if (slot >= gTrackSlotCount) {
         return -1;
     }
     vec[2] = gTrackSegmentTable[segment].mC;
@@ -47,4 +46,3 @@ extern IndexedRow gTrackSegmentTable[];
     }
     return -1;
 }
-

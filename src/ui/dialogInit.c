@@ -1,7 +1,7 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-extern unsigned short gStickTrimLimitX;
+extern unsigned short gScissorInsetX;
 extern unsigned short gStickTrimLimitY;
 s32 initConeRecord(s32, s32 *, s32 *, f32, s32, f32, f32, f32, f32); /* extern */
 s32 setRectRecord();
@@ -27,10 +27,10 @@ extern s32 gActorSlotCount;
 short __repair_constant = -1;
 
     char *slotPtr;
-    s32 slotCount;
+    s32 saveSlotListCount;
     s16 *slot;
 
-    slotCount = 1;
+    saveSlotListCount = 1;
     slotPtr = &D_800F6104;
     gRecordCount = 0;
     gNextEntryIndex = __repair_constant;
@@ -43,9 +43,9 @@ short __repair_constant = -1;
  do {
         slot = (s16 *)slotPtr;
         *slot = __repair_constant;
-        slotCount -= 1;
+        saveSlotListCount -= 1;
         slotPtr -= 2;
-    } while (slotCount >= 0);
+    } while (saveSlotListCount >= 0);
     }
     if (0)
     {
@@ -54,8 +54,7 @@ short __repair_constant = -1;
     gDialogMode = 1;
     gDialogActiveBox = 0;
     initConeRecord(0, D_800D20B0, gScissorRect, gConeAngleDeg, 0, 320.0f, 240.0f, 160.0f, 120.0f);
-    setRectRecord(gScissorRect, gStickTrimLimitX, gStickTrimLimitY, (u16) ((0x140 - gStickTrimLimitX) & 0xFFFF), (u16)(0xF0 - gStickTrimLimitY));
+    setRectRecord(gScissorRect, gScissorInsetX, gStickTrimLimitY, (u16) ((0x140 - gScissorInsetX) & 0xFFFF), (u16)(0xF0 - gStickTrimLimitY));
     initConeRecord(1, D_800D20D0, D_801343A8, gConeAngleDeg, 0, 320.0f, 120.0f, 160.0f, 180.0f);
     D_8013438C = 1.0f;
 }
-

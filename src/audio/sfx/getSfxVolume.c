@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 extern s8 gSfxMasterVolume;
 
 /* Converts the SFX master level (0-40) to a volume on the 0-32760 scale. */ s32 getSfxVolume(void) {
@@ -15,4 +15,3 @@ extern s8 gSfxMasterVolume;
     }
     return volume;
 }
-

@@ -1,12 +1,12 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 f32 sqrtf(f32);
 void getNextTrackEntry(s32 slot, s32 index, s32 *outSlot, s32 *outIndex);
 typedef struct { s16 x, y, z; } TrackPoint;
 typedef struct { s16 m0; char pad2[0x4E]; } IndexedRow;
 extern u16 gTrackHeader;
 extern TrackPoint *gRawTrackPoints;
-extern s16 gTrackFirstSegment;
+extern s16 gTrackStartIndex;
 extern IndexedRow gTrackStartTable[];
 
 /* Returns the horizontal (XZ) track distance from point fromPt to toPt, wrapping past the end of the raw point list; -1 if the range is invalid. */
@@ -17,7 +17,7 @@ f32 getTrackDistance(s32 fromPt, s32 toPt) {
     s32 endPt;
     s32 i;
 
-    if (toPt < fromPt && toPt < gTrackStartTable[gTrackFirstSegment].m0) {
+    if (toPt < fromPt && toPt < gTrackStartTable[gTrackStartIndex].m0) {
         return -1.0f;
     }
     if (toPt < fromPt) {
@@ -35,7 +35,7 @@ f32 getTrackDistance(s32 fromPt, s32 toPt) {
         dist += sqrtf(delta[0] * delta[0] + delta[1] * delta[1] + delta[2] * delta[2]);
     }
     if (endPt != toPt) {
-        for (i = gTrackStartTable[gTrackFirstSegment].m0; i < toPt; i++) {
+        for (i = gTrackStartTable[gTrackStartIndex].m0; i < toPt; i++) {
             getNextTrackEntry(-1, i, 0, &next);
             delta[0] = gRawTrackPoints[next].x - gRawTrackPoints[i].x;
             delta[1] = gRawTrackPoints[next].y - gRawTrackPoints[i].y;

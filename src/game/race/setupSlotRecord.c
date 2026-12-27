@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -21,7 +21,7 @@ extern f32 m2c_fbits;
 M2C_UNK copyMatrix3x3(M2C_UNK *, M2C_UNK *);        /* extern */
 s16 spawnSlot(s32, M2C_UNK *, s16, M2C_UNK, s32); /* extern */
 M2C_UNK *allocPoolSlot(void);                        /* extern */
-extern M2C_UNK gIdentityBasis;
+extern M2C_UNK gIdentityMatrix3x3;
 extern s32 D_800EB7E0;
 
 /* Picks a slot record (a new one, the default template, or a table entry), copies the template into it, clears its three fields, and starts it. */ s16 setupSlotRecord(s32 arg0, s16 arg1, M2C_UNK arg2, s32 baseFlags, s32 group, s32 index, u8 allocNew) {
@@ -32,15 +32,14 @@ extern s32 D_800EB7E0;
     if (allocNew != 0) {
         record = allocPoolSlot();
     } else if ((s16) index == -1) {
-        record = &gIdentityBasis;
+        record = &gIdentityMatrix3x3;
         recordFlags |= 0x80;
     } else {
         record = D_800EB7E0 + ((((s16) group * 9) + (s16) index) * 0x30);
     }
-    copyMatrix3x3(&gIdentityBasis, record);
+    copyMatrix3x3(&gIdentityMatrix3x3, record);
     M2C_FIELD(record, s32 *, 0x24) = 0;
     M2C_FIELD(record, s32 *, 0x28) = 0;
     M2C_FIELD(record, s32 *, 0x2C) = 0;
     return spawnSlot(arg0, record, arg1, arg2, recordFlags);
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct {
     u8 pad0[0x14];
     u32 flags;
@@ -15,7 +15,7 @@ typedef struct {
     u8 pad[0x2F];
 } Flag954;
 extern u8 gPlayerColorIds[][21];
-extern u8 gPlayerSlotIdsA[][21];
+extern u8 gPlayerPaletteSlotsA[][21];
 extern u8 gPlayerSlotIdsB[][21];
 extern Flag954 gPlayerColorFlags[];
 extern LookupEntry gSaveSlots[];
@@ -27,11 +27,10 @@ extern s16 playerCount;
 
     for (player = 0; player < playerCount; player++) {
         for (slot = 0; slot < 21; slot++) {
-            gPlayerSlotIdsA[player][slot] = player * 42 + slot;
+            gPlayerPaletteSlotsA[player][slot] = player * 42 + slot;
             gPlayerSlotIdsB[player][slot] = player * 42 + (slot + 21);
             gPlayerColorIds[player][slot] = gSaveSlots[player].obj->e[slot].v;
         }
         gPlayerColorFlags[player].v = (gSaveSlots[player].obj->flags >> 20) & 1;
     }
 }
-

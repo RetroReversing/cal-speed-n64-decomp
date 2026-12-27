@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 #endif
 
 s32 copyMatrix3x3();
-extern char gPoolSlots[];
+extern char gMatrixSlotPool[];
 extern s32 gPoolUsedCount;
 extern s32 gPoolPeakCount;
 extern s32 func_800C9580;
@@ -33,11 +33,10 @@ extern s32 func_800C9580;
     if (gPoolPeakCount < count) {
         gPoolPeakCount = count;
     }
-    slot = (count * 0x30) + gPoolSlots;
+    slot = (count * 0x30) + gMatrixSlotPool;
     M2C_FIELD(slot, s32 *, 0x24) = 0;
     M2C_FIELD(slot, s32 *, 0x28) = 0;
     M2C_FIELD(slot, s32 *, 0x2C) = 0;
     copyMatrix3x3(&func_800C9580, slot);
     return slot;
 }
-

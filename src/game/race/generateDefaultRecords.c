@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 u8 *copyString(u8 *, u8 *);
 s32 randomU15(void);
 u8 *pickRandomEntry(void);

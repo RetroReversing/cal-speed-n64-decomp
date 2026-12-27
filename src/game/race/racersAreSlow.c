@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 extern s8 gSceneSlotCount;
 
 typedef struct {
@@ -12,7 +12,7 @@ typedef struct {
     s8 m0;
     char pad1[0x8B3];
 } KindRow;
-extern KindRow gRacerModes[];
+extern KindRow gRacerStatusRecords[];
 
 typedef struct {
     f32 m0;
@@ -28,11 +28,10 @@ extern SpeedRow gRacerSpeeds[];
     result = 1;
     for (slotIndex = 0; slotIndex < gSceneSlotCount; slotIndex++) {
         racer = gSceneSlots[slotIndex].m0;
-        if (gRacerModes[racer].m0 == 2 && gRacerSpeeds[racer].m0 > 5.0f) {
+        if (gRacerStatusRecords[racer].m0 == 2 && gRacerSpeeds[racer].m0 > 5.0f) {
             result = 0;
             break;
         }
     }
     return result;
 }
-

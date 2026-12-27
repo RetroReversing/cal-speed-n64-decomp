@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -21,16 +21,15 @@ extern f32 m2c_fbits;
 void releaseRecordKeepLink(s16); /* matched callee */
 M2C_UNK freeActor(s32);                         /* extern */
 extern s32 gHeldActor;
-extern s32 gHeldSlot;
+extern s32 gHeldRecordSlot;
 
 /* Frees the held actor and releases the held slot, if either is set, and clears both so they are not freed twice. */ void releaseHeldActorAndSlot(void) {
     if (gHeldActor != 0) {
         freeActor(gHeldActor);
         gHeldActor = 0;
     }
-    if (gHeldSlot >= 0) {
-        releaseRecordKeepLink((s16) gHeldSlot);
-        gHeldSlot = -1;
+    if (gHeldRecordSlot >= 0) {
+        releaseRecordKeepLink((s16) gHeldRecordSlot);
+        gHeldRecordSlot = -1;
     }
 }
-

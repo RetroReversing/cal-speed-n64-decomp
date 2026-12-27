@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 u32 pfsReadEntryStatus();
 u32 pfsReadPageState();
@@ -8,9 +8,9 @@ void pakMutexUnlock();
 s32 osMotorInit(void *, void *, int); /* matched callee */
 extern s32 gRumblePollCounter;
 extern u16 gRumbleTimerMasks[];
-extern u8 gRumbleActiveMask;
+extern u8 gRumblePakPortMask;
 extern s8 gRumbleStarted;
-extern char gRacerPriorities[];
+extern char gRumbleTargetLevels[];
 extern s8 gRumbleLevel;
 extern char gRumbleTimers[];
 extern s32 gPakDataBlocks;
@@ -47,14 +47,14 @@ extern char siMesgQueue[];
         timerOffset = 0;
         level = &gRumbleLevel;
         loop_1: {
-            if (((s32) gRumbleActiveMask >> player) & 1) {
+            if (((s32) gRumblePakPortMask >> player) & 1) {
                 timerPtr = timerOffset + gRumbleTimers;
                 timerVal = *timerPtr + 1;
                 *timerPtr = timerVal;
                 if ((s16) timerVal >= 0xA) {
                     *timerPtr = 0;
                 }
-                newLevel = *(gRacerPriorities + player);
+                newLevel = *(gRumbleTargetLevels + player);
                 if (newLevel >= 0x29) {
                     newLevel = 0x28;
                 }
@@ -105,4 +105,3 @@ block_next:
     }
     pakMutexUnlock();
 }
-

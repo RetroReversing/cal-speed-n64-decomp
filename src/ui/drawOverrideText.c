@@ -1,6 +1,6 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
-extern s16 gStickTrimLimitX;
+#include "common.h"
+
+extern s16 gScissorInsetX;
 extern s16 gStickTrimLimitY;
 void rdpEnableModes();
 void rdpDisableModes();
@@ -64,7 +64,7 @@ extern Font D_80069D74[];
     s32 prevRangeIdx;
     s16 w;
 
-    setGfxViewport(gStickTrimLimitX, gStickTrimLimitY, 0x13F - gStickTrimLimitX, 0xEF - gStickTrimLimitY);
+    setGfxViewport(gScissorInsetX, gStickTrimLimitY, 0x13F - gScissorInsetX, 0xEF - gStickTrimLimitY);
     prevRangeIdx = 0;
     rdpEnableModes(gOverrideFlags);
     rdpDisableModes(~gOverrideFlags);
@@ -137,4 +137,3 @@ extern Font D_80069D74[];
         }
     }
 }
-

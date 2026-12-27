@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 
 M2C_UNK sendSceneMessage(M2C_UNK, M2C_UNK);            /* extern */
 M2C_UNK loadSceneSlots();                            /* extern */
-extern M2C_UNK gScheduler;
+extern M2C_UNK gSchedulerState;
 extern M2C_UNK D_8001FF68;
 extern u8 D_80070142;
 extern s32 gChoiceBoxActor;
@@ -31,14 +31,14 @@ extern s8 gRacerPaletteDisabled;
 extern s8 D_800F85A1;
 extern s8 D_800F8DF8;
 extern s32 D_80141584;
-extern s32 gRandomRacerIds;
+extern s32 gRacerSelectMode;
 extern s32 nextMenuState;
 extern s8 gMirrorMode;
 extern s8 gSceneHookActive;
 extern s8 gSplitTimingOff;
 extern s32 gPlayMode;
 
-/* Resets the per-scene globals, picks the next menu state (from the reset flag, gRandomRacerIds and play mode), then loads the scene's asset slots. */
+/* Resets the per-scene globals, picks the next menu state (from the reset flag, gRacerSelectMode and play mode), then loads the scene's asset slots. */
 void beginSceneLoad(void) {
     if (D_80070142 != 0) {
         gSceneHookActive = 1;
@@ -49,7 +49,7 @@ void beginSceneLoad(void) {
         D_800F85A1 = 0;
         gRacerPaletteDisabled = 0;
         nextMenuState = 0xF;
-    } else if (gRandomRacerIds == 1) {
+    } else if (gRacerSelectMode == 1) {
         sendSceneMessage(0, -1);
         nextMenuState = 0xD;
     } else if (gPlayMode == 0) {
@@ -66,6 +66,6 @@ void beginSceneLoad(void) {
     gAnimGroupCount = 1;
     gMirrorMode = 0;
     M2C_FIELD(&D_8001FF68, s16 *, 0x100) = 0;
-    M2C_FIELD(&gScheduler, s16 *, 0x288) = 0;
+    M2C_FIELD(&gSchedulerState, s16 *, 0x288) = 0;
     loadSceneSlots();
 }

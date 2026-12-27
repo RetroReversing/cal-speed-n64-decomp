@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 void copyMatrix3x3(void *, void *);
 void scaleMatrix3x3(f32 *, f32 *, f32);
 s32 getObjectByIndex(s16);
@@ -7,7 +7,7 @@ extern s8 gRacerModelIds[];
 extern f32 gRacerFrontScales[];
 extern f32 gRacerRearScales[];
 extern f32 D_800BF3E4[];
-extern f32 gIdentityBasis;
+extern f32 gIdentityMatrix3x3;
 extern u8 gRacerModelTables[];
 extern u8 D_800E8784[];
 extern s8 D_800EC510;
@@ -28,15 +28,15 @@ extern s8 D_800F6106;
         partObject[11] = partData[31];
         if (partIndex >= 2) {
             if (gRacerRearScales[modelSlot] != 1.0f) {
-                scaleMatrix3x3(&gIdentityBasis, partObject, gRacerRearScales[modelSlot]);
+                scaleMatrix3x3(&gIdentityMatrix3x3, partObject, gRacerRearScales[modelSlot]);
             } else {
-                copyMatrix3x3(&gIdentityBasis, partObject);
+                copyMatrix3x3(&gIdentityMatrix3x3, partObject);
             }
         } else {
             if (gRacerFrontScales[modelSlot] != 1.0f) {
-                scaleMatrix3x3(&gIdentityBasis, partObject, gRacerFrontScales[modelSlot]);
+                scaleMatrix3x3(&gIdentityMatrix3x3, partObject, gRacerFrontScales[modelSlot]);
             } else {
-                copyMatrix3x3(&gIdentityBasis, partObject);
+                copyMatrix3x3(&gIdentityMatrix3x3, partObject);
             }
         }
         if (D_800F6106 != 0 && partIndex < 2) {
@@ -46,4 +46,3 @@ extern s8 D_800F6106;
         }
     }
 }
-

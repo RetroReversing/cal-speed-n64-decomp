@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -25,14 +25,14 @@ void setActorFrameRect();
 f32 computeRaceTimeLimit();
 s32 setActorFlagAndRefresh();
 s32 formatTimerDigits(f32, s32 *, s32);     /* extern */
-extern char gScheduler[];
+extern char gSchedulerState[];
 extern s32 D_800E4C40;
 extern s32 D_800E4C44;
 extern char D_800E4C70[];
 extern s16 gAnimGroupCount;
 extern u8 D_800F8030;
 extern u8 D_80141110;
-extern s32 gRandomRacerIds;
+extern s32 gRacerSelectMode;
 extern s8 D_80141DD0;
 extern s8 gRaceDifficulty;
 extern s16 gTrackData;
@@ -68,7 +68,7 @@ extern s32 gPlayMode;
     }
     if (cellKind == 0) {
         if ((u32) (gPlayMode - 9) < 2U) {
-            if (gRandomRacerIds == 2) {
+            if (gRacerSelectMode == 2) {
                 timeValue = 999.0f;
             } else if (D_800F8030 != 0) {
                 timeValue = (f32) (gTrackData + ((5 - gRaceDifficulty) * 4));
@@ -116,4 +116,3 @@ extern s32 gPlayMode;
     }
     return 1;
 }
-

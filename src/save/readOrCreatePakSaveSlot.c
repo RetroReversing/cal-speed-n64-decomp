@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 s32 func_8000BD40();
 void pakMutexLock();
 void pakMutexUnlock();
@@ -17,15 +17,15 @@ s32 updateSaveErrorDialog();
 s32 loadColorRow();
 s32 resetRaceTiming();
 s32 osInvalDCache();
-extern char saveSlotBuffers[];
+extern char gSaveSlotBuffers[];
 extern s32 gMenuPage;
 extern char kPakRepairedText[];
-extern s8 gSaveFlushMode;
+extern s8 gSaveFlushShowErrors;
 extern s8 gSaveErrorDialogOpen;
 extern char pakFileStates[];
 extern char D_800E1EE0[];
 extern char saveSlotStatus[];
-extern char saveSlotLoaded[];
+extern char gSaveSlotLoaded[];
 
 /* Reads a save slot from the controller pak, or creates it when the pak copy is missing or invalid; returns the resulting status. */ s8 readOrCreatePakSaveSlot(s32 slot, s32 pakNote) {
     u8 repairChoice;
@@ -54,8 +54,8 @@ create:
         return status;
     }
 read:
-    slotBuf = ((((slot * 9) * 4) - slot) << 8) + (saveSlotBuffers + 0x10);
-    saveSlotLoaded[slot] = 0;
+    slotBuf = ((((slot * 9) * 4) - slot) << 8) + (gSaveSlotBuffers + 0x10);
+    gSaveSlotLoaded[slot] = 0;
     osInvalDCache(slotBuf, 0x2300);
     status = osPfsReadWriteFile((slot * 0x68) + pakFileStates, pakNote, 0U, 0, 0x2300, slotBuf);
     saveSlotStatus[slot] = status;
@@ -63,7 +63,7 @@ read:
         initSaveSlotDefaults(slot);
         return saveSlotStatus[slot];
     }
-    saveSlotLoaded[slot] = 1;
+    gSaveSlotLoaded[slot] = 1;
     if (validateSaveSlot(slot, 0) & 0xFF) {
         repairChoice = 0;
         saveSlotStatus[slot] = -1;
@@ -81,7 +81,7 @@ read:
             goto read;
         }
         if (validateSaveSlot(slot, 1) & 0xFF) {
-            gSaveFlushMode = one;
+            gSaveFlushShowErrors = one;
             writeSaveSlotToPak(slot);
             i = 0;
             do {
@@ -103,4 +103,3 @@ read:
     }
     return 0;
 }
-

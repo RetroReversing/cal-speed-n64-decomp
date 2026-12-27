@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 s32 randomU15();
 extern s32 gSaveSlots;
 extern s32 gLookupTableB;
@@ -49,4 +49,3 @@ extern s32 gLookupArrayB;
         dst2 += 1;
     } while (i < 0x15);
 }
-

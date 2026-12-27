@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 s32 updateSlotGroups(s32);
 s32 relocateLoadSlot(s32);
 s32 findSlotById(void);
@@ -41,4 +41,3 @@ extern s32 D_80150AC0;
     relocateLoadSlot(slot);
     return slot;
 }
-

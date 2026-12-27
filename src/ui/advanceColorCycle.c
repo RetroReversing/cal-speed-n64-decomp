@@ -1,13 +1,13 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 void markSaveRange(s32 addr, s32 size);
 s32 randomUpTo(s32 maxValue);
-extern u8 gColorMapMode0[];
+extern u8 gColorCycleTable0[];
 extern u8 gColorMapMode1[];
-extern u8 gColorMapMode2[];
-extern u8 gColorMapMode3[];
-extern u8 gColorMapMode4[];
-extern s32 gRandomState;
+extern u8 gColorCycleTable2[];
+extern u8 gColorCycleTable3[];
+extern u8 gColorCycleTable4[];
+extern s32 gSharedRandomState;
 extern s32 gGameTime;
 extern u8 gColorIndex;
 
@@ -18,7 +18,7 @@ void advanceColorCycle(s8 *state, u32 mode) {
     s8 *entry;
     u8 color;
 
-    gRandomState = gGameTime & 0xFFFFFF;
+    gSharedRandomState = gGameTime & 0xFFFFFF;
     resetRows = 0;
     switch (mode) {
     case 0:
@@ -30,7 +30,7 @@ void advanceColorCycle(s8 *state, u32 mode) {
         } else {
             state[0x3FD] = 1;
         }
-        { u8 *p = &gColorMapMode0[state[0x3FF] * 33]; gColorIndex = p[state[0x3FE]]; }
+        { u8 *p = &gColorCycleTable0[state[0x3FF] * 33]; gColorIndex = p[state[0x3FE]]; }
         if (state[0x3FF] == 0) {
             for (i = 0; i < 3; i++) {
                 (state + i)[0x405] = randomUpTo(3);
@@ -56,7 +56,7 @@ void advanceColorCycle(s8 *state, u32 mode) {
         markSaveRange((s32) (state + 0x40F), 0x13);
         break;
     case 2:
-        { u8 *p = &gColorMapMode2[state[0x425] * 33]; color = p[state[0x424]]; }
+        { u8 *p = &gColorCycleTable2[state[0x425] * 33]; color = p[state[0x424]]; }
         state[0x423] = 1;
         gColorIndex = color;
         if (state[0x425] == 0) {
@@ -70,7 +70,7 @@ void advanceColorCycle(s8 *state, u32 mode) {
         markSaveRange((s32) (state + 0x422), 0x13);
         break;
     case 3:
-        color = gColorMapMode3[state[0x43A]];
+        color = gColorCycleTable3[state[0x43A]];
         state[0x439] = 1;
         gColorIndex = color;
         state[0x43C] = randomUpTo(3);
@@ -78,7 +78,7 @@ void advanceColorCycle(s8 *state, u32 mode) {
         markSaveRange((s32) (state + 0x438), 0xE8);
         break;
     case 4:
-        { u8 *p = &gColorMapMode4[state[0x522] * 33]; color = p[state[0x523]]; }
+        { u8 *p = &gColorCycleTable4[state[0x522] * 33]; color = p[state[0x523]]; }
         state[0x521] = 1;
         gColorIndex = color;
         if (state[0x524] == 0) {

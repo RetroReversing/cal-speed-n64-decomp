@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 void findKeyframeSegment(f32 *keys, s32 keyCount, f32 t, s32 *outIndex, f32 *outWeight0, f32 *outWeight1);
 void quatToRotMatrix(void *quat, void *rot);
 void quatSlerp(f32 *from, f32 *to, f32 *out, f32 t);

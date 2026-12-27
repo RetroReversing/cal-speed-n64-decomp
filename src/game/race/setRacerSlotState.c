@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { s32 value; s8 pad[0xD4]; s32 slots[4]; } SlotRoot;
 extern SlotRoot gRacerSlotRoots;
 s32 setSlotTreeFlags();
@@ -10,14 +10,14 @@ extern char gRacerModelIds[];
 extern char gRacerModelTables[];
 extern u8 gRacerDisplayStates;
 extern s16 gLastRacerSlot;
-extern s16 gLastRacerArg1;
-extern s16 gLastRacerArg2;
+extern s16 gLastRacerSlotArg1;
+extern s16 gLastRacerSlotArg2;
 extern s16 gLastRacerModel;
-extern char gAnimFrameTable[];
+extern char gAnimAssetIds[];
 extern char gLoadBlocks[];
 extern s32 gRacerStates;
 extern s8 D_8012C022;
-extern u16 gLoadValues;
+extern u16 gSlotAssetBanks;
 extern s32 gRacerSlotRecs;
 
 #define gSlotRecords (((short *)&gRacerSlotRoots)[1])
@@ -32,15 +32,15 @@ extern s32 gRacerSlotRecs;
     s32 i;
     s8 modelIndex;
 
-    gLoadValues = (&gLoadValues)[racer];
+    gSlotAssetBanks = (&gSlotAssetBanks)[racer];
     if (gRacerDisplayStates == 0) {
         gLastRacerModel = racer % 21;
         return;
     }
     i = 0;
     if (gLastRacerSlot == racer) {
-        if (gLastRacerArg1 == arg1Value) {
-            if (gLastRacerArg2 != arg2Value) {
+        if (gLastRacerSlotArg1 == arg1Value) {
+            if (gLastRacerSlotArg2 != arg2Value) {
                 goto block_9;
             }
         } else {
@@ -49,7 +49,7 @@ extern s32 gRacerSlotRecs;
     } else {
         root = &gRacerSlotRoots;
         slotFlag = root->slots;
-        frame = *(u16 *)(gAnimFrameTable + (racer * 2));
+        frame = *(u16 *)(gAnimAssetIds + (racer * 2));
         gLastRacerSlot = racer;
         setSlotAnimFrame((s16)root->value, frame);
         gRacerSlotRecs = root->value;
@@ -63,8 +63,8 @@ extern s32 gRacerSlotRecs;
         D_8012C022 = modelIndex;
         gRacerStates = *(s32 *)(gRacerModelTables + (*(gRacerModelIds + (s16)(racer % 21)) * 4));
 block_9:
-        gLastRacerArg1 = arg1Value;
-        gLastRacerArg2 = arg2Value;
+        gLastRacerSlotArg1 = arg1Value;
+        gLastRacerSlotArg2 = arg2Value;
         setSlotRecordWord(gSlotRecords, (racer * 0x18) + gLoadBlocks);
     }
 }

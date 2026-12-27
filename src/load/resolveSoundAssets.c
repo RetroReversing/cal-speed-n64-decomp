@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -24,9 +24,9 @@ extern s32 D_800BF8B0;
 extern s32 D_800DD270;
 extern s32 D_800EB7E8;
 typedef struct { s32 f0; u8 pad[4]; } Slot_800F8050;
-extern Slot_800F8050 gSlotItemTable[];
-extern s16 gSlotDefaultFrame;
-extern u8 gBankCount;
+extern Slot_800F8050 gAssetBankItems[];
+extern s16 gSlotDefaultAnimFrame;
+extern u8 gAssetBankCount;
 
 /* Looks up the sound asset table: resolves 14 named assets to their item addresses, then the default frame index for each entry of the frame name list. */ void resolveSoundAssets(void) {
     u16 assetRef;
@@ -40,17 +40,16 @@ extern u8 gBankCount;
 
     i = 0;
     for (; i < 14U; i++) {
-        findAssetByName(*((&D_800BF8B0) + i), &assetRef, 0, (s8) (gBankCount - 1), 1);
-        *((&D_800EB7E8) + i) = gSlotItemTable[assetRef >> 0xA].f0 + ((assetRef & 0x3FF) << 5);
+        findAssetByName(*((&D_800BF8B0) + i), &assetRef, 0, (s8) (gAssetBankCount - 1), 1);
+        *((&D_800EB7E8) + i) = gAssetBankItems[assetRef >> 0xA].f0 + ((assetRef & 0x3FF) << 5);
     }
     do { i = 0x2A; } while (0);
-    frameDst = &gSlotDefaultFrame;
+    frameDst = &gSlotDefaultAnimFrame;
     nameSrc = &D_800DD270;
     do {
-        *(s16 *)frameDst = findAssetIndexByName(*nameSrc, 0, (s8) (gBankCount - 1), 1);
+        *(s16 *)frameDst = findAssetIndexByName(*nameSrc, 0, (s8) (gAssetBankCount - 1), 1);
         frameDst += 2;
         nameSrc += 1;
         i += 1;
     } while (i < 0x2B);
 }
-

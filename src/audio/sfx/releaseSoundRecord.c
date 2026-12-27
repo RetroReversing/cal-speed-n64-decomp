@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct SoundRecord {
     struct SoundRecord *next;
     s32 unk4;
@@ -45,4 +45,3 @@ loop:
     record->next = gFreeSoundRecords;
     gFreeSoundRecords = record;
 }
-

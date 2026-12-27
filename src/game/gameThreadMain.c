@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef void *OSMesg;
 typedef u64 OSTime;
 typedef struct {
@@ -50,7 +50,7 @@ extern OSContStatus contStatus[4];
 extern volatile ByteFlags gPadStickRangeX[4];
 extern volatile s8 contSlot[4];
 extern s16 gRacerReady;
-extern u8 gScheduler[];
+extern u8 gSchedulerState[];
 extern u32 D_80134800;
 extern u8 contResetRequest;
 extern u8 raceTickBlocked;
@@ -91,7 +91,7 @@ void gameThreadMain(void) {
     }
     gRacerReady = 0;
     resetRaceTime();
-    osScAddClient(gScheduler, &client, &schedMesgQueue);
+    osScAddClient(gSchedulerState, &client, &schedMesgQueue);
     for (;;) {
         D_80134800 += osGetTime() - t;
         osRecvMesg(&schedMesgQueue, &msg, 1);

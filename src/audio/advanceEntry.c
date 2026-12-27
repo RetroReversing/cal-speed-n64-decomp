@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct {
     u8 pad0[4];
     s8 *type;
@@ -20,7 +20,7 @@ typedef struct {
 s32 freeEntryChain(void *entry);
 s32 updateAnimObject(s32 arg0, void *node, void *entry);
 extern u8 gChainEntryPool[];
-extern f32 gEntryLastStep;
+extern f32 gLastEntryProgressStep;
 
 /* Advances an entry by dt scaled by its speed and returns its new progress. Entries with both 0x40001000 flags set, or a negative dt, are freed and return 0. Type-4 nodes in the chain are updated, and flag 0x1000 is set when any node has bit 0x1000 in its mask. */
 f32 advanceEntry(Entry *entryIn, f32 dt) {
@@ -36,7 +36,7 @@ f32 advanceEntry(Entry *entryIn, f32 dt) {
         return 0.0f;
     }
     dt *= entry->speed;
-    gEntryLastStep = dt;
+    gLastEntryProgressStep = dt;
     entry->progress += dt;
     if (node != NULL) {
         do {
@@ -56,4 +56,3 @@ f32 advanceEntry(Entry *entryIn, f32 dt) {
     }
     return entry->progress;
 }
-

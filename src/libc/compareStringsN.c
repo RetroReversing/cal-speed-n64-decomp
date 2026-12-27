@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* Compares at most maxLen bytes of two strings; returns 0 when equal, else the difference of the first mismatched bytes. */ s32 compareStringsN(u8 *a, u8 *b, s32 maxLen) {
     if (maxLen == 0) {
         return 0;
@@ -21,4 +21,3 @@
     }
     return *a - *b;
 }
-

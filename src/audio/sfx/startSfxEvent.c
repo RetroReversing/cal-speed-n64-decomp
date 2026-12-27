@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 void computeSfxPitch(f32 *arg0, s32 arg1, s32 arg2);
 void sfxLookupLevels(s32 *levelA, s32 *levelB, s32 index);
 s32 computeSfxVolume(s32 arg0, s32 arg1, s32 arg2);
@@ -8,7 +8,7 @@ extern f32 gSfxPitchOverride;
 extern s16 gSfxVolumeOverride;
 extern s32 gSfxLayerVoices[];
 extern s32 gVoiceSoundBase[];
-extern s32 gSfxEventFlags[];
+extern s32 gSfxGroupActive[];
 
 /* Starts the two sfx layers for sound event index: each layer gets its own pitch and volume override and a voice from gSfxLayerVoices; then clears the overrides and marks the event as started. */
 void startSfxEvent(s16 index) {
@@ -37,6 +37,5 @@ void startSfxEvent(s16 index) {
     }
     gSfxVolumeOverride = -1;
     gSfxPitchOverride = -1.0f;
-    gSfxEventFlags[index] = 1;
+    gSfxGroupActive[index] = 1;
 }
-

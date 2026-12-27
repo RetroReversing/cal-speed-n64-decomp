@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_CARRY 0
 #define M2C_OVERFLOW(a) (0)
 #endif
-extern s32 menuInitialized;
+extern s32 p2SelectMenuInitialized;
 extern u16 buttonsPressed;
 extern u8 screenMode;
 extern M2C_UNK p2StartLabel;
@@ -37,7 +37,7 @@ void updateP2SelectMenu(s32 isActive) {
     void *nocObj;
 
     if (isActive != 0) {
-        if (menuInitialized == 0) {
+        if (p2SelectMenuInitialized == 0) {
             startObj = spawnActor(&p2StartLabel, 0x82, 0x5A);
             startOption = startObj;
             M2C_FIELD(startObj, s8 *, 0x1A) = 1;
@@ -49,7 +49,7 @@ void updateP2SelectMenu(s32 isActive) {
             setMenuSlotsForState(0x3E7);
             cursorHighlighted = 0;
             menuCursor = 0;
-            menuInitialized = 1;
+            p2SelectMenuInitialized = 1;
             return;
         }
         setVertexAnimPlaying(1);
@@ -94,7 +94,7 @@ block_16:
                     freeActor(nocOption);
                     setMenuItemHighlight(menuCursor, 0);
                     nextMenuState = 4;
-                    menuInitialized = 0;
+                    p2SelectMenuInitialized = 0;
                     return;
                 }
                 if (buttonsPressed & 0x400) {
@@ -121,4 +121,3 @@ block_16:
         }
     }
 }
-

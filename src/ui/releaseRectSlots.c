@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct {
     u8 pad0[8];
     u8 b8;
@@ -31,4 +31,3 @@ extern Slot gRectSlots[4];
         }
     }
 }
-

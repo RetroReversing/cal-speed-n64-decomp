@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -24,8 +24,8 @@ extern volatile u16 gPendingRdpTasks;
 extern M2C_UNK gLoadRomAddrs;
 extern s32 gCurrentLoadSlot;
 extern M2C_UNK gLoadSlots;
-extern s32 sPrevAllocPtr;
-extern s32 sPrevTopPtr;
+extern s32 sSavedPoolAllocPtr;
+extern s32 sSavedPoolTopPtr;
 extern s32 sPrevLastTopBlock;
 extern s32 gPoolLastTopBlock;
 extern s32 gPoolTopPtr;
@@ -45,8 +45,7 @@ if (gPendingRdpTasks != 0) goto __repair_rows;
     M2C_FIELD(slot, s8 *, 2) = 0;
     relocateLoadSlot(gCurrentLoadSlot);
     gCurrentLoadSlot = -1;
-    gPoolAllocPtr = sPrevAllocPtr;
-    gPoolTopPtr = sPrevTopPtr;
+    gPoolAllocPtr = sSavedPoolAllocPtr;
+    gPoolTopPtr = sSavedPoolTopPtr;
     gPoolLastTopBlock = sPrevLastTopBlock;
 }
-

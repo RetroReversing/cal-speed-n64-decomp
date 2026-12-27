@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -54,7 +54,7 @@ typedef struct { char name[12]; s32 value; } Rec;
 extern Rec gTimeRecords[16][5];
 extern Rec D_80141078[5];
 typedef struct { char pad[0x30]; Rec recs[16][5]; Rec extra[5]; s8 b580; s8 b581; char rest[0x2300-0x582]; } Slot;
-extern Slot saveSlotBuffers[];
+extern Slot gSaveSlotBuffers[];
 
 /* Copies the settings bytes and the record tables into save slot `slot`, marking each
  * changed range for the save writer; the record and extra-table dirty flags are cleared after copying. */
@@ -84,30 +84,30 @@ void writeSettingsToSaveSlot(s32 slot) {
     setSaveSlotByte(slot, 0x12, D_80150B32);
     setSaveSlotByte(slot, 0x13, gSavedMenuPage);
     setSaveSlotByte(slot, 0x14, gMenuResetPending);
-    if (saveSlotBuffers[slot].b580 != *(s16 *)(D_8001FF68 + 0xF4)) {
-        saveSlotBuffers[slot].b580 = *(s16 *)(D_8001FF68 + 0xF4);
-        markSaveRange(&saveSlotBuffers[slot].b580, 1);
+    if (gSaveSlotBuffers[slot].b580 != *(s16 *)(D_8001FF68 + 0xF4)) {
+        gSaveSlotBuffers[slot].b580 = *(s16 *)(D_8001FF68 + 0xF4);
+        markSaveRange(&gSaveSlotBuffers[slot].b580, 1);
     }
-    if (saveSlotBuffers[slot].b581 != *(s16 *)(D_8001FF68 + 0xF2)) {
-        saveSlotBuffers[slot].b581 = *(s16 *)(D_8001FF68 + 0xF2);
-        markSaveRange(&saveSlotBuffers[slot].b581, 1);
+    if (gSaveSlotBuffers[slot].b581 != *(s16 *)(D_8001FF68 + 0xF2)) {
+        gSaveSlotBuffers[slot].b581 = *(s16 *)(D_8001FF68 + 0xF2);
+        markSaveRange(&gSaveSlotBuffers[slot].b581, 1);
     }
     if (D_8016D187 != 0) {
         for (i = 0; i < 16; i++) {
             for (j = 0; j < 5; j++) {
-                copyString(saveSlotBuffers[slot].recs[i][j].name, gTimeRecords[i][j].name);
-                saveSlotBuffers[slot].recs[i][j].value = gTimeRecords[i][j].value;
+                copyString(gSaveSlotBuffers[slot].recs[i][j].name, gTimeRecords[i][j].name);
+                gSaveSlotBuffers[slot].recs[i][j].value = gTimeRecords[i][j].value;
             }
         }
-        markSaveRange(saveSlotBuffers[slot].recs, 0x500);
+        markSaveRange(gSaveSlotBuffers[slot].recs, 0x500);
         D_8016D187 = 0;
     }
     if (D_80142710 != 0) {
         for (i = 0; i < 5; i++) {
-            copyString(saveSlotBuffers[slot].extra[i].name, D_80141078[i].name);
-            saveSlotBuffers[slot].extra[i].value = D_80141078[i].value;
+            copyString(gSaveSlotBuffers[slot].extra[i].name, D_80141078[i].name);
+            gSaveSlotBuffers[slot].extra[i].value = D_80141078[i].value;
         }
-        markSaveRange(saveSlotBuffers[slot].extra, 0x50);
+        markSaveRange(gSaveSlotBuffers[slot].extra, 0x50);
         D_80142710 = 0;
     }
 }

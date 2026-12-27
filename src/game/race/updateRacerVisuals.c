@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct Part {
     u8 pad0[0x18];
     void (*update)(struct Part *, s32);
@@ -21,7 +21,7 @@ typedef struct {
 void spawnRacerEffect(s16 arg0, s32 arg1, u8 arg2);
 void updateRacerSlot(s16 racer, s32 slot, s32 force);
 extern s32 osTvType;
-extern u32 D_8001FCC8;
+extern u32 gFrameElapsedTicks;
 extern u8 D_800EAD90;
 extern RacerTable D_8012BE50[];
 extern s16 playerCount;
@@ -39,7 +39,7 @@ void updateRacerVisuals(s16 racerIdx) {
 
     racer = &gRacerRecords[racerIdx];
     part = racer->parts;
-    frameUsec = ((u64) D_8001FCC8 * 64) / 3000;
+    frameUsec = ((u64) gFrameElapsedTicks * 64) / 3000;
     if (osTvType == 0) {
         D_800EAD90 = frameUsec < 36000.0f;
     } else if (playerCount >= 2) {

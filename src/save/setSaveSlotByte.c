@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b98ab7828f411fd1dc95.h"
-#line 1 "func.c"
+#include "common_local_source_206158430713.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK markSaveRange(s8 *, M2C_UNK);               /* extern */
-extern M2C_UNK saveSlotBuffers;
+extern M2C_UNK gSaveSlotBuffers;
 
 /* Writes one byte of a save slot's buffer and marks it dirty only when the value changes. */ void setSaveSlotByte(s32 slot, s32 fieldOffset, s8 value) {
     M2C_UNK *saveBuffers;
@@ -27,11 +27,10 @@ extern M2C_UNK saveSlotBuffers;
     s32 slotByteOffset;
 
     slotByteOffset = slot * 0x2300;
-    saveBuffers = &saveSlotBuffers;
+    saveBuffers = &gSaveSlotBuffers;
     bytePtr = slotByteOffset + ((char *)saveBuffers + 0x1A) + fieldOffset;
     if (*bytePtr != ((u8) value)) {
         *bytePtr = value;
         markSaveRange(bytePtr, 1);
     }
 }
-

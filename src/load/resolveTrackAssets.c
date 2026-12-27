@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -23,7 +23,7 @@ void *findAssetInBanks();
 extern char gColorAssetTables[];
 extern s32 *gDefaultAssetTable;
 extern s8 gColorIndex;
-extern u8 gBankCount;
+extern u8 gAssetBankCount;
 
 /* Resolves each entry of the track asset table (the color table when arg0 is set, else the default one) to a loaded asset address. */
 void resolveTrackAssets(s32 arg0) {
@@ -40,12 +40,12 @@ void resolveTrackAssets(s32 arg0) {
     if ((entry != NULL) && (*(s32 *)entry != 0)) {
         do {
             if (M2C_FIELD((entry + 0x10), s8 *, -7) >= 0xA) {
-                asset = findAssetByName(*(s32 *)entry, &assetInfo, 0, (s8) (gBankCount - 1), 1);
+                asset = findAssetByName(*(s32 *)entry, &assetInfo, 0, (s8) (gAssetBankCount - 1), 1);
                 if (asset != NULL) {
                     M2C_FIELD((entry + 0x10), s32 *, 0) = M2C_FIELD(asset, s32 *, 0x18);
                 }
             } else {
-                bankAsset = findAssetInBanks(*(s32 *)entry, &assetInfo, 0, (s8) (gBankCount - 1), 1);
+                bankAsset = findAssetInBanks(*(s32 *)entry, &assetInfo, 0, (s8) (gAssetBankCount - 1), 1);
                 if (bankAsset != NULL) {
                     M2C_FIELD((entry + 0x10), s32 *, 0) = M2C_FIELD(bankAsset, s32 *, 0x14);
                 }
@@ -54,4 +54,3 @@ void resolveTrackAssets(s32 arg0) {
         } while (*(s32 *)entry != 0);
     }
 }
-

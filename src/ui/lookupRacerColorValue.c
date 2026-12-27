@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -22,7 +22,7 @@ extern M2C_UNK gColorValueTable;
 extern M2C_UNK gColorKeyTable;
 extern s32 gColorKeyCount;
 extern s8 gColorIndex;
-extern M2C_UNK gRacerColorZones;
+extern M2C_UNK gTrackZones;
 extern M2C_UNK gRacerColorKeys;
 
 /* Looks up the value paired with the current color key for a racer. The key is offset by 16 when the racer's flag is clear, and a match writes the table value to *outValue and returns 1. No match writes the racer's stored key + 1 and returns 0. */
@@ -38,7 +38,7 @@ s32 lookupRacerColorValue(s32 racer, s32 *outValue) {
 
     colorKey = gColorIndex;
     racerOffset = racer * 0x174;
-    flagged = *((s8 *)((s8 *)&gRacerColorZones + racerOffset));
+    flagged = *((s8 *)((s8 *)&gTrackZones + racerOffset));
     colorIndexBase = colorKey;
     do { } while (0);
     if (flagged != 0) {

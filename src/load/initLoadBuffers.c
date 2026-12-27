@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -19,8 +19,8 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK memset(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
-extern M2C_UNK gScheduler;
-extern M2C_UNK gLoadDoneQueue;
+extern M2C_UNK gSchedulerState;
+extern M2C_UNK gLoadDoneMesgQueue;
 extern M2C_UNK gLoadSlots;
 extern s32 gPoolAllocPtrSnapshot;
 extern s32 gPoolLastTopBlock;
@@ -30,15 +30,15 @@ extern s32 gPoolTopPtr;
 extern s32 gPoolAllocPtr;
 extern M2C_UNK D_8016E1FF;
 
-/* Carves the load buffer area after D_8016E1FF into 0x25800-byte chunks, points gScheduler and gLoadDoneQueue at them, and clears the load slot table. */ void initLoadBuffers(void) {
+/* Carves the load buffer area after D_8016E1FF into 0x25800-byte chunks, points gSchedulerState and gLoadDoneMesgQueue at them, and clears the load slot table. */ void initLoadBuffers(void) {
     s32 bufBase;
     s32 bufMid;
     s32 bufEnd;
 
     bufBase = (s32) &D_8016E1FF & ~0x3F;
-    M2C_FIELD(&gScheduler, s32 *, 0x290) = bufBase;
+    M2C_FIELD(&gSchedulerState, s32 *, 0x290) = bufBase;
     bufMid = bufBase + 0x25800;
-    M2C_FIELD(&gLoadDoneQueue, s32 *, 0x18) = bufMid;
+    M2C_FIELD(&gLoadDoneMesgQueue, s32 *, 0x18) = bufMid;
     bufEnd = bufMid + 0x25800;
     gPoolLastTopBlock = 0x803DA800;
     D_80134394 = bufEnd;
@@ -48,4 +48,3 @@ extern M2C_UNK D_8016E1FF;
     D_8014159C = bufEnd;
     memset(&gLoadSlots, 0, 0x12C);
 }
-

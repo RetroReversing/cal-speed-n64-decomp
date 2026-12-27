@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -20,7 +20,7 @@ extern f32 m2c_fbits;
 
 M2C_UNK loadTrackData();                            /* extern */
 extern M2C_UNK gSlipFactorTable;
-extern M2C_UNK lagOffset;
+extern M2C_UNK speedLagOffset;
 extern M2C_UNK lagVelocity;
 extern s16 D_800E4DB0;
 extern f32 D_800E4DB4;
@@ -38,7 +38,7 @@ extern f32 gGameTime;
     loadTrackData();
     index = 0;
     base1 = (s32)&gSlipFactorTable;
-    base2 = (s32)&lagOffset;
+    base2 = (s32)&speedLagOffset;
     base3 = (s32)&lagVelocity;
     do {
         scaledIndex = index << 0x10;
@@ -52,4 +52,3 @@ extern f32 gGameTime;
     D_800E4DB0 = -1;
     D_800E4DB4 = gGameTime;
 }
-

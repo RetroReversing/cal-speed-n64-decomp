@@ -1,12 +1,12 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 extern s32 gPasswordAlphabetPtr;
 extern char gPasswordCharTable[];
 extern u16 gPasswordByteCount;
 extern s16 gPasswordBitPos;
 extern u16 gPasswordCheckBits;
 extern s16 gPasswordCursor;
-extern s32 gPasswordTableDirty;
+extern s32 gPasswordReverseTableDirty;
 extern char gPasswordBuffer[];
 
 /* Sets up the password entry buffer for bitCount data bits and charCount characters (max 32), rebuilding the reverse alphabet lookup when needed and clearing the packed bytes. */ s32 initPasswordBuffer(s32 bitCount, s32 charCount) {
@@ -15,8 +15,8 @@ extern char gPasswordBuffer[];
     u32 byteCount;
     u16 cnt;
 
-    if (gPasswordTableDirty != 0) {
-        gPasswordTableDirty = 0;
+    if (gPasswordReverseTableDirty != 0) {
+        gPasswordReverseTableDirty = 0;
         for (i = 0; i < 0x20; i++) {
             gPasswordCharTable[((u8 *)gPasswordAlphabetPtr)[i]] = i;
         }
@@ -43,4 +43,3 @@ extern char gPasswordBuffer[];
     gPasswordCursor = 0;
     return 1;
 }
-

@@ -1,10 +1,10 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
-extern u8 saveSlotBuffers[];
+#include "common.h"
+
+extern u8 gSaveSlotBuffers[];
 extern u8 gSaveSlots[];
 extern s32 rowHeight;
 extern s32 gMaxVisibleRows;
-extern s16 slotCount;
+extern s16 saveSlotListCount;
 extern s16 selectedSlot;
 extern s16 menuCursorIndex;
 extern s16 slotOrder[];
@@ -30,27 +30,27 @@ extern u16 gPadButtons;
         slotIndex = 0;
         rowHeight = 10;
         gMaxVisibleRows = 6;
-        slotCount = 0;
+        saveSlotListCount = 0;
         selectedSlot = 0;
         slotOffset = menuCursorIndex * 0x2300;
         do {
-            slotFlags = *((u8 *) ((saveSlotBuffers + 0x5A1) + slotOffset));
+            slotFlags = *((u8 *) ((gSaveSlotBuffers + 0x5A1) + slotOffset));
             if ((slotFlags & 1) && (!(slotFlags & 2))) {
-                slotOrder[slotCount] = slotIndex;
-                upd1 = slotCount;
+                slotOrder[saveSlotListCount] = slotIndex;
+                upd1 = saveSlotListCount;
                 upd1 += 1;
-                slotCount = upd1;
+                saveSlotListCount = upd1;
             }
             slotIndex++;
             slotOffset += 0x5DC;
         } while (slotIndex < 5);
-        for (orderIndex = 0; orderIndex < slotCount; orderIndex++) {
-            if (*(s32 *)(gSaveSlots + padIndex * 0x30) == (s32)(menuCursorIndex * 0x2300 + saveSlotBuffers + 0x5A0 + slotOrder[orderIndex] * 0x5DC)) {
+        for (orderIndex = 0; orderIndex < saveSlotListCount; orderIndex++) {
+            if (*(s32 *)(gSaveSlots + padIndex * 0x30) == (s32)(menuCursorIndex * 0x2300 + gSaveSlotBuffers + 0x5A0 + slotOrder[orderIndex] * 0x5DC)) {
                 selectedSlot = orderIndex;
                 break;
             }
         }
-        n = slotCount;
+        n = saveSlotListCount;
         rows = n;
         if (gMaxVisibleRows < n) {
             rows = gMaxVisibleRows;
@@ -69,4 +69,3 @@ extern u16 gPadButtons;
         }
     }
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -20,9 +20,9 @@ extern f32 m2c_fbits;
 
 M2C_UNK freeTopPoolBlock(s32);                         /* extern */
 extern M2C_UNK gLoadSlots;
-extern volatile u8 gBankCount;
+extern volatile u8 gAssetBankCount;
 
-/* Releases every active load slot of slotType, freeing its top pool block; types 0x19 and 0xD also drop one bank from gBankCount. */ void releaseLoadSlotsOfType(s32 slotType) {
+/* Releases every active load slot of slotType, freeing its top pool block; types 0x19 and 0xD also drop one bank from gAssetBankCount. */ void releaseLoadSlotsOfType(s32 slotType) {
     M2C_UNK *slot;
     s32 slotIndex;
 
@@ -31,7 +31,7 @@ extern volatile u8 gBankCount;
     do {
         if ((M2C_FIELD(slot, s32 *, 4) != 0) && (M2C_FIELD(slot, u8 *, 0) == slotType)) {
             if (((slotType == 0x19) | (slotType == 0xD)) != 0) {
-                --gBankCount;
+                --gAssetBankCount;
             }
             freeTopPoolBlock(slotIndex);
         }
@@ -39,4 +39,3 @@ extern volatile u8 gBankCount;
         slot += 3;
     } while (slotIndex < 0x19);
 }
-

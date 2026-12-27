@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -19,9 +19,8 @@ extern f32 m2c_fbits;
 #endif
 
 u32 randomNext15(M2C_UNK *);                       /* extern */
-extern M2C_UNK gRandomState;
+extern M2C_UNK gSharedRandomState;
 
 /* Returns a pseudo-random value from 0 to maxValue (inclusive), taken from the shared random state. */ s32 randomUpTo(s32 maxValue) {
-    return (randomNext15(&gRandomState) % (u32) ((maxValue & 0xFFFF) + 1)) & 0xFFFF;
+    return (randomNext15(&gSharedRandomState) % (u32) ((maxValue & 0xFFFF) + 1)) & 0xFFFF;
 }
-

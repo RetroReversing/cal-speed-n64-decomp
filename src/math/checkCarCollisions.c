@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct Car {
     u8 pad0[0xE8];
     f32 corners[4][3];
@@ -20,7 +20,7 @@ void checkCarColorFlags(void *);
 void repelCarFromZone(void *);
 void resolveCarCollision(void *, void *, void *, f32 *, f32 *, f32);
 extern Car D_8012FD80[];
-extern s32 gRandomRacerIds;
+extern s32 gRacerSelectMode;
 extern u8 gColorZonesActive;
 
 /* Repels a car from zones, then for each active car after it whose bounding spheres overlap, tests each corner of one car against the other's box and resolves any hit. */ void checkCarCollisions(Car *car) {
@@ -32,7 +32,7 @@ extern u8 gColorZonesActive;
     f32 distSq;
     f32 radiusSum;
 
-    if (gRandomRacerIds != 3) {
+    if (gRacerSelectMode != 3) {
         repelCarFromZone(car);
         if (gColorZonesActive != 0) {
             checkCarColorFlags(car);
@@ -79,4 +79,3 @@ extern u8 gColorZonesActive;
         }
     }
 }
-

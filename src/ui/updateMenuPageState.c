@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -25,10 +25,10 @@ void updatePakSaveSlots(s32);
 M2C_UNK loadColorRow(M2C_UNK);                     /* extern */
 s32 updateMenuCarousel(M2C_UNK, M2C_UNK, M2C_UNK, s32 *); /* extern */
 extern s16 gMenuCardCursor;
-extern s32 gMenuInitDone;
-extern s32 gMenuBackFlag;
+extern s32 menuPageStateInitialized;
+extern s32 menuBackFlag;
 extern s32 gMenuPage;
-extern M2C_UNK gMenuPageLabels[];
+extern M2C_UNK gMenuPageLabelTextIds[];
 extern M2C_UNK D_800D476C;
 extern s32 nextMenuState;
 extern s8 gSavedMenuPage;
@@ -44,23 +44,23 @@ extern s8 gMenuResetPending;
     __builtin_memcpy(navParams, &D_800D476C, 12);
     }
     if (isActive == 0) {
-        gMenuInitDone = 0;
+        menuPageStateInitialized = 0;
         gMenuResetPending = 1;
         gSavedMenuPage = (s8) gMenuPage;
         return;
     }
-    if (gMenuInitDone == 0) {
+    if (menuPageStateInitialized == 0) {
         gMenuPage = 3;
         updateMenuCarousel(1, 0, 3, navParams);
         gMenuPage = 0;
         gMenuCardCursor = 0;
-        gMenuInitDone = 1;
+        menuPageStateInitialized = 1;
         return;
     }
     updatePakSaveSlots(1);
     setActiveEntryIndex(2U);
     loadColorRow(1);
-    applyValueByMode(getCenteredTextX(gMenuPageLabels[gMenuPage], 0xEE), 0x64, gMenuPageLabels[gMenuPage]);
+    applyValueByMode(getCenteredTextX(gMenuPageLabelTextIds[gMenuPage], 0xEE), 0x64, gMenuPageLabelTextIds[gMenuPage]);
     navInput = updateMenuCarousel(0, 0, 3, navParams);
     switch (navInput) {
     case 6:
@@ -82,9 +82,9 @@ extern s8 gMenuResetPending;
         break;
     case 1:
     case 2:
-        if (gMenuBackFlag != 0) {
+        if (menuBackFlag != 0) {
             nextMenuState = 0;
-            gMenuBackFlag = 0;
+            menuBackFlag = 0;
             return;
         }
 block_13:
@@ -94,4 +94,3 @@ block_13:
         goto block_13;
     }
 }
-

@@ -1,13 +1,13 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { f32 m[9]; } Mtx3f;
 void scaleMatrix3x3(f32 *, f32 *, f32);
 void rotateObjectByAngles(f32 *, f32 *);
 extern char gBankMotion[];
 extern Mtx3f D_800DD4E4;
-extern char gBankEntries[];
+extern char gBankEntryTransforms[];
 
-/* Advances each bank entry's bounce phase by dt, reflects at 0 and 1, and rebuilds its 3x3 transform and position in gBankEntries. */ void updateBankEntryMotion(f32 dt) {
+/* Advances each bank entry's bounce phase by dt, reflects at 0 and 1, and rebuilds its 3x3 transform and position in gBankEntryTransforms. */ void updateBankEntryMotion(f32 dt) {
     Mtx3f rot;
     f32 angles[3];
     f32 *motion;
@@ -16,7 +16,7 @@ extern char gBankEntries[];
     u32 i;
 
     for (i = 0; i < 12; i++) {
-        entry = (f32 *)(gBankEntries + i * 0x30);
+        entry = (f32 *)(gBankEntryTransforms + i * 0x30);
         motion = (f32 *)(gBankMotion + i * 0x1C);
         rot = D_800DD4E4;
 
@@ -48,4 +48,3 @@ extern char gBankEntries[];
         entry[11] = motion[2];
     }
 }
-

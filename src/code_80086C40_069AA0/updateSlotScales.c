@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 void resetSlotScales(void);
 
 typedef struct {
@@ -21,7 +21,7 @@ typedef struct {
 
 extern SlotRec gSlotData[];
 extern IndexedRow gActorSlots[];
-extern KindRow gRacerModes[];
+extern KindRow gRacerStatusRecords[];
 extern s8 D_8013482D;
 extern s16 playerCount;
 extern RacerRec D_80151C44[];
@@ -45,7 +45,7 @@ void updateSlotScales(void) {
     leadIdx = -1;
     catchUpGain = 0.32f;
     for (racerIdx = 0; racerIdx < 8; racerIdx++) {
-        if (gActorSlots[racerIdx].m0 != 0 && (gRacerModes[racerIdx].mode == 2 || gRaceDifficulty >= 3)) {
+        if (gActorSlots[racerIdx].m0 != 0 && (gRacerStatusRecords[racerIdx].mode == 2 || gRaceDifficulty >= 3)) {
             if (leadIdx == -1 || D_80151C44[racerIdx].dist > D_80151C44[leadIdx].dist) {
                 leadIdx = racerIdx;
             }
@@ -53,7 +53,7 @@ void updateSlotScales(void) {
     }
     leadDist = D_80151C44[leadIdx].dist;
     for (racerIdx = 0; racerIdx < 8; racerIdx++) {
-        if (gActorSlots[racerIdx].m0 != 0 && (gRacerModes[racerIdx].mode == 2 || gRaceDifficulty >= 3)) {
+        if (gActorSlots[racerIdx].m0 != 0 && (gRacerStatusRecords[racerIdx].mode == 2 || gRaceDifficulty >= 3)) {
             gap = leadDist - D_80151C44[racerIdx].dist;
             if (gap > 500.0f) {
                 targetScale = catchUpGain + 1.0f;
@@ -67,4 +67,3 @@ void updateSlotScales(void) {
         }
     }
 }
-

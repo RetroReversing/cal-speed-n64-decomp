@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 extern f64 D_800D7360;
 
@@ -24,4 +24,3 @@ typedef struct {
     (((Rec_func_80090E8C_arg0 *) car)->m70C) = (s16) (((Rec_func_80090E8C_arg0 *) car)->m450);
     (((Rec_func_80090E8C_arg0 *) car)->m846) = (s16) (s32) ((f64) ((((Rec_func_80090E8C_arg0 *) car)->m45C) * 9.549296f) * D_800D7360);
 }
-

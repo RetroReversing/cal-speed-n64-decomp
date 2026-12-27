@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 s16 getCenteredTextX(s32, s16);
 s16 getRightAlignedTextX(s32, s32);
 s16 getActiveEntryAdvance(void);
@@ -38,4 +38,3 @@ extern u8 deleteConfirmToggle;
     loadColorRow(deleteConfirmToggle != 0 ? 0x13 : 1);
     applyValueByMode(labelX | 0xA, rowY, gMenuToggleValues[gMenuPage][0]);
 }
-

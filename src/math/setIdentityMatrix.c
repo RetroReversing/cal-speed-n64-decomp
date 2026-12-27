@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* Resets matrix m to identity (diagonal at stride 4) and zeroes its translation terms m[9..11]. */ void setIdentityMatrix(f32 *m) {
     f32 *diag;
     f32 *row;
@@ -30,4 +30,3 @@
         row += 3;
     }
 }
-

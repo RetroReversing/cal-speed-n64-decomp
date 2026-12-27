@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 s32 createSlotAndNotify(s32, s32, s16, s32);
 s32 spawnSlot(s32, s32, s16, s16, s32);
 void *lookupObjectName(void *, s32 *, s32 *);
@@ -7,9 +7,9 @@ s32 findAssetIndexByName(void *, s32, s8, s32);
 s32 invokeSlotCallback(s32);
 s32 emitBoxCorners(void *, void *, s16);
 extern u8 gRacerPaletteDisabled;
-extern s16 gFirstObjectHit;
+extern s16 gFirstObjectHitIndex;
 extern void *gSurfaceStatePtr;
-extern u8 gBankCount;
+extern u8 gAssetBankCount;
 extern s32 D_8014155C;
 extern s16 playerCount;
 extern s32 gObjectPool;
@@ -62,7 +62,7 @@ typedef struct {
             if (refPtr == NULL) {
                 refPtr = cur;
             }
-            slotId = findAssetIndexByName(refPtr, 0, gBankCount - 1, 1);
+            slotId = findAssetIndexByName(refPtr, 0, gAssetBankCount - 1, 1);
             if (gRacerPaletteDisabled != 0) {
                 slot = spawnSlot(slotId, (s32) cur->f10, 1, parentSlot, cur->f40);
             } else {
@@ -71,8 +71,8 @@ typedef struct {
             if ((cur->a[0] != cur->b[0] || cur->a[1] != cur->b[1]) && parentSlot == -1) {
                 emitBoxCorners(cur->a, cur->b, slot);
             }
-            if (gFirstObjectHit == -1) {
-                gFirstObjectHit = slot;
+            if (gFirstObjectHitIndex == -1) {
+                gFirstObjectHitIndex = slot;
             }
             if (firstSlot == -1) {
                 firstSlot = slot;
@@ -89,4 +89,3 @@ typedef struct {
         cur = (cur->next >= 0) ? (Obj *) (gObjectPool + cur->next * 0x64) : NULL;
     }
 }
-

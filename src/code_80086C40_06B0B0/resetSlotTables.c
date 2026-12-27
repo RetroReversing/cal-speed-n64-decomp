@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct {
     u16 flags;
     s16 unk2;
@@ -60,4 +60,3 @@ extern TrackData gTrackData;
         gTrackData.slotIndex = 0;
     }
 }
-

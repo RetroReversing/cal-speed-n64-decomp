@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 void pakMutexUnlock();
 void updateSaveChecksum();
 void freeSaveBlocks();
@@ -13,8 +13,8 @@ void resetRaceTiming();
 void setConeRecordPosColor();
 u8 dialogSetMode(s16);
 void osWritebackDCache();
-extern char saveSlotBuffers[];
-extern u8 gSaveFlushMode;
+extern char gSaveSlotBuffers[];
+extern u8 gSaveFlushShowErrors;
 extern s8 gSaveErrorDialogOpen;
 extern char pakFileStates[];
 extern s8 saveSlotFileNo[];
@@ -31,7 +31,7 @@ typedef struct {
 } IndexedRow;
 extern IndexedRow gColorTable[];
 
-#define SLOT(n) ((((((n) * 9) * 4) - (n)) << 8) + (saveSlotBuffers + 0x10))
+#define SLOT(n) ((((((n) * 9) * 4) - (n)) << 8) + (gSaveSlotBuffers + 0x10))
 typedef struct {
     u8 sum;
     u8 unk1[0x1D];
@@ -48,7 +48,7 @@ typedef struct {
     Rec recs[5];
     u8 tail[0x24];
 } SaveSlot;
-#define SLOTS ((SaveSlot *)(saveSlotBuffers + 0x10))
+#define SLOTS ((SaveSlot *)(gSaveSlotBuffers + 0x10))
 
 /* Writes a save slot's settings, checksums and dirty blocks to the controller pak; on failure shows an error dialog and retries on request. */ void writeSaveSlotToPak(s32 slot) {
     u8 *blockPtr;
@@ -98,7 +98,7 @@ retry:
         if (status == 0) {
             return;
         }
-        if ((u8)(status - 1) < 2 && gSaveFlushMode == 0) {
+        if ((u8)(status - 1) < 2 && gSaveFlushShowErrors == 0) {
             return;
         }
         savedPlayerCount = playerCount;
@@ -127,4 +127,3 @@ retry:
         }
     }
 }
-

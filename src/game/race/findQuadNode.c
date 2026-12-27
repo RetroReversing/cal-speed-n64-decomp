@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct QuadNode {
     s16 parent;
     s16 pad2;
@@ -33,4 +33,3 @@ loop:
     }
     return quadtreeDescend(node, x, z, quadrantOut);
 }
-

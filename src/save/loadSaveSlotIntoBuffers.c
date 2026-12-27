@@ -1,13 +1,13 @@
-#include "decompdecomp_sync_3696d7652fcb16f3c1be.h"
-#line 1 "func.c"
-extern s16 gStickTrimLimitX;
+#include "common.h"
+
+extern s16 gScissorInsetX;
 extern s16 gStickTrimX;
 extern s16 gStickTrimLimitY;
 extern s16 gStickTrimY;
 void markSaveRange();
 u8 *copyString();
 s32 compareBytes();
-extern char saveSlotBuffers[];
+extern char gSaveSlotBuffers[];
 extern s32 gMenuPage;
 extern char D_80141084[];
 extern char D_8014B1AC[];
@@ -57,7 +57,7 @@ void loadSaveSlotIntoBuffers(s32 slot) {
         slot = 0;
     }
     i = 0;
-    firstSlot = saveSlotBuffers + 0x10;
+    firstSlot = gSaveSlotBuffers + 0x10;
     srcSlot = firstSlot + slot * 0x2300;
     dstSlot = firstSlot;
     do {
@@ -71,17 +71,17 @@ void loadSaveSlotIntoBuffers(s32 slot) {
         dstSlot += 0x2300;
     } while (i < 4);
     slotBase = (slot * 0x23) << 8;
-    clamped = (s8) *(saveSlotBuffers + 0x580 + slotBase);
-    if (gStickTrimLimitX < clamped) {
-        clamped = gStickTrimLimitX;
+    clamped = (s8) *(gSaveSlotBuffers + 0x580 + slotBase);
+    if (gScissorInsetX < clamped) {
+        clamped = gScissorInsetX;
     }
     gStickTrimX = clamped;
     clampedVal = clamped;
-    if (clampedVal < -gStickTrimLimitX) {
-        clampedVal = -gStickTrimLimitX;
+    if (clampedVal < -gScissorInsetX) {
+        clampedVal = -gScissorInsetX;
     }
     gStickTrimX = clampedVal;
-    clamped = (s8) *(saveSlotBuffers + 0x581 + slotBase);
+    clamped = (s8) *(gSaveSlotBuffers + 0x581 + slotBase);
     if (gStickTrimLimitY < clamped) {
         clamped = gStickTrimLimitY;
     }
@@ -91,41 +91,41 @@ void loadSaveSlotIntoBuffers(s32 slot) {
         clampedVal = -gStickTrimLimitY;
     }
     gStickTrimY = clampedVal;
-    D_80150B20 = *(saveSlotBuffers + 0x1A + slotBase);
-    D_80150B21 = *(saveSlotBuffers + 0x1B + slotBase);
-    D_80150B22 = *(saveSlotBuffers + 0x1C + slotBase);
-    D_80150B23 = *(saveSlotBuffers + 0x1D + slotBase);
-    D_80150B24 = *(saveSlotBuffers + 0x1E + slotBase);
-    D_80150B25 = *(saveSlotBuffers + 0x1F + slotBase);
-    D_80150B26 = *(saveSlotBuffers + 0x20 + slotBase);
-    D_80150B27 = *(saveSlotBuffers + 0x21 + slotBase);
-    D_80150B28 = *(saveSlotBuffers + 0x22 + slotBase);
-    D_80150B29 = *(saveSlotBuffers + 0x23 + slotBase);
-    D_80150B2A = *(saveSlotBuffers + 0x24 + slotBase);
-    D_80150B2B = *(saveSlotBuffers + 0x25 + slotBase);
-    D_80150B2C = *(saveSlotBuffers + 0x26 + slotBase);
-    D_80150B2D = *(saveSlotBuffers + 0x27 + slotBase);
-    D_80150B2E = *(saveSlotBuffers + 0x28 + slotBase);
-    D_80150B2F = *(saveSlotBuffers + 0x29 + slotBase);
-    D_80150B35 = *(saveSlotBuffers + 0x2F + slotBase);
-    gMusicVolumeLevel = *(saveSlotBuffers + 0x2A + slotBase);
-    gSfxMasterVolume = *(saveSlotBuffers + 0x2B + slotBase);
-    D_80150B32 = *(saveSlotBuffers + 0x2C + slotBase);
-    gSavedMenuPage = *(saveSlotBuffers + 0x2D + slotBase);
+    D_80150B20 = *(gSaveSlotBuffers + 0x1A + slotBase);
+    D_80150B21 = *(gSaveSlotBuffers + 0x1B + slotBase);
+    D_80150B22 = *(gSaveSlotBuffers + 0x1C + slotBase);
+    D_80150B23 = *(gSaveSlotBuffers + 0x1D + slotBase);
+    D_80150B24 = *(gSaveSlotBuffers + 0x1E + slotBase);
+    D_80150B25 = *(gSaveSlotBuffers + 0x1F + slotBase);
+    D_80150B26 = *(gSaveSlotBuffers + 0x20 + slotBase);
+    D_80150B27 = *(gSaveSlotBuffers + 0x21 + slotBase);
+    D_80150B28 = *(gSaveSlotBuffers + 0x22 + slotBase);
+    D_80150B29 = *(gSaveSlotBuffers + 0x23 + slotBase);
+    D_80150B2A = *(gSaveSlotBuffers + 0x24 + slotBase);
+    D_80150B2B = *(gSaveSlotBuffers + 0x25 + slotBase);
+    D_80150B2C = *(gSaveSlotBuffers + 0x26 + slotBase);
+    D_80150B2D = *(gSaveSlotBuffers + 0x27 + slotBase);
+    D_80150B2E = *(gSaveSlotBuffers + 0x28 + slotBase);
+    D_80150B2F = *(gSaveSlotBuffers + 0x29 + slotBase);
+    D_80150B35 = *(gSaveSlotBuffers + 0x2F + slotBase);
+    gMusicVolumeLevel = *(gSaveSlotBuffers + 0x2A + slotBase);
+    gSfxMasterVolume = *(gSaveSlotBuffers + 0x2B + slotBase);
+    D_80150B32 = *(gSaveSlotBuffers + 0x2C + slotBase);
+    gSavedMenuPage = *(gSaveSlotBuffers + 0x2D + slotBase);
     gMenuPage = (s8) gSavedMenuPage;
-    gMenuResetPending = *(saveSlotBuffers + 0x2E + slotBase);
+    gMenuResetPending = *(gSaveSlotBuffers + 0x2E + slotBase);
     for (i = 0; i < 16; i++) {
         for (j = 0; j < 5; j++) {
-            copyString(gTimeRecords[i][j].name, ((Slot *) saveSlotBuffers)[slot].recs[i][j].name);
+            copyString(gTimeRecords[i][j].name, ((Slot *) gSaveSlotBuffers)[slot].recs[i][j].name);
             off = i * 0x50 + j * 0x10;
             slotPos = off + slot * 0x2300;
-            *(s32 *)(D_8014B1AC + off) = *(s32 *)(saveSlotBuffers + 0x3C + slotPos);
+            *(s32 *)(D_8014B1AC + off) = *(s32 *)(gSaveSlotBuffers + 0x3C + slotPos);
         }
     }
     for (i = 0; i < 5; i++) {
         off = i * 0x10;
-        copyString(D_80141078[i].name, ((Slot *) saveSlotBuffers)[slot].extra[i].name);
+        copyString(D_80141078[i].name, ((Slot *) gSaveSlotBuffers)[slot].extra[i].name);
         slotPos = off + slot * 0x2300;
-        *(s32 *)(D_80141084 + off) = *(s32 *)(saveSlotBuffers + 0x53C + slotPos);
+        *(s32 *)(D_80141084 + off) = *(s32 *)(gSaveSlotBuffers + 0x53C + slotPos);
     }
 }
