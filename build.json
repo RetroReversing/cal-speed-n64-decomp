@@ -14243,6 +14243,32 @@
    "timeout": 20,
    "vram": 2148343960,
    "function": "resetNextEntryIndex"
+  },
+  "314404:2148021716": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "vram": 2148021716,
+   "function": "updateCareerSelectScreen"
+  },
+  "457532:2148164844": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "vram": 2148164844,
+   "function": "setupPlayerSelectObjects"
   }
  },
  "gp": 0,
@@ -19791,7 +19817,7 @@
    "vram": 2147838584,
    "rom": 131272,
    "asm": "asm/nonmatchings/code_80053710/initAudioSystem.s",
-   "c": "src/code_80053710/initAudioSystem.c",
+   "c": "src/audio/initAudioSystem.c",
    "own": {}
   },
   {
@@ -20109,9 +20135,33 @@
    "vram": 2147849980,
    "rom": 142668,
    "asm": "asm/nonmatchings/code_80053710/sampleKeyAnim.s",
-   "c": "src/code_80053710/sampleKeyAnim.c",
-   "own": {
-    ".rodata": 2148344944
+   "c": "src/game/anim/sampleKeyAnim.c",
+   "own": {},
+   "entry_only": true,
+   "links": {
+    "span": [
+     1,
+     0,
+     1004
+    ],
+    "own": [
+     [
+      7,
+      0,
+      2148344944
+     ],
+     [
+      7,
+      8,
+      2148344952
+     ],
+     [
+      7,
+      16,
+      2148344960
+     ]
+    ],
+    "calls": {}
    }
   },
   {
@@ -20185,9 +20235,23 @@
    "vram": 2147852940,
    "rom": 145628,
    "asm": "asm/nonmatchings/code_80053710/rdpSetRenderMode.s",
-   "c": "src/code_80053710/rdpSetRenderMode.c",
-   "own": {
-    ".rodata": 2148344992
+   "c": "src/gfx/dl/rdpSetRenderMode.c",
+   "own": {},
+   "entry_only": true,
+   "links": {
+    "span": [
+     1,
+     0,
+     1092
+    ],
+    "own": [
+     [
+      7,
+      0,
+      2148344992
+     ]
+    ],
+    "calls": {}
    }
   },
   {
@@ -20259,7 +20323,7 @@
    "vram": 2147855524,
    "rom": 148212,
    "asm": "asm/nonmatchings/code_80053710/loadSpriteTexture.s",
-   "c": "src/code_80053710/loadSpriteTexture.c",
+   "c": "src/gfx/dl/loadSpriteTexture.c",
    "own": {}
   },
   {
@@ -20268,7 +20332,7 @@
    "vram": 2147862296,
    "rom": 154984,
    "asm": "asm/nonmatchings/code_8005C718/drawClippedTextureRect.s",
-   "c": "src/code_8005C718/drawClippedTextureRect.c",
+   "c": "src/gfx/dl/drawClippedTextureRect.c",
    "own": {}
   },
   {
@@ -20320,7 +20384,7 @@
    "vram": 2147865032,
    "rom": 157720,
    "asm": "asm/nonmatchings/code_8005C718/updatePakSaveSlots.s",
-   "c": "src/code_8005C718/updatePakSaveSlots.c",
+   "c": "src/save/updatePakSaveSlots.c",
    "own": {}
   },
   {
@@ -21978,7 +22042,7 @@
    "vram": 2147927184,
    "rom": 219872,
    "asm": "asm/nonmatchings/code_80069E10_035A64/matrixAdjugate4x4.s",
-   "c": "src/code_80069E10_035A64/matrixAdjugate4x4.c",
+   "c": "src/math/matrixAdjugate4x4.c",
    "own": {}
   },
   {
@@ -21987,7 +22051,7 @@
    "vram": 2147930236,
    "rom": 222924,
    "asm": "asm/nonmatchings/code_80069E10_035A64/matrixDeterminant4x4.s",
-   "c": "src/code_80069E10_035A64/matrixDeterminant4x4.c",
+   "c": "src/math/matrixDeterminant4x4.c",
    "own": {}
   },
   {
@@ -22077,9 +22141,23 @@
    "vram": 2147933608,
    "rom": 226296,
    "asm": "asm/nonmatchings/code_80069E10_035A64/updateActorAnimState.s",
-   "c": "src/code_80069E10_035A64/updateActorAnimState.c",
-   "own": {
-    ".rodata": 2148346616
+   "c": "src/ui/updateActorAnimState.c",
+   "own": {},
+   "entry_only": true,
+   "links": {
+    "span": [
+     1,
+     0,
+     652
+    ],
+    "own": [
+     [
+      7,
+      0,
+      2148346616
+     ]
+    ],
+    "calls": {}
    }
   },
   {
@@ -22088,7 +22166,7 @@
    "vram": 2147934260,
    "rom": 226948,
    "asm": "asm/nonmatchings/code_80069E10_035A64/updateIdleActorState.s",
-   "c": "src/code_80069E10_035A64/updateIdleActorState.c",
+   "c": "src/ui/updateIdleActorState.c",
    "own": {}
   },
   {
@@ -22097,7 +22175,7 @@
    "vram": 2147934388,
    "rom": 227076,
    "asm": "asm/nonmatchings/code_80069E10_035A64/updateHighlightActorState.s",
-   "c": "src/code_80069E10_035A64/updateHighlightActorState.c",
+   "c": "src/ui/updateHighlightActorState.c",
    "own": {}
   },
   {
@@ -22183,9 +22261,23 @@
    "vram": 2147938472,
    "rom": 231160,
    "asm": "asm/nonmatchings/code_80069E10_035A64/runMenuScreen.s",
-   "c": "src/code_80069E10_035A64/runMenuScreen.c",
-   "own": {
-    ".rodata": 2148347160
+   "c": "src/ui/runMenuScreen.c",
+   "own": {},
+   "entry_only": true,
+   "links": {
+    "span": [
+     1,
+     0,
+     408
+    ],
+    "own": [
+     [
+      7,
+      0,
+      2148347160
+     ]
+    ],
+    "calls": {}
    }
   },
   {
@@ -22194,7 +22286,7 @@
    "vram": 2147938880,
    "rom": 231568,
    "asm": "asm/nonmatchings/code_80069E10_035A64/updateMenuFlow.s",
-   "c": "src/code_80069E10_035A64/updateMenuFlow.c",
+   "c": "src/ui/updateMenuFlow.c",
    "own": {}
   },
   {
@@ -22456,7 +22548,7 @@
    "vram": 2147947504,
    "rom": 240192,
    "asm": "asm/nonmatchings/code_80069E10_03978C/drawActiveMenuPage.s",
-   "c": "src/code_80069E10_03978C/drawActiveMenuPage.c",
+   "c": "src/ui/drawActiveMenuPage.c",
    "own": {}
   },
   {
@@ -22474,7 +22566,7 @@
    "vram": 2147950220,
    "rom": 242908,
    "asm": "asm/nonmatchings/code_80069E10_03978C/drawMenuLabelGlyphs.s",
-   "c": "src/code_80069E10_03978C/drawMenuLabelGlyphs.c",
+   "c": "src/ui/drawMenuLabelGlyphs.c",
    "own": {}
   },
   {
@@ -22483,7 +22575,7 @@
    "vram": 2147951832,
    "rom": 244520,
    "asm": "asm/nonmatchings/code_80069E10_03978C/updateMenuCarousel.s",
-   "c": "src/code_80069E10_03978C/updateMenuCarousel.c",
+   "c": "src/ui/updateMenuCarousel.c",
    "own": {}
   },
   {
@@ -22566,7 +22658,7 @@
    "vram": 2147961088,
    "rom": 253776,
    "asm": "asm/nonmatchings/code_80069E10_03978C/updatePresetSelectScreen.s",
-   "c": "src/code_80069E10_03978C/updatePresetSelectScreen.c",
+   "c": "src/ui/updatePresetSelectScreen.c",
    "own": {}
   },
   {
@@ -22629,7 +22721,7 @@
    "vram": 2147963972,
    "rom": 256660,
    "asm": "asm/nonmatchings/code_80069E10_03978C/updateAudioOptionsScreen.s",
-   "c": "src/code_80069E10_03978C/updateAudioOptionsScreen.c",
+   "c": "src/ui/updateAudioOptionsScreen.c",
    "own": {}
   },
   {
@@ -22656,9 +22748,28 @@
    "vram": 2147966696,
    "rom": 259384,
    "asm": "asm/nonmatchings/code_80069E10_03978C/updateSettingsMenu.s",
-   "c": "src/code_80069E10_03978C/updateSettingsMenu.c",
-   "own": {
-    ".rodata": 2148353832
+   "c": "src/ui/updateSettingsMenu.c",
+   "own": {},
+   "entry_only": true,
+   "links": {
+    "span": [
+     1,
+     0,
+     2700
+    ],
+    "own": [
+     [
+      7,
+      0,
+      2148353832
+     ],
+     [
+      7,
+      32,
+      2148353864
+     ]
+    ],
+    "calls": {}
    }
   },
   {
@@ -22746,7 +22857,7 @@
    "vram": 2147977960,
    "rom": 270648,
    "asm": "asm/nonmatchings/code_80078860/initRacerColorZones.s",
-   "c": "src/code_80078860/initRacerColorZones.c",
+   "c": "src/ui/initRacerColorZones.c",
    "own": {}
   },
   {
@@ -22773,7 +22884,7 @@
    "vram": 2147980136,
    "rom": 272824,
    "asm": "asm/nonmatchings/code_80078860/updateRacerColorZones.s",
-   "c": "src/code_80078860/updateRacerColorZones.c",
+   "c": "src/ui/updateRacerColorZones.c",
    "own": {}
   },
   {
@@ -22809,7 +22920,7 @@
    "vram": 2147987852,
    "rom": 280540,
    "asm": "asm/nonmatchings/code_8007AE1C_0447DC/checkCarColorFlags.s",
-   "c": "src/code_8007AE1C_0447DC/checkCarColorFlags.c",
+   "c": "src/ui/checkCarColorFlags.c",
    "own": {}
   },
   {
@@ -22845,7 +22956,7 @@
    "vram": 2147990004,
    "rom": 282692,
    "asm": "asm/nonmatchings/code_8007AE1C_045044/updateRacerTransform.s",
-   "c": "src/code_8007AE1C_045044/updateRacerTransform.c",
+   "c": "src/game/race/updateRacerTransform.c",
    "own": {}
   },
   {
@@ -22976,9 +23087,28 @@
    "vram": 2147997240,
    "rom": 289928,
    "asm": "asm/nonmatchings/code_8007AE1C_046BF8/updatePlayerEngineSounds.s",
-   "c": "src/code_8007AE1C_046BF8/updatePlayerEngineSounds.c",
-   "own": {
-    ".rodata": 2148361744
+   "c": "src/audio/sfx/updatePlayerEngineSounds.c",
+   "own": {},
+   "entry_only": true,
+   "links": {
+    "span": [
+     1,
+     0,
+     1724
+    ],
+    "own": [
+     [
+      7,
+      0,
+      2148361744
+     ],
+     [
+      7,
+      8,
+      2148361752
+     ]
+    ],
+    "calls": {}
    }
   },
   {
@@ -23126,7 +23256,7 @@
    "vram": 2148005880,
    "rom": 298568,
    "asm": "asm/nonmatchings/code_8007AE1C_048E34/updateRacePlacements.s",
-   "c": "src/code_8007AE1C_048E34/updateRacePlacements.c",
+   "c": "src/game/race/updateRacePlacements.c",
    "own": {}
   },
   {
@@ -23261,7 +23391,7 @@
    "vram": 2148016612,
    "rom": 309300,
    "asm": "asm/nonmatchings/code_8007AE1C_04B834/updateControllerInputs.s",
-   "c": "src/code_8007AE1C_04B834/updateControllerInputs.c",
+   "c": "src/input/updateControllerInputs.c",
    "own": {}
   },
   {
@@ -23395,7 +23525,90 @@
    "seg": "code_8007AE1C_04C600",
    "vram": 2148021716,
    "rom": 314404,
-   "asm": "asm/nonmatchings/code_8007AE1C_04C600/updateCareerSelectScreen.s"
+   "asm": "asm/nonmatchings/code_8007AE1C_04C600/updateCareerSelectScreen.s",
+   "c": "src/ui/updateCareerSelectScreen.c",
+   "entry_only": true,
+   "own": {},
+   "links": {
+    "span": [
+     1,
+     0,
+     13932
+    ],
+    "own": [
+     [
+      7,
+      0,
+      2148362624
+     ],
+     [
+      7,
+      4,
+      2148362628
+     ],
+     [
+      7,
+      8,
+      2148362632
+     ],
+     [
+      7,
+      12,
+      2148362636
+     ],
+     [
+      7,
+      16,
+      2148363088
+     ],
+     [
+      7,
+      40,
+      2148363112
+     ],
+     [
+      7,
+      64,
+      2148363136
+     ],
+     [
+      7,
+      104,
+      2148363176
+     ],
+     [
+      7,
+      144,
+      2148363216
+     ],
+     [
+      7,
+      184,
+      2148363256
+     ],
+     [
+      7,
+      248,
+      2148363320
+     ],
+     [
+      7,
+      288,
+      2148363360
+     ],
+     [
+      7,
+      312,
+      2148363384
+     ],
+     [
+      7,
+      376,
+      2148363448
+     ]
+    ],
+    "calls": {}
+   }
   },
   {
    "name": "waitForMenuConfirm",
@@ -23443,9 +23656,28 @@
    "vram": 2148040492,
    "rom": 333180,
    "asm": "asm/nonmatchings/code_80086C40_05157C/updateRewardShowcase.s",
-   "c": "src/code_80086C40_05157C/updateRewardShowcase.c",
-   "own": {
-    ".rodata": 2148364408
+   "c": "src/ui/updateRewardShowcase.c",
+   "own": {},
+   "entry_only": true,
+   "links": {
+    "span": [
+     1,
+     0,
+     2960
+    ],
+    "own": [
+     [
+      7,
+      0,
+      2148364408
+     ],
+     [
+      7,
+      40,
+      2148364448
+     ]
+    ],
+    "calls": {}
    }
   },
   {
@@ -23591,7 +23823,7 @@
    "vram": 2148052736,
    "rom": 345424,
    "asm": "asm/nonmatchings/code_80086C40_054550/copyPlatePalettes.s",
-   "c": "src/code_80086C40_054550/copyPlatePalettes.c",
+   "c": "src/ui/copyPlatePalettes.c",
    "own": {}
   },
   {
@@ -23906,7 +24138,7 @@
    "vram": 2148058988,
    "rom": 351676,
    "asm": "asm/nonmatchings/code_80086C40_055DBC/setupRacerLoadBanks.s",
-   "c": "src/code_80086C40_055DBC/setupRacerLoadBanks.c",
+   "c": "src/load/setupRacerLoadBanks.c",
    "own": {}
   },
   {
@@ -24507,7 +24739,7 @@
    "vram": 2148087416,
    "rom": 380104,
    "asm": "asm/nonmatchings/code_80086C40_05CCC8/updateRaceStartState.s",
-   "c": "src/code_80086C40_05CCC8/updateRaceStartState.c",
+   "c": "src/game/race/updateRaceStartState.c",
    "own": {}
   },
   {
@@ -24607,7 +24839,7 @@
    "vram": 2148093184,
    "rom": 385872,
    "asm": "asm/nonmatchings/code_80086C40_05E350/initDefaultSaveData.s",
-   "c": "src/code_80086C40_05E350/initDefaultSaveData.c",
+   "c": "src/save/initDefaultSaveData.c",
    "own": {}
   },
   {
@@ -24751,7 +24983,7 @@
    "vram": 2148099448,
    "rom": 392136,
    "asm": "asm/nonmatchings/code_80086C40_05FBC8/updatePlayerLoadScreen.s",
-   "c": "src/code_80086C40_05FBC8/updatePlayerLoadScreen.c",
+   "c": "src/ui/updatePlayerLoadScreen.c",
    "own": {}
   },
   {
@@ -24856,7 +25088,7 @@
    "vram": 2148105056,
    "rom": 397744,
    "asm": "asm/nonmatchings/code_80086C40_0611B0/spawnCharacterSlotObjs.s",
-   "c": "src/code_80086C40_0611B0/spawnCharacterSlotObjs.c",
+   "c": "src/game/race/spawnCharacterSlotObjs.c",
    "own": {}
   },
   {
@@ -24865,7 +25097,7 @@
    "vram": 2148105688,
    "rom": 398376,
    "asm": "asm/nonmatchings/code_80086C40_061428/updateSlotObjArc.s",
-   "c": "src/code_80086C40_061428/updateSlotObjArc.c",
+   "c": "src/game/race/updateSlotObjArc.c",
    "own": {}
   },
   {
@@ -24973,7 +25205,7 @@
    "vram": 2148112296,
    "rom": 404984,
    "asm": "asm/nonmatchings/code_80086C40_06294C/updateSpeedDigitActor.s",
-   "c": "src/code_80086C40_06294C/updateSpeedDigitActor.c",
+   "c": "src/game/race/updateSpeedDigitActor.c",
    "own": {}
   },
   {
@@ -25009,7 +25241,7 @@
    "vram": 2148113872,
    "rom": 406560,
    "asm": "asm/nonmatchings/code_80086C40_063420/formatTimerDigits.s",
-   "c": "src/code_80086C40_063420/formatTimerDigits.c",
+   "c": "src/game/race/formatTimerDigits.c",
    "own": {}
   },
   {
@@ -25084,9 +25316,23 @@
    "vram": 2148115200,
    "rom": 407888,
    "asm": "asm/nonmatchings/code_80086C40_063950/initRacerPhysics.s",
-   "c": "src/code_80086C40_063950/initRacerPhysics.c",
-   "own": {
-    ".rodata": 2148369600
+   "c": "src/game/race/initRacerPhysics.c",
+   "own": {},
+   "entry_only": true,
+   "links": {
+    "span": [
+     1,
+     0,
+     1268
+    ],
+    "own": [
+     [
+      7,
+      0,
+      2148369600
+     ]
+    ],
+    "calls": {}
    }
   },
   {
@@ -25293,9 +25539,28 @@
    "vram": 2148126464,
    "rom": 419152,
    "asm": "asm/nonmatchings/code_80086C40_066550/updateAiSteering.s",
-   "c": "src/code_80086C40_066550/updateAiSteering.c",
-   "own": {
-    ".rodata": 2148369656
+   "c": "src/game/race/updateAiSteering.c",
+   "own": {},
+   "entry_only": true,
+   "links": {
+    "span": [
+     1,
+     0,
+     2984
+    ],
+    "own": [
+     [
+      7,
+      0,
+      2148369656
+     ],
+     [
+      7,
+      8,
+      2148369664
+     ]
+    ],
+    "calls": {}
    }
   },
   {
@@ -25385,7 +25650,7 @@
    "vram": 2148131968,
    "rom": 424656,
    "asm": "asm/nonmatchings/code_80086C40_067AD0/resolveTrackSlotOffset.s",
-   "c": "src/code_80086C40_067AD0/resolveTrackSlotOffset.c",
+   "c": "src/game/race/resolveTrackSlotOffset.c",
    "own": {}
   },
   {
@@ -25412,7 +25677,7 @@
    "vram": 2148133700,
    "rom": 426388,
    "asm": "asm/nonmatchings/code_80086C40_068194/initRacerStates.s",
-   "c": "src/code_80086C40_068194/initRacerStates.c",
+   "c": "src/game/race/initRacerStates.c",
    "own": {}
   },
   {
@@ -25595,7 +25860,7 @@
    "vram": 2148140112,
    "rom": 432800,
    "asm": "asm/nonmatchings/code_80086C40_069AA0/updateSlotScales.s",
-   "c": "src/code_80086C40_069AA0/updateSlotScales.c",
+   "c": "src/game/race/updateSlotScales.c",
    "own": {}
   },
   {
@@ -25665,7 +25930,7 @@
    "vram": 2148142580,
    "rom": 435268,
    "asm": "asm/nonmatchings/code_80086C40_06A444/updateAmbientMix.s",
-   "c": "src/code_80086C40_06A444/updateAmbientMix.c",
+   "c": "src/audio/updateAmbientMix.c",
    "own": {}
   },
   {
@@ -25767,7 +26032,7 @@
    "vram": 2148145760,
    "rom": 438448,
    "asm": "asm/nonmatchings/code_80086C40_06B0B0/resetSlotTables.s",
-   "c": "src/code_80086C40_06B0B0/resetSlotTables.c",
+   "c": "src/game/race/resetSlotTables.c",
    "own": {}
   },
   {
@@ -25812,7 +26077,7 @@
    "vram": 2148148484,
    "rom": 441172,
    "asm": "asm/nonmatchings/code_80086C40_06BB54/computeTrackSegmentTimes.s",
-   "c": "src/code_80086C40_06BB54/computeTrackSegmentTimes.c",
+   "c": "src/game/race/computeTrackSegmentTimes.c",
    "own": {}
   },
   {
@@ -25839,7 +26104,7 @@
    "vram": 2148149820,
    "rom": 442508,
    "asm": "asm/nonmatchings/code_80086C40_06C08C/loadTrackData.s",
-   "c": "src/code_80086C40_06C08C/loadTrackData.c",
+   "c": "src/game/race/loadTrackData.c",
    "own": {}
   },
   {
@@ -26169,7 +26434,40 @@
    "seg": "code_80086C40_06FB3C",
    "vram": 2148164844,
    "rom": 457532,
-   "asm": "asm/nonmatchings/code_80086C40_06FB3C/setupPlayerSelectObjects.s"
+   "asm": "asm/nonmatchings/code_80086C40_06FB3C/setupPlayerSelectObjects.s",
+   "c": "src/ui/setupPlayerSelectObjects.c",
+   "entry_only": true,
+   "own": {},
+   "links": {
+    "span": [
+     1,
+     0,
+     1784
+    ],
+    "own": [
+     [
+      7,
+      0,
+      2148370412
+     ],
+     [
+      7,
+      16,
+      2148370428
+     ],
+     [
+      7,
+      32,
+      2148370444
+     ],
+     [
+      7,
+      48,
+      2148370464
+     ]
+    ],
+    "calls": {}
+   }
   },
   {
    "name": "initPlayerSlotRings",
@@ -26235,7 +26533,7 @@
    "vram": 2148177032,
    "rom": 469720,
    "asm": "asm/nonmatchings/code_80086C40_072AD8/drawPlayerSetupInfo.s",
-   "c": "src/code_80086C40_072AD8/drawPlayerSetupInfo.c",
+   "c": "src/ui/drawPlayerSetupInfo.c",
    "own": {}
   },
   {
@@ -26413,9 +26711,33 @@
    "vram": 2148187072,
    "rom": 479760,
    "asm": "asm/nonmatchings/code_80086C40_075210/updateColorSelectScreen.s",
-   "c": "src/code_80086C40_075210/updateColorSelectScreen.c",
-   "own": {
-    ".rodata": 2148371440
+   "c": "src/ui/updateColorSelectScreen.c",
+   "own": {},
+   "entry_only": true,
+   "links": {
+    "span": [
+     1,
+     0,
+     6584
+    ],
+    "own": [
+     [
+      7,
+      0,
+      2148371440
+     ],
+     [
+      7,
+      32,
+      2148371472
+     ],
+     [
+      7,
+      56,
+      2148371496
+     ]
+    ],
+    "calls": {}
    }
   },
   {
@@ -26771,9 +27093,28 @@
    "vram": 2148208256,
    "rom": 500944,
    "asm": "asm/nonmatchings/code_80086C40_07A4D0/resolveWheelTrackContact.s",
-   "c": "src/code_80086C40_07A4D0/resolveWheelTrackContact.c",
-   "own": {
-    ".rodata": 2148371672
+   "c": "src/game/race/resolveWheelTrackContact.c",
+   "own": {},
+   "entry_only": true,
+   "links": {
+    "span": [
+     1,
+     0,
+     1736
+    ],
+    "own": [
+     [
+      7,
+      0,
+      2148371672
+     ],
+     [
+      7,
+      8,
+      2148371680
+     ]
+    ],
+    "calls": {}
    }
   },
   {
@@ -26951,7 +27292,7 @@
    "vram": 2148228616,
    "rom": 521304,
    "asm": "asm/nonmatchings/code_800B5150/tickMenuAnimations.s",
-   "c": "src/code_800B5150/tickMenuAnimations.c",
+   "c": "src/ui/tickMenuAnimations.c",
    "own": {}
   },
   {
@@ -26969,7 +27310,7 @@
    "vram": 2148229464,
    "rom": 522152,
    "asm": "asm/nonmatchings/code_800B5150/drawPlateText.s",
-   "c": "src/code_800B5150/drawPlateText.c",
+   "c": "src/ui/drawPlateText.c",
    "own": {}
   },
   {
@@ -26987,7 +27328,7 @@
    "vram": 2148230612,
    "rom": 523300,
    "asm": "asm/nonmatchings/code_800B5150/setMenuSlotsForState.s",
-   "c": "src/code_800B5150/setMenuSlotsForState.c",
+   "c": "src/ui/setMenuSlotsForState.c",
    "own": {}
   },
   {
@@ -27455,7 +27796,7 @@
    "vram": 2148247748,
    "rom": 540436,
    "asm": "asm/nonmatchings/code_800B5150/setupRacerSlotParts.s",
-   "c": "src/code_800B5150/setupRacerSlotParts.c",
+   "c": "src/game/race/setupRacerSlotParts.c",
    "own": {}
   },
   {
@@ -27491,7 +27832,7 @@
    "vram": 2148249576,
    "rom": 542264,
    "asm": "asm/nonmatchings/code_800B5150/setupRacerPalette.s",
-   "c": "src/code_800B5150/setupRacerPalette.c",
+   "c": "src/game/race/setupRacerPalette.c",
    "own": {}
   },
   {
@@ -27536,9 +27877,23 @@
    "vram": 2148252144,
    "rom": 544832,
    "asm": "asm/nonmatchings/code_800B5150/updateRacerDisplay.s",
-   "c": "src/code_800B5150/updateRacerDisplay.c",
-   "own": {
-    ".rodata": 2148389928
+   "c": "src/game/race/updateRacerDisplay.c",
+   "own": {},
+   "entry_only": true,
+   "links": {
+    "span": [
+     1,
+     0,
+     1700
+    ],
+    "own": [
+     [
+      7,
+      0,
+      2148389928
+     ]
+    ],
+    "calls": {}
    }
   },
   {
@@ -27583,7 +27938,7 @@
    "vram": 2148254800,
    "rom": 547488,
    "asm": "asm/nonmatchings/code_800B5150/setupActiveRacers.s",
-   "c": "src/code_800B5150/setupActiveRacers.c",
+   "c": "src/game/race/setupActiveRacers.c",
    "own": {}
   },
   {
@@ -28031,9 +28386,23 @@
    "vram": 2148269968,
    "rom": 562656,
    "asm": "asm/nonmatchings/code_800B5150/updateNearestObjectFlags.s",
-   "c": "src/code_800B5150/updateNearestObjectFlags.c",
-   "own": {
-    ".rodata": 2148390032
+   "c": "src/game/race/updateNearestObjectFlags.c",
+   "own": {},
+   "entry_only": true,
+   "links": {
+    "span": [
+     1,
+     0,
+     924
+    ],
+    "own": [
+     [
+      7,
+      0,
+      2148390032
+     ]
+    ],
+    "calls": {}
    }
   },
   {
@@ -28103,7 +28472,7 @@
    "vram": 2148293024,
    "rom": 585712,
    "asm": "asm/nonmatchings/code_800C4D68_08EFF0/updateWheelSprays.s",
-   "c": "src/code_800C4D68_08EFF0/updateWheelSprays.c",
+   "c": "src/game/race/updateWheelSprays.c",
    "own": {}
   },
   {
@@ -29146,7 +29515,7 @@
    "vram": 2148318316,
    "rom": 611004,
    "asm": "asm/nonmatchings/code_800C4D68_0952BC/loadTextureTiles.s",
-   "c": "src/code_800C4D68_0952BC/loadTextureTiles.c",
+   "c": "src/gfx/dl/loadTextureTiles.c",
    "own": {}
   },
   {
@@ -29173,7 +29542,7 @@
    "vram": 2148328988,
    "rom": 621676,
    "asm": "asm/nonmatchings/code_800CD8E4/emitSlotDisplayList.s",
-   "c": "src/code_800CD8E4/emitSlotDisplayList.c",
+   "c": "src/gfx/dl/emitSlotDisplayList.c",
    "own": {}
   },
   {
@@ -29182,7 +29551,7 @@
    "vram": 2148331700,
    "rom": 624388,
    "asm": "asm/nonmatchings/code_800CD8E4/emitViewDisplayList.s",
-   "c": "src/code_800CD8E4/emitViewDisplayList.c",
+   "c": "src/gfx/dl/emitViewDisplayList.c",
    "own": {}
   },
   {
@@ -37450,6 +37819,8 @@
     "{tc}/cc1n64.exe",
     "--cpp",
     "{tc}/cppn64.exe",
+    "--native-cpp",
+    "{tc?:sn-n64-272-970404}/cpp",
     "--assembler",
     "{tc}/asn64.exe",
     "--converter",

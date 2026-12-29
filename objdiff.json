@@ -3552,9 +3552,9 @@
       "target_path": "build/asm/nonmatchings/code_80053710/initAudioSystem.o",
       "metadata": {
         "complete": true,
-        "source_path": "src/code_80053710/initAudioSystem.c"
+        "source_path": "src/audio/initAudioSystem.c"
       },
-      "base_path": "build/src/code_80053710/initAudioSystem.o"
+      "base_path": "build/src/audio/initAudioSystem.o"
     },
     {
       "name": "code_80053710/audioThreadLoop",
@@ -3873,9 +3873,9 @@
       "target_path": "build/asm/nonmatchings/code_80053710/sampleKeyAnim.o",
       "metadata": {
         "complete": true,
-        "source_path": "src/code_80053710/sampleKeyAnim.c"
+        "source_path": "src/game/anim/sampleKeyAnim.c"
       },
-      "base_path": "build/src/code_80053710/sampleKeyAnim.o"
+      "base_path": "build/src/game/anim/sampleKeyAnim.o"
     },
     {
       "name": "code_80053710/updateAnimObject",
@@ -3945,9 +3945,9 @@
       "target_path": "build/asm/nonmatchings/code_80053710/rdpSetRenderMode.o",
       "metadata": {
         "complete": true,
-        "source_path": "src/code_80053710/rdpSetRenderMode.c"
+        "source_path": "src/gfx/dl/rdpSetRenderMode.c"
       },
-      "base_path": "build/src/code_80053710/rdpSetRenderMode.o"
+      "base_path": "build/src/gfx/dl/rdpSetRenderMode.o"
     },
     {
       "name": "code_80053710/rdpEnableModes",
@@ -4017,18 +4017,18 @@
       "target_path": "build/asm/nonmatchings/code_80053710/loadSpriteTexture.o",
       "metadata": {
         "complete": true,
-        "source_path": "src/code_80053710/loadSpriteTexture.c"
+        "source_path": "src/gfx/dl/loadSpriteTexture.c"
       },
-      "base_path": "build/src/code_80053710/loadSpriteTexture.o"
+      "base_path": "build/src/gfx/dl/loadSpriteTexture.o"
     },
     {
       "name": "code_8005C718/drawClippedTextureRect",
       "target_path": "build/asm/nonmatchings/code_8005C718/drawClippedTextureRect.o",
       "metadata": {
         "complete": true,
-        "source_path": "src/code_8005C718/drawClippedTextureRect.c"
+        "source_path": "src/gfx/dl/drawClippedTextureRect.c"
       },
-      "base_path": "build/src/code_8005C718/drawClippedTextureRect.o"
+      "base_path": "build/src/gfx/dl/drawClippedTextureRect.o"
     },
     {
       "name": "code_8005C718/fillClippedRect",
@@ -4079,9 +4079,9 @@
       "target_path": "build/asm/nonmatchings/code_8005C718/updatePakSaveSlots.o",
       "metadata": {
         "complete": true,
-        "source_path": "src/code_8005C718/updatePakSaveSlots.c"
+        "source_path": "src/save/updatePakSaveSlots.c"
       },
-      "base_path": "build/src/code_8005C718/updatePakSaveSlots.o"
+      "base_path": "build/src/save/updatePakSaveSlots.o"
     },
     {
       "name": "code_8005C718/sumSaveBytes",
@@ -5730,18 +5730,18 @@
       "target_path": "build/asm/nonmatchings/code_80069E10_035A64/matrixAdjugate4x4.o",
       "metadata": {
         "complete": true,
-        "source_path": "src/code_80069E10_035A64/matrixAdjugate4x4.c"
+        "source_path": "src/math/matrixAdjugate4x4.c"
       },
-      "base_path": "build/src/code_80069E10_035A64/matrixAdjugate4x4.o"
+      "base_path": "build/src/math/matrixAdjugate4x4.o"
     },
     {
       "name": "code_80069E10_035A64/matrixDeterminant4x4",
       "target_path": "build/asm/nonmatchings/code_80069E10_035A64/matrixDeterminant4x4.o",
       "metadata": {
         "complete": true,
-        "source_path": "src/code_80069E10_035A64/matrixDeterminant4x4.c"
+        "source_path": "src/math/matrixDeterminant4x4.c"
       },
-      "base_path": "build/src/code_80069E10_035A64/matrixDeterminant4x4.o"
+      "base_path": "build/src/math/matrixDeterminant4x4.o"
     },
     {
       "name": "code_80069E10_035A64/invertMatrix3x3",
@@ -5829,27 +5829,27 @@
       "target_path": "build/asm/nonmatchings/code_80069E10_035A64/updateActorAnimState.o",
       "metadata": {
         "complete": true,
-        "source_path": "src/code_80069E10_035A64/updateActorAnimState.c"
+        "source_path": "src/ui/updateActorAnimState.c"
       },
-      "base_path": "build/src/code_80069E10_035A64/updateActorAnimState.o"
+      "base_path": "build/src/ui/updateActorAnimState.o"
     },
     {
       "name": "code_80069E10_035A64/updateIdleActorState",
       "target_path": "build/asm/nonmatchings/code_80069E10_035A64/updateIdleActorState.o",
       "metadata": {
         "complete": true,
-        "source_path": "src/code_80069E10_035A64/updateIdleActorState.c"
+        "source_path": "src/ui/updateIdleActorState.c"
       },
-      "base_path": "build/src/code_80069E10_035A64/updateIdleActorState.o"
+      "base_path": "build/src/ui/updateIdleActorState.o"
     },
     {
       "name": "code_80069E10_035A64/updateHighlightActorState",
       "target_path": "build/asm/nonmatchings/code_80069E10_035A64/updateHighlightActorState.o",
       "metadata": {
         "complete": true,
-        "source_path": "src/code_80069E10_035A64/updateHighlightActorState.c"
+        "source_path": "src/ui/updateHighlightActorState.c"
       },
-      "base_path": "build/src/code_80069E10_035A64/updateHighlightActorState.o"
+      "base_path": "build/src/ui/updateHighlightActorState.o"
     },
     {
       "name": "code_80069E10_035A64/updatePauseMenu",
@@ -5935,18 +5935,18 @@
       "target_path": "build/asm/nonmatchings/code_80069E10_035A64/runMenuScreen.o",
       "metadata": {
         "complete": true,
-        "source_path": "src/code_80069E10_035A64/runMenuScreen.c"
+        "source_path": "src/ui/runMenuScreen.c"
       },
-      "base_path": "build/src/code_80069E10_035A64/runMenuScreen.o"
+      "base_path": "build/src/ui/runMenuScreen.o"
     },
     {
       "name": "code_80069E10_035A64/updateMenuFlow",
       "target_path": "build/asm/nonmatchings/code_80069E10_035A64/updateMenuFlow.o",
       "metadata": {
         "complete": true,
-        "source_path": "src/code_80069E10_035A64/updateMenuFlow.c"
+        "source_path": "src/ui/updateMenuFlow.c"
       },
-      "base_path": "build/src/code_80069E10_035A64/updateMenuFlow.o"
+      "base_path": "build/src/ui/updateMenuFlow.o"
     },
     {
       "name": "code_80069E10_035A64/updatePressStartScreen",
@@ -6209,9 +6209,9 @@
       "target_path": "build/asm/nonmatchings/code_80069E10_03978C/drawActiveMenuPage.o",
       "metadata": {
         "complete": true,
-        "source_path": "src/code_80069E10_03978C/drawActiveMenuPage.c"
+        "source_path": "src/ui/drawActiveMenuPage.c"
       },
-      "base_path": "build/src/code_80069E10_03978C/drawActiveMenuPage.o"
+      "base_path": "build/src/ui/drawActiveMenuPage.o"
     },
     {
       "name": "code_80069E10_03978C/absInt",
@@ -6227,18 +6227,18 @@
       "target_path": "build/asm/nonmatchings/code_80069E10_03978C/drawMenuLabelGlyphs.o",
       "metadata": {
         "complete": true,
-        "source_path": "src/code_80069E10_03978C/drawMenuLabelGlyphs.c"
+        "source_path": "src/ui/drawMenuLabelGlyphs.c"
       },
-      "base_path": "build/src/code_80069E10_03978C/drawMenuLabelGlyphs.o"
+      "base_path": "build/src/ui/drawMenuLabelGlyphs.o"
     },
     {
       "name": "code_80069E10_03978C/updateMenuCarousel",
       "target_path": "build/asm/nonmatchings/code_80069E10_03978C/updateMenuCarousel.o",
       "metadata": {
         "complete": true,
-        "source_path": "src/code_80069E10_03978C/updateMenuCarousel.c"
+        "source_path": "src/ui/updateMenuCarousel.c"
       },
-      "base_path": "build/src/code_80069E10_03978C/updateMenuCarousel.o"
+      "base_path": "build/src/ui/updateMenuCarousel.o"
     },
     {
       "name": "code_80069E10_03978C/menuUpdatePlayerSelect",
@@ -6317,9 +6317,9 @@
       "target_path": "build/asm/nonmatchings/code_80069E10_03978C/updatePresetSelectScreen.o",
       "metadata": {
         "complete": true,
-        "source_path": "src/code_80069E10_03978C/updatePresetSelectScreen.c"
+        "source_path": "src/ui/updatePresetSelectScreen.c"
       },
-      "base_path": "build/src/code_80069E10_03978C/updatePresetSelectScreen.o"
+      "base_path": "build/src/ui/updatePresetSelectScreen.o"
     },
     {
       "name": "code_80069E10_03978C/updateSelectItemActor",
@@ -6380,9 +6380,9 @@
       "target_path": "build/asm/nonmatchings/code_80069E10_03978C/updateAudioOptionsScreen.o",
       "metadata": {
         "complete": true,
-        "source_path": "src/code_80069E10_03978C/updateAudioOptionsScreen.c"
+        "source_path": "src/ui/updateAudioOptionsScreen.c"
       },
-      "base_path": "build/src/code_80069E10_03978C/updateAudioOptionsScreen.o"
+      "base_path": "build/src/ui/updateAudioOptionsScreen.o"
     },
     {
       "name": "code_80069E10_03978C/updateMenuPageList",
@@ -6407,9 +6407,9 @@
       "target_path": "build/asm/nonmatchings/code_80069E10_03978C/updateSettingsMenu.o",
       "metadata": {
         "complete": true,
-        "source_path": "src/code_80069E10_03978C/updateSettingsMenu.c"
+        "source_path": "src/ui/updateSettingsMenu.c"
       },
-      "base_path": "build/src/code_80069E10_03978C/updateSettingsMenu.o"
+      "base_path": "build/src/ui/updateSettingsMenu.o"
     },
     {
       "name": "code_80069E10_03978C/updateActorPlayerMode",
@@ -6495,9 +6495,9 @@
       "target_path": "build/asm/nonmatchings/code_80078860/initRacerColorZones.o",
       "metadata": {
         "complete": true,
-        "source_path": "src/code_80078860/initRacerColorZones.c"
+        "source_path": "src/ui/initRacerColorZones.c"
       },
-      "base_path": "build/src/code_80078860/initRacerColorZones.o"
+      "base_path": "build/src/ui/initRacerColorZones.o"
     },
     {
       "name": "code_80078860/isColorKeyInRange",
@@ -6522,9 +6522,9 @@
       "target_path": "build/asm/nonmatchings/code_80078860/updateRacerColorZones.o",
       "metadata": {
         "complete": true,
-        "source_path": "src/code_80078860/updateRacerColorZones.c"
+        "source_path": "src/ui/updateRacerColorZones.c"
       },
-      "base_path": "build/src/code_80078860/updateRacerColorZones.o"
+      "base_path": "build/src/ui/updateRacerColorZones.o"
     },
     {
       "name": "code_8007AE1C/updateProximityScale",
@@ -6558,9 +6558,9 @@
       "target_path": "build/asm/nonmatchings/code_8007AE1C_0447DC/checkCarColorFlags.o",
       "metadata": {
         "complete": true,
-        "source_path": "src/code_8007AE1C_0447DC/checkCarColorFlags.c"
+        "source_path": "src/ui/checkCarColorFlags.c"
       },
-      "base_path": "build/src/code_8007AE1C_0447DC/checkCarColorFlags.o"
+      "base_path": "build/src/ui/checkCarColorFlags.o"
     },
     {
       "name": "code_8007AE1C_044ED0/initRacerGroupSlots",
@@ -6594,9 +6594,9 @@
       "target_path": "build/asm/nonmatchings/code_8007AE1C_045044/updateRacerTransform.o",
       "metadata": {
         "complete": true,
-        "source_path": "src/code_8007AE1C_045044/updateRacerTransform.c"
+        "source_path": "src/game/race/updateRacerTransform.c"
       },
-      "base_path": "build/src/code_8007AE1C_045044/updateRacerTransform.o"
+      "base_path": "build/src/game/race/updateRacerTransform.o"
     },
     {
       "name": "code_8007AE1C_045C64/updateRacerSlots",
@@ -6727,9 +6727,9 @@
       "target_path": "build/asm/nonmatchings/code_8007AE1C_046BF8/updatePlayerEngineSounds.o",
       "metadata": {
         "complete": true,
-        "source_path": "src/code_8007AE1C_046BF8/updatePlayerEngineSounds.c"
+        "source_path": "src/audio/sfx/updatePlayerEngineSounds.c"
       },
-      "base_path": "build/src/code_8007AE1C_046BF8/updatePlayerEngineSounds.o"
+      "base_path": "build/src/audio/sfx/updatePlayerEngineSounds.o"
     },
     {
       "name": "code_8007AE1C_046BF8/updateRacerSensorSounds",
@@ -6871,9 +6871,9 @@
       "target_path": "build/asm/nonmatchings/code_8007AE1C_048E34/updateRacePlacements.o",
       "metadata": {
         "complete": true,
-        "source_path": "src/code_8007AE1C_048E34/updateRacePlacements.c"
+        "source_path": "src/game/race/updateRacePlacements.c"
       },
-      "base_path": "build/src/code_8007AE1C_048E34/updateRacePlacements.o"
+      "base_path": "build/src/game/race/updateRacePlacements.o"
     },
     {
       "name": "code_8007AE1C_049938/updateRacerCheckpoint",
@@ -7006,9 +7006,9 @@
       "target_path": "build/asm/nonmatchings/code_8007AE1C_04B834/updateControllerInputs.o",
       "metadata": {
         "complete": true,
-        "source_path": "src/code_8007AE1C_04B834/updateControllerInputs.c"
+        "source_path": "src/input/updateControllerInputs.c"
       },
-      "base_path": "build/src/code_8007AE1C_04B834/updateControllerInputs.o"
+      "base_path": "build/src/input/updateControllerInputs.o"
     },
     {
       "name": "code_8007AE1C_04BD54/updateRacerInputs",
@@ -7140,9 +7140,10 @@
       "name": "code_8007AE1C_04C600/updateCareerSelectScreen",
       "target_path": "build/asm/nonmatchings/code_8007AE1C_04C600/updateCareerSelectScreen.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/ui/updateCareerSelectScreen.c"
+      },
+      "base_path": "build/src/ui/updateCareerSelectScreen.o"
     },
     {
       "name": "code_80086C40/waitForMenuConfirm",
@@ -7185,9 +7186,9 @@
       "target_path": "build/asm/nonmatchings/code_80086C40_05157C/updateRewardShowcase.o",
       "metadata": {
         "complete": true,
-        "source_path": "src/code_80086C40_05157C/updateRewardShowcase.c"
+        "source_path": "src/ui/updateRewardShowcase.c"
       },
-      "base_path": "build/src/code_80086C40_05157C/updateRewardShowcase.o"
+      "base_path": "build/src/ui/updateRewardShowcase.o"
     },
     {
       "name": "code_80086C40_05210C/updateCareerProgression",
@@ -7337,9 +7338,9 @@
       "target_path": "build/asm/nonmatchings/code_80086C40_054550/copyPlatePalettes.o",
       "metadata": {
         "complete": true,
-        "source_path": "src/code_80086C40_054550/copyPlatePalettes.c"
+        "source_path": "src/ui/copyPlatePalettes.c"
       },
-      "base_path": "build/src/code_80086C40_054550/copyPlatePalettes.o"
+      "base_path": "build/src/ui/copyPlatePalettes.o"
     },
     {
       "name": "code_80086C40_054A5C/getSlotGroup",
@@ -7652,9 +7653,9 @@
       "target_path": "build/asm/nonmatchings/code_80086C40_055DBC/setupRacerLoadBanks.o",
       "metadata": {
         "complete": true,
-        "source_path": "src/code_80086C40_055DBC/setupRacerLoadBanks.c"
+        "source_path": "src/load/setupRacerLoadBanks.c"
       },
-      "base_path": "build/src/code_80086C40_055DBC/setupRacerLoadBanks.o"
+      "base_path": "build/src/load/setupRacerLoadBanks.o"
     },
     {
       "name": "code_80086C40_055DBC/requestLoadById",
@@ -8252,9 +8253,9 @@
       "target_path": "build/asm/nonmatchings/code_80086C40_05CCC8/updateRaceStartState.o",
       "metadata": {
         "complete": true,
-        "source_path": "src/code_80086C40_05CCC8/updateRaceStartState.c"
+        "source_path": "src/game/race/updateRaceStartState.c"
       },
-      "base_path": "build/src/code_80086C40_05CCC8/updateRaceStartState.o"
+      "base_path": "build/src/game/race/updateRaceStartState.o"
     },
     {
       "name": "code_80086C40_05D884/updateRaceSceneFrame",
@@ -8356,9 +8357,9 @@
       "target_path": "build/asm/nonmatchings/code_80086C40_05E350/initDefaultSaveData.o",
       "metadata": {
         "complete": true,
-        "source_path": "src/code_80086C40_05E350/initDefaultSaveData.c"
+        "source_path": "src/save/initDefaultSaveData.c"
       },
-      "base_path": "build/src/code_80086C40_05E350/initDefaultSaveData.o"
+      "base_path": "build/src/save/initDefaultSaveData.o"
     },
     {
       "name": "code_80086C40_05E730/resetGameFlags",
@@ -8498,9 +8499,9 @@
       "target_path": "build/asm/nonmatchings/code_80086C40_05FBC8/updatePlayerLoadScreen.o",
       "metadata": {
         "complete": true,
-        "source_path": "src/code_80086C40_05FBC8/updatePlayerLoadScreen.c"
+        "source_path": "src/ui/updatePlayerLoadScreen.c"
       },
-      "base_path": "build/src/code_80086C40_05FBC8/updatePlayerLoadScreen.o"
+      "base_path": "build/src/ui/updatePlayerLoadScreen.o"
     },
     {
       "name": "code_80086C40_060288/updateRaceResultsRecords",
@@ -8609,18 +8610,18 @@
       "target_path": "build/asm/nonmatchings/code_80086C40_0611B0/spawnCharacterSlotObjs.o",
       "metadata": {
         "complete": true,
-        "source_path": "src/code_80086C40_0611B0/spawnCharacterSlotObjs.c"
+        "source_path": "src/game/race/spawnCharacterSlotObjs.c"
       },
-      "base_path": "build/src/code_80086C40_0611B0/spawnCharacterSlotObjs.o"
+      "base_path": "build/src/game/race/spawnCharacterSlotObjs.o"
     },
     {
       "name": "code_80086C40_061428/updateSlotObjArc",
       "target_path": "build/asm/nonmatchings/code_80086C40_061428/updateSlotObjArc.o",
       "metadata": {
         "complete": true,
-        "source_path": "src/code_80086C40_061428/updateSlotObjArc.c"
+        "source_path": "src/game/race/updateSlotObjArc.c"
       },
-      "base_path": "build/src/code_80086C40_061428/updateSlotObjArc.o"
+      "base_path": "build/src/game/race/updateSlotObjArc.o"
     },
     {
       "name": "code_80086C40_061428/actorStepAnimGroup",
@@ -8726,9 +8727,9 @@
       "target_path": "build/asm/nonmatchings/code_80086C40_06294C/updateSpeedDigitActor.o",
       "metadata": {
         "complete": true,
-        "source_path": "src/code_80086C40_06294C/updateSpeedDigitActor.c"
+        "source_path": "src/game/race/updateSpeedDigitActor.c"
       },
-      "base_path": "build/src/code_80086C40_06294C/updateSpeedDigitActor.o"
+      "base_path": "build/src/game/race/updateSpeedDigitActor.o"
     },
     {
       "name": "code_80086C40_06294C/updateRacerSlotActor",
@@ -8762,9 +8763,9 @@
       "target_path": "build/asm/nonmatchings/code_80086C40_063420/formatTimerDigits.o",
       "metadata": {
         "complete": true,
-        "source_path": "src/code_80086C40_063420/formatTimerDigits.c"
+        "source_path": "src/game/race/formatTimerDigits.c"
       },
-      "base_path": "build/src/code_80086C40_063420/formatTimerDigits.o"
+      "base_path": "build/src/game/race/formatTimerDigits.o"
     },
     {
       "name": "code_80086C40_063420/setupActorCallbacks",
@@ -8840,9 +8841,9 @@
       "target_path": "build/asm/nonmatchings/code_80086C40_063950/initRacerPhysics.o",
       "metadata": {
         "complete": true,
-        "source_path": "src/code_80086C40_063950/initRacerPhysics.c"
+        "source_path": "src/game/race/initRacerPhysics.c"
       },
-      "base_path": "build/src/code_80086C40_063950/initRacerPhysics.o"
+      "base_path": "build/src/game/race/initRacerPhysics.o"
     },
     {
       "name": "code_80086C40_063E44/getCarClassFactor",
@@ -9046,9 +9047,9 @@
       "target_path": "build/asm/nonmatchings/code_80086C40_066550/updateAiSteering.o",
       "metadata": {
         "complete": true,
-        "source_path": "src/code_80086C40_066550/updateAiSteering.c"
+        "source_path": "src/game/race/updateAiSteering.c"
       },
-      "base_path": "build/src/code_80086C40_066550/updateAiSteering.o"
+      "base_path": "build/src/game/race/updateAiSteering.o"
     },
     {
       "name": "code_80086C40_0670F8/setRacerTargetFromPoint",
@@ -9136,9 +9137,9 @@
       "target_path": "build/asm/nonmatchings/code_80086C40_067AD0/resolveTrackSlotOffset.o",
       "metadata": {
         "complete": true,
-        "source_path": "src/code_80086C40_067AD0/resolveTrackSlotOffset.c"
+        "source_path": "src/game/race/resolveTrackSlotOffset.c"
       },
-      "base_path": "build/src/code_80086C40_067AD0/resolveTrackSlotOffset.o"
+      "base_path": "build/src/game/race/resolveTrackSlotOffset.o"
     },
     {
       "name": "code_80086C40_067E78/resolveTrackPosition",
@@ -9163,9 +9164,9 @@
       "target_path": "build/asm/nonmatchings/code_80086C40_068194/initRacerStates.o",
       "metadata": {
         "complete": true,
-        "source_path": "src/code_80086C40_068194/initRacerStates.c"
+        "source_path": "src/game/race/initRacerStates.c"
       },
-      "base_path": "build/src/code_80086C40_068194/initRacerStates.o"
+      "base_path": "build/src/game/race/initRacerStates.o"
     },
     {
       "name": "code_80086C40_0686E8/setRacerColorAndReset",
@@ -9349,9 +9350,9 @@
       "target_path": "build/asm/nonmatchings/code_80086C40_069AA0/updateSlotScales.o",
       "metadata": {
         "complete": true,
-        "source_path": "src/code_80086C40_069AA0/updateSlotScales.c"
+        "source_path": "src/game/race/updateSlotScales.c"
       },
-      "base_path": "build/src/code_80086C40_069AA0/updateSlotScales.o"
+      "base_path": "build/src/game/race/updateSlotScales.o"
     },
     {
       "name": "code_80086C40_069D98/func_800A0748",
@@ -9420,9 +9421,9 @@
       "target_path": "build/asm/nonmatchings/code_80086C40_06A444/updateAmbientMix.o",
       "metadata": {
         "complete": true,
-        "source_path": "src/code_80086C40_06A444/updateAmbientMix.c"
+        "source_path": "src/audio/updateAmbientMix.c"
       },
-      "base_path": "build/src/code_80086C40_06A444/updateAmbientMix.o"
+      "base_path": "build/src/audio/updateAmbientMix.o"
     },
     {
       "name": "code_80086C40_06A948/nextSerialId",
@@ -9525,9 +9526,9 @@
       "target_path": "build/asm/nonmatchings/code_80086C40_06B0B0/resetSlotTables.o",
       "metadata": {
         "complete": true,
-        "source_path": "src/code_80086C40_06B0B0/resetSlotTables.c"
+        "source_path": "src/game/race/resetSlotTables.c"
       },
-      "base_path": "build/src/code_80086C40_06B0B0/resetSlotTables.o"
+      "base_path": "build/src/game/race/resetSlotTables.o"
     },
     {
       "name": "code_80086C40_06B370/findSlotCrossing",
@@ -9570,9 +9571,9 @@
       "target_path": "build/asm/nonmatchings/code_80086C40_06BB54/computeTrackSegmentTimes.o",
       "metadata": {
         "complete": true,
-        "source_path": "src/code_80086C40_06BB54/computeTrackSegmentTimes.c"
+        "source_path": "src/game/race/computeTrackSegmentTimes.c"
       },
-      "base_path": "build/src/code_80086C40_06BB54/computeTrackSegmentTimes.o"
+      "base_path": "build/src/game/race/computeTrackSegmentTimes.o"
     },
     {
       "name": "code_80086C40_06C034/getNextTrackSegment",
@@ -9597,9 +9598,9 @@
       "target_path": "build/asm/nonmatchings/code_80086C40_06C08C/loadTrackData.o",
       "metadata": {
         "complete": true,
-        "source_path": "src/code_80086C40_06C08C/loadTrackData.c"
+        "source_path": "src/game/race/loadTrackData.c"
       },
-      "base_path": "build/src/code_80086C40_06C08C/loadTrackData.o"
+      "base_path": "build/src/game/race/loadTrackData.o"
     },
     {
       "name": "code_80086C40_06C488/updateTrackDistances",
@@ -9926,9 +9927,10 @@
       "name": "code_80086C40_06FB3C/setupPlayerSelectObjects",
       "target_path": "build/asm/nonmatchings/code_80086C40_06FB3C/setupPlayerSelectObjects.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/ui/setupPlayerSelectObjects.c"
+      },
+      "base_path": "build/src/ui/setupPlayerSelectObjects.o"
     },
     {
       "name": "code_80086C40_070234/initPlayerSlotRings",
@@ -9989,9 +9991,9 @@
       "target_path": "build/asm/nonmatchings/code_80086C40_072AD8/drawPlayerSetupInfo.o",
       "metadata": {
         "complete": true,
-        "source_path": "src/code_80086C40_072AD8/drawPlayerSetupInfo.c"
+        "source_path": "src/ui/drawPlayerSetupInfo.c"
       },
-      "base_path": "build/src/code_80086C40_072AD8/drawPlayerSetupInfo.o"
+      "base_path": "build/src/ui/drawPlayerSetupInfo.o"
     },
     {
       "name": "code_80086C40_0731A4/updatePlayerSetupScreen",
@@ -10175,9 +10177,9 @@
       "target_path": "build/asm/nonmatchings/code_80086C40_075210/updateColorSelectScreen.o",
       "metadata": {
         "complete": true,
-        "source_path": "src/code_80086C40_075210/updateColorSelectScreen.c"
+        "source_path": "src/ui/updateColorSelectScreen.c"
       },
-      "base_path": "build/src/code_80086C40_075210/updateColorSelectScreen.o"
+      "base_path": "build/src/ui/updateColorSelectScreen.o"
     },
     {
       "name": "code_80086C40_075210/gPaintColor",
@@ -10530,9 +10532,9 @@
       "target_path": "build/asm/nonmatchings/code_80086C40_07A4D0/resolveWheelTrackContact.o",
       "metadata": {
         "complete": true,
-        "source_path": "src/code_80086C40_07A4D0/resolveWheelTrackContact.c"
+        "source_path": "src/game/race/resolveWheelTrackContact.c"
       },
-      "base_path": "build/src/code_80086C40_07A4D0/resolveWheelTrackContact.o"
+      "base_path": "build/src/game/race/resolveWheelTrackContact.o"
     },
     {
       "name": "code_80086C40_07AB98/checkQuadTrackSegments",
@@ -10709,9 +10711,9 @@
       "target_path": "build/asm/nonmatchings/code_800B5150/tickMenuAnimations.o",
       "metadata": {
         "complete": true,
-        "source_path": "src/code_800B5150/tickMenuAnimations.c"
+        "source_path": "src/ui/tickMenuAnimations.c"
       },
-      "base_path": "build/src/code_800B5150/tickMenuAnimations.o"
+      "base_path": "build/src/ui/tickMenuAnimations.o"
     },
     {
       "name": "code_800B5150/setMenuItemHighlight",
@@ -10727,9 +10729,9 @@
       "target_path": "build/asm/nonmatchings/code_800B5150/drawPlateText.o",
       "metadata": {
         "complete": true,
-        "source_path": "src/code_800B5150/drawPlateText.c"
+        "source_path": "src/ui/drawPlateText.c"
       },
-      "base_path": "build/src/code_800B5150/drawPlateText.o"
+      "base_path": "build/src/ui/drawPlateText.o"
     },
     {
       "name": "code_800B5150/drawStackedRows",
@@ -10745,9 +10747,9 @@
       "target_path": "build/asm/nonmatchings/code_800B5150/setMenuSlotsForState.o",
       "metadata": {
         "complete": true,
-        "source_path": "src/code_800B5150/setMenuSlotsForState.c"
+        "source_path": "src/ui/setMenuSlotsForState.c"
       },
-      "base_path": "build/src/code_800B5150/setMenuSlotsForState.o"
+      "base_path": "build/src/ui/setMenuSlotsForState.o"
     },
     {
       "name": "code_800B5150/sMenuSlotCount",
@@ -11212,9 +11214,9 @@
       "target_path": "build/asm/nonmatchings/code_800B5150/setupRacerSlotParts.o",
       "metadata": {
         "complete": true,
-        "source_path": "src/code_800B5150/setupRacerSlotParts.c"
+        "source_path": "src/game/race/setupRacerSlotParts.c"
       },
-      "base_path": "build/src/code_800B5150/setupRacerSlotParts.o"
+      "base_path": "build/src/game/race/setupRacerSlotParts.o"
     },
     {
       "name": "code_800B5150/findNumberedAsset",
@@ -11248,9 +11250,9 @@
       "target_path": "build/asm/nonmatchings/code_800B5150/setupRacerPalette.o",
       "metadata": {
         "complete": true,
-        "source_path": "src/code_800B5150/setupRacerPalette.c"
+        "source_path": "src/game/race/setupRacerPalette.c"
       },
-      "base_path": "build/src/code_800B5150/setupRacerPalette.o"
+      "base_path": "build/src/game/race/setupRacerPalette.o"
     },
     {
       "name": "code_800B5150/adjustTintChannel",
@@ -11293,9 +11295,9 @@
       "target_path": "build/asm/nonmatchings/code_800B5150/updateRacerDisplay.o",
       "metadata": {
         "complete": true,
-        "source_path": "src/code_800B5150/updateRacerDisplay.c"
+        "source_path": "src/game/race/updateRacerDisplay.c"
       },
-      "base_path": "build/src/code_800B5150/updateRacerDisplay.o"
+      "base_path": "build/src/game/race/updateRacerDisplay.o"
     },
     {
       "name": "code_800B5150/updateRacerSlotTree",
@@ -11338,9 +11340,9 @@
       "target_path": "build/asm/nonmatchings/code_800B5150/setupActiveRacers.o",
       "metadata": {
         "complete": true,
-        "source_path": "src/code_800B5150/setupActiveRacers.c"
+        "source_path": "src/game/race/setupActiveRacers.c"
       },
-      "base_path": "build/src/code_800B5150/setupActiveRacers.o"
+      "base_path": "build/src/game/race/setupActiveRacers.o"
     },
     {
       "name": "code_800B5150/allocSoundRecord",
@@ -11791,9 +11793,9 @@
       "target_path": "build/asm/nonmatchings/code_800B5150/updateNearestObjectFlags.o",
       "metadata": {
         "complete": true,
-        "source_path": "src/code_800B5150/updateNearestObjectFlags.c"
+        "source_path": "src/game/race/updateNearestObjectFlags.c"
       },
-      "base_path": "build/src/code_800B5150/updateNearestObjectFlags.o"
+      "base_path": "build/src/game/race/updateNearestObjectFlags.o"
     },
     {
       "name": "code_800B5150/updateZoneBlend",
@@ -11862,9 +11864,9 @@
       "target_path": "build/asm/nonmatchings/code_800C4D68_08EFF0/updateWheelSprays.o",
       "metadata": {
         "complete": true,
-        "source_path": "src/code_800C4D68_08EFF0/updateWheelSprays.c"
+        "source_path": "src/game/race/updateWheelSprays.c"
       },
-      "base_path": "build/src/code_800C4D68_08EFF0/updateWheelSprays.o"
+      "base_path": "build/src/game/race/updateWheelSprays.o"
     },
     {
       "name": "code_800C4D68_08EFF0/resetWheelSprays",
@@ -12890,9 +12892,9 @@
       "target_path": "build/asm/nonmatchings/code_800C4D68_0952BC/loadTextureTiles.o",
       "metadata": {
         "complete": true,
-        "source_path": "src/code_800C4D68_0952BC/loadTextureTiles.c"
+        "source_path": "src/gfx/dl/loadTextureTiles.c"
       },
-      "base_path": "build/src/code_800C4D68_0952BC/loadTextureTiles.o"
+      "base_path": "build/src/gfx/dl/loadTextureTiles.o"
     },
     {
       "name": "code_800CD8E4/emitObjectLodDisplayList",
@@ -12917,18 +12919,18 @@
       "target_path": "build/asm/nonmatchings/code_800CD8E4/emitSlotDisplayList.o",
       "metadata": {
         "complete": true,
-        "source_path": "src/code_800CD8E4/emitSlotDisplayList.c"
+        "source_path": "src/gfx/dl/emitSlotDisplayList.c"
       },
-      "base_path": "build/src/code_800CD8E4/emitSlotDisplayList.o"
+      "base_path": "build/src/gfx/dl/emitSlotDisplayList.o"
     },
     {
       "name": "code_800CD8E4/emitViewDisplayList",
       "target_path": "build/asm/nonmatchings/code_800CD8E4/emitViewDisplayList.o",
       "metadata": {
         "complete": true,
-        "source_path": "src/code_800CD8E4/emitViewDisplayList.c"
+        "source_path": "src/gfx/dl/emitViewDisplayList.c"
       },
-      "base_path": "build/src/code_800CD8E4/emitViewDisplayList.o"
+      "base_path": "build/src/gfx/dl/emitViewDisplayList.o"
     },
     {
       "name": "code_800CD8E4/drawSpriteTiles",
