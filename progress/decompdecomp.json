@@ -1,7 +1,7 @@
 {
  "format": 3,
- "saved_at": 1798371409.78246,
- "revision": 3529,
+ "saved_at": 1798569431.880887,
+ "revision": 3530,
  "title": "CAL SPEED",
  "platform": "n64",
  "game": {
@@ -2460,7 +2460,7 @@
    "vram": 2147838584,
    "matched_by": "manual-a1f046a08e004281",
    "readable": true,
-   "build": "src/code_80053710/initAudioSystem.c"
+   "build": "src/audio/initAudioSystem.c"
   },
   "audioThreadLoop": {
    "vram": 2147839940,
@@ -2658,7 +2658,7 @@
    "vram": 2147849980,
    "matched_by": "manual-0484982ca31c4ac3",
    "readable": true,
-   "build": "src/code_80053710/sampleKeyAnim.c"
+   "build": "src/game/anim/sampleKeyAnim.c"
   },
   "updateAnimObject": {
    "vram": 2147850984,
@@ -2706,7 +2706,7 @@
    "vram": 2147852940,
    "matched_by": "manual-f32a273d87294b1e",
    "readable": true,
-   "build": "src/code_80053710/rdpSetRenderMode.c"
+   "build": "src/gfx/dl/rdpSetRenderMode.c"
   },
   "rdpEnableModes": {
    "vram": 2147854032,
@@ -2754,13 +2754,13 @@
    "vram": 2147855524,
    "matched_by": "manual-f3e5347306024ea8",
    "readable": true,
-   "build": "src/code_80053710/loadSpriteTexture.c"
+   "build": "src/gfx/dl/loadSpriteTexture.c"
   },
   "drawClippedTextureRect": {
    "vram": 2147862296,
    "matched_by": "manual-69592801671b4b50",
    "readable": true,
-   "build": "src/code_8005C718/drawClippedTextureRect.c"
+   "build": "src/gfx/dl/drawClippedTextureRect.c"
   },
   "fillClippedRect": {
    "vram": 2147863748,
@@ -2795,7 +2795,7 @@
    "vram": 2147865032,
    "matched_by": "manual-ab24eaed2c2b4275",
    "readable": true,
-   "build": "src/code_8005C718/updatePakSaveSlots.c"
+   "build": "src/save/updatePakSaveSlots.c"
   },
   "sumSaveBytes": {
    "vram": 2147867732,
@@ -3821,13 +3821,13 @@
    "vram": 2147927184,
    "matched_by": "manual-c32b6289ddf34884",
    "readable": true,
-   "build": "src/code_80069E10_035A64/matrixAdjugate4x4.c"
+   "build": "src/math/matrixAdjugate4x4.c"
   },
   "matrixDeterminant4x4": {
    "vram": 2147930236,
    "matched_by": "manual-9b6a2df578544a70",
    "readable": true,
-   "build": "src/code_80069E10_035A64/matrixDeterminant4x4.c"
+   "build": "src/math/matrixDeterminant4x4.c"
   },
   "invertMatrix3x3": {
    "vram": 2147930880,
@@ -3887,19 +3887,19 @@
    "vram": 2147933608,
    "matched_by": "manual-cb57a2e651a14b91",
    "readable": true,
-   "build": "src/code_80069E10_035A64/updateActorAnimState.c"
+   "build": "src/ui/updateActorAnimState.c"
   },
   "updateIdleActorState": {
    "vram": 2147934260,
    "matched_by": "manual-0956ab07c7374601",
    "readable": true,
-   "build": "src/code_80069E10_035A64/updateIdleActorState.c"
+   "build": "src/ui/updateIdleActorState.c"
   },
   "updateHighlightActorState": {
    "vram": 2147934388,
    "matched_by": "manual-d186decf4fd24667",
    "readable": true,
-   "build": "src/code_80069E10_035A64/updateHighlightActorState.c"
+   "build": "src/ui/updateHighlightActorState.c"
   },
   "updatePauseMenu": {
    "vram": 2147934964,
@@ -3952,13 +3952,13 @@
    "vram": 2147938472,
    "matched_by": "manual-cb57a2e651a14b91",
    "readable": true,
-   "build": "src/code_80069E10_035A64/runMenuScreen.c"
+   "build": "src/ui/runMenuScreen.c"
   },
   "updateMenuFlow": {
    "vram": 2147938880,
    "matched_by": "manual-76252aad0ae8472a",
    "readable": true,
-   "build": "src/code_80069E10_035A64/updateMenuFlow.c"
+   "build": "src/ui/updateMenuFlow.c"
   },
   "updatePressStartScreen": {
    "vram": 2147939564,
@@ -4108,7 +4108,7 @@
    "vram": 2147947504,
    "matched_by": "manual-ae41f7ced1b74957",
    "readable": true,
-   "build": "src/code_80069E10_03978C/drawActiveMenuPage.c"
+   "build": "src/ui/drawActiveMenuPage.c"
   },
   "absInt": {
    "vram": 2147950200,
@@ -4120,13 +4120,13 @@
    "vram": 2147950220,
    "matched_by": "manual-6e70795350c5457b",
    "readable": true,
-   "build": "src/code_80069E10_03978C/drawMenuLabelGlyphs.c"
+   "build": "src/ui/drawMenuLabelGlyphs.c"
   },
   "updateMenuCarousel": {
    "vram": 2147951832,
    "matched_by": "manual-0caf24eb24084ad1",
    "readable": true,
-   "build": "src/code_80069E10_03978C/updateMenuCarousel.c"
+   "build": "src/ui/updateMenuCarousel.c"
   },
   "menuUpdatePlayerSelect": {
    "vram": 2147954848,
@@ -4180,7 +4180,7 @@
    "vram": 2147961088,
    "matched_by": "manual-51bae2f81f9f465d",
    "readable": true,
-   "build": "src/code_80069E10_03978C/updatePresetSelectScreen.c"
+   "build": "src/ui/updatePresetSelectScreen.c"
   },
   "updateSelectItemActor": {
    "vram": 2147962892,
@@ -4222,7 +4222,7 @@
    "vram": 2147963972,
    "matched_by": "manual-665e3f64a17c4bb6",
    "readable": true,
-   "build": "src/code_80069E10_03978C/updateAudioOptionsScreen.c"
+   "build": "src/ui/updateAudioOptionsScreen.c"
   },
   "updateMenuPageList": {
    "vram": 2147965728,
@@ -4240,7 +4240,7 @@
    "vram": 2147966696,
    "matched_by": "manual-b0762f9adce44eaa",
    "readable": true,
-   "build": "src/code_80069E10_03978C/updateSettingsMenu.c"
+   "build": "src/ui/updateSettingsMenu.c"
   },
   "updateActorPlayerMode": {
    "vram": 2147969396,
@@ -4288,7 +4288,7 @@
    "vram": 2147977960,
    "matched_by": "manual-6887d4fe012e4858",
    "readable": true,
-   "build": "src/code_80078860/initRacerColorZones.c"
+   "build": "src/ui/initRacerColorZones.c"
   },
   "isColorKeyInRange": {
    "vram": 2147979764,
@@ -4306,7 +4306,7 @@
    "vram": 2147980136,
    "matched_by": "manual-82a67cf72f4649eb",
    "readable": true,
-   "build": "src/code_80078860/updateRacerColorZones.c"
+   "build": "src/ui/updateRacerColorZones.c"
   },
   "updateProximityScale": {
    "vram": 2147986972,
@@ -4330,7 +4330,7 @@
    "vram": 2147987852,
    "matched_by": "manual-060f392ebca747d5",
    "readable": true,
-   "build": "src/code_8007AE1C_0447DC/checkCarColorFlags.c"
+   "build": "src/ui/checkCarColorFlags.c"
   },
   "initRacerGroupSlots": {
    "vram": 2147989632,
@@ -4354,7 +4354,7 @@
    "vram": 2147990004,
    "matched_by": "manual-5dfc866e77ba4e35",
    "readable": true,
-   "build": "src/code_8007AE1C_045044/updateRacerTransform.c"
+   "build": "src/game/race/updateRacerTransform.c"
   },
   "updateRacerSlots": {
    "vram": 2147993108,
@@ -4432,7 +4432,7 @@
    "vram": 2147997240,
    "matched_by": "manual-8876a7b858ac4931",
    "readable": true,
-   "build": "src/code_8007AE1C_046BF8/updatePlayerEngineSounds.c"
+   "build": "src/audio/sfx/updatePlayerEngineSounds.c"
   },
   "updateRacerSensorSounds": {
    "vram": 2147998964,
@@ -4528,7 +4528,7 @@
    "vram": 2148005880,
    "matched_by": "manual-ff94fc4f2a4746ca",
    "readable": true,
-   "build": "src/code_8007AE1C_048E34/updateRacePlacements.c"
+   "build": "src/game/race/updateRacePlacements.c"
   },
   "updateRacerCheckpoint": {
    "vram": 2148008680,
@@ -4618,7 +4618,7 @@
    "vram": 2148016612,
    "matched_by": "manual-3acb610da93a479d",
    "readable": true,
-   "build": "src/code_8007AE1C_04B834/updateControllerInputs.c"
+   "build": "src/input/updateControllerInputs.c"
   },
   "updateRacerInputs": {
    "vram": 2148017924,
@@ -4707,7 +4707,8 @@
   "updateCareerSelectScreen": {
    "vram": 2148021716,
    "matched_by": "manual-0e3ec8df585e4fab",
-   "readable": true
+   "readable": true,
+   "build": "src/ui/updateCareerSelectScreen.c"
   },
   "waitForMenuConfirm": {
    "vram": 2148035648,
@@ -4737,7 +4738,7 @@
    "vram": 2148040492,
    "matched_by": "manual-435a4ecdefd34aa0",
    "readable": true,
-   "build": "src/code_80086C40_05157C/updateRewardShowcase.c"
+   "build": "src/ui/updateRewardShowcase.c"
   },
   "updateCareerProgression": {
    "vram": 2148043452,
@@ -4785,7 +4786,7 @@
    "vram": 2148052736,
    "matched_by": "manual-0d6e2e18568c4a2a",
    "readable": true,
-   "build": "src/code_80086C40_054550/copyPlatePalettes.c"
+   "build": "src/ui/copyPlatePalettes.c"
   },
   "getSlotGroup": {
    "vram": 2148054028,
@@ -4995,7 +4996,7 @@
    "vram": 2148058988,
    "matched_by": "manual-4edba052193a4b3d",
    "readable": true,
-   "build": "src/code_80086C40_055DBC/setupRacerLoadBanks.c"
+   "build": "src/load/setupRacerLoadBanks.c"
   },
   "requestLoadById": {
    "vram": 2148060704,
@@ -5379,7 +5380,7 @@
    "vram": 2148087416,
    "matched_by": "manual-420923ac7bb64baa",
    "readable": true,
-   "build": "src/code_80086C40_05CCC8/updateRaceStartState.c"
+   "build": "src/game/race/updateRaceStartState.c"
   },
   "updateRaceSceneFrame": {
    "vram": 2148090420,
@@ -5427,7 +5428,7 @@
    "vram": 2148093184,
    "matched_by": "manual-8bcc5b3149584167",
    "readable": true,
-   "build": "src/code_80086C40_05E350/initDefaultSaveData.c"
+   "build": "src/save/initDefaultSaveData.c"
   },
   "resetGameFlags": {
    "vram": 2148094176,
@@ -5511,7 +5512,7 @@
    "vram": 2148099448,
    "matched_by": "manual-ae72d1f875b94cc4",
    "readable": true,
-   "build": "src/code_80086C40_05FBC8/updatePlayerLoadScreen.c"
+   "build": "src/ui/updatePlayerLoadScreen.c"
   },
   "updateRaceResultsRecords": {
    "vram": 2148101176,
@@ -5553,13 +5554,13 @@
    "vram": 2148105056,
    "matched_by": "manual-1248f942de784c34",
    "readable": true,
-   "build": "src/code_80086C40_0611B0/spawnCharacterSlotObjs.c"
+   "build": "src/game/race/spawnCharacterSlotObjs.c"
   },
   "updateSlotObjArc": {
    "vram": 2148105688,
    "matched_by": "manual-ddb03bc06edb4f18",
    "readable": true,
-   "build": "src/code_80086C40_061428/updateSlotObjArc.c"
+   "build": "src/game/race/updateSlotObjArc.c"
   },
   "actorStepAnimGroup": {
    "vram": 2148106748,
@@ -5631,7 +5632,7 @@
    "vram": 2148112296,
    "matched_by": "manual-49ee15b9689e44cc",
    "readable": true,
-   "build": "src/code_80086C40_06294C/updateSpeedDigitActor.c"
+   "build": "src/game/race/updateSpeedDigitActor.c"
   },
   "updateRacerSlotActor": {
    "vram": 2148113152,
@@ -5655,7 +5656,7 @@
    "vram": 2148113872,
    "matched_by": "manual-6be4744f84e64b70",
    "readable": true,
-   "build": "src/code_80086C40_063420/formatTimerDigits.c"
+   "build": "src/game/race/formatTimerDigits.c"
   },
   "setupActorCallbacks": {
    "vram": 2148114608,
@@ -5691,7 +5692,7 @@
    "vram": 2148115200,
    "matched_by": "manual-8667d44a405c41d8",
    "readable": true,
-   "build": "src/code_80086C40_063950/initRacerPhysics.c"
+   "build": "src/game/race/initRacerPhysics.c"
   },
   "getCarClassFactor": {
    "vram": 2148116468,
@@ -5823,7 +5824,7 @@
    "vram": 2148126464,
    "matched_by": "manual-5f3ee11b58e2430b",
    "readable": true,
-   "build": "src/code_80086C40_066550/updateAiSteering.c"
+   "build": "src/game/race/updateAiSteering.c"
   },
   "setRacerTargetFromPoint": {
    "vram": 2148129448,
@@ -5883,7 +5884,7 @@
    "vram": 2148131968,
    "matched_by": "manual-265e755a2e044c15",
    "readable": true,
-   "build": "src/code_80086C40_067AD0/resolveTrackSlotOffset.c"
+   "build": "src/game/race/resolveTrackSlotOffset.c"
   },
   "resolveTrackPosition": {
    "vram": 2148132904,
@@ -5901,7 +5902,7 @@
    "vram": 2148133700,
    "matched_by": "manual-8344072b888444f7",
    "readable": true,
-   "build": "src/code_80086C40_068194/initRacerStates.c"
+   "build": "src/game/race/initRacerStates.c"
   },
   "setRacerColorAndReset": {
    "vram": 2148135064,
@@ -6009,7 +6010,7 @@
    "vram": 2148140112,
    "matched_by": "manual-09ae2822fda44d53",
    "readable": true,
-   "build": "src/code_80086C40_069AA0/updateSlotScales.c"
+   "build": "src/game/race/updateSlotScales.c"
   },
   "clearSerialCounter": {
    "vram": 2148140880,
@@ -6051,7 +6052,7 @@
    "vram": 2148142580,
    "matched_by": "manual-9d4c42f3d61644b7",
    "readable": true,
-   "build": "src/code_80086C40_06A444/updateAmbientMix.c"
+   "build": "src/audio/updateAmbientMix.c"
   },
   "nextSerialId": {
    "vram": 2148143864,
@@ -6105,7 +6106,7 @@
    "vram": 2148145760,
    "matched_by": "manual-00fac27888414115",
    "readable": true,
-   "build": "src/code_80086C40_06B0B0/resetSlotTables.c"
+   "build": "src/game/race/resetSlotTables.c"
   },
   "findSlotCrossing": {
    "vram": 2148146464,
@@ -6135,7 +6136,7 @@
    "vram": 2148148484,
    "matched_by": "manual-eb68d0aa137541eb",
    "readable": true,
-   "build": "src/code_80086C40_06BB54/computeTrackSegmentTimes.c"
+   "build": "src/game/race/computeTrackSegmentTimes.c"
   },
   "getNextTrackSegment": {
    "vram": 2148149732,
@@ -6153,7 +6154,7 @@
    "vram": 2148149820,
    "matched_by": "manual-33a033606c474bfe",
    "readable": true,
-   "build": "src/code_80086C40_06C08C/loadTrackData.c"
+   "build": "src/game/race/loadTrackData.c"
   },
   "updateTrackDistances": {
    "vram": 2148150840,
@@ -6356,7 +6357,8 @@
   "setupPlayerSelectObjects": {
    "vram": 2148164844,
    "matched_by": "manual-565e4a223ee04673",
-   "readable": true
+   "readable": true,
+   "build": "src/ui/setupPlayerSelectObjects.c"
   },
   "initPlayerSlotRings": {
    "vram": 2148166628,
@@ -6398,7 +6400,7 @@
    "vram": 2148177032,
    "matched_by": "manual-4239adf77c9d4074",
    "readable": true,
-   "build": "src/code_80086C40_072AD8/drawPlayerSetupInfo.c"
+   "build": "src/ui/drawPlayerSetupInfo.c"
   },
   "updatePlayerSetupScreen": {
    "vram": 2148178772,
@@ -6458,7 +6460,7 @@
    "vram": 2148187072,
    "matched_by": "manual-1d7115f6784a40a5",
    "readable": true,
-   "build": "src/code_80086C40_075210/updateColorSelectScreen.c"
+   "build": "src/ui/updateColorSelectScreen.c"
   },
   "updateMenuCursorSound": {
    "vram": 2148195072,
@@ -6668,7 +6670,7 @@
    "vram": 2148208256,
    "matched_by": "manual-d4c6d94fa86c41cf",
    "readable": true,
-   "build": "src/code_80086C40_07A4D0/resolveWheelTrackContact.c"
+   "build": "src/game/race/resolveWheelTrackContact.c"
   },
   "checkQuadTrackSegments": {
    "vram": 2148209992,
@@ -6782,7 +6784,7 @@
    "vram": 2148228616,
    "matched_by": "manual-3139a7c675774458",
    "readable": true,
-   "build": "src/code_800B5150/tickMenuAnimations.c"
+   "build": "src/ui/tickMenuAnimations.c"
   },
   "setMenuItemHighlight": {
    "vram": 2148229312,
@@ -6794,7 +6796,7 @@
    "vram": 2148229464,
    "matched_by": "manual-8c4b1f033dcb47aa",
    "readable": true,
-   "build": "src/code_800B5150/drawPlateText.c"
+   "build": "src/ui/drawPlateText.c"
   },
   "drawStackedRows": {
    "vram": 2148230496,
@@ -6806,7 +6808,7 @@
    "vram": 2148230612,
    "matched_by": "manual-fa09490d22084787",
    "readable": true,
-   "build": "src/code_800B5150/setMenuSlotsForState.c"
+   "build": "src/ui/setMenuSlotsForState.c"
   },
   "subtractNodeChainOffsets": {
    "vram": 2148233648,
@@ -7112,7 +7114,7 @@
    "vram": 2148247748,
    "matched_by": "manual-6e4876d3adaf4574",
    "readable": true,
-   "build": "src/code_800B5150/setupRacerSlotParts.c"
+   "build": "src/game/race/setupRacerSlotParts.c"
   },
   "findNumberedAsset": {
    "vram": 2148248640,
@@ -7136,7 +7138,7 @@
    "vram": 2148249576,
    "matched_by": "manual-9aebc9cd21dd4e80",
    "readable": true,
-   "build": "src/code_800B5150/setupRacerPalette.c"
+   "build": "src/game/race/setupRacerPalette.c"
   },
   "adjustTintChannel": {
    "vram": 2148250376,
@@ -7166,7 +7168,7 @@
    "vram": 2148252144,
    "matched_by": "manual-3c7163f4e7884292",
    "readable": true,
-   "build": "src/code_800B5150/updateRacerDisplay.c"
+   "build": "src/game/race/updateRacerDisplay.c"
   },
   "updateRacerSlotTree": {
    "vram": 2148253844,
@@ -7196,7 +7198,7 @@
    "vram": 2148254800,
    "matched_by": "manual-a1e257e1b0594cff",
    "readable": true,
-   "build": "src/code_800B5150/setupActiveRacers.c"
+   "build": "src/game/race/setupActiveRacers.c"
   },
   "allocSoundRecord": {
    "vram": 2148255564,
@@ -7466,7 +7468,7 @@
    "vram": 2148269968,
    "matched_by": "manual-24ea9e17cb714559",
    "readable": true,
-   "build": "src/code_800B5150/updateNearestObjectFlags.c"
+   "build": "src/game/race/updateNearestObjectFlags.c"
   },
   "updateZoneBlend": {
    "vram": 2148270892,
@@ -7508,7 +7510,7 @@
    "vram": 2148293024,
    "matched_by": "manual-f218c99ef2c64a5b",
    "readable": true,
-   "build": "src/code_800C4D68_08EFF0/updateWheelSprays.c"
+   "build": "src/game/race/updateWheelSprays.c"
   },
   "resetWheelSprays": {
    "vram": 2148294320,
@@ -8156,7 +8158,7 @@
    "vram": 2148318316,
    "matched_by": "manual-b58efcf5e2d54c22",
    "readable": true,
-   "build": "src/code_800C4D68_0952BC/loadTextureTiles.c"
+   "build": "src/gfx/dl/loadTextureTiles.c"
   },
   "emitObjectLodDisplayList": {
    "vram": 2148325604,
@@ -8174,13 +8176,13 @@
    "vram": 2148328988,
    "matched_by": "manual-f8fb131cef6c40dd",
    "readable": true,
-   "build": "src/code_800CD8E4/emitSlotDisplayList.c"
+   "build": "src/gfx/dl/emitSlotDisplayList.c"
   },
   "emitViewDisplayList": {
    "vram": 2148331700,
    "matched_by": "manual-d1162d4565064f9d",
    "readable": true,
-   "build": "src/code_800CD8E4/emitViewDisplayList.c"
+   "build": "src/gfx/dl/emitViewDisplayList.c"
   },
   "drawSpriteTiles": {
    "vram": 2148334456,
@@ -40235,6 +40237,7 @@
   "callSceneHookIfActive": "game/scene",
   "cancelStaleMenuTimer": "game/scene",
   "checkCarCollisions": "math",
+  "checkCarColorFlags": "ui",
   "checkMenuAPress": "ui",
   "checkPakSlot": "save",
   "checkQuadTrackSegments": "game/race",
@@ -40270,6 +40273,7 @@
   "computeSfxVolume": "audio/sfx",
   "computeSlipForce": "game/race",
   "computeTrackPosition": "game/race",
+  "computeTrackSegmentTimes": "game/race",
   "computeTyreForce": "game/race",
   "computeVertexBounds": "game/race",
   "computeWheelFrame": "game/race",
@@ -40279,6 +40283,7 @@
   "copyEntryFields": "audio",
   "copyFloatTableToStackStub": "game/race",
   "copyMatrix3x3": "math",
+  "copyPlatePalettes": "ui",
   "copyRacerLookupValue": "game/race",
   "copyRecordWord": "game/race",
   "copyString": "libc",
@@ -40313,8 +40318,10 @@
   "dispatchSceneIndex": "game/race",
   "dmaEntryIfIndexChanged": "load",
   "dotVec3MtxRow1": "math",
+  "drawActiveMenuPage": "ui",
   "drawAltMenuPageLabels": "ui",
   "drawBorderedRect": "ui",
+  "drawClippedTextureRect": "gfx/dl",
   "drawControllerPakMenu": "ui",
   "drawCurrentMenuPage": "ui",
   "drawCurrentPageEntries": "ui",
@@ -40323,6 +40330,7 @@
   "drawMenuCurrentPage": "ui",
   "drawMenuEntries": "ui",
   "drawMenuEntryPage": "ui",
+  "drawMenuLabelGlyphs": "ui",
   "drawMenuLists": "ui",
   "drawMenuPage": "ui",
   "drawMenuPageCentred": "ui",
@@ -40339,6 +40347,8 @@
   "drawOverrideText": "ui",
   "drawPagedMenuEntries": "ui",
   "drawPakFileMenu": "ui",
+  "drawPlateText": "ui",
+  "drawPlayerSetupInfo": "ui",
   "drawSaveSlotMenu": "ui",
   "drawSaveSlotNameList": "ui",
   "drawSelectableText": "ui",
@@ -40353,6 +40363,8 @@
   "emitPaletteCmds": "gfx/dl",
   "emitPaletteLoad": "gfx/dl",
   "emitSceneDisplayList": "gfx/dl",
+  "emitSlotDisplayList": "gfx/dl",
+  "emitViewDisplayList": "gfx/dl",
   "emitWheelSpray": "game/race",
   "emptySceneHook": "game/race",
   "encodeMenuText": "ui",
@@ -40405,6 +40417,7 @@
   "fitMenuText": "ui",
   "flushSaveSlots": "save",
   "formatFloatForPrintf": "libc",
+  "formatTimerDigits": "game/race",
   "forwardSlotRecordId": "game/race",
   "forwardSlotRecordValue": "game/race",
   "freeActor": "game/scene",
@@ -40478,8 +40491,10 @@
   "initAnimGroups": "ui",
   "initAnimSoundEffect": "audio/sfx",
   "initAnimSoundEffectAlt": "audio/sfx",
+  "initAudioSystem": "audio",
   "initCarObject": "game/race",
   "initConeRecord": "game/race",
+  "initDefaultSaveData": "save",
   "initDisplayConfig": "boot",
   "initEntryTable": "game/race",
   "initGear": "game/race",
@@ -40494,12 +40509,15 @@
   "initPiAccessQueue": "libultra/pi",
   "initPlayerColorTables": "game/race",
   "initPlayerSlotRings": "game/race",
+  "initRacerColorZones": "ui",
   "initRacerEffectGroups": "gfx",
   "initRacerGroupSlots": "ui",
+  "initRacerPhysics": "game/race",
   "initRacerRecord": "game/race",
   "initRacerSlotRecord": "game/race",
   "initRacerSlots": "game/race",
   "initRacerState": "game/race",
+  "initRacerStates": "game/race",
   "initRacerTrail": "game/race",
   "initSaveModeDefaults": "save",
   "initSaveSlotDefaults": "save",
@@ -40553,6 +40571,9 @@
   "loadSlotLock": "load",
   "loadSlotUnlock": "load",
   "loadSoundBankBlock": "audio",
+  "loadSpriteTexture": "gfx/dl",
+  "loadTextureTiles": "gfx/dl",
+  "loadTrackData": "game/race",
   "loadVehicleFrames": "ui",
   "lookupDriveForce": "game/race",
   "lookupObjectName": "game/race",
@@ -40565,6 +40586,8 @@
   "markSaveBlocks": "save",
   "markSaveRange": "save",
   "matchNamePattern": "game/race",
+  "matrixAdjugate4x4": "math",
+  "matrixDeterminant4x4": "math",
   "matrixFloatToFixed": "gfx/dl",
   "measureMenuTextItem": "ui",
   "measureTextWidth": "ui",
@@ -40747,6 +40770,7 @@
   "rdpDisableModes": "gfx/dl",
   "rdpEnableModes": "gfx/dl",
   "rdpSetPrimDepth": "gfx/dl",
+  "rdpSetRenderMode": "gfx/dl",
   "readOrCreatePakSaveSlot": "save",
   "readPakFileStates": "save",
   "readPasswordBits": "game/race",
@@ -40833,6 +40857,7 @@
   "resetSlotScaleTables": "game/race",
   "resetSlotScales": "game/race",
   "resetSlotState": "audio/sfx",
+  "resetSlotTables": "game/race",
   "resetStateFlags": "game/race",
   "resetTextBuffer": "ui",
   "resetTrackTables": "game/race",
@@ -40845,6 +40870,8 @@
   "resolveSoundAssets": "load",
   "resolveTrackAssets": "load",
   "resolveTrackPosition": "game/race",
+  "resolveTrackSlotOffset": "game/race",
+  "resolveWheelTrackContact": "game/race",
   "restartVoice": "audio/sfx",
   "restoreSeqLoopState": "audio",
   "rotateMatrixXSinCos": "math",
@@ -40861,10 +40888,12 @@
   "roundDecimalDigits": "libc",
   "runEntryCallbacks": "game",
   "runGameLoop": "game",
+  "runMenuScreen": "ui",
   "runNameEntry": "game/race",
   "runSlotCallback": "game/scene",
   "runZoneObjectCallbacks": "game/race",
   "safeDivideF32": "math",
+  "sampleKeyAnim": "game/anim",
   "sampleKeyTrack": "game/race",
   "sampleTrackFrame": "game/race",
   "saveRacerSnapshot": "game/race",
@@ -40919,6 +40948,7 @@
   "setLowPassCoefs": "audio/fx",
   "setMenuItemHighlight": "ui",
   "setMenuSlotEntry": "ui",
+  "setMenuSlotsForState": "ui",
   "setMsgSignalAndQueueC0": "game/msg",
   "setObjectPosAndGetMatrix": "game/race",
   "setObjectPoseDirection": "game/race",
@@ -40977,9 +41007,14 @@
   "setVoiceSoundBase": "audio/sfx",
   "setYRotationMatrix": "math",
   "setYawMatrixFromDir": "math",
+  "setupActiveRacers": "game/race",
   "setupActorCallbacks": "game/scene",
   "setupActorDisplay": "ui",
   "setupMenuView": "ui",
+  "setupPlayerSelectObjects": "ui",
+  "setupRacerLoadBanks": "load",
+  "setupRacerPalette": "game/race",
+  "setupRacerSlotParts": "game/race",
   "setupRacerSlots": "game/race",
   "setupSlotRecord": "game/race",
   "setupTrackFinishLists": "gfx/dl",
@@ -41004,6 +41039,7 @@
   "spWriteStatus": "libultra/sp",
   "spawnActor": "game/scene",
   "spawnActorBatch": "game/scene",
+  "spawnCharacterSlotObjs": "game/race",
   "spawnModeOneActors": "ui",
   "spawnObjectAtOrigin": "game/race",
   "spawnObjectTree": "game/race",
@@ -41068,6 +41104,7 @@
   "tickAnimPlaybackIfDue": "game/race",
   "tickAnimPlaybackTimed": "game/race",
   "tickMenuAndVolumeBar": "ui",
+  "tickMenuAnimations": "ui",
   "tickRaceFrame": "game/race",
   "timeToSamples": "audio/synth",
   "timeWordToSeconds": "save",
@@ -41081,6 +41118,7 @@
   "unpackRunTable": "game/race",
   "unpackS16Matrix": "math",
   "unpackTimeWord": "save",
+  "updateActorAnimState": "ui",
   "updateActorAnimation": "game/scene",
   "updateActorDebugFlag": "game/scene",
   "updateActorDisplayMode": "ui",
@@ -41088,11 +41126,14 @@
   "updateActorPlayModeDisplay": "ui",
   "updateActorPlayerMode": "ui",
   "updateActorPlayerTint": "ui",
+  "updateAiSteering": "game/race",
   "updateAllRacerFrames": "game/race",
+  "updateAmbientMix": "audio",
   "updateAmbientSounds": "audio/sfx",
   "updateAnimGroup": "game/race",
   "updateAnimGroups": "ui",
   "updateAnimObject": "game/scene",
+  "updateAudioOptionsScreen": "ui",
   "updateAutoGearbox": "game/race",
   "updateAxleDriveSplit": "game/race",
   "updateBankEntryMotion": "game/race",
@@ -41111,6 +41152,7 @@
   "updateCarSubsystems": "game/race",
   "updateCareerMenu": "ui",
   "updateCareerProgression": "ui",
+  "updateCareerSelectScreen": "ui",
   "updateChannelLevels": "audio",
   "updateCharSelectCarousel": "ui",
   "updateCharSelectScreen": "ui",
@@ -41118,6 +41160,8 @@
   "updateChoiceBoxes": "ui",
   "updateColorAnimations": "gfx",
   "updateColorIndexFromLookup": "ui",
+  "updateColorSelectScreen": "ui",
+  "updateControllerInputs": "input",
   "updateCopyrightText": "ui",
   "updateCountdownFadeActor": "game/race",
   "updateCreditsScroll": "ui",
@@ -41131,13 +41175,17 @@
   "updateFadingNodes": "game/race",
   "updateGameTime": "game",
   "updateGearRatios": "game/race",
+  "updateHighlightActorState": "ui",
+  "updateIdleActorState": "ui",
   "updateImpactSensor": "math",
   "updateListMenu": "ui",
   "updateMainMenu": "ui",
   "updateMenuArrowActor": "ui",
   "updateMenuButtons": "ui",
+  "updateMenuCarousel": "ui",
   "updateMenuCursorInput": "ui",
   "updateMenuCursorSound": "ui",
+  "updateMenuFlow": "ui",
   "updateMenuFrame": "game/scene",
   "updateMenuHighlightPalette": "ui",
   "updateMenuNavigation": "ui",
@@ -41149,31 +41197,40 @@
   "updateMusicVolume": "audio/music",
   "updateNameEntry": "game/race",
   "updateNameEntryInput": "ui",
+  "updateNearestObjectFlags": "game/race",
   "updateNearestObjectTree": "game/race",
   "updateOptionMenu": "ui",
   "updateOptionsRowValues": "ui",
   "updateP2SelectMenu": "ui",
   "updatePakCheckState": "save",
   "updatePakSaveSlotStatus": "save",
+  "updatePakSaveSlots": "save",
   "updatePauseMenu": "ui",
   "updatePeakLevels": "audio/pool",
   "updatePlayModeState": "game/race",
+  "updatePlayerEngineSounds": "audio/sfx",
   "updatePlayerHudTints": "game/race",
+  "updatePlayerLoadScreen": "ui",
   "updatePlayerPresets": "ui",
   "updatePlayerRacers": "game/race",
   "updatePlayerSetupScreen": "ui",
   "updatePlayerSoundSlots": "audio",
   "updatePlayerTint": "game/race",
+  "updatePresetSelectScreen": "ui",
   "updatePressStartScreen": "ui",
   "updateProximityScale": "ui",
   "updateRaceCountdown": "game/race",
   "updateRaceFrame": "game/race",
   "updateRaceIntro": "ui",
+  "updateRacePlacements": "game/race",
   "updateRacePlaces": "game/race",
   "updateRaceResultsRecords": "game/race",
   "updateRaceSceneFrame": "game/race",
+  "updateRaceStartState": "game/race",
   "updateRacerActor": "game/race",
   "updateRacerCheckpoint": "game/race",
+  "updateRacerColorZones": "ui",
+  "updateRacerDisplay": "game/race",
   "updateRacerEdgeMarker": "game/race",
   "updateRacerEffectGroups": "gfx",
   "updateRacerEffects": "game/race",
@@ -41201,20 +41258,26 @@
   "updateRacerSpeeds": "game/race",
   "updateRacerTrackLateral": "game/race",
   "updateRacerTrackProgress": "game/race",
+  "updateRacerTransform": "game/race",
   "updateRacerVisuals": "game/race",
+  "updateRewardShowcase": "ui",
   "updateSaveChecksum": "save",
   "updateSaveErrorDialog": "ui",
   "updateSaveSlotMenuInput": "ui",
   "updateScreen": "ui",
   "updateSelectItemActor": "ui",
+  "updateSettingsMenu": "ui",
   "updateSfxVoiceMix": "audio/sfx",
   "updateSkidState": "game/race",
   "updateSlotDisplayList": "gfx/dl",
   "updateSlotEntry": "game/race",
   "updateSlotGroups": "load",
+  "updateSlotObjArc": "game/race",
+  "updateSlotScales": "game/race",
   "updateSlotTargets": "game/race",
   "updateSlots": "game/race",
   "updateSoundSlot": "audio/sfx",
+  "updateSpeedDigitActor": "game/race",
   "updateSpeedLag": "game/race",
   "updateSpinnerActor": "ui",
   "updateSteerAxes": "input",
@@ -41231,6 +41294,7 @@
   "updateVolumeBar": "ui",
   "updateWheelContacts": "game/race",
   "updateWheelSlip": "game/race",
+  "updateWheelSprays": "game/race",
   "updateWheelSuspension": "game/race",
   "updateWobbleTables": "game/race",
   "updateWomanFadeActor": "game/race",
@@ -41244,6 +41308,7 @@
   "vec3Normalize": "math",
   "vectorToAngles": "math",
   "viMgrMain": "libultra/vi",
+  "vsprintfCore": "libc",
   "waitAndFreeLoadRecord": "load",
   "waitForMenuConfirm": "ui",
   "waitForPromptConfirm": "ui",
