@@ -11,5 +11,6 @@ Written in decompdecomp from the decompiled code. Written pages can be edited he
 - [Compilers](compilers.md)
 - [SDK and libraries](sdk.md)
 - [Layout](layout.md)
+- [Formats and assets](assets.md)
 - [Types](types.md)
 - [Assembly](assembly.md)

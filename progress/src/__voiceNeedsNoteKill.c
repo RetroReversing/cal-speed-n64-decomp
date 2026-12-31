@@ -25,50 +25,50 @@ struct Voice
 };
 void alUnlink(Voice *node);
 void alLink(Voice *node, Voice **list);
-s32 __voiceNeedsNoteKill(void *arg0, s32 arg1, s32 arg2)
+/* Walks the active voice list of a sequence player and finds a voice playing the given note. If the note is found within maxElapsed ticks, it moves that voice to the free list and returns 1 so the caller can kill the note; otherwise returns 0. */ s32 __voiceNeedsNoteKill(void *seqp, s32 note, s32 maxElapsed)
 {
-  Voice *v = *((Voice **) (((u8 *) arg0) + 0x50));
-  s32 total = 0;
-  s32 ret = 1;
-  s32 d;
-  while (v != NULL)
+  Voice *voice = *((Voice **) (((u8 *) seqp) + 0x50));
+  s32 elapsed = 0;
+  s32 needsKill = 1;
+  s32 delta;
+  while (voice != NULL)
   {
     Voice *next;
-    next = (*v).next;
-    d = v->field08;
-    total += d;
-    if ((v->field0C == 5) && ((*v).field10 == arg1))
+    next = (*voice).next;
+    delta = voice->field08;
+    elapsed += delta;
+    if ((voice->field0C == 5) && ((*voice).field10 == note))
     {
-      if (arg2 < total)
+      if (maxElapsed < elapsed)
       {
         if (next != NULL)
         {
-          if (arg0)
+          if (seqp)
           {
-            next->field08 += d;
+            next->field08 += delta;
           }
           else
           {
-            next->field08 += d;
+            next->field08 += delta;
           }
         }
-        alUnlink(v);
-        alLink(v, (Voice **) (((u8 *) arg0) + 0x48));
-        return ret;
+        alUnlink(voice);
+        alLink(voice, (Voice **) (((u8 *) seqp) + 0x48));
+        return needsKill;
       }
-      ret = 0;
+      needsKill = 0;
       break;
     }
-    v = next;
+    voice = next;
   }
 
-  if ((*v).field10 || total)
+  if ((*voice).field10 || elapsed)
   {
-    return ret;
+    return needsKill;
   }
   else
   {
-    return ret;
+    return needsKill;
   }
 }
 

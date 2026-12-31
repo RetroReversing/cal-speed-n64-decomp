@@ -17,7 +17,20 @@ Code for sound and music that came with the console's SDK or another library.
 
 Recognised in the game file. A tentative one looks right but nothing in the game's code confirms it yet.
 
-The game file hasn't been scanned yet. Scan it in ROM Explorer and the formats found are listed here.
+| Format | Kind | Found | Size | Confidence | First at | Used by | How it was recognised |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| N64 VADPCM sample | audio | 280 | 5,870,134 bytes | validated | `0x00B8A390` | 1: [initAudioSystem](../src/audio/initAudioSystem.c "[[initAudioSystem]]") | B1 control graph and every ADPCM frame selector passed. A call to the B1 relocator supplies the sample-table base. Static structure does not prove runtime use. Preview uses the bank nominal sample rate, without pitch, mixing or loop playback. |
+| Compressed MIDI songs | music sequence | 3 | 119,136 bytes | validated | `0x00D69FC0` | 0 | The S1 entries expand to complete Standard MIDI tracks after the validated wave table. |
+| N64 sound-bank controls | audio | 2 | 51,484 bytes | validated | `0x00B82BC0` | 0 | A relocated B1 control graph in repeated RAM snapshots gives a consistent cartridge sample-table base, and every ADPCM frame selector passed. Pitch, mixing and loop playback are separate. |
+
+## Samples
+
+The recorded sounds in the banks above, by how they are encoded and the rate decompdecomp plays them at. Not every format stores its rate, so check it in the code before relying on it.
+
+| Codec | Rate (Hz) | Samples | That loop | Size |
+| --- | --- | --- | --- | --- |
+| N64 VADPCM | 22,050 | 128 | 9 | 1,964,628 bytes |
+| N64 VADPCM | 44,100 | 95 | 29 | 1,768,923 bytes |
 
 ## The game's functions
 
@@ -156,7 +169,7 @@ The game's own code for sound and music, and why each function is listed. A reas
 | `0x800565FC` | [startSfxEvent](../src/audio/sfx/startSfxEvent.c "[[startSfxEvent]]") | Starts the two sfx layers for sound event index: each layer gets its own pitch and volume override and a voice from gSfxLayerVoices; then clears the overrides and marks the event as started. | Its name | Matched C |
 | `0x80056724` | [updateSfxVoiceMix](../src/audio/sfx/updateSfxVoiceMix.c "[[updateSfxVoiceMix]]") | Refreshes volume, pitch and FX mix on every playing sound effect voice while sound effects are not muted or stopped, for each of the eight voices and their two channels. | Its name | Matched C |
 | `0x80056A48` | [alHeapAlloc](../src/audio/alHeapAlloc.c "[[alHeapAlloc]]") | Allocates a block of size bytes from heap hp, with no debug tag. | Filed in audio | Matched C |
-| `0x80056A78` | [initAudioSystem](../src/code_80053710/initAudioSystem.c "[[initAudioSystem]]") | Boots the audio system: sets up the audio heap, loads the sample bank and sequence data over DMA, initialises the synth, the music sequencer and the sound player, then builds the sfx voice and slot lists. | Its name | Matched C |
+| `0x80056A78` | [initAudioSystem](../src/audio/initAudioSystem.c "[[initAudioSystem]]") | Boots the audio system: sets up the audio heap, loads the sample bank and sequence data over DMA, initialises the synth, the music sequencer and the sound player, then builds the sfx voice and slot lists. | Its name | Matched C |
 | `0x80056FC4` | [audioThreadLoop](../src/audio/audioThreadLoop.c "[[audioThreadLoop]]") | Audio thread main loop: waits on the frame message queue, sends one audio frame task per message, plays queued sound commands, then handles music requests until it gets the shutdown message. | Its name | Matched C |
 | `0x800577C0` | [audioSendFrameTask](../src/audio/audioSendFrameTask.c "[[audioSendFrameTask]]") | Flushes the previous frame's DMA, sizes the next audio frame from the AI position, builds its command list into a RSP task and sends it to the scheduler. Returns 0 if there is nothing to send. | Its name | Matched C |
 | `0x80057960` | [handleAudioUnderrun](../src/audio/handleAudioUnderrun.c "[[handleAudioUnderrun]]") | Clears gAudioUnderrunFlag when the audio DMA queue is empty (AI length >> 2 is zero). | Its name | Matched C |
@@ -204,12 +217,12 @@ The game's own code for sound and music, and why each function is listed. A reas
 | `0x80073688` | [updateModeSelectMenu](../src/ui/updateModeSelectMenu.c "[[updateModeSelectMenu]]") | Runs the mode-select menu each frame: moves the highlight with up/down, plays sounds, and applies the chosen mode on A or leaves on B. | Its description | Matched C |
 | `0x800743B8` | [updateOptionMenu](../src/ui/updateOptionMenu.c "[[updateOptionMenu]]") | Runs the two-option menu each frame: sets up its slots on first use, moves the cursor with left/right, plays sounds, and on A picks the highlighted option (0 goes to state 5, 1 to state 9) or on B leaves the menu. | Its description | Matched C |
 | `0x800751F8` | [playMenuButtonSound](../src/ui/playMenuButtonSound.c "[[playMenuButtonSound]]") | Plays a menu sound for the buttons mask: B (0x4000) plays 0x56, Start (0x1000) plays 0x4D, and A (0x8000) plays 0x58. B and Start take priority, and only the first match plays. | Its name | Matched C |
-| `0x80075444` | [updateAudioOptionsScreen](../src/code_80069E10_03978C/updateAudioOptionsScreen.c "[[updateAudioOptionsScreen]]") | Runs the audio options screen: adjusts the SFX and music volume sliders, moves the selection, and returns 0 while the screen is open and 1 when it is left. | Its name | Matched C |
+| `0x80075444` | [updateAudioOptionsScreen](../src/ui/updateAudioOptionsScreen.c "[[updateAudioOptionsScreen]]") | Runs the audio options screen: adjusts the SFX and music volume sliders, moves the selection, and returns 0 while the screen is open and 1 when it is left. | Its name | Matched C |
 | `0x80076BF4` | [playToggleSound](../src/ui/playToggleSound.c "[[playToggleSound]]") | Plays menu sound 0x56 when bit 0x4000 of D_80141070 is set, otherwise sound 0x4D. | Its name | Matched C |
-| `0x8007B18C` | [checkCarColorFlags](../src/code_8007AE1C_0447DC/checkCarColorFlags.c "[[checkCarColorFlags]]") | Checks a car against the four racer color flag zones. Touching a live zone sets its state and timer, plays the matching sound for player 2, and pushes the car away. | Its description | Matched C |
+| `0x8007B18C` | [checkCarColorFlags](../src/ui/checkCarColorFlags.c "[[checkCarColorFlags]]") | Checks a car against the four racer color flag zones. Touching a live zone sets its state and timer, plays the matching sound for player 2, and pushes the car away. | Its description | Matched C |
 | `0x8007D4A0` | [clearSoundSlot](../src/audio/sfx/clearSoundSlot.c "[[clearSoundSlot]]") | Zeroes the 7-byte sound slot record: three halfwords at offsets 0, 2 and 4, and a byte at 6. | Its name | Matched C |
 | `0x8007D4B4` | [stopPlayerSounds](../src/audio/sfx/stopPlayerSounds.c "[[stopPlayerSounds]]") | Stops the sounds of one player: the lead and second player also get their sound channels cleared. | Its name | Matched C |
-| `0x8007D638` | [updatePlayerEngineSounds](../src/code_8007AE1C_046BF8/updatePlayerEngineSounds.c "[[updatePlayerEngineSounds]]") | Updates the engine sound of every player's racer from its speed and lead state. When playing is 0 the racer's sounds are stopped; when skipUpdate is set nothing else changes. Plays the start/finish cue when the lead racer changes state. | Its name | Matched C |
+| `0x8007D638` | [updatePlayerEngineSounds](../src/audio/sfx/updatePlayerEngineSounds.c "[[updatePlayerEngineSounds]]") | Updates the engine sound of every player's racer from its speed and lead state. When playing is 0 the racer's sounds are stopped; when skipUpdate is set nothing else changes. Plays the start/finish cue when the lead racer changes state. | Its name | Matched C |
 | `0x8007DCF4` | [updateRacerSensorSounds](../src/audio/sfx/updateRacerSensorSounds.c "[[updateRacerSensorSounds]]") | Plays the racer sound effects from the impact sensors and surface checks each frame. Hit sensors pick a random sound pair per racer, slide states are tracked on the wall surfaces, and when the racer is inactive the racer's slot is reset instead. | Its name | Matched C |
 | `0x8007EA14` | [stopRacerSlotSounds](../src/audio/sfx/stopRacerSlotSounds.c "[[stopRacerSlotSounds]]") |  | Its name | Matched C |
 | `0x8007EB1C` | [playSurfaceSound](../src/audio/sfx/playSurfaceSound.c "[[playSurfaceSound]]") | For a slot in state 8, maps the object's surface code (+0x52) to a sound group 1-6 and plays that group's sound from surfaceSoundIds; codes outside the table play nothing. | Its name | Matched C |
@@ -223,7 +236,7 @@ The game's own code for sound and music, and why each function is listed. A reas
 | `0x80086DB8` | [initCarObject](../src/game/race/initCarObject.c "[[initCarObject]]") | Builds the car's display objects for one character: picks its body asset, sets the head and four body parts from the per-character offset tables, and records the sound state. | Its description | Matched C |
 | `0x80094374` | [resetAllSceneState](../src/game/scene/resetAllSceneState.c "[[resetAllSceneState]]") | Stops animation, sounds and the scene actor, clears the slot headers, then either sets the play mode directly or starts a scene load. | Its description | Matched C |
 | `0x800A09C0` | [updateAmbientSounds](../src/audio/sfx/updateAmbientSounds.c "[[updateAmbientSounds]]") | Starts and stops positional ambient sounds for the listener at (posX, posY, posZ): sound zones start when the listener is inside them, and point emitters fade with distance. | Its name | Matched C |
-| `0x800A0DF4` | [updateAmbientMix](../src/code_80086C40_06A444/updateAmbientMix.c "[[updateAmbientMix]]") | Ambient mix driver. event 0 resets the mix and zone slots for the current color, event 1 ramps the mix level and rate scale up or down, event 2 advances the sound ticks. | Filed in audio | Matched C |
+| `0x800A0DF4` | [updateAmbientMix](../src/audio/updateAmbientMix.c "[[updateAmbientMix]]") | Ambient mix driver. event 0 resets the mix and zone slots for the current color, event 1 ramps the mix level and rate scale up or down, event 2 advances the sound ticks. | Filed in audio | Matched C |
 | `0x800A61F4` | [loadSoundBankBlock](../src/audio/loadSoundBankBlock.c "[[loadSoundBankBlock]]") | Copies the first 0x200-byte block of the sound asset into gSoundBankBlock, then starts the sound system. | Its name | Matched C |
 | `0x800ADB00` | [updateMenuCursorSound](../src/ui/updateMenuCursorSound.c "[[updateMenuCursorSound]]") | When active, plays the menu sound for a pending cursor change on the last menu item; when inactive, resets the cursor state to 3 and -1. | Its name | Matched C |
 | `0x800ADC20` | [updateRaceCountdown](../src/game/race/updateRaceCountdown.c "[[updateRaceCountdown]]") | Ticks the race countdown: stores the whole seconds left, plays the cursor sound while running, and switches play mode to 9 once it reaches zero. | Its description | Matched C |

@@ -9,13 +9,14 @@ Want to start your own decompilation? Follow [RetroReversing's AI-assisted N64 d
 ## Project details
 
 <!-- decompdecomp:details:start -->
-- **Game:** CAL SPEED
+- **Game:** California Speed
 - **Platform:** n64
 - **Compiler:** gcc-2.7.2-kmc
 <!-- decompdecomp:details:end -->
 <!-- decompdecomp:progress:start -->
-- **Progress:** 1297 matching function(s), 31 best attempt(s)
-- **Completion:** 1,297 / 1,297 functions (100.0%). 96 set aside, excluded from completion.
+- **Completion:** 1,297 / 1,297 functions (100.0%) match byte for byte.
+- **Left:** none.
+- **Set aside:** 96 that aren't counted, such as hand-written assembly and SDK code.
 <!-- decompdecomp:progress:end -->
 
 ## What's in this folder
@@ -55,6 +56,8 @@ files; unresolved conflicts pause synchronization.
 ![Decompilation completion treemap](decompdecomp-progress.svg)
 
 ![Decompilation completion and function map](decompdecomp-function-map.svg)
+
+![Map of the game's ROM by type of data](decompdecomp-rom-map.svg)
 
 Green: matched. Gold: attempted. Grey: open. Red: set aside. Functions follow address, then source unit and name order.
 The images and tagged counts update on save. Keep project notes outside the hidden `decompdecomp` comment pairs to preserve them.

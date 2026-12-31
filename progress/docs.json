@@ -5,6 +5,7 @@
  "generated": [
   "docs/README.md",
   "docs/assembly.md",
+  "docs/assets.md",
   "docs/audio.md",
   "docs/code.md",
   "docs/collision.md",
